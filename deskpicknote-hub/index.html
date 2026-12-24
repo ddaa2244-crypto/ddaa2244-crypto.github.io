@@ -56,7 +56,7 @@
   "url": "https://ddaa2244-crypto.github.io/deskpicknote-hub/",
   "inLanguage": "ko-KR",
   "datePublished": "2026-12-24",
-  "dateModified": "2026-12-24",
+  "dateModified": "2026-12-25",
   "description": "책상용 멀티탭·미니 전기포트·모니터암·저소음 키보드·미니 가습기·모니터 라이트바·USB-C 멀티허브·미니 히터·손목 받침대를 4종씩 비교한 허브. 기준일 2026-12-24.",
   "isPartOf": {
     "@type": "WebSite",
@@ -114,7 +114,7 @@
     {
       "@type": "Question",
       "name": "1~7호 구매 링크는 어디에 있나요?",
-      "acceptedAnswer": {"@type": "Answer", "text": "1~7호(미니 가습기·무선 키보드·모니터암·USB-C 멀티허브·모니터 라이트바·미니 히터·손목 받침대)는 제품명만 먼저 올렸고 구매 링크는 순차적으로 업데이트할 예정입니다. 8호 멀티탭과 9호 미니 전기포트는 지금 바로 연결돼 있습니다."}
+      "acceptedAnswer": {"@type": "Answer", "text": "1~7호 중 일치하는 쿠팡 상품을 확인한 15종(1호 4종·2호 3종·3호 3종·4호 4종·5호 1종)과 9호 2종(보랄·드롱기 세타)은 2026년 12월 25일 쿠팡 파트너스 링크를 연결했습니다. 8호 멀티탭 4종도 바로 연결돼 있습니다. 나머지는 순차 업데이트하고, 일치하는 쿠팡 상품을 확인하지 못한 모델은 “쿠팡 미매칭”으로 표기했습니다."}
     }
   ]
 }
@@ -339,6 +339,8 @@
   .mpname{display:block;font-size:13.5px;font-weight:700;letter-spacing:-0.02em;color:#e9f1fc}
   .mpspec{display:block;font-size:11.5px;color:#8398b5;margin-top:1px}
   .pending{display:inline-block;background:rgba(255,255,255,.04);color:#8398b5;border:1px dashed rgba(255,255,255,.18);font-weight:600;font-size:11px;padding:5px 8px;border-radius:8px;white-space:nowrap}
+  .pending.nomatch{color:#f4c777;border-color:rgba(255,176,32,.38);background:rgba(255,176,32,.07)}
+  .buy-nomatch{display:block;width:100%;text-align:center;margin-top:auto;padding:13px 14px;border-radius:12px;font-size:13px}
   .mcard .epnote{margin-top:auto;padding-top:6px}
 
   /* ===== upcoming ===== */
@@ -537,10 +539,10 @@
       <button class="chip" type="button" data-filter="mount" aria-pressed="false">거치·허브 <span>12</span></button>
       <button class="chip" type="button" data-filter="health" aria-pressed="false">건강·계절 <span>8</span></button>
     </div>
-    <button class="live-badge" id="liveToggle" type="button" aria-pressed="false" title="링크가 열린 8호·9호 제품만 보기"><i aria-hidden="true"></i>현재 링크 열림 <strong>8종</strong></button>
+    <button class="live-badge" id="liveToggle" type="button" aria-pressed="false" title="쿠팡 링크가 열린 제품만 보기"><i aria-hidden="true"></i>현재 링크 열림 <strong>21종</strong></button>
   </div>
   <div class="wrap result-line">
-    <p id="resultCount" aria-live="polite">9개 주제 · 36개 제품 · 지금 링크 열림 8종</p>
+    <p id="resultCount" aria-live="polite">9개 주제 · 36개 제품 · 지금 쿠팡 링크 열림 21종</p>
     <button class="btn-ghost" id="resetAll" type="button" hidden>필터 초기화</button>
   </div>
 </div>
@@ -558,43 +560,43 @@
 
       <div class="idx-grid">
         <a class="idx" href="#ep01">
-          <span class="idx-top"><span class="no-pill">1호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <span class="idx-top"><span class="no-pill live">1호</span><span class="idx-status live">링크 열림 4종</span></span>
           <h3>사무실 책상 미니 가습기 4종 비교</h3>
           <p>오아 듀얼미스트 OA-HM048 · 샤오미 스마트 가습기 2 · 신일 SUH-R3000FR · 벤타 LW15</p>
           <span class="idx-foot">1호 카드 보기 →</span>
         </a>
         <a class="idx" href="#ep02">
-          <span class="idx-top"><span class="no-pill">2호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <span class="idx-top"><span class="no-pill live">2호</span><span class="idx-status live">링크 열림 3종</span></span>
           <h3>사무실 저소음 무선 키보드 4종 비교</h3>
           <p>로지텍 MX Keys S · 로지텍 K580 · 로지텍 K380s · COX CKM104W</p>
           <span class="idx-foot">2호 카드 보기 →</span>
         </a>
         <a class="idx" href="#ep03">
-          <span class="idx-top"><span class="no-pill">3호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <span class="idx-top"><span class="no-pill live">3호</span><span class="idx-status live">링크 열림 3종</span></span>
           <h3>모니터암 4종 비교</h3>
           <p>NB F80 · 루나랩 스탠다드 · 카멜마운트 PMA2 · 어고트론 LX</p>
           <span class="idx-foot">3호 카드 보기 →</span>
         </a>
         <a class="idx" href="#ep04">
-          <span class="idx-top"><span class="no-pill">4호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <span class="idx-top"><span class="no-pill live">4호</span><span class="idx-status live">링크 열림 4종</span></span>
           <h3>USB-C 멀티허브 4종 비교</h3>
           <p>유그린 Uno 6in1 · 앤커 7in1 A83D2 · 벨킨 7in1 AVC009fq · 아트뮤 10in1 MH420</p>
           <span class="idx-foot">4호 카드 보기 →</span>
         </a>
         <a class="idx" href="#ep05">
-          <span class="idx-top"><span class="no-pill">5호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <span class="idx-top"><span class="no-pill live">5호</span><span class="idx-status live">링크 열림 1종</span></span>
           <h3>모니터 라이트바 4종 비교</h3>
           <p>벤큐 스크린바 헤일로 2 · 벤큐 스크린바 프로 · 엘레센스 2in1 E1132 · 샤오미 미지아 1S</p>
           <span class="idx-foot">5호 카드 보기 →</span>
         </a>
         <a class="idx" href="#ep06">
-          <span class="idx-top"><span class="no-pill">6호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <span class="idx-top"><span class="no-pill">6호</span><span class="idx-status soon">링크 준비 중</span></span>
           <h3>사무실 미니 히터 4종 비교</h3>
           <p>유니맥스 UH-09W · 듀플렉스 DP-AK15FH · 오아 라운드 OHT-018WH · 한일 HEF-101MINI</p>
           <span class="idx-foot">6호 카드 보기 →</span>
         </a>
         <a class="idx" href="#ep07">
-          <span class="idx-top"><span class="no-pill">7호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <span class="idx-top"><span class="no-pill">7호</span><span class="idx-status soon">링크 준비 중</span></span>
           <h3>키보드 손목 받침대 4종 비교</h3>
           <p>모락 모쿠 · 제닉스 엑스팜 월넛 · 제닉스 타이탄 실리콘 · 켄싱턴 듀오 젤 The Loop</p>
           <span class="idx-foot">7호 카드 보기 →</span>
@@ -606,21 +608,21 @@
           <span class="idx-foot">8호 실사 사진·링크 보기 →</span>
         </a>
         <a class="idx" href="#ep09">
-          <span class="idx-top"><span class="no-pill live">9호</span><span class="idx-status live">링크 열림 4종</span></span>
+          <span class="idx-top"><span class="no-pill live">9호</span><span class="idx-status live">링크 열림 2종</span></span>
           <h3>미니 전기포트 (0.7~0.8L) 4종 비교</h3>
           <p>보랄 BR-W330GF · 테팔 KI141DK0 · 드롱기 세타 KBS2000 · 드롱기 에클레티카 KBY2010.W</p>
           <span class="idx-foot">9호 실사 사진·링크 보기 →</span>
         </a>
       </div>
-      <p class="tnote">1~7호는 제품명과 비교 기준만 먼저 올려 두었고, 구매 링크는 순차적으로 업데이트합니다. 8호·9호 링크는 2026년 12월 24일 발급했습니다.</p>
+      <p class="tnote">8호(4종) 링크는 2026년 12월 24일, 1~5호와 9호의 일부 제품은 2026년 12월 25일 쿠팡 파트너스 링크를 연결했습니다. 지금 쿠팡 링크가 열린 제품은 21종이고, 일치하는 쿠팡 상품을 확인하지 못한 모델은 “쿠팡 미매칭”으로 표기했습니다. 나머지는 순차 업데이트합니다.</p>
     </section>
 
     <!-- ===================== 1~7호 매거진 카드 ===================== -->
     <section id="ep01-07" aria-labelledby="ep1-7-title">
       <div class="sec-head">
-        <div class="sec-kicker"><span class="no-pill">1~7호</span> 매거진 카드 · Tier-1 리빌드 예정</div>
+        <div class="sec-kicker"><span class="no-pill live">1~7호</span> 매거진 카드 · 2026-12-25 쿠팡 링크 연결 시작</div>
         <h2 id="ep1-7-title">1~7호 비교 목록</h2>
-        <p class="sec-sub">이미 공개한 7개 주제입니다. 주제와 제품명은 확정됐고, 정품 실사 사진과 쿠팡 구매 링크를 8호·9호와 같은 카드 구조로 순차 채웁니다.</p>
+        <p class="sec-sub">이미 공개한 7개 주제입니다. 제품명·한 줄 스펙은 확정됐고, 쿠팡 링크는 15종을 연결했습니다. 정품 실사 사진과 나머지 링크는 8호·9호와 같은 카드 구조로 순차 채웁니다.</p>
       </div>
 
       <div class="mgrid">
@@ -639,22 +641,22 @@
             <ul class="mlist">
               <li>
                 <div><span class="mpname">오아 듀얼미스트 OA-HM048</span><span class="mpspec">2만 원대 · 초음파</span></div>
-                <span class="pending link-slot" data-slot="ep01-01">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKq0rEQoAm" target="_blank" rel="sponsored nofollow noopener" data-slot="ep01-01">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">샤오미 스마트 가습기 2 MJJSQ05DY</span><span class="mpspec">4.5L · 물 채우기 횟수가 적음</span></div>
-                <span class="pending link-slot" data-slot="ep01-02">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKq248NSnI" target="_blank" rel="sponsored nofollow noopener" data-slot="ep01-02">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">신일 SUH-R3000FR</span><span class="mpspec">가열식 · 스테인리스</span></div>
-                <span class="pending link-slot" data-slot="ep01-03">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKq5gySUN2" target="_blank" rel="sponsored nofollow noopener" data-slot="ep01-03">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">벤타 LW15</span><span class="mpspec">자연기화식 · 26만 원대</span></div>
-                <span class="pending link-slot" data-slot="ep01-04">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKq7f6vwFo" target="_blank" rel="sponsored nofollow noopener" data-slot="ep01-04">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
             </ul>
-            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+            <p class="epnote">구매 링크 4종 연결 완료(2026-12-25). 사진은 순차 업데이트 예정입니다.</p>
           </div>
         </article>
 
@@ -672,22 +674,22 @@
             <ul class="mlist">
               <li>
                 <div><span class="mpname">로지텍 MX Keys S</span><span class="mpspec">백라이트 · 3대 전환 · 14만 원대</span></div>
-                <span class="pending link-slot" data-slot="ep02-01">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKq9gckXh6" target="_blank" rel="sponsored nofollow noopener" data-slot="ep02-01">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">로지텍 K580</span><span class="mpspec">숫자패드 · 폰 거치대 · 5만 원대</span></div>
-                <span class="pending link-slot" data-slot="ep02-02">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKrbmxo2O4" target="_blank" rel="sponsored nofollow noopener" data-slot="ep02-02">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">로지텍 K380s</span><span class="mpspec">미니 사이즈 · 3대 전환</span></div>
-                <span class="pending link-slot" data-slot="ep02-03">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKrc00ONKS" target="_blank" rel="sponsored nofollow noopener" data-slot="ep02-03">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">COX CKM104W</span><span class="mpspec">2만 원대 풀배열 입문용</span></div>
-                <span class="pending link-slot" data-slot="ep02-04">링크 업데이트 예정</span>
+                <span class="pending nomatch" data-slot="ep02-04" title="일치하는 쿠팡 상품을 확인하지 못해 링크를 두지 않았습니다.">쿠팡 미매칭</span>
               </li>
             </ul>
-            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+            <p class="epnote">구매 링크 3종 연결 완료 · COX CKM104W는 쿠팡 미매칭. 사진은 순차 업데이트 예정입니다.</p>
           </div>
         </article>
 
@@ -705,22 +707,22 @@
             <ul class="mlist">
               <li>
                 <div><span class="mpname">NB F80</span><span class="mpspec">3만 원대 입문 기준점</span></div>
-                <span class="pending link-slot" data-slot="ep03-01">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKrfkzrZts" target="_blank" rel="sponsored nofollow noopener" data-slot="ep03-01">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">루나랩 스탠다드</span><span class="mpspec">5만 원대 · 표준 책상에 무난</span></div>
-                <span class="pending link-slot" data-slot="ep03-02">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKrhovUUO4" target="_blank" rel="sponsored nofollow noopener" data-slot="ep03-02">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">카멜마운트 PMA2</span><span class="mpspec">15kg · 35인치</span></div>
-                <span class="pending link-slot" data-slot="ep03-03">링크 업데이트 예정</span>
+                <span class="pending nomatch" data-slot="ep03-03" title="일치하는 쿠팡 상품을 확인하지 못해 링크를 두지 않았습니다.">쿠팡 미매칭</span>
               </li>
               <li>
                 <div><span class="mpname">어고트론 LX</span><span class="mpspec">10년 보증 · 33cm 리프트</span></div>
-                <span class="pending link-slot" data-slot="ep03-04">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKrjARwGmy" target="_blank" rel="sponsored nofollow noopener" data-slot="ep03-04">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
             </ul>
-            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+            <p class="epnote">구매 링크 3종 연결 완료 · 카멜마운트 PMA2는 쿠팡 미매칭. 사진은 순차 업데이트 예정입니다.</p>
           </div>
         </article>
 
@@ -738,22 +740,22 @@
             <ul class="mlist">
               <li>
                 <div><span class="mpname">유그린 Uno 6in1</span><span class="mpspec">3만 원 아래 · 10Gbps 포트 4개</span></div>
-                <span class="pending link-slot" data-slot="ep04-01">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKrlyirapM" target="_blank" rel="sponsored nofollow noopener" data-slot="ep04-01">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">앤커 7in1 A83D2</span><span class="mpspec">3만 원대 · SD 카드 슬롯</span></div>
-                <span class="pending link-slot" data-slot="ep04-02">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKrob6ROns" target="_blank" rel="sponsored nofollow noopener" data-slot="ep04-02">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">벨킨 7in1 AVC009fq</span><span class="mpspec">오디오 잭 · 2년 보증</span></div>
-                <span class="pending link-slot" data-slot="ep04-03">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKrp9MXGiy" target="_blank" rel="sponsored nofollow noopener" data-slot="ep04-03">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">아트뮤 10in1 MH420</span><span class="mpspec">유선랜이 필요할 때의 답</span></div>
-                <span class="pending link-slot" data-slot="ep04-04">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKqUJ9dhu0" target="_blank" rel="sponsored nofollow noopener" data-slot="ep04-04">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
             </ul>
-            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+            <p class="epnote">구매 링크 4종 연결 완료(2026-12-25). 사진은 순차 업데이트 예정입니다.</p>
           </div>
         </article>
 
@@ -771,7 +773,7 @@
             <ul class="mlist">
               <li>
                 <div><span class="mpname">벤큐 스크린바 헤일로 2</span><span class="mpspec">후면 조명 · 무선 컨트롤러</span></div>
-                <span class="pending link-slot" data-slot="ep05-01">링크 업데이트 예정</span>
+                <a class="buy link-live" href="https://link.coupang.com/a/jKrsfl3yQC" target="_blank" rel="sponsored nofollow noopener" data-slot="ep05-01">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
               </li>
               <li>
                 <div><span class="mpname">벤큐 스크린바 프로</span><span class="mpspec">자동 점등 · 자동 밝기</span></div>
@@ -786,7 +788,7 @@
                 <span class="pending link-slot" data-slot="ep05-04">링크 업데이트 예정</span>
               </li>
             </ul>
-            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+            <p class="epnote">구매 링크 1종 연결 완료 · 나머지 3종은 링크 업데이트 예정. 사진은 순차 업데이트 예정입니다.</p>
           </div>
         </article>
 
@@ -812,14 +814,14 @@
               </li>
               <li>
                 <div><span class="mpname">오아 라운드 OHT-018WH</span><span class="mpspec">타이머 · 12시간 자동 차단</span></div>
-                <span class="pending link-slot" data-slot="ep06-03">링크 업데이트 예정</span>
+                <span class="pending nomatch" data-slot="ep06-03" title="일치하는 쿠팡 상품을 확인하지 못해 링크를 두지 않았습니다.">쿠팡 미매칭</span>
               </li>
               <li>
                 <div><span class="mpname">한일 HEF-101MINI</span><span class="mpspec">설정 온도에 맞춰 켜졌다 꺼짐</span></div>
                 <span class="pending link-slot" data-slot="ep06-04">링크 업데이트 예정</span>
               </li>
             </ul>
-            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+            <p class="epnote">쿠팡 미매칭 1종(오아 라운드) · 나머지 3종은 링크 업데이트 예정. 사진은 순차 업데이트 예정입니다.</p>
           </div>
         </article>
 
@@ -849,10 +851,10 @@
               </li>
               <li>
                 <div><span class="mpname">켄싱턴 듀오 젤 The Loop</span><span class="mpspec">22mm · 닦아 쓰는 사무용</span></div>
-                <span class="pending link-slot" data-slot="ep07-04">링크 업데이트 예정</span>
+                <span class="pending nomatch" data-slot="ep07-04" title="일치하는 쿠팡 상품을 확인하지 못해 링크를 두지 않았습니다.">쿠팡 미매칭</span>
               </li>
             </ul>
-            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+            <p class="epnote">쿠팡 미매칭 1종(켄싱턴 듀오 젤) · 나머지 3종은 링크 업데이트 예정. 사진은 순차 업데이트 예정입니다.</p>
           </div>
         </article>
 
@@ -1018,12 +1020,12 @@
               <div class="vgood"><dt>이런 분께 추천</dt><dd>여행·출장·캠핑에서 라면 물까지. 접이식 손잡이·파우치·분리형 플러그와 110V/220V 듀얼전압이에요.</dd></div>
               <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>600W라 2,000W 제품보다 끓는 시간이 길어요. 가격비교 사이트에 800W로 표기된 곳도 있어 결제 전 고시를 봐야 해요.</dd></div>
             </dl>
-            <a class="buy" href="https://link.coupang.com/a/jKdfTovZlY" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="buy" href="https://link.coupang.com/a/jKqaThtYHc" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
         <!-- ep09-02 -->
-        <article class="pcard" id="ep09-02" data-cat="kitchen" data-live="1">
+        <article class="pcard" id="ep09-02" data-cat="kitchen">
           <button class="media-zoom" type="button" data-full-webp="assets/products/ep09-02-tefal-800.webp" data-full-jpg="assets/products/ep09-02-tefal-800.jpg" data-caption="테팔 이지 미니 전기 포트 KI141DK0 · 40,180원~ (2026-12-24 확인 최저가)" aria-label="테팔 이지 미니 전기 포트 KI141DK0 사진 크게 보기">
             <picture>
               <source type="image/webp" srcset="assets/products/ep09-02-tefal-400.webp 400w, assets/products/ep09-02-tefal-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px">
@@ -1042,7 +1044,7 @@
               <div class="vgood"><dt>이런 분께 추천</dt><dd>서랍에 넣어 두고 오후마다 차 한 잔. 4종 중 가장 가벼운 550g에 표면 열차단·360도 회전 받침대예요.</dd></div>
               <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>보온과 온도조절이 없어요. 무상보증 기간은 판매처 고시에 없어 확인이 필요해요.</dd></div>
             </dl>
-            <a class="buy" href="https://link.coupang.com/a/jKdh8Vi3J6" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 <span class="arrow" aria-hidden="true">↗</span></a>
+            <span class="pending nomatch buy-nomatch" title="일치하는 쿠팡 상품을 확인하지 못해 링크를 두지 않았습니다.">쿠팡 미매칭 · 판매처 미확인</span>
           </div>
         </article>
 
@@ -1066,12 +1068,12 @@
               <div class="vgood"><dt>이런 분께 추천</dt><dd>빠른 가열과 디자인을 같이. 2,000W 고속 가열에 실크 주름 물결 무늬, 화이트·블랙·바이올렛·베이지 4색이에요.</dd></div>
               <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>0.9kg으로 4종 중 가장 무겁고 보온·온도조절은 없어요. 화이트는 58,490원대로 값이 더 올라가요.</dd></div>
             </dl>
-            <a class="buy" href="https://link.coupang.com/a/jKdkJwNHc4" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="buy" href="https://link.coupang.com/a/jKqYgfz6Ky" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
         <!-- ep09-04 -->
-        <article class="pcard" id="ep09-04" data-cat="kitchen" data-live="1">
+        <article class="pcard" id="ep09-04" data-cat="kitchen">
           <button class="media-zoom" type="button" data-full-webp="assets/products/ep09-04-delonghi-ecl-800.webp" data-full-jpg="assets/products/ep09-04-delonghi-ecl-800.jpg" data-caption="드롱기 에클레티카 KBY2010.W · 130,400원~ (2026-12-24 확인 최저가)" aria-label="드롱기 에클레티카 KBY2010.W 사진 크게 보기">
             <picture>
               <source type="image/webp" srcset="assets/products/ep09-04-delonghi-ecl-400.webp 400w, assets/products/ep09-04-delonghi-ecl-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px">
@@ -1090,12 +1092,12 @@
               <div class="vgood"><dt>이런 분께 추천</dt><dd>녹차·핸드드립·분유처럼 물 온도가 중요한 분. 4종 중 유일하게 9단계 온도조절과 20분 보온이 돼요.</dd></div>
               <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>값이 4종 중 가장 높고, 안전인증번호는 확인되지 않아요(전파 인증 R-R-D87-KBY2010만 확인). 공식 페이지 용량 표기가 0.7L로 적힌 곳도 있어요.</dd></div>
             </dl>
-            <a class="buy" href="https://link.coupang.com/a/jKdlpSiCpo" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 <span class="arrow" aria-hidden="true">↗</span></a>
+            <span class="pending nomatch buy-nomatch" title="일치하는 쿠팡 상품을 확인하지 못해 링크를 두지 않았습니다.">쿠팡 미매칭 · 판매처 미확인</span>
           </div>
         </article>
 
       </div>
-      <p class="epnote">가격은 2026년 12월 24일 에누리·다나와와 각 판매처에서 확인한 최저가이고, 쿠팡 판매가와 다를 수 있습니다. 9호 버튼은 모델명으로 쿠팡 검색 결과를 여는 쿠팡 파트너스 링크입니다(구매 시 일정액의 수수료를 받을 수 있음). 2,000W 제품은 다른 발열 기기와 같은 멀티탭에 꽂지 말고 벽 콘센트에 단독으로 꽂아 주세요.</p>
+      <p class="epnote">가격은 2026년 12월 24일 에누리·다나와와 각 판매처에서 확인한 최저가이고, 쿠팡 판매가와 다를 수 있습니다. 9호 쿠팡 버튼은 쿠팡 상품 페이지로 바로 가는 쿠팡 파트너스 링크입니다(구매 시 일정액의 수수료를 받을 수 있음). 테팔 KI141DK0과 드롱기 에클레티카 KBY2010.W는 일치하는 쿠팡 상품을 확인하지 못해 링크를 두지 않았습니다. 2,000W 제품은 다른 발열 기기와 같은 멀티탭에 꽂지 말고 벽 콘센트에 단독으로 꽂아 주세요.</p>
 
       <!-- 9호 전용 시각 선택 가이드 -->
       <div class="tree-card" id="ep09-tree">
@@ -1154,7 +1156,7 @@
             </tbody>
           </table>
         </div>
-        <p class="tnote">9호 가격은 에누리·다나와와 각 판매처 공개 가격에서 2026년 12월 24일 확인한 값이고, 카드 할인·쿠폰에 따라 달라집니다. 9호의 쿠팡 버튼은 모델명 검색 결과로 연결됩니다.</p>
+        <p class="tnote">9호 가격은 에누리·다나와와 각 판매처 공개 가격에서 2026년 12월 24일 확인한 값이고, 카드 할인·쿠폰에 따라 달라집니다. 9호 중 쿠팡 상품 링크를 확인한 2종(보랄·드롱기 세타)만 쿠팡 버튼을 연결했습니다.</p>
       </div>
     </section>
 
@@ -1212,7 +1214,7 @@
         </div>
         <div class="qa">
           <h3><span class="q">Q.</span>1~7호 구매 링크는 어디에 있나요?</h3>
-          <p>1~7호(미니 가습기·무선 키보드·모니터암·USB-C 멀티허브·모니터 라이트바·미니 히터·손목 받침대)는 제품명만 먼저 올렸고 구매 링크는 순차적으로 업데이트할 예정입니다. 8호 멀티탭과 9호 미니 전기포트는 지금 바로 연결돼 있습니다.</p>
+          <p>1~7호 중 일치하는 쿠팡 상품을 확인한 15종(1호 4종·2호 3종·3호 3종·4호 4종·5호 1종)과 9호 2종(보랄·드롱기 세타)은 2026년 12월 25일 쿠팡 파트너스 링크를 연결했습니다. 8호 멀티탭 4종도 바로 연결돼 있습니다. 나머지는 순차 업데이트하고, 일치하는 쿠팡 상품을 확인하지 못한 모델은 “쿠팡 미매칭”으로 표기했습니다.</p>
         </div>
       </div>
     </section>
@@ -1224,10 +1226,10 @@
   <div class="wrap">
     <div>
       <div class="fbrand">deskpicknote · 데스크픽노트</div>
-      <p class="fline">직장인 데스크템·생활가전 비교 허브 · 기준일 2026년 12월 24일 · <a href="https://blog.naver.com/deskpicknote" target="_blank" rel="noopener">네이버 블로그 deskpicknote</a></p>
+      <p class="fline">직장인 데스크템·생활가전 비교 허브 · 기준일 2026년 12월 24일 · 링크 갱신 2026년 12월 25일 · <a href="https://blog.naver.com/deskpicknote" target="_blank" rel="noopener">네이버 블로그 deskpicknote</a></p>
     </div>
     <div class="bottom-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격과 재고는 판매처마다 달라요. 결제 전에 판매처에서 한 번 더 확인해 주세요.</div>
-    <p class="fline">이 페이지의 스펙·가격은 2026년 12월 24일 공개 정보와 판매처 안내를 기준으로 정리했습니다. KC 인증번호와 A/S 조건은 제품 라벨과 판매처 상품정보 고시에서 확인해 주세요. 1~7호는 제품명만 먼저 올렸고 구매 링크는 순차적으로 업데이트합니다.</p>
+    <p class="fline">이 페이지의 스펙·가격은 2026년 12월 24일 공개 정보와 판매처 안내를 기준으로 정리했습니다. KC 인증번호와 A/S 조건은 제품 라벨과 판매처 상품정보 고시에서 확인해 주세요. 쿠팡 링크 21종 연결(2026-12-25 갱신) · 일치하는 쿠팡 상품이 없는 모델은 “쿠팡 미매칭”으로 표기 · 나머지는 순차 업데이트합니다.</p>
     <p class="fline">© 2026 deskpicknote</p>
   </div>
 </footer>
@@ -1292,9 +1294,9 @@
 
     mcards.forEach(function(card){
       var hay = card.textContent.toLowerCase();
-      var ok = (state.cat === 'all' || card.dataset.cat === state.cat) && !state.live && terms.every(function(t){ return hay.indexOf(t) !== -1; });
+      var ok = (state.cat === 'all' || card.dataset.cat === state.cat) && (!state.live || card.querySelectorAll('a.buy').length > 0) && terms.every(function(t){ return hay.indexOf(t) !== -1; });
       card.hidden = !ok;
-      if(ok){ visTopics++; visProducts += 4; }
+      if(ok){ visTopics++; visProducts += 4; visLive += card.querySelectorAll('a.buy').length; }
     });
 
     pcards.forEach(function(card){
@@ -1323,7 +1325,7 @@
     if(active){
       countEl.textContent = '검색 결과 ' + visTopics + '개 주제 · ' + visProducts + '개 제품' + (visLive ? ' · 링크 열림 ' + visLive + '종' : '');
     } else {
-      countEl.textContent = '9개 주제 · 36개 제품 · 지금 링크 열림 8종';
+      countEl.textContent = '9개 주제 · 36개 제품 · 지금 쿠팡 링크 열림 21종';
     }
 
     var none = active && visProducts === 0;

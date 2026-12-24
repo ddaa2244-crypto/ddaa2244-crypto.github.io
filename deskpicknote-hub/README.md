@@ -31,6 +31,34 @@
 - 9호는 쿠팡에서 이 브라우저가 차단되어 상품 ID 대신 모델명 검색 URL 로 간편 링크를 만들었다(같은 계정·같은 추적 파라미터).
 - v2 리빌드에서도 8개 링크 URL은 100% 그대로 유지.
 
+## 2026-12-25 쿠팡 파트너스 링크 추가 발급 (1~5호 15종 + 9호 2종)
+
+- 발급 경로: 파트너스 **링크 생성 → 간편 링크 만들기** (채널 아이디 `dailyhub2040`, 계정 `AF1108222`). "상품 링크 → 상품 검색" API는 이 브라우저에서 HTTP 403 차단이 지속돼 사용하지 않았고, 공개 가격추적 사이트(badakga·lowchart 등)에서 모델명이 일치하는 쿠팡 상품의 pageKey·itemId·vendorItemId를 확인해 만든 직결 상품 URL로 발급했습니다. 전 링크 curl `HTTP/2 302` + `lptag=AF1108222` + `subid=dailyhub2040` 확인.
+
+| 슬롯 | 제품 | 쿠팡 파트너스 링크 |
+|---|---|---|
+| ep01-01 | 오아 듀얼미스트 OA-HM048 | https://link.coupang.com/a/jKq0rEQoAm |
+| ep01-02 | 샤오미 스마트 가습기 2 MJJSQ05DY | https://link.coupang.com/a/jKq248NSnI |
+| ep01-03 | 신일 가열식 가습기 SUH-R3000FR | https://link.coupang.com/a/jKq5gySUN2 |
+| ep01-04 | 벤타 에어워셔 LW15 | https://link.coupang.com/a/jKq7f6vwFo |
+| ep02-01 | 로지텍 MX Keys S | https://link.coupang.com/a/jKq9gckXh6 |
+| ep02-02 | 로지텍 K580 | https://link.coupang.com/a/jKrbmxo2O4 |
+| ep02-03 | 로지텍 K380s | https://link.coupang.com/a/jKrc00ONKS |
+| ep03-01 | 노스바유 NB F80 | https://link.coupang.com/a/jKrfkzrZts |
+| ep03-02 | 루나랩 스탠다드 모니터암 싱글(화이트) | https://link.coupang.com/a/jKrhovUUO4 |
+| ep03-04 | 어고트론 모니터암 LX 싱글 | https://link.coupang.com/a/jKrjARwGmy |
+| ep04-01 | 유그린 Uno 6in1 | https://link.coupang.com/a/jKrlyirapM |
+| ep04-02 | 앤커 USB-C 7in1 A83D2 | https://link.coupang.com/a/jKrob6ROns |
+| ep04-03 | 벨킨 connect 7in1 AVC009fq | https://link.coupang.com/a/jKrp9MXGiy |
+| ep04-04 | 아트뮤 USB C타입 10in1 MH420 | https://link.coupang.com/a/jKqUJ9dhu0 |
+| ep05-01 | 벤큐 스크린바 헤일로 2 | https://link.coupang.com/a/jKrsfl3yQC |
+| ep09-03 | 드롱기 세타 KBS2000 (검색 링크 → 직결 교체) | https://link.coupang.com/a/jKqYgfz6Ky |
+| ep09-01 | 보랄 BR-W330GF (검색 링크 → 직결 교체) | https://link.coupang.com/a/jKqaThtYHc |
+
+- **쿠팡 미매칭(6종, 링크 없음 표기)**: ep09-02 테팔 KI141DK0 · ep09-04 드롱기 에클레티카 KBY2010.W · ep02-04 COX CKM104W · ep03-03 카멜마운트 PMA2 · ep06-03 오아 라운드 OHT-018WH · ep07-04 켄싱턴 듀오 젤 The Loop. 다나와·에누리 등 공개 가격 비교처에서 쿠팡 판매처가 확인되지 않거나 일치하는 쿠팡 상품을 확인하지 못해 검색 링크를 두지 않고 "쿠팡 미매칭"으로 표기했습니다.
+- **링크 업데이트 예정(9종)**: ep05-02 벤큐 스크린바 프로 · ep05-03 엘레센스 E1132 · ep05-04 샤오미 미지아 1S · ep06-01 유니맥스 UH-09W · ep06-02 듀플렉스 DP-AK15FH · ep06-04 한일 HEF-101MINI · ep07-01 모락 모쿠 · ep07-02 제닉스 엑스팜 월넛 · ep07-03 제닉스 타이탄 실리콘. 상품 ID는 확보됐고 링크 발급만 남았습니다.
+- 이 시점 쿠팡 링크 열림: **21종** (8호 4 + 9호 2 + 1~5호 15).
+
 ## 1~7호 링크 슬롯 교체 방법 (준비된 자리)
 
 `index.html` 의 1~7호 카드에는 제품마다 자리표시자가 있다:
