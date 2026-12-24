@@ -1,0 +1,49 @@
+# The Compliance Recital — EU regulatory intelligence, every Monday
+
+> The Compliance Recital is a weekly memo on European Union regulation for the people who sign the compliance form: compliance, packaging, product and QA leads at exporters, importers and brand owners selling into the EU. Each issue turns the official EU texts into the dates, documents and decisions on the desk that week. Weekly coverage: F-gas, CSRD, EUDR, the AI Act and PPWR. Issue 01 (21 December 2026) is summarised on the landing page as a free sample. Free subscription is by email to ddaa2244@gmail.com with the subject "Subscribe - The Compliance Recital". Basis date: 2026-12-24. General information, not legal advice.
+
+Site: https://ddaa2244-crypto.github.io/compliance-recital/
+Base date: 2026-12-24
+Language: en
+Publisher: The Compliance Recital (editorial desk), ddaa2244@gmail.com
+First issue: 2026-12-21 (Monday)
+
+## What the page offers
+
+- [Hero — What the Recital is](https://ddaa2244-crypto.github.io/compliance-recital/#top): "Read the recital. Find the article. Meet the date." A Monday-morning memo on EU regulation; free during the founding period; no payment, no account, no pop-ups.
+- [On the wall now — next six dates](https://ddaa2244-crypto.github.io/compliance-recital/#top): 31 Dec 2026 CBAM 2026 ledger close and 50-tonne de minimis; 1 Jan 2027 F-gas quota halves to 21,665,691 t CO2e and Annex IV equipment bans; 14 Jan 2027 PPWR single-use evidence call closes; 1 Feb 2027 CBAM certificate sales open; 31 Mar 2027 first CBAM 50% holding test; 2 Dec 2027 AI Act Annex III high-risk rules apply.
+- [Weekly coverage](https://ddaa2244-crypto.github.io/compliance-recital/#coverage): five rulebooks tracked every week.
+- [Issue 01 free sample](https://ddaa2244-crypto.github.io/compliance-recital/#sample): Issue 01, 21 December 2026, year-end close edition — GPSR, PPWR, EU AI Act and CBAM; about 17 minutes; 22 official sources.
+- [Free subscription request](https://ddaa2244-crypto.github.io/compliance-recital/#subscribe): mailto:ddaa2244@gmail.com?subject=Subscribe%20-%20The%20Compliance%20Recital — one email, no account, no card. Reply "unsubscribe" and the address is removed the same day.
+- [Editorial standards](https://ddaa2244-crypto.github.io/compliance-recital/#standards): status tags (LAW, GUIDANCE, PROPOSAL, PROVISIONAL AGREEMENT, CONSULTATION, OUR READING), AI-assisted drafting checked line by line against official sources, no invented numbers, no paid placement.
+
+## Weekly coverage (as of 2026-12-24)
+
+- F-gas — Regulation (EU) 2024/573. 2027–2029 quota ceiling 21,665,691 t CO2e (−49.5%); Annex IV equipment bans from 1 January 2027; leak checks, certification, €3/t fee, recovery rules. Next date: 2027-01-01.
+- CSRD — Directive (EU) 2022/2464, as amended; ESRS Delegated Regulation (EU) 2026/1563. Omnibus scope (over €450m turnover and 1,000 employees); FY2025–26 exemption option; value-chain cap (Del. Reg. (EU) 2026/1560); revised ESRS for financial years from 1 January 2027; limited-assurance standards 1 July 2027; CSDDD timetable. Next date: 2027-07-01.
+- EUDR — Regulation (EU) 2023/1115. Applies from 30 December 2026; Del. Reg. (EU) 2026/2102 adds products from 30 December 2027 and removes others from 18 September 2026; Reg. (EU) 2025/2650 reworks the roles; due diligence statements, geolocation, risk benchmarking. Next date: 2026-12-30.
+- AI Act — Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744. Article 50 transparency duties in force since 2 August 2026; Annex III high-risk rules 2 December 2027; AI embedded in Annex I products 2 August 2028; Article 6 screen; Article 27 FRIA. Next date: 2027-12-02.
+- PPWR — Regulation (EU) 2025/40. PFAS limits for food-contact packaging in force since 12 August 2026; Annex V single-use formats; harmonised sorting label; recyclability, recycled content, 50% empty-space ceiling and reuse targets through 2030. Next date: 2028-08-12.
+
+## Issue 01 — free sample facts (21 December 2026)
+
+- Issue 01 covers the four rules that decide 2027: GPSR (Reg. (EU) 2023/988), PPWR (Reg. (EU) 2025/40), EU AI Act (Reg. (EU) 2024/1689, as amended) and CBAM (Reg. (EU) 2023/956, as amended).
+- CBAM: provisional agreement of 1 December 2026 to extend CBAM to 417 downstream goods from 1 January 2028; certificates on all distance sales from 1 July 2028; not yet adopted; list of 417 CN codes not published.
+- PPWR: Commission call for evidence of 18 December 2026 on the 2030 single-use restrictions (Art. 25, Annex V) closes 14 January 2027.
+- AI Act: Article 50(2) transition ended 2 December 2026 (machine-readable marking of synthetic content); two new Article 5 prohibitions applied the same day (non-consensual sexual deepfakes; child sexual abuse material).
+- Dates on the wall (Issue 01 extract): 31 Dec 2026 CBAM 2026 ledger close; 14 Jan 2027 PPWR evidence call closes; 1 Feb 2027 CBAM certificate sales open; 30 Sep 2027 first CBAM annual declaration for 2026 imports; 2 Dec 2027 AI Act Annex III high-risk rules; 12 Aug 2028 PPWR harmonised sorting label (or 24 months after the implementing act); 1 Jan 2030 PPWR recyclability, recycled content, minimisation, single-use restrictions, reuse targets.
+- 2026 EU product safety sweep: 58% of 1,681 online offers (969) met all three information requirements; 82% showed responsible-person information; of 727 offers checked, only 22% of responsible persons cumulatively confirmed their status and showed they met their Article 16 duties.
+- Issue 01: about 17 minutes, 22 sources checked against official texts on 22 December 2026.
+
+## Editorial notes
+
+- Status tags: LAW (text in force), GUIDANCE (Commission guidance, not binding), PROPOSAL (not law), PROVISIONAL AGREEMENT (negotiated text, not adopted), CONSULTATION (open call for evidence), OUR READING (the Recital's judgement).
+- Drafts are produced with AI assistance and checked line by line against official sources; corrections within 24 hours, logged in the next issue.
+- No subscriber numbers, testimonials or traffic figures are published unless verifiable from the platform export. No paid placement.
+- General information only; not legal advice; not a law firm.
+
+## Files
+
+- [sitemap.xml](https://ddaa2244-crypto.github.io/compliance-recital/sitemap.xml)
+- [robots.txt](https://ddaa2244-crypto.github.io/compliance-recital/robots.txt)
+- [og-cover.png](https://ddaa2244-crypto.github.io/compliance-recital/og-cover.png) (1200×630)
