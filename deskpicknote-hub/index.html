@@ -122,142 +122,301 @@
 
 <style>
   :root{
-    --navy:#0b1a2e; --navy-2:#12263f; --navy-3:#1c3554;
-    --paper:#f4f7fb; --card:#ffffff;
-    --ink:#101c2c; --ink-2:#3c4d61; --ink-3:#64748b;
-    --line:#dbe4ee; --line-2:#c3d1e2;
-    --accent:#2563eb; --accent-2:#1d4ed8; --accent-soft:#e9f0ff;
-    --amber:#a15c07; --amber-soft:#fff5e2; --amber-line:#f0d5a4;
-    --ok:#0f766e; --ok-soft:#e6f6f3;
-    --radius:16px;
+    --bg:#07101d; --bg-2:#0a1628; --panel:#0f1d33; --panel-2:#13243e; --panel-3:#172b49;
+    --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+    --ink:#f2f6fc; --ink-2:#b9c9de; --ink-3:#8499b5; --ink-4:#6b7f9a;
+    --blue:#4c8dff; --blue-2:#2f6fe6; --blue-soft:rgba(76,141,255,.14); --blue-line:rgba(76,141,255,.34);
+    --amber:#ffb020; --amber-2:#ffd166; --amber-soft:rgba(255,176,32,.10); --amber-line:rgba(255,176,32,.32);
+    --teal:#2dd4bf; --teal-soft:rgba(45,212,191,.10); --teal-line:rgba(45,212,191,.28);
+    --green:#34d399;
+    --radius:18px;
     --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    --shadow:0 18px 44px rgba(0,0,0,.38);
   }
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;letter-spacing:-0.01em;word-break:keep-all}
-  a{color:var(--accent);text-decoration:none}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;letter-spacing:-0.01em;word-break:keep-all}
+  a{color:#8fb8ff;text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  [hidden]{display:none !important}
+  .is-empty{display:none !important}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
-  /* top bar */
-  .topbar{position:sticky;top:0;z-index:20;background:rgba(11,26,46,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+  /* ===== top bar ===== */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(7,16,29,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
   .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:17px;letter-spacing:-0.02em;text-decoration:none}
   .brand:hover{text-decoration:none}
-  .brand .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(145deg,#3b82f6,#1d4ed8);display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:17px;font-weight:700}
-  .brand small{font-weight:500;color:#9db3cc;font-size:12px;margin-left:2px;letter-spacing:.02em}
-  .topnav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-  .topnav a{color:#c5d5e8;font-size:13px;font-weight:600;padding:6px 9px;border-radius:8px}
-  .topnav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+  .brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#5b9bff,#2563eb);display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:17px;font-weight:700;box-shadow:0 6px 16px rgba(37,99,235,.35)}
+  .brand small{font-weight:600;color:#8da4c2;font-size:12px;margin-left:2px;letter-spacing:.02em}
+  .topnav{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+  .topnav a{color:#bccde3;font-size:13px;font-weight:600;padding:7px 10px;border-radius:9px}
+  .topnav a:hover{background:rgba(255,255,255,.07);color:#fff;text-decoration:none}
 
-  /* hero */
-  .hero{background:linear-gradient(155deg,#0b1a2e 0%,#12263f 55%,#173257 100%);color:#fff;padding:44px 0 38px;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
-  .hero .wrap{position:relative}
-  .eyebrow{font-size:12px;letter-spacing:.16em;color:#8fb1d8;font-weight:700;margin:0 0 12px}
-  .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.22;letter-spacing:-0.035em;margin:0 0 14px;font-weight:800}
-  .hero h1 span{color:#7fb2ff}
-  .lede{color:#c9d8ea;font-size:16.5px;max-width:720px;margin:0 0 20px}
+  /* ===== hero ===== */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(1100px 480px at 85% -10%,rgba(76,141,255,.22),transparent 60%),radial-gradient(700px 400px at 0% 10%,rgba(45,212,191,.10),transparent 60%),linear-gradient(160deg,#081426 0%,#0b1c35 55%,#10284a 100%);border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.2));mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.2));pointer-events:none}
+  .hero .wrap{position:relative;padding-top:46px;padding-bottom:36px}
+  .eyebrow{font-size:12px;letter-spacing:.18em;color:#79adff;font-weight:800;margin:0 0 14px}
+  .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.16;letter-spacing:-0.04em;margin:0 0 16px;font-weight:800}
+  .hero h1 span{color:#8fc0ff}
+  .lede{color:#c6d6ea;font-size:17px;max-width:760px;margin:0 0 20px}
+  .lede strong{color:#fff;font-weight:700}
   .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
-  .hero-meta li{font-size:13px;font-weight:600;color:#dbe7f6;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:5px 11px;border-radius:999px}
-  .top-disclosure{margin:0 0 22px;background:var(--amber-soft);color:#5b3a05;border:1px solid var(--amber-line);border-radius:12px;padding:11px 15px;font-size:13.5px;line-height:1.55;font-weight:600}
+  .hero-meta li{font-size:13px;font-weight:600;color:#dbe7f6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:5px 12px;border-radius:999px}
+  .top-disclosure{margin:0 0 22px;background:var(--amber-soft);color:#ffd48a;border:1px solid var(--amber-line);border-radius:12px;padding:11px 15px;font-size:13.5px;line-height:1.55;font-weight:600;max-width:840px}
   .jump{display:flex;flex-wrap:wrap;gap:8px}
-  .jump a{display:inline-block;font-size:13px;font-weight:700;color:#e8f0fb;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:10px}
-  .jump a:hover{background:rgba(255,255,255,.2);text-decoration:none;color:#fff}
-  .jump a.is-new{background:#2563eb;border-color:#3b82f6;color:#fff}
+  .jump a{display:inline-block;font-size:13px;font-weight:700;color:#e8f0fb;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:7px 13px;border-radius:10px}
+  .jump a:hover{background:rgba(255,255,255,.16);text-decoration:none;color:#fff}
+  .jump a.is-new{background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:#5b9bff;color:#fff}
 
-  /* sections */
-  main{padding:8px 0 24px}
-  section{padding:34px 0 10px;scroll-margin-top:70px}
-  .sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px}
-  h2{font-size:clamp(21px,3vw,26px);letter-spacing:-0.03em;margin:0;line-height:1.3}
-  .sec-sub{color:var(--ink-3);font-size:14px;margin:6px 0 18px}
-  .dot{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--accent);margin-right:8px;transform:translateY(-1px)}
+  /* hero picks rail */
+  .hero-picks{margin-top:26px;background:rgba(8,18,34,.62);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px 16px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .picks-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .picks-title{font-size:13.5px;font-weight:800;color:#fff;letter-spacing:.01em}
+  .picks-title::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+  .picks-sub{font-size:12px;color:#8fa6c3;font-weight:600}
+  .picks-rail{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+  .pick{flex:1 0 124px;max-width:180px;min-width:118px;background:rgba(16,31,53,.9);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 8px 9px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;color:#e8f0fb;text-decoration:none;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+  .pick:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--blue-line);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+  .pick-img{display:block;background:#fff;border-radius:8px;overflow:hidden;aspect-ratio:4/3}
+  .pick-img picture{display:block;width:100%;height:100%}
+  .pick-img img{display:block;width:100%;height:100%;object-fit:contain}
+  .pick-name{font-size:12px;font-weight:700;line-height:1.35;color:#dce8f7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:32px}
+  .pick-ep{font-size:10.5px;font-weight:800;color:#8fb8ff;letter-spacing:.04em}
+  .pick-price{font-size:12px;font-weight:800;color:var(--amber-2);font-variant-numeric:tabular-nums;margin-top:auto}
 
-  /* tables */
-  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px}
-  table{border-collapse:collapse;width:100%;min-width:660px;font-size:14px;line-height:1.55}
-  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  thead th{background:#eef3fa;color:#2b3e56;font-size:13px;font-weight:700;border-bottom:1px solid var(--line-2)}
+  /* ===== toolbar ===== */
+  .toolbar{background:rgba(9,20,37,.94);border-bottom:1px solid var(--line);padding:12px 0 10px;z-index:20}
+  @media (min-width:1000px){
+    .toolbar{position:sticky;top:58px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  }
+  .toolbar-inner{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .search-box{position:relative;flex:1 1 260px;min-width:220px;max-width:420px}
+  .search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#7d93b0;pointer-events:none}
+  .search-box input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line-2);background:#0b1a30;color:#eef4fc;font-family:inherit;font-size:14px;font-weight:600;padding:0 38px 0 40px;outline:none;letter-spacing:-0.01em}
+  .search-box input::placeholder{color:#788da9;font-weight:500}
+  .search-box input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(76,141,255,.22)}
+  .search-box input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .qclear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:8px;border:0;background:rgba(255,255,255,.08);color:#c7d6ea;font-size:13px;cursor:pointer;line-height:1}
+  .qclear:hover{background:rgba(255,255,255,.16)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;flex:1 1 auto}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:12.5px;font-weight:700;color:#c1d2e8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
+  .chip:hover{background:rgba(255,255,255,.1);color:#fff}
+  .chip span{font-size:11px;font-weight:700;color:#8298b4;font-variant-numeric:tabular-nums}
+  .chip.is-on{background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:#69a4ff;color:#fff}
+  .chip.is-on span{color:#dbeafe}
+  .live-badge{display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:12.5px;font-weight:800;color:#8ff0dd;background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.32);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+  .live-badge i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+  .live-badge strong{color:#fff}
+  .live-badge.is-on{background:rgba(45,212,191,.22);border-color:#2dd4bf;color:#fff}
+  .result-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+  #resultCount{margin:0;font-size:12.5px;color:#8ba0bc;font-weight:600}
+  .btn-ghost{font-family:inherit;font-size:12px;font-weight:700;color:#bcd0ea;background:transparent;border:1px solid var(--line-2);border-radius:8px;padding:4px 10px;cursor:pointer}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);color:#fff}
+
+  /* ===== sections ===== */
+  main{padding:6px 0 26px}
+  section{padding:40px 0 8px;scroll-margin-top:70px}
+  @media (min-width:1000px){ section{scroll-margin-top:186px} }
+  .sec-head{margin:0 0 20px}
+  .sec-kicker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#8fa6c3;margin:0 0 10px;letter-spacing:.01em}
+  .no-pill{display:inline-block;font-size:12px;font-weight:800;color:#a9c8ff;background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:8px;padding:2px 9px;letter-spacing:.02em}
+  .no-pill.live{color:#fff;background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:#5b9bff}
+  h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-0.035em;margin:0;line-height:1.24;font-weight:800;color:#f5f9ff}
+  .sec-sub{color:var(--ink-3);font-size:14.5px;margin:8px 0 0;max-width:840px}
+
+  /* ===== summary index ===== */
+  .idx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .idx{display:flex;flex-direction:column;gap:7px;background:linear-gradient(180deg,#0f1f38,#0c192d);border:1px solid var(--line);border-radius:14px;padding:15px 16px 13px;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
+  .idx:hover{text-decoration:none;border-color:var(--blue-line);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .idx-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .idx h3{font-size:15.5px;font-weight:800;letter-spacing:-0.02em;margin:0;color:#f2f7fe;line-height:1.35}
+  .idx p{margin:0;font-size:12.5px;color:#93a9c4;line-height:1.55}
+  .idx-foot{margin-top:auto;padding-top:6px;font-size:12px;font-weight:800;color:#7fb0ff}
+  .idx-status{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .idx-status.live{color:#8ff0dd;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.3)}
+  .idx-status.soon{color:#93a9c4;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+
+  /* ===== product card grid (8호 · 9호) ===== */
+  .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .pcard{display:flex;flex-direction:column;background:linear-gradient(180deg,#12233d 0%,#0f1d33 100%);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;scroll-margin-top:80px}
+  @media (min-width:1000px){ .pcard{scroll-margin-top:196px} }
+  .pcard:hover{transform:translateY(-3px);border-color:rgba(120,170,255,.4);box-shadow:var(--shadow)}
+  .pcard.is-picked{border-color:var(--amber);box-shadow:0 0 0 2px rgba(255,176,32,.55),0 18px 40px rgba(0,0,0,.4)}
+  .media-zoom{position:relative;display:block;width:100%;aspect-ratio:4/3;background:#fff;border:0;padding:0;margin:0;cursor:zoom-in;overflow:hidden;font-family:inherit}
+  .media-zoom picture{display:block;width:100%;height:100%}
+  .media-zoom img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .25s ease}
+  .media-zoom:hover img{transform:scale(1.03)}
+  .role-badge{position:absolute;left:10px;top:10px;font-size:11.5px;font-weight:800;letter-spacing:-0.01em;border-radius:8px;padding:4px 9px;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .tone-amber{background:#ffd166;color:#2c1b00}
+  .tone-blue{background:#2f6fe6;color:#fff}
+  .tone-teal{background:#0d9488;color:#fff}
+  .tone-violet{background:#7c5cff;color:#fff}
+  .tone-orange{background:#ea7317;color:#fff}
+  .tone-sky{background:#0ea5e9;color:#fff}
+  .tone-green{background:#10b981;color:#fff}
+  .ep-tag{position:absolute;right:10px;top:10px;font-size:11px;font-weight:800;background:rgba(7,16,29,.86);color:#fff;border-radius:7px;padding:3px 8px;letter-spacing:.02em}
+  .zoom-ico{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:9px;background:rgba(7,16,29,.8);color:#fff;font-size:15px;display:grid;place-items:center;opacity:0;transition:opacity .15s}
+  .media-zoom:hover .zoom-ico,.media-zoom:focus-visible .zoom-ico{opacity:1}
+  @media (hover:none){.zoom-ico{opacity:.9}}
+  .pcard-body{display:flex;flex-direction:column;gap:9px;padding:15px 16px 16px;flex:1}
+  .pbrand{margin:0;font-size:11.5px;font-weight:700;color:#8ba0be;letter-spacing:.03em}
+  .pname{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.025em;line-height:1.32;color:#f4f8ff}
+  .pname .sub{display:block;font-size:12.5px;font-weight:600;color:#8fa5c2;letter-spacing:-0.01em;margin-top:2px}
+  .pprice-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0}
+  .pprice{font-size:24px;font-weight:800;letter-spacing:-0.03em;color:#ffd166;font-variant-numeric:tabular-nums;line-height:1.1}
+  .pcap{font-size:11.5px;color:#7f94b0;font-weight:600}
+  .spec-chips{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0}
+  .spec-chips li{font-size:11.5px;font-weight:700;color:#bcd0ea;background:rgba(76,141,255,.1);border:1px solid rgba(76,141,255,.24);border-radius:8px;padding:3px 8px;line-height:1.4}
+  .verdict{margin:0;display:grid;gap:7px}
+  .verdict>div{border-radius:12px;padding:9px 11px;border:1px solid transparent}
+  .verdict dt{font-size:11px;font-weight:800;letter-spacing:.05em;margin:0 0 2px}
+  .verdict dd{margin:0;font-size:13px;line-height:1.5;color:#d7e5f6;letter-spacing:-0.01em}
+  .vgood{background:rgba(45,212,191,.075);border-color:rgba(45,212,191,.22)}
+  .vgood dt{color:#5eead4}
+  .vwarn{background:rgba(255,176,32,.07);border-color:rgba(255,176,32,.22)}
+  .vwarn dt{color:#ffc966}
+  .buy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:auto;padding:13px 14px;border-radius:12px;font-size:15px;font-weight:800;letter-spacing:-0.01em;color:#fff;background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 8px 20px rgba(37,99,235,.28);text-align:center;text-decoration:none;transition:filter .15s,transform .15s}
+  .buy:hover{text-decoration:none;color:#fff;filter:brightness(1.1);transform:translateY(-1px)}
+  .buy .arrow{font-size:14px;opacity:.9}
+  .epnote{font-size:12.5px;color:var(--ink-3);margin:14px 2px 0;line-height:1.65}
+
+  /* ===== spec tables ===== */
+  .spec-block{margin-top:22px}
+  .spec-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:17px;font-weight:800;letter-spacing:-0.02em;margin:0 0 10px;color:#eef4fc}
+  .spec-title span{font-size:12px;font-weight:600;color:#8fa5c2}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#0d1a2f;border:1px solid var(--line);border-radius:14px}
+  table{border-collapse:collapse;width:100%;min-width:720px;font-size:13.5px;line-height:1.55}
+  th,td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;vertical-align:top}
+  thead th{background:#14263f;color:#a9c0dd;font-size:12.5px;font-weight:700;white-space:nowrap}
+  tbody td{color:#d3e1f2}
+  tbody td:first-child{color:#fff;font-weight:700}
   tbody tr:last-child td{border-bottom:0}
   td.num,th.num{white-space:nowrap;font-variant-numeric:tabular-nums}
-  td a{font-weight:700}
-  .tnote{font-size:12.5px;color:var(--ink-3);margin:8px 2px 0}
+  .tnote{font-size:12.5px;color:var(--ink-3);margin:9px 2px 0;line-height:1.65}
   .scroll-hint{display:none;font-size:12px;color:var(--ink-3);margin:0 2px 6px}
-  h3.subhead{font-size:16px;margin:22px 0 8px;letter-spacing:-0.02em}
 
-  /* episode cards */
-  .ep{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;margin:0 0 22px;box-shadow:0 1px 0 rgba(16,28,44,.03)}
-  .ep.featured{border:1px solid #bfd2f2;box-shadow:0 6px 24px rgba(37,99,235,.08)}
-  .ep-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
-  .badge{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#fff;background:var(--navy);padding:3px 10px;border-radius:999px}
-  .badge.live{background:var(--accent)}
-  .badge.pending{background:#e9eef5;color:#5b6b7f}
-  .ep-top h3{font-size:19px;margin:0;letter-spacing:-0.025em;line-height:1.35}
-  .ep-cat{font-size:12.5px;color:var(--ink-3);font-weight:600}
-  .ep-desc{color:var(--ink-2);font-size:14.5px;margin:8px 0 14px}
-  .plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-  .plist li{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 2px;border-bottom:1px solid var(--line)}
-  .plist li:last-child{border-bottom:0}
-  .pinfo{min-width:0;flex:1 1 300px}
-  .pname{font-weight:700;font-size:15px;letter-spacing:-0.02em}
-  .pspec{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
-  .pprice{font-weight:800;font-size:15px;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .paction{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .buy{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13.5px;padding:8px 14px;border-radius:10px;white-space:nowrap;letter-spacing:-0.01em}
-  .buy:hover{background:var(--accent-2);text-decoration:none;color:#fff}
-  .pending{display:inline-block;background:#f0f4f9;color:#64748b;border:1px dashed var(--line-2);font-weight:600;font-size:12.5px;padding:7px 12px;border-radius:10px;white-space:nowrap}
-  .epnote{font-size:12.5px;color:var(--ink-3);margin:12px 2px 0;line-height:1.6}
+  /* ===== ep09 decision tree + quick pick ===== */
+  .tree-card{margin-top:22px;background:linear-gradient(180deg,#10203a,#0d1a2f);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px}
+  .tree-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .tree-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;color:#f2f7fe}
+  .tree-head p{margin:0;font-size:12.5px;color:#8fa5c2;font-weight:600}
+  .tree-zoom{display:block;width:100%;max-width:880px;margin:0 auto;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#fff;position:relative;font-family:inherit}
+  .tree-zoom img{display:block;width:100%;height:auto}
+  .tree-zoom .zoom-hint{position:absolute;right:10px;bottom:10px;font-size:11.5px;font-weight:800;color:#fff;background:rgba(7,16,29,.82);border-radius:8px;padding:5px 9px}
+  .quickpick{margin-top:16px;background:linear-gradient(180deg,#10203a,#0d1a2f);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .qp-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .qp-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;color:#f2f7fe}
+  .qp-head p{margin:0;font-size:12.5px;color:#8fa5c2;font-weight:600}
+  .qp-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+  .qp-label{font-size:11.5px;font-weight:800;color:#8fa5c2;letter-spacing:.05em;min-width:84px}
+  .qp-btns{display:flex;gap:7px;flex-wrap:wrap}
+  .qp-btn{font-family:inherit;font-size:13px;font-weight:700;color:#d5e4f6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;cursor:pointer;letter-spacing:-0.01em;transition:background .12s,border-color .12s}
+  .qp-btn:hover{background:rgba(76,141,255,.16);border-color:var(--blue-line);color:#fff}
+  .qp-btn.is-on{background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:#69a4ff;color:#fff}
+  .qp-result{margin:10px 0 0;padding:11px 14px;border-radius:12px;background:var(--blue-soft);border:1px solid var(--blue-line);color:#c9dcf6;font-size:13.5px;font-weight:600;line-height:1.55}
+  .qp-result.is-set{color:#fff}
+  .qp-result strong{color:#ffd166}
 
-  /* 1~7 grid */
-  .ep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .ep-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 14px}
-  .ep-card .ep-top h3{font-size:16.5px}
-  .ep-card .plist li{padding:9px 2px;align-items:flex-start}
-  .ep-card .pname{font-size:14px}
-  .ep-card .pspec{font-size:12.5px}
-  .ep-card .epnote{margin-top:10px}
+  /* ===== ep01~07 magazine cards ===== */
+  .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .mcard{display:flex;flex-direction:column;background:linear-gradient(180deg,#0f1e36,#0c192d);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;scroll-margin-top:80px}
+  @media (min-width:1000px){ .mcard{scroll-margin-top:196px} }
+  .mcard-media{position:relative;aspect-ratio:16/6;display:flex;align-items:center;justify-content:center;gap:7px;color:#7e94b2;font-size:12px;font-weight:700;background:repeating-linear-gradient(135deg,rgba(76,141,255,.07) 0 10px,rgba(255,255,255,0) 10px 22px),#0b182c;border-bottom:1px solid var(--line)}
+  .mcard-media svg{width:16px;height:16px;opacity:.75}
+  .ph-chip{position:absolute;left:10px;top:10px;font-size:10.5px;font-weight:800;color:#a9c8ff;background:rgba(76,141,255,.16);border:1px solid var(--blue-line);border-radius:999px;padding:3px 9px;letter-spacing:.01em}
+  .mcard-body{display:flex;flex-direction:column;gap:8px;padding:15px 16px 15px;flex:1}
+  .mcard-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .mcat{font-size:11.5px;font-weight:700;color:#8ba0be;letter-spacing:.02em}
+  .mcard h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-0.025em;line-height:1.34;color:#f2f7fe}
+  .mdesc{margin:0;color:#a5b9d3;font-size:13px;line-height:1.55}
+  .mlist{list-style:none;margin:2px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.07)}
+  .mlist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .mlist li:last-child{border-bottom:0}
+  .mlist .buy{width:auto;margin:0;padding:6px 10px;font-size:12px;border-radius:8px;box-shadow:none;white-space:nowrap}
+  .mlist > li > div{min-width:0}
+  .mpname{display:block;font-size:13.5px;font-weight:700;letter-spacing:-0.02em;color:#e9f1fc}
+  .mpspec{display:block;font-size:11.5px;color:#8398b5;margin-top:1px}
+  .pending{display:inline-block;background:rgba(255,255,255,.04);color:#8398b5;border:1px dashed rgba(255,255,255,.18);font-weight:600;font-size:11px;padding:5px 8px;border-radius:8px;white-space:nowrap}
+  .mcard .epnote{margin-top:auto;padding-top:6px}
 
-  /* upcoming */
-  .up-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .up-card{border:1px dashed var(--line-2);background:#fafcfe;border-radius:14px;padding:18px 16px}
-  .up-card .no{font-size:12px;font-weight:800;color:var(--ink-3);letter-spacing:.04em}
-  .up-card h3{font-size:15px;margin:4px 0 4px;letter-spacing:-0.02em}
-  .up-card p{font-size:13px;color:var(--ink-3);margin:0}
+  /* ===== upcoming ===== */
+  .up-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .up-card{border:1px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.02);border-radius:14px;padding:15px 14px}
+  .up-card .no{font-size:11.5px;font-weight:800;color:#7fb0ff;letter-spacing:.04em}
+  .up-card h3{font-size:14.5px;margin:5px 0 3px;letter-spacing:-0.02em;color:#dfe9f6}
+  .up-card p{font-size:12px;color:#8398b5;margin:0;line-height:1.5}
 
-  /* faq */
-  .faq{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 22px}
-  .faq .qa{padding:16px 0;border-bottom:1px solid var(--line)}
+  /* ===== faq ===== */
+  .faq{background:linear-gradient(180deg,#0f1e36,#0c192d);border:1px solid var(--line);border-radius:var(--radius);padding:4px 22px}
+  .faq .qa{padding:17px 0;border-bottom:1px solid rgba(255,255,255,.07)}
   .faq .qa:last-child{border-bottom:0}
-  .faq h3{font-size:15.5px;margin:0 0 6px;letter-spacing:-0.02em}
-  .faq p{margin:0;color:var(--ink-2);font-size:14.5px}
+  .faq h3{font-size:15.5px;font-weight:800;margin:0 0 6px;letter-spacing:-0.02em;color:#f0f6fe}
+  .faq h3 .q{color:#6ea8ff;margin-right:5px}
+  .faq p{margin:0;color:#b3c5dc;font-size:14px;line-height:1.65}
 
-  /* footer */
-  footer{background:var(--navy);color:#c5d5e8;margin-top:40px;padding:34px 0 40px;font-size:13.5px}
+  /* ===== empty state ===== */
+  .empty{margin:26px 0 10px;padding:30px 20px;text-align:center;background:linear-gradient(180deg,#0f1e36,#0c192d);border:1px dashed rgba(255,255,255,.16);border-radius:18px;scroll-margin-top:80px}
+  @media (min-width:1000px){ .empty{scroll-margin-top:196px} }
+  .empty strong{display:block;font-size:17px;color:#f2f7fe;margin-bottom:4px}
+  .empty p{margin:0 0 14px;color:#8fa5c2;font-size:13.5px}
+
+  /* ===== footer ===== */
+  footer{background:#060d18;border-top:1px solid var(--line);color:#b8c9de;margin-top:42px;padding:38px 0 46px;font-size:13.5px}
   footer .wrap{display:grid;gap:14px}
   footer .fbrand{color:#fff;font-weight:800;font-size:16px}
-  footer a{color:#9cc2ff}
-  footer .bottom-disclosure{background:var(--amber-soft);color:#5b3a05;border-radius:12px;padding:12px 15px;font-weight:600;line-height:1.6}
-  footer .fline{color:#8ea6c1;font-size:12.5px;line-height:1.7;margin:0}
+  footer a{color:#8fb8ff}
+  footer .bottom-disclosure{background:var(--amber-soft);color:#ffd48a;border:1px solid var(--amber-line);border-radius:12px;padding:12px 15px;font-weight:600;line-height:1.6}
+  footer .fline{color:#8098b6;font-size:12.5px;line-height:1.7;margin:0}
 
+  /* ===== lightbox ===== */
+  dialog.lightbox{position:fixed;inset:0;margin:auto;width:min(94vw,1080px);max-width:none;max-height:94vh;padding:0;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:#0b182c;color:#eef4fc;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  dialog.lightbox::backdrop{background:rgba(3,8,16,.82);backdrop-filter:blur(4px)}
+  .lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;background:#fff}
+  .lightbox img{display:block;width:auto;max-width:100%;max-height:80vh;height:auto;object-fit:contain}
+  .lightbox figcaption{width:100%;padding:11px 16px;background:#0b182c;color:#c9daee;font-size:13px;font-weight:600;text-align:center;line-height:1.5}
+  .lb-close{position:absolute;right:10px;top:10px;z-index:2;width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(7,16,29,.85);color:#fff;font-size:15px;cursor:pointer}
+  .lb-close:hover{background:rgba(7,16,29,1)}
+
+  /* ===== responsive ===== */
+  @media (max-width:1100px){
+    .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .idx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:900px){
+    .up-grid{grid-template-columns:repeat(3,1fr)}
+  }
   @media (max-width:860px){
-    .ep-grid{grid-template-columns:1fr}
-    .up-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .topnav{display:none}
+    .brand small{display:none}
+    .wrap{padding:0 16px}
+    .hero .wrap{padding-top:34px;padding-bottom:28px}
+    .lede{font-size:15.5px}
+    .idx-grid{grid-template-columns:1fr}
+    .mgrid{grid-template-columns:1fr}
+    .scroll-hint{display:block}
+    section{padding:30px 0 6px}
   }
   @media (max-width:640px){
-    .topbar .wrap{min-height:52px}
-    .brand small{display:none}
-    .topnav{display:none}
-    .hero{padding:32px 0 28px}
-    .lede{font-size:15.5px}
-    section{padding:26px 0 8px}
-    .ep{padding:18px 16px 14px}
-    .plist li{padding:12px 2px}
-    .paction{width:100%}
-    .buy,.pending{width:100%;text-align:center}
-    .up-grid{grid-template-columns:1fr}
+    .pgrid{grid-template-columns:1fr}
+    .toolbar-inner{gap:9px}
+    .search-box{max-width:none;flex:1 1 100%}
+    .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;flex:1 1 100%;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .live-badge{width:100%;justify-content:center}
+    .hero h1{font-size:32px}
+    .pick{flex:0 0 128px}
     .faq{padding:2px 16px}
-    .scroll-hint{display:block}
+    .mcard-media{aspect-ratio:16/5}
+    .tree-card,.quickpick{padding:15px 14px}
+    .tree-zoom .zoom-hint{display:none}
+    .up-grid{grid-template-columns:repeat(2,1fr)}
+    .lightbox img{max-height:70vh}
+  }
+  @media (hover:none){
+    .media-zoom:hover img{transform:none}
   }
 </style>
 </head>
@@ -271,7 +430,7 @@
     </a>
     <nav class="topnav" aria-label="비교 목록">
       <a href="#summary">전체 9개</a>
-      <a href="#ep01">1~7호</a>
+      <a href="#ep01-07">1~7호</a>
       <a href="#ep08">8호 멀티탭</a>
       <a href="#ep09">9호 전기포트</a>
       <a href="#ep10-15">10~15호 예정</a>
@@ -284,9 +443,9 @@
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <p class="eyebrow">DESK · TECH · OFFICE CURATION</p>
+    <p class="eyebrow">DESKPICKNOTE · TIER-1 비교 허브</p>
     <h1 id="hero-title">직장인 데스크템·생활가전<br><span>비교 허브 2026</span></h1>
-    <p class="lede">책상 위에 올리는 작은 것부터 사무실에서 하루 종일 쓰는 생활가전까지, 한 주제에 4종씩 골라 스펙과 값, 사기 전에 걸리는 부분을 나란히 적었습니다. 지금은 <strong>8호 책상용 멀티탭</strong>과 <strong>9호 미니 전기포트</strong>의 쿠팡 링크가 열려 있고, 1~7호는 차례로 이어서 붙입니다.</p>
+    <p class="lede">책상 위에 올리는 작은 것부터 사무실에서 하루 종일 쓰는 생활가전까지, 한 주제에 4종씩 골라 스펙과 값, 사기 전에 걸리는 부분을 나란히 적었습니다. 지금은 <strong>8호 책상용 멀티탭</strong>과 <strong>9호 미니 전기포트</strong> 정품 실사 사진 8장과 쿠팡 링크가 열려 있고, 1~7호는 같은 카드 구조로 차례로 채웁니다.</p>
     <ul class="hero-meta">
       <li>기준일 2026년 12월 24일</li>
       <li>9개 주제 · 36개 제품</li>
@@ -296,332 +455,405 @@
     <p class="top-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격과 재고는 판매처에 따라 달라지니 결제 전에 한 번 더 확인해 주세요.</p>
     <nav class="jump" aria-label="바로 가기">
       <a href="#summary">한눈에 보기</a>
-      <a href="#ep01">1~7호</a>
+      <a href="#ep01-07">1~7호</a>
       <a href="#ep08" class="is-new">8호 멀티탭</a>
       <a href="#ep09" class="is-new">9호 전기포트</a>
       <a href="#ep10-15">10~15호 예정</a>
       <a href="#faq">FAQ</a>
     </nav>
+
+    <div class="hero-picks" aria-label="지금 링크 열린 8종 미리보기">
+      <div class="picks-head">
+        <span class="picks-title">지금 살 수 있는 8종</span>
+        <span class="picks-sub">8호 멀티탭 4종 · 9호 미니 전기포트 4종 — 실사 사진으로 먼저 훑어보세요</span>
+      </div>
+      <div class="picks-rail">
+        <a class="pick" href="#ep08-01">
+          <span class="pick-img"><picture><source type="image/webp" srcset="assets/products/ep08-01-seojio-400.webp"><img src="assets/products/ep08-01-seojio-400.jpg" width="400" height="300" alt="써지오 개별 멀티탭 6구 DH-1668-MT" loading="eager" decoding="async"></picture></span>
+          <span class="pick-ep">8호 멀티탭</span>
+          <span class="pick-name">써지오 개별 6구 DH-1668-MT</span>
+          <span class="pick-price">18,520원</span>
+        </a>
+        <a class="pick" href="#ep08-02">
+          <span class="pick-img"><picture><source type="image/webp" srcset="assets/products/ep08-02-powerzone-400.webp"><img src="assets/products/ep08-02-powerzone-400.jpg" width="400" height="300" alt="파워존 자동소화 웨이브 6구 멀티탭 W9ME615WT" loading="eager" decoding="async"></picture></span>
+          <span class="pick-ep">8호 멀티탭</span>
+          <span class="pick-name">파워존 자동소화 6구 W9ME615WT</span>
+          <span class="pick-price">35,640원</span>
+        </a>
+        <a class="pick" href="#ep08-03">
+          <span class="pick-img"><picture><source type="image/webp" srcset="assets/products/ep08-03-dongyang-400.webp"><img src="assets/products/ep08-03-dongyang-400.jpg" width="400" height="300" alt="동양 메인스위치 보호커버 8구 멀티탭 DYM-G8C-SC" loading="eager" decoding="async"></picture></span>
+          <span class="pick-ep">8호 멀티탭</span>
+          <span class="pick-name">동양 메인스위치 8구 DYM-G8C-SC</span>
+          <span class="pick-price">18,080원</span>
+        </a>
+        <a class="pick" href="#ep08-04">
+          <span class="pick-img"><picture><source type="image/webp" srcset="assets/products/ep08-04-philips-400.webp"><img src="assets/products/ep08-04-philips-400.jpg" width="400" height="300" alt="필립스 서지 프로텍트 8구 멀티탭 SPN7080WA/61" loading="eager" decoding="async"></picture></span>
+          <span class="pick-ep">8호 멀티탭</span>
+          <span class="pick-name">필립스 서지프로텍트 8구</span>
+          <span class="pick-price">35,910원</span>
+        </a>
+        <a class="pick" href="#ep09-01">
+          <span class="pick-img"><picture><source type="image/webp" srcset="assets/products/ep09-01-borral-400.webp"><img src="assets/products/ep09-01-borral-400.jpg" width="400" height="300" alt="보랄 듀얼 스텐 멀티포트 0.8L BR-W330GF" loading="eager" decoding="async"></picture></span>
+          <span class="pick-ep">9호 전기포트</span>
+          <span class="pick-name">보랄 듀얼 스텐 0.8L BR-W330GF</span>
+          <span class="pick-price">25,900원~</span>
+        </a>
+        <a class="pick" href="#ep09-02">
+          <span class="pick-img"><picture><source type="image/webp" srcset="assets/products/ep09-02-tefal-400.webp"><img src="assets/products/ep09-02-tefal-400.jpg" width="400" height="300" alt="테팔 이지 미니 전기 포트 0.7L KI141DK0" loading="eager" decoding="async"></picture></span>
+          <span class="pick-ep">9호 전기포트</span>
+          <span class="pick-name">테팔 이지 미니 0.7L KI141DK0</span>
+          <span class="pick-price">40,180원~</span>
+        </a>
+        <a class="pick" href="#ep09-03">
+          <span class="pick-img"><picture><source type="image/webp" srcset="assets/products/ep09-03-delonghi-seta-400.webp"><img src="assets/products/ep09-03-delonghi-seta-400.jpg" width="400" height="300" alt="드롱기 세타 전기주전자 KBS2000" loading="eager" decoding="async"></picture></span>
+          <span class="pick-ep">9호 전기포트</span>
+          <span class="pick-name">드롱기 세타 0.8L KBS2000</span>
+          <span class="pick-price">56,000원~</span>
+        </a>
+        <a class="pick" href="#ep09-04">
+          <span class="pick-img"><picture><source type="image/webp" srcset="assets/products/ep09-04-delonghi-ecl-400.webp"><img src="assets/products/ep09-04-delonghi-ecl-400.jpg" width="400" height="300" alt="드롱기 에클레티카 KBY2010.W" loading="eager" decoding="async"></picture></span>
+          <span class="pick-ep">9호 전기포트</span>
+          <span class="pick-name">드롱기 에클레티카 KBY2010.W</span>
+          <span class="pick-price">130,400원~</span>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
+
+<!-- ===================== 즉시 인터랙션 바 (검색 · 필터) ===================== -->
+<div class="toolbar" id="explore" aria-label="제품 검색과 카테고리 필터">
+  <div class="wrap toolbar-inner">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="q" type="search" placeholder="제품·모델명·스펙 검색 (예: 6구, 드롱기)" aria-label="제품·모델명·스펙 검색" autocomplete="off" enterkeyhint="search">
+      <button class="qclear" id="qclear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <div class="chips" role="group" aria-label="카테고리 필터">
+      <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">전체 <span>36</span></button>
+      <button class="chip" type="button" data-filter="power" aria-pressed="false">전원·멀티탭 <span>4</span></button>
+      <button class="chip" type="button" data-filter="kitchen" aria-pressed="false">주방·소형가전 <span>4</span></button>
+      <button class="chip" type="button" data-filter="input" aria-pressed="false">입력기기 <span>8</span></button>
+      <button class="chip" type="button" data-filter="mount" aria-pressed="false">거치·허브 <span>12</span></button>
+      <button class="chip" type="button" data-filter="health" aria-pressed="false">건강·계절 <span>8</span></button>
+    </div>
+    <button class="live-badge" id="liveToggle" type="button" aria-pressed="false" title="링크가 열린 8호·9호 제품만 보기"><i aria-hidden="true"></i>현재 링크 열림 <strong>8종</strong></button>
+  </div>
+  <div class="wrap result-line">
+    <p id="resultCount" aria-live="polite">9개 주제 · 36개 제품 · 지금 링크 열림 8종</p>
+    <button class="btn-ghost" id="resetAll" type="button" hidden>필터 초기화</button>
+  </div>
+</div>
 
 <main>
   <div class="wrap">
 
-    <!-- ===================== SUMMARY ===================== -->
+    <!-- ===================== SUMMARY INDEX ===================== -->
     <section id="summary" aria-labelledby="summary-title">
-      <div class="sec-head"><h2 id="summary-title"><span class="dot"></span>한눈에 보는 9개 비교</h2></div>
-      <p class="sec-sub">기준일 2026년 12월 24일 · 각 주제마다 4종을 같은 기준으로 나란히 놓았습니다.</p>
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="no-pill">INDEX</span> 9개 주제 · 36개 제품 · 4종씩 비교</div>
+        <h2 id="summary-title">한눈에 보는 9개 비교</h2>
+        <p class="sec-sub">기준일 2026년 12월 24일 · 각 주제마다 4종을 같은 기준으로 나란히 놓았습니다. 카드를 누르면 해당 비교로 이동합니다.</p>
+      </div>
 
-      <p class="scroll-hint">↔ 표는 좌우로 밀어서 볼 수 있어요.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>호수</th><th>주제</th><th>비교한 4종</th><th>링크</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="num"><strong>1호</strong></td>
-              <td>사무실 책상 미니 가습기</td>
-              <td>오아 듀얼미스트 OA-HM048 · 샤오미 스마트 가습기 2 · 신일 SUH-R3000FR · 벤타 LW15</td>
-              <td><a href="#ep01">링크 업데이트 예정</a></td>
-            </tr>
-            <tr>
-              <td class="num"><strong>2호</strong></td>
-              <td>사무실 저소음 무선 키보드</td>
-              <td>로지텍 MX Keys S · 로지텍 K580 · 로지텍 K380s · COX CKM104W</td>
-              <td><a href="#ep02">링크 업데이트 예정</a></td>
-            </tr>
-            <tr>
-              <td class="num"><strong>3호</strong></td>
-              <td>모니터암</td>
-              <td>NB F80 · 루나랩 스탠다드 · 카멜마운트 PMA2 · 어고트론 LX</td>
-              <td><a href="#ep03">링크 업데이트 예정</a></td>
-            </tr>
-            <tr>
-              <td class="num"><strong>4호</strong></td>
-              <td>USB-C 멀티허브</td>
-              <td>유그린 Uno 6in1 · 앤커 7in1 A83D2 · 벨킨 7in1 AVC009fq · 아트뮤 10in1 MH420</td>
-              <td><a href="#ep04">링크 업데이트 예정</a></td>
-            </tr>
-            <tr>
-              <td class="num"><strong>5호</strong></td>
-              <td>모니터 라이트바</td>
-              <td>벤큐 스크린바 헤일로 2 · 벤큐 스크린바 프로 · 엘레센스 E1132 · 샤오미 미지아 1S</td>
-              <td><a href="#ep05">링크 업데이트 예정</a></td>
-            </tr>
-            <tr>
-              <td class="num"><strong>6호</strong></td>
-              <td>사무실 미니 히터</td>
-              <td>유니맥스 UH-09W · 듀플렉스 DP-AK15FH · 오아 OHT-018WH · 한일 HEF-101MINI</td>
-              <td><a href="#ep06">링크 업데이트 예정</a></td>
-            </tr>
-            <tr>
-              <td class="num"><strong>7호</strong></td>
-              <td>키보드 손목 받침대</td>
-              <td>모락 모쿠 · 제닉스 엑스팜 월넛 · 제닉스 타이탄 실리콘 · 켄싱턴 듀오 젤</td>
-              <td><a href="#ep07">링크 업데이트 예정</a></td>
-            </tr>
-            <tr>
-              <td class="num"><strong>8호</strong></td>
-              <td>책상용 6구·8구 멀티탭</td>
-              <td>써지오 DH-1668-MT · 파워존 W9ME615WT · 동양 DYM-G8C-SC · 필립스 SPN7080WA/61</td>
-              <td><a href="#ep08">8호 바로 보기 ↓</a></td>
-            </tr>
-            <tr>
-              <td class="num"><strong>9호</strong></td>
-              <td>미니 전기포트 (0.7~0.8L)</td>
-              <td>보랄 BR-W330GF · 테팔 KI141DK0 · 드롱기 세타 KBS2000 · 드롱기 에클레티카 KBY2010.W</td>
-              <td><a href="#ep09">9호 바로 보기 ↓</a></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="idx-grid">
+        <a class="idx" href="#ep01">
+          <span class="idx-top"><span class="no-pill">1호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <h3>사무실 책상 미니 가습기 4종 비교</h3>
+          <p>오아 듀얼미스트 OA-HM048 · 샤오미 스마트 가습기 2 · 신일 SUH-R3000FR · 벤타 LW15</p>
+          <span class="idx-foot">1호 카드 보기 →</span>
+        </a>
+        <a class="idx" href="#ep02">
+          <span class="idx-top"><span class="no-pill">2호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <h3>사무실 저소음 무선 키보드 4종 비교</h3>
+          <p>로지텍 MX Keys S · 로지텍 K580 · 로지텍 K380s · COX CKM104W</p>
+          <span class="idx-foot">2호 카드 보기 →</span>
+        </a>
+        <a class="idx" href="#ep03">
+          <span class="idx-top"><span class="no-pill">3호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <h3>모니터암 4종 비교</h3>
+          <p>NB F80 · 루나랩 스탠다드 · 카멜마운트 PMA2 · 어고트론 LX</p>
+          <span class="idx-foot">3호 카드 보기 →</span>
+        </a>
+        <a class="idx" href="#ep04">
+          <span class="idx-top"><span class="no-pill">4호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <h3>USB-C 멀티허브 4종 비교</h3>
+          <p>유그린 Uno 6in1 · 앤커 7in1 A83D2 · 벨킨 7in1 AVC009fq · 아트뮤 10in1 MH420</p>
+          <span class="idx-foot">4호 카드 보기 →</span>
+        </a>
+        <a class="idx" href="#ep05">
+          <span class="idx-top"><span class="no-pill">5호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <h3>모니터 라이트바 4종 비교</h3>
+          <p>벤큐 스크린바 헤일로 2 · 벤큐 스크린바 프로 · 엘레센스 2in1 E1132 · 샤오미 미지아 1S</p>
+          <span class="idx-foot">5호 카드 보기 →</span>
+        </a>
+        <a class="idx" href="#ep06">
+          <span class="idx-top"><span class="no-pill">6호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <h3>사무실 미니 히터 4종 비교</h3>
+          <p>유니맥스 UH-09W · 듀플렉스 DP-AK15FH · 오아 라운드 OHT-018WH · 한일 HEF-101MINI</p>
+          <span class="idx-foot">6호 카드 보기 →</span>
+        </a>
+        <a class="idx" href="#ep07">
+          <span class="idx-top"><span class="no-pill">7호</span><span class="idx-status soon">리빌드 예정</span></span>
+          <h3>키보드 손목 받침대 4종 비교</h3>
+          <p>모락 모쿠 · 제닉스 엑스팜 월넛 · 제닉스 타이탄 실리콘 · 켄싱턴 듀오 젤 The Loop</p>
+          <span class="idx-foot">7호 카드 보기 →</span>
+        </a>
+        <a class="idx" href="#ep08">
+          <span class="idx-top"><span class="no-pill live">8호</span><span class="idx-status live">링크 열림 4종</span></span>
+          <h3>책상용 6구·8구 멀티탭 4종 비교</h3>
+          <p>써지오 DH-1668-MT · 파워존 W9ME615WT · 동양 DYM-G8C-SC · 필립스 SPN7080WA/61</p>
+          <span class="idx-foot">8호 실사 사진·링크 보기 →</span>
+        </a>
+        <a class="idx" href="#ep09">
+          <span class="idx-top"><span class="no-pill live">9호</span><span class="idx-status live">링크 열림 4종</span></span>
+          <h3>미니 전기포트 (0.7~0.8L) 4종 비교</h3>
+          <p>보랄 BR-W330GF · 테팔 KI141DK0 · 드롱기 세타 KBS2000 · 드롱기 에클레티카 KBY2010.W</p>
+          <span class="idx-foot">9호 실사 사진·링크 보기 →</span>
+        </a>
       </div>
       <p class="tnote">1~7호는 제품명과 비교 기준만 먼저 올려 두었고, 구매 링크는 순차적으로 업데이트합니다. 8호·9호 링크는 2026년 12월 24일 발급했습니다.</p>
-
-      <h3 class="subhead">8호 · 책상용 멀티탭 4종 핵심 스펙 (2026-12-24 쿠팡 판매가)</h3>
-      <p class="scroll-hint">↔ 표는 좌우로 밀어서 볼 수 있어요.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>제품</th><th class="num">가격</th><th>구수 · 스위치</th><th>정격 · KC 인증 표기</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>써지오 개별 멀티탭 6구 DH-1668-MT (2m)</td><td class="num">18,520원</td><td>6구 · 개별 스위치 6개</td><td>최대 2,800W · KC HU04167-19001A(4·5구 고시, 6구는 라벨 확인)</td></tr>
-            <tr><td>파워존 자동소화 웨이브 6구 W9ME615WT (1.5m)</td><td class="num">35,640원</td><td>6구 · 개별 6개 + 메인 1개</td><td>4,000W 표기(220V·16A 3,520W) · 6구 인증번호 미공개</td></tr>
-            <tr><td>동양 메인스위치 보호커버 8구 DYM-G8C-SC (2.5m)</td><td class="num">18,080원</td><td>8구 · 메인 스위치 1개</td><td>최대 2,800W · KC HH04028-5018</td></tr>
-            <tr><td>필립스 서지 프로텍트 8구 SPN7080WA/61 (2m)</td><td class="num">35,910원</td><td>8구 · 메인 스위치 1개</td><td>공식 3,680W / 4,000W급 · 서지 900J · KC HU04190-21001A</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="tnote">안전선(정격의 80%)은 2,800W 제품이 2,240W, 4,000W급 제품이 2,816W입니다. 히터·전기포트 같은 발열 가전은 멀티탭이 아니라 벽 콘센트에 단독으로 꽂아야 합니다.</p>
-
-      <h3 class="subhead">9호 · 미니 전기포트 4종 핵심 스펙 (2026-12-24 확인 최저가)</h3>
-      <p class="scroll-hint">↔ 표는 좌우로 밀어서 볼 수 있어요.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>제품</th><th>용량 · 무게</th><th>소비전력 · KC 인증 표기</th><th class="num">가격대</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>보랄 듀얼 스텐 멀티포트 BR-W330GF</td><td>0.8L · 680g · 110V/220V 겸용</td><td>600W · KC SU07654-25004</td><td class="num">25,900원~</td></tr>
-            <tr><td>테팔 이지 미니 전기 포트 KI141DK0</td><td>0.7L · 550g · 올스테인리스</td><td>1,000~1,200W · KC JU07261-25001</td><td class="num">40,180원~</td></tr>
-            <tr><td>드롱기 세타 KBS2000</td><td>0.8L · 0.9kg · 4가지 색상</td><td>2,000W · KC SU07218-23006</td><td class="num">56,000원~</td></tr>
-            <tr><td>드롱기 에클레티카 KBY2010.W</td><td>0.8L · 9단계 온도조절 · 20분 보온</td><td>2,000W · 안전인증번호 확인 불가(전파 R-R-D87-KBY2010)</td><td class="num">130,400원~</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="tnote">9호 가격은 에누리·다나와와 각 판매처 공개 가격에서 2026년 12월 24일 확인한 값이고, 카드 할인·쿠폰에 따라 달라집니다. 9호의 쿠팡 버튼은 모델명 검색 결과로 연결됩니다.</p>
     </section>
 
-    <!-- ===================== 1~7호 ===================== -->
+    <!-- ===================== 1~7호 매거진 카드 ===================== -->
     <section id="ep01-07" aria-labelledby="ep1-7-title">
-      <div class="sec-head"><h2 id="ep1-7-title"><span class="dot"></span>1~7호 비교 목록</h2></div>
-      <p class="sec-sub">이미 공개한 7개 주제입니다. 주제와 제품명은 확정됐고, 쿠팡 구매 링크는 아래 슬롯에 순차적으로 붙입니다.</p>
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="no-pill">1~7호</span> 매거진 카드 · Tier-1 리빌드 예정</div>
+        <h2 id="ep1-7-title">1~7호 비교 목록</h2>
+        <p class="sec-sub">이미 공개한 7개 주제입니다. 주제와 제품명은 확정됐고, 정품 실사 사진과 쿠팡 구매 링크를 8호·9호와 같은 카드 구조로 순차 채웁니다.</p>
+      </div>
 
-      <div class="ep-grid">
+      <div class="mgrid">
 
         <!-- 1호 -->
-        <article class="ep-card" id="ep01">
-          <div class="ep-top">
-            <span class="badge pending">1호</span>
-            <span class="ep-cat">사무실 · 자취 생활가전</span>
+        <article class="mcard" id="ep01" data-cat="health">
+          <div class="mcard-media" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            <span>정품 실사 사진 슬롯</span>
+            <span class="ph-chip">Tier-1 리빌드 예정</span>
           </div>
-          <h3>사무실 책상 미니 가습기 4종 비교</h3>
-          <p class="ep-desc">초음파·가열식·자연기화식, 씻는 난이도·소리·물 채우는 횟수·가격에서 갈립니다.</p>
-          <ul class="plist">
-            <li>
-              <div class="pinfo"><span class="pname">오아 듀얼미스트 OA-HM048</span><span class="pspec">2만 원대 · 초음파</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep01-01">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">샤오미 스마트 가습기 2 MJJSQ05DY</span><span class="pspec">4.5L · 물 채우기 횟수가 적음</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep01-02">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">신일 SUH-R3000FR</span><span class="pspec">가열식 · 스테인리스</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep01-03">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">벤타 LW15</span><span class="pspec">자연기화식 · 26만 원대</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep01-04">링크 업데이트 예정</span></div>
-            </li>
-          </ul>
-          <p class="epnote">구매 링크는 순차 업데이트 예정입니다.</p>
+          <div class="mcard-body">
+            <div class="mcard-top"><span class="no-pill">1호</span><span class="mcat">건강·계절 · 사무실 가습기</span></div>
+            <h3>사무실 책상 미니 가습기 4종 비교</h3>
+            <p class="mdesc">초음파·가열식·자연기화식, 씻는 난이도·소리·물 채우는 횟수·가격에서 갈립니다.</p>
+            <ul class="mlist">
+              <li>
+                <div><span class="mpname">오아 듀얼미스트 OA-HM048</span><span class="mpspec">2만 원대 · 초음파</span></div>
+                <span class="pending link-slot" data-slot="ep01-01">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">샤오미 스마트 가습기 2 MJJSQ05DY</span><span class="mpspec">4.5L · 물 채우기 횟수가 적음</span></div>
+                <span class="pending link-slot" data-slot="ep01-02">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">신일 SUH-R3000FR</span><span class="mpspec">가열식 · 스테인리스</span></div>
+                <span class="pending link-slot" data-slot="ep01-03">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">벤타 LW15</span><span class="mpspec">자연기화식 · 26만 원대</span></div>
+                <span class="pending link-slot" data-slot="ep01-04">링크 업데이트 예정</span>
+              </li>
+            </ul>
+            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+          </div>
         </article>
 
         <!-- 2호 -->
-        <article class="ep-card" id="ep02">
-          <div class="ep-top">
-            <span class="badge pending">2호</span>
-            <span class="ep-cat">키보드 · 마우스 · 입력기기</span>
+        <article class="mcard" id="ep02" data-cat="input">
+          <div class="mcard-media" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"></path></svg>
+            <span>정품 실사 사진 슬롯</span>
+            <span class="ph-chip">Tier-1 리빌드 예정</span>
           </div>
-          <h3>사무실 저소음 무선 키보드 4종 비교</h3>
-          <p class="ep-desc">숫자패드·기기 전환 수·백라이트 세 가지로 갈립니다. 2만 원대부터 14만 원대까지.</p>
-          <ul class="plist">
-            <li>
-              <div class="pinfo"><span class="pname">로지텍 MX Keys S</span><span class="pspec">백라이트 · 3대 전환 · 14만 원대</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep02-01">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">로지텍 K580</span><span class="pspec">숫자패드 · 폰 거치대 · 5만 원대</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep02-02">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">로지텍 K380s</span><span class="pspec">미니 사이즈 · 3대 전환</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep02-03">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">COX CKM104W</span><span class="pspec">2만 원대 풀배열 입문용</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep02-04">링크 업데이트 예정</span></div>
-            </li>
-          </ul>
-          <p class="epnote">구매 링크는 순차 업데이트 예정입니다.</p>
+          <div class="mcard-body">
+            <div class="mcard-top"><span class="no-pill">2호</span><span class="mcat">입력기기 · 무선 키보드</span></div>
+            <h3>사무실 저소음 무선 키보드 4종 비교</h3>
+            <p class="mdesc">숫자패드·기기 전환 수·백라이트 세 가지로 갈립니다. 2만 원대부터 14만 원대까지.</p>
+            <ul class="mlist">
+              <li>
+                <div><span class="mpname">로지텍 MX Keys S</span><span class="mpspec">백라이트 · 3대 전환 · 14만 원대</span></div>
+                <span class="pending link-slot" data-slot="ep02-01">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">로지텍 K580</span><span class="mpspec">숫자패드 · 폰 거치대 · 5만 원대</span></div>
+                <span class="pending link-slot" data-slot="ep02-02">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">로지텍 K380s</span><span class="mpspec">미니 사이즈 · 3대 전환</span></div>
+                <span class="pending link-slot" data-slot="ep02-03">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">COX CKM104W</span><span class="mpspec">2만 원대 풀배열 입문용</span></div>
+                <span class="pending link-slot" data-slot="ep02-04">링크 업데이트 예정</span>
+              </li>
+            </ul>
+            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+          </div>
         </article>
 
         <!-- 3호 -->
-        <article class="ep-card" id="ep03">
-          <div class="ep-top">
-            <span class="badge pending">3호</span>
-            <span class="ep-cat">모니터 암 · 허브 · 데스크 조명</span>
+        <article class="mcard" id="ep03" data-cat="mount">
+          <div class="mcard-media" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+            <span>정품 실사 사진 슬롯</span>
+            <span class="ph-chip">Tier-1 리빌드 예정</span>
           </div>
-          <h3>모니터암 4종 비교</h3>
-          <p class="ep-desc">가스 스프링과 리프트 높이, VESA 규격, 무게 상한으로 갈립니다.</p>
-          <ul class="plist">
-            <li>
-              <div class="pinfo"><span class="pname">NB F80</span><span class="pspec">3만 원대 입문 기준점</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep03-01">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">루나랩 스탠다드</span><span class="pspec">5만 원대 · 표준 책상에 무난</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep03-02">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">카멜마운트 PMA2</span><span class="pspec">15kg · 35인치</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep03-03">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">어고트론 LX</span><span class="pspec">10년 보증 · 33cm 리프트</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep03-04">링크 업데이트 예정</span></div>
-            </li>
-          </ul>
-          <p class="epnote">구매 링크는 순차 업데이트 예정입니다.</p>
+          <div class="mcard-body">
+            <div class="mcard-top"><span class="no-pill">3호</span><span class="mcat">거치·허브 · 모니터암</span></div>
+            <h3>모니터암 4종 비교</h3>
+            <p class="mdesc">가스 스프링과 리프트 높이, VESA 규격, 무게 상한으로 갈립니다.</p>
+            <ul class="mlist">
+              <li>
+                <div><span class="mpname">NB F80</span><span class="mpspec">3만 원대 입문 기준점</span></div>
+                <span class="pending link-slot" data-slot="ep03-01">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">루나랩 스탠다드</span><span class="mpspec">5만 원대 · 표준 책상에 무난</span></div>
+                <span class="pending link-slot" data-slot="ep03-02">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">카멜마운트 PMA2</span><span class="mpspec">15kg · 35인치</span></div>
+                <span class="pending link-slot" data-slot="ep03-03">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">어고트론 LX</span><span class="mpspec">10년 보증 · 33cm 리프트</span></div>
+                <span class="pending link-slot" data-slot="ep03-04">링크 업데이트 예정</span>
+              </li>
+            </ul>
+            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+          </div>
         </article>
 
         <!-- 4호 -->
-        <article class="ep-card" id="ep04">
-          <div class="ep-top">
-            <span class="badge pending">4호</span>
-            <span class="ep-cat">모니터 암 · 허브 · 데스크 조명</span>
+        <article class="mcard" id="ep04" data-cat="mount">
+          <div class="mcard-media" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="9" rx="2"></rect><path d="M3 15h18v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 11v4"></path></svg>
+            <span>정품 실사 사진 슬롯</span>
+            <span class="ph-chip">Tier-1 리빌드 예정</span>
           </div>
-          <h3>USB-C 멀티허브 4종 비교</h3>
-          <p class="ep-desc">3만 원대에서도 4K 60Hz·PD 85W가 됩니다. 유선랜이 필요하면 6만 원대.</p>
-          <ul class="plist">
-            <li>
-              <div class="pinfo"><span class="pname">유그린 Uno 6in1</span><span class="pspec">3만 원 아래 · 10Gbps 포트 4개</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep04-01">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">앤커 7in1 A83D2</span><span class="pspec">3만 원대 · SD 카드 슬롯</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep04-02">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">벨킨 7in1 AVC009fq</span><span class="pspec">오디오 잭 · 2년 보증</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep04-03">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">아트뮤 10in1 MH420</span><span class="pspec">유선랜이 필요할 때의 답</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep04-04">링크 업데이트 예정</span></div>
-            </li>
-          </ul>
-          <p class="epnote">구매 링크는 순차 업데이트 예정입니다.</p>
+          <div class="mcard-body">
+            <div class="mcard-top"><span class="no-pill">4호</span><span class="mcat">거치·허브 · USB-C 멀티허브</span></div>
+            <h3>USB-C 멀티허브 4종 비교</h3>
+            <p class="mdesc">3만 원대에서도 4K 60Hz·PD 85W가 됩니다. 유선랜이 필요하면 6만 원대.</p>
+            <ul class="mlist">
+              <li>
+                <div><span class="mpname">유그린 Uno 6in1</span><span class="mpspec">3만 원 아래 · 10Gbps 포트 4개</span></div>
+                <span class="pending link-slot" data-slot="ep04-01">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">앤커 7in1 A83D2</span><span class="mpspec">3만 원대 · SD 카드 슬롯</span></div>
+                <span class="pending link-slot" data-slot="ep04-02">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">벨킨 7in1 AVC009fq</span><span class="mpspec">오디오 잭 · 2년 보증</span></div>
+                <span class="pending link-slot" data-slot="ep04-03">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">아트뮤 10in1 MH420</span><span class="mpspec">유선랜이 필요할 때의 답</span></div>
+                <span class="pending link-slot" data-slot="ep04-04">링크 업데이트 예정</span>
+              </li>
+            </ul>
+            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+          </div>
         </article>
 
         <!-- 5호 -->
-        <article class="ep-card" id="ep05">
-          <div class="ep-top">
-            <span class="badge pending">5호</span>
-            <span class="ep-cat">모니터 암 · 허브 · 데스크 조명</span>
+        <article class="mcard" id="ep05" data-cat="mount">
+          <div class="mcard-media" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"></path></svg>
+            <span>정품 실사 사진 슬롯</span>
+            <span class="ph-chip">Tier-1 리빌드 예정</span>
           </div>
-          <h3>모니터 라이트바 4종 비교</h3>
-          <p class="ep-desc">4만 원짜리와 25만 원짜리 차이는 밝기가 아니라 뒤를 비추느냐입니다.</p>
-          <ul class="plist">
-            <li>
-              <div class="pinfo"><span class="pname">벤큐 스크린바 헤일로 2</span><span class="pspec">후면 조명 · 무선 컨트롤러</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep05-01">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">벤큐 스크린바 프로</span><span class="pspec">자동 점등 · 자동 밝기</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep05-02">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">엘레센스 2in1 모니터 라이트바 E1132</span><span class="pspec">7만 원대 · 전면·후면</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep05-03">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">샤오미 미지아 모니터 라이트바 1S</span><span class="pspec">4만 원대 · 무선 리모컨</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep05-04">링크 업데이트 예정</span></div>
-            </li>
-          </ul>
-          <p class="epnote">구매 링크는 순차 업데이트 예정입니다.</p>
+          <div class="mcard-body">
+            <div class="mcard-top"><span class="no-pill">5호</span><span class="mcat">거치·허브 · 모니터 라이트바</span></div>
+            <h3>모니터 라이트바 4종 비교</h3>
+            <p class="mdesc">4만 원짜리와 25만 원짜리 차이는 밝기가 아니라 뒤를 비추느냐입니다.</p>
+            <ul class="mlist">
+              <li>
+                <div><span class="mpname">벤큐 스크린바 헤일로 2</span><span class="mpspec">후면 조명 · 무선 컨트롤러</span></div>
+                <span class="pending link-slot" data-slot="ep05-01">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">벤큐 스크린바 프로</span><span class="mpspec">자동 점등 · 자동 밝기</span></div>
+                <span class="pending link-slot" data-slot="ep05-02">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">엘레센스 2in1 모니터 라이트바 E1132</span><span class="mpspec">7만 원대 · 전면·후면</span></div>
+                <span class="pending link-slot" data-slot="ep05-03">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">샤오미 미지아 모니터 라이트바 1S</span><span class="mpspec">4만 원대 · 무선 리모컨</span></div>
+                <span class="pending link-slot" data-slot="ep05-04">링크 업데이트 예정</span>
+              </li>
+            </ul>
+            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+          </div>
         </article>
 
         <!-- 6호 -->
-        <article class="ep-card" id="ep06">
-          <div class="ep-top">
-            <span class="badge pending">6호</span>
-            <span class="ep-cat">가습기 · 공기 · 계절가전</span>
+        <article class="mcard" id="ep06" data-cat="health">
+          <div class="mcard-media" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
+            <span>정품 실사 사진 슬롯</span>
+            <span class="ph-chip">Tier-1 리빌드 예정</span>
           </div>
-          <h3>사무실 미니 히터 4종 비교</h3>
-          <p class="ep-desc">소비전력과 안전 기능으로 갈립니다. 1,500W 두 대를 한 멀티탭에 꽂으면 3,520W 한도에 붙습니다.</p>
-          <ul class="plist">
-            <li>
-              <div class="pinfo"><span class="pname">유니맥스 UH-09W</span><span class="pspec">2만 원대 · 출력이 가장 셈</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep06-01">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">듀플렉스 DP-AK15FH</span><span class="pspec">1,500W · 0.9kg 얇은 몸체</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep06-02">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">오아 라운드 OHT-018WH</span><span class="pspec">타이머 · 12시간 자동 차단</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep06-03">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">한일 HEF-101MINI</span><span class="pspec">설정 온도에 맞춰 켜졌다 꺼짐</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep06-04">링크 업데이트 예정</span></div>
-            </li>
-          </ul>
-          <p class="epnote">구매 링크는 순차 업데이트 예정입니다.</p>
+          <div class="mcard-body">
+            <div class="mcard-top"><span class="no-pill">6호</span><span class="mcat">건강·계절 · 사무실 미니 히터</span></div>
+            <h3>사무실 미니 히터 4종 비교</h3>
+            <p class="mdesc">소비전력과 안전 기능으로 갈립니다. 1,500W 두 대를 한 멀티탭에 꽂으면 3,520W 한도에 붙습니다.</p>
+            <ul class="mlist">
+              <li>
+                <div><span class="mpname">유니맥스 UH-09W</span><span class="mpspec">2만 원대 · 출력이 가장 셈</span></div>
+                <span class="pending link-slot" data-slot="ep06-01">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">듀플렉스 DP-AK15FH</span><span class="mpspec">1,500W · 0.9kg 얇은 몸체</span></div>
+                <span class="pending link-slot" data-slot="ep06-02">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">오아 라운드 OHT-018WH</span><span class="mpspec">타이머 · 12시간 자동 차단</span></div>
+                <span class="pending link-slot" data-slot="ep06-03">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">한일 HEF-101MINI</span><span class="mpspec">설정 온도에 맞춰 켜졌다 꺼짐</span></div>
+                <span class="pending link-slot" data-slot="ep06-04">링크 업데이트 예정</span>
+              </li>
+            </ul>
+            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+          </div>
         </article>
 
         <!-- 7호 -->
-        <article class="ep-card" id="ep07">
-          <div class="ep-top">
-            <span class="badge pending">7호</span>
-            <span class="ep-cat">키보드 · 마우스 · 입력기기</span>
+        <article class="mcard" id="ep07" data-cat="input">
+          <div class="mcard-media" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><path d="M16 8 2 22M17.5 15H9"></path></svg>
+            <span>정품 실사 사진 슬롯</span>
+            <span class="ph-chip">Tier-1 리빌드 예정</span>
           </div>
-          <h3>키보드 손목 받침대 4종 비교</h3>
-          <p class="ep-desc">높이·소재·세척·배송비 포함 가격으로 비교했습니다. 키보드 앞면과 3mm만 어긋나도 손목은 다시 꺾입니다.</p>
-          <ul class="plist">
-            <li>
-              <div class="pinfo"><span class="pname">모락 모쿠</span><span class="pspec">1만 원대 · 손이 푹 파묻히는 쿠션형</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep07-01">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">제닉스 엑스팜 월넛</span><span class="pspec">19mm 원목</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep07-02">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">제닉스 타이탄 실리콘</span><span class="pspec">19mm · 물로 헹굴 수 있음</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep07-03">링크 업데이트 예정</span></div>
-            </li>
-            <li>
-              <div class="pinfo"><span class="pname">켄싱턴 듀오 젤 The Loop</span><span class="pspec">22mm · 닦아 쓰는 사무용</span></div>
-              <div class="paction"><span class="pending link-slot" data-slot="ep07-04">링크 업데이트 예정</span></div>
-            </li>
-          </ul>
-          <p class="epnote">구매 링크는 순차 업데이트 예정입니다.</p>
+          <div class="mcard-body">
+            <div class="mcard-top"><span class="no-pill">7호</span><span class="mcat">입력기기 · 손목 받침대</span></div>
+            <h3>키보드 손목 받침대 4종 비교</h3>
+            <p class="mdesc">높이·소재·세척·배송비 포함 가격으로 비교했습니다. 키보드 앞면과 3mm만 어긋나도 손목은 다시 꺾입니다.</p>
+            <ul class="mlist">
+              <li>
+                <div><span class="mpname">모락 모쿠</span><span class="mpspec">1만 원대 · 손이 푹 파묻히는 쿠션형</span></div>
+                <span class="pending link-slot" data-slot="ep07-01">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">제닉스 엑스팜 월넛</span><span class="mpspec">19mm 원목</span></div>
+                <span class="pending link-slot" data-slot="ep07-02">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">제닉스 타이탄 실리콘</span><span class="mpspec">19mm · 물로 헹굴 수 있음</span></div>
+                <span class="pending link-slot" data-slot="ep07-03">링크 업데이트 예정</span>
+              </li>
+              <li>
+                <div><span class="mpname">켄싱턴 듀오 젤 The Loop</span><span class="mpspec">22mm · 닦아 쓰는 사무용</span></div>
+                <span class="pending link-slot" data-slot="ep07-04">링크 업데이트 예정</span>
+              </li>
+            </ul>
+            <p class="epnote">사진과 구매 링크는 순차 업데이트 예정입니다.</p>
+          </div>
         </article>
 
       </div>
@@ -629,124 +861,317 @@
 
     <!-- ===================== 8호 ===================== -->
     <section id="ep08" aria-labelledby="ep08-title">
-      <div class="sec-head"><h2 id="ep08-title"><span class="dot"></span>8호 · 책상용 6구·8구 멀티탭 4종</h2></div>
-      <p class="sec-sub">2026년 12월 24일 쿠팡 판매가 기준 · 콘센트별 스위치, 정격, 서지 보호까지 한 표로.</p>
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="no-pill live">8호</span> 전원·멀티탭 · 쿠팡 판매가 2026-12-24 · 정품 실사 4종</div>
+        <h2 id="ep08-title">책상용 6구·8구 멀티탭 4종 비교</h2>
+        <p class="sec-sub">콘센트별 스위치, 정격, 서지 보호까지. 지금 쿠팡 링크가 열린 4종을 실사 사진과 함께 비교합니다. 사진을 누르면 크게 볼 수 있어요.</p>
+      </div>
 
-      <article class="ep featured">
-        <div class="ep-top">
-          <span class="badge live">8호</span>
-          <span class="ep-cat">데스크 정리 · 멀티탭</span>
+      <div class="pgrid">
+
+        <!-- ep08-01 -->
+        <article class="pcard" id="ep08-01" data-cat="power" data-live="1">
+          <button class="media-zoom" type="button" data-full-webp="assets/products/ep08-01-seojio-800.webp" data-full-jpg="assets/products/ep08-01-seojio-800.jpg" data-caption="써지오 개별 멀티탭 6구 DH-1668-MT · 18,520원 (2026-12-24 쿠팡 판매가)" aria-label="써지오 개별 멀티탭 6구 DH-1668-MT 사진 크게 보기">
+            <picture>
+              <source type="image/webp" srcset="assets/products/ep08-01-seojio-400.webp 400w, assets/products/ep08-01-seojio-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px">
+              <img src="assets/products/ep08-01-seojio-800.jpg" srcset="assets/products/ep08-01-seojio-400.jpg 400w, assets/products/ep08-01-seojio-800.jpg 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px" width="800" height="600" loading="lazy" decoding="async" alt="써지오 개별 멀티탭 6구 DH-1668-MT 안전커버 2개입 화이트">
+            </picture>
+            <span class="role-badge tone-amber">가성비 픽</span>
+            <span class="ep-tag">8호</span>
+            <span class="zoom-ico" aria-hidden="true">⤢</span>
+          </button>
+          <div class="pcard-body">
+            <p class="pbrand">써지오 SELECTO · 개별 멀티탭</p>
+            <h3 class="pname">개별 멀티탭 6구 DH-1668-MT<span class="sub">2m · 화이트 · 안전커버 2개입</span></h3>
+            <div class="pprice-row"><span class="pprice">18,520원</span><span class="pcap">쿠팡 판매가 · 2026-12-24</span></div>
+            <ul class="spec-chips" aria-label="핵심 스펙"><li>6구</li><li>최대 2,800W</li><li>개별 스위치 6개</li></ul>
+            <dl class="verdict">
+              <div class="vgood"><dt>이런 분께 추천</dt><dd>콘센트마다 따로 꺼서 대기전력을 줄이고 싶은 책상. 양극차단 개별 스위치 6개에 안전커버 2개가 들어 있어요.</dd></div>
+              <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>전체 전원을 한 번에 끄는 메인 스위치가 없어 퇴근 때 6개를 하나씩 눌러야 해요.</dd></div>
+            </dl>
+            <a class="buy" href="https://link.coupang.com/a/jKc1HHm9a8" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <!-- ep08-02 -->
+        <article class="pcard" id="ep08-02" data-cat="power" data-live="1">
+          <button class="media-zoom" type="button" data-full-webp="assets/products/ep08-02-powerzone-800.webp" data-full-jpg="assets/products/ep08-02-powerzone-800.jpg" data-caption="파워존 자동소화 웨이브 6구 W9ME615WT · 35,640원 (2026-12-24 쿠팡 판매가)" aria-label="파워존 자동소화 웨이브 6구 멀티탭 W9ME615WT 사진 크게 보기">
+            <picture>
+              <source type="image/webp" srcset="assets/products/ep08-02-powerzone-400.webp 400w, assets/products/ep08-02-powerzone-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px">
+              <img src="assets/products/ep08-02-powerzone-800.jpg" srcset="assets/products/ep08-02-powerzone-400.jpg 400w, assets/products/ep08-02-powerzone-800.jpg 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px" width="800" height="600" loading="lazy" decoding="async" alt="파워존 자동소화 4000W 고용량 웨이브 개별스위치 6구 멀티탭 W9ME615WT 화이트">
+            </picture>
+            <span class="role-badge tone-blue">안전·고용량 픽</span>
+            <span class="ep-tag">8호</span>
+            <span class="zoom-ico" aria-hidden="true">⤢</span>
+          </button>
+          <div class="pcard-body">
+            <p class="pbrand">파워존 · 자동소화 웨이브</p>
+            <h3 class="pname">자동소화 웨이브 6구 W9ME615WT<span class="sub">1.5m · 화이트 · 개별+메인 스위치</span></h3>
+            <div class="pprice-row"><span class="pprice">35,640원</span><span class="pcap">쿠팡 판매가 · 2026-12-24</span></div>
+            <ul class="spec-chips" aria-label="핵심 스펙"><li>6구</li><li>4,000W 표기</li><li>개별+메인 스위치</li></ul>
+            <dl class="verdict">
+              <div class="vgood"><dt>이런 분께 추천</dt><dd>노트북·태블릿 어댑터를 여러 개 꽂는 책상. 자동소화 패치(120±5℃)에 개별 스위치 6개와 메인 스위치를 같이 갖췄어요.</dd></div>
+              <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>4,000W는 250V·16A 최대치라 220V에서는 3,520W이고, 6구 KC 인증번호는 상품 고시에 없어요. 값도 써지오의 두 배 가까워요.</dd></div>
+            </dl>
+            <a class="buy" href="https://link.coupang.com/a/jKc3EUESZg" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <!-- ep08-03 -->
+        <article class="pcard" id="ep08-03" data-cat="power" data-live="1">
+          <button class="media-zoom" type="button" data-full-webp="assets/products/ep08-03-dongyang-800.webp" data-full-jpg="assets/products/ep08-03-dongyang-800.jpg" data-caption="동양 메인스위치 보호커버 8구 DYM-G8C-SC-BLACK · 18,080원 (2026-12-24 쿠팡 판매가)" aria-label="동양 메인스위치 보호커버 8구 멀티탭 DYM-G8C-SC 사진 크게 보기">
+            <picture>
+              <source type="image/webp" srcset="assets/products/ep08-03-dongyang-400.webp 400w, assets/products/ep08-03-dongyang-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px">
+              <img src="assets/products/ep08-03-dongyang-800.jpg" srcset="assets/products/ep08-03-dongyang-400.jpg 400w, assets/products/ep08-03-dongyang-800.jpg 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px" width="800" height="600" loading="lazy" decoding="async" alt="동양 메인스위치 보호커버 멀티탭 8구 DYM-G8C-SC-BLACK 2.5m">
+            </picture>
+            <span class="role-badge tone-teal">대용량 8구 픽</span>
+            <span class="ep-tag">8호</span>
+            <span class="zoom-ico" aria-hidden="true">⤢</span>
+          </button>
+          <div class="pcard-body">
+            <p class="pbrand">동양전자산업 · 메인스위치 보호커버</p>
+            <h3 class="pname">메인스위치 보호커버 8구 DYM-G8C-SC<span class="sub">2.5m · 블랙 · 주황색 보호커버</span></h3>
+            <div class="pprice-row"><span class="pprice">18,080원</span><span class="pcap">쿠팡 판매가 · 2026-12-24</span></div>
+            <ul class="spec-chips" aria-label="핵심 스펙"><li>8구</li><li>최대 2,800W</li><li>메인 스위치 1개</li></ul>
+            <dl class="verdict">
+              <div class="vgood"><dt>이런 분께 추천</dt><dd>모니터 2대·프린터까지 8구를 2만 원 안쪽으로. 주황색 보호커버와 벽 고정 고리가 있어요.</dd></div>
+              <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>개별 스위치가 없어 콘센트를 따로 끌 수 없고, 8구라 본체가 길어 놓을 자리 폭을 먼저 재야 해요.</dd></div>
+            </dl>
+            <a class="buy" href="https://link.coupang.com/a/jKc5vfSIyy" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <!-- ep08-04 -->
+        <article class="pcard" id="ep08-04" data-cat="power" data-live="1">
+          <button class="media-zoom" type="button" data-full-webp="assets/products/ep08-04-philips-800.webp" data-full-jpg="assets/products/ep08-04-philips-800.jpg" data-caption="필립스 서지 프로텍트 8구 SPN7080WA/61 · 35,910원 (2026-12-24 쿠팡 판매가)" aria-label="필립스 서지 프로텍트 8구 멀티탭 SPN7080WA/61 사진 크게 보기">
+            <picture>
+              <source type="image/webp" srcset="assets/products/ep08-04-philips-400.webp 400w, assets/products/ep08-04-philips-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px">
+              <img src="assets/products/ep08-04-philips-800.jpg" srcset="assets/products/ep08-04-philips-400.jpg 400w, assets/products/ep08-04-philips-800.jpg 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px" width="800" height="600" loading="lazy" decoding="async" alt="필립스 서지 프로텍트 멀티탭 8구 SPN7080WA/61 2m 블랙">
+            </picture>
+            <span class="role-badge tone-violet">서지보호 픽</span>
+            <span class="ep-tag">8호</span>
+            <span class="zoom-ico" aria-hidden="true">⤢</span>
+          </button>
+          <div class="pcard-body">
+            <p class="pbrand">필립스 · 서지 프로텍트</p>
+            <h3 class="pname">서지 프로텍트 8구 SPN7080WA/61<span class="sub">2m · 블랙 · 서지 900J</span></h3>
+            <div class="pprice-row"><span class="pprice">35,910원</span><span class="pcap">쿠팡 판매가 · 2026-12-24</span></div>
+            <ul class="spec-chips" aria-label="핵심 스펙"><li>8구</li><li>서지 900J</li><li>공식 3,680W</li></ul>
+            <dl class="verdict">
+              <div class="vgood"><dt>이런 분께 추천</dt><dd>PC·모니터처럼 비싼 기기를 낙뢰·전압 튐에서 지키고 싶은 책상. 과부하·과전압 자동 차단에 슬라이드 안전커버까지예요.</dd></div>
+              <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>콘센트별 스위치가 없고 8구 중 값이 두 배예요. 필립스 공식 홈페이지에는 단종 표시가 있어요.</dd></div>
+            </dl>
+            <a class="buy" href="https://link.coupang.com/a/jKc7i7O9S0" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+      </div>
+      <p class="epnote">가격은 2026년 12월 24일 쿠팡 판매가이고 선 길이 옵션에 따라 달라집니다. 위 링크는 쿠팡 파트너스 링크로, 구매가 이뤄지면 일정액의 수수료를 받을 수 있습니다. 히터·전기포트·드라이어 같은 발열 가전은 멀티탭에 꽂지 말고 벽 콘센트에 단독으로 꽂아 주세요.</p>
+
+      <div class="spec-block">
+        <h3 class="spec-title">8호 · 책상용 멀티탭 4종 핵심 스펙 <span>2026-12-24 쿠팡 판매가</span></h3>
+        <p class="scroll-hint">↔ 표는 좌우로 밀어서 볼 수 있어요.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>제품</th><th class="num">가격</th><th>구수 · 스위치</th><th>정격 · KC 인증 표기</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>써지오 개별 멀티탭 6구 DH-1668-MT (2m)</td><td class="num">18,520원</td><td>6구 · 개별 스위치 6개</td><td>최대 2,800W · KC HU04167-19001A(4·5구 고시, 6구는 라벨 확인)</td></tr>
+              <tr><td>파워존 자동소화 웨이브 6구 W9ME615WT (1.5m)</td><td class="num">35,640원</td><td>6구 · 개별 6개 + 메인 1개</td><td>4,000W 표기(220V·16A 3,520W) · 6구 인증번호 미공개</td></tr>
+              <tr><td>동양 메인스위치 보호커버 8구 DYM-G8C-SC (2.5m)</td><td class="num">18,080원</td><td>8구 · 메인 스위치 1개</td><td>최대 2,800W · KC HH04028-5018</td></tr>
+              <tr><td>필립스 서지 프로텍트 8구 SPN7080WA/61 (2m)</td><td class="num">35,910원</td><td>8구 · 메인 스위치 1개</td><td>공식 3,680W / 4,000W급 · 서지 900J · KC HU04190-21001A</td></tr>
+            </tbody>
+          </table>
         </div>
-        <h3>책상용 멀티탭 추천 — 6구·8구 4종 비교</h3>
-        <p class="ep-desc">콘센트마다 따로 끄고 가성비로 가려면 써지오 개별 6구(DH-1668-MT) 2m 18,520원, 여덟 개를 한 번에 끄려면 동양 8구(DYM-G8C-SC) 2.5m 18,080원입니다. 고용량·자동소화·서지 보호까지 챙기려면 파워존 6구(35,640원)나 필립스 8구(35,910원)로 가면 됩니다.</p>
-        <ul class="plist">
-          <li>
-            <div class="pinfo">
-              <span class="pname">써지오 개별 멀티탭 6구 DH-1668-MT (2m)</span>
-              <span class="pspec">6구 · 양극차단 개별 스위치 6개 · 최대 2,800W · KC HU04167-19001A(4·5구 고시) · 메인 스위치 없음 · 안전커버 2개</span>
-            </div>
-            <div class="pprice">18,520원</div>
-            <div class="paction">
-              <a class="buy" href="https://link.coupang.com/a/jKc1HHm9a8" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 ↗</a>
-            </div>
-          </li>
-          <li>
-            <div class="pinfo">
-              <span class="pname">파워존 자동소화 웨이브 6구 W9ME615WT (1.5m)</span>
-              <span class="pspec">6구 · 개별 스위치 6개 + 메인 스위치 · 4,000W 표기(220V·16A 3,520W) · 자동소화 패치(120±5℃) · KC 6구 인증번호 미공개</span>
-            </div>
-            <div class="pprice">35,640원</div>
-            <div class="paction">
-              <a class="buy" href="https://link.coupang.com/a/jKc3EUESZg" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 ↗</a>
-            </div>
-          </li>
-          <li>
-            <div class="pinfo">
-              <span class="pname">동양 메인스위치 보호커버 8구 DYM-G8C-SC-BLACK (2.5m)</span>
-              <span class="pspec">8구 · 메인 스위치 1개(주황색 보호커버) · 최대 2,800W · KC HH04028-5018 · 과부하·양극차단 · 벽 고정 고리</span>
-            </div>
-            <div class="pprice">18,080원</div>
-            <div class="paction">
-              <a class="buy" href="https://link.coupang.com/a/jKc5vfSIyy" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 ↗</a>
-            </div>
-          </li>
-          <li>
-            <div class="pinfo">
-              <span class="pname">필립스 서지 프로텍트 8구 SPN7080WA/61 (2m)</span>
-              <span class="pspec">8구 · 메인 스위치 1개 · 공식 3,680W / 4,000W급 · 서지 900J · KC HU04190-21001A · 슬라이드 안전커버</span>
-            </div>
-            <div class="pprice">35,910원</div>
-            <div class="paction">
-              <a class="buy" href="https://link.coupang.com/a/jKc7i7O9S0" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 ↗</a>
-            </div>
-          </li>
-        </ul>
-        <p class="epnote">가격은 2026년 12월 24일 쿠팡 판매가이고 선 길이 옵션에 따라 달라집니다. 위 링크는 쿠팡 파트너스 링크로, 구매가 이뤄지면 일정액의 수수료를 받을 수 있습니다. 히터·전기포트·드라이어 같은 발열 가전은 멀티탭에 꽂지 말고 벽 콘센트에 단독으로 꽂아 주세요.</p>
-      </article>
+        <p class="tnote">안전선(정격의 80%)은 2,800W 제품이 2,240W, 4,000W급 제품이 2,816W입니다. 히터·전기포트 같은 발열 가전은 멀티탭이 아니라 벽 콘센트에 단독으로 꽂아야 합니다.</p>
+      </div>
     </section>
 
     <!-- ===================== 9호 ===================== -->
     <section id="ep09" aria-labelledby="ep09-title">
-      <div class="sec-head"><h2 id="ep09-title"><span class="dot"></span>9호 · 미니 전기포트 4종 (0.7~0.8L)</h2></div>
-      <p class="sec-sub">2026년 12월 24일 확인 최저가 · 용량·무게·소비전력·온도조절로 비교했습니다.</p>
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="no-pill live">9호</span> 주방·소형가전 · 2026-12-24 확인 최저가 · 정품 실사 4종</div>
+        <h2 id="ep09-title">미니 전기포트 4종 (0.7~0.8L) 비교</h2>
+        <p class="sec-sub">용량·무게·소비전력·온도조절로 비교했습니다. 아래 의사결정 트리와 3초 고르기로 내 용도에 맞는 한 대를 바로 찾아보세요.</p>
+      </div>
 
-      <article class="ep featured">
-        <div class="ep-top">
-          <span class="badge live">9호</span>
-          <span class="ep-cat">사무실 · 자취 생활가전</span>
+      <div class="pgrid">
+
+        <!-- ep09-01 -->
+        <article class="pcard" id="ep09-01" data-cat="kitchen" data-live="1">
+          <button class="media-zoom" type="button" data-full-webp="assets/products/ep09-01-borral-800.webp" data-full-jpg="assets/products/ep09-01-borral-800.jpg" data-caption="보랄 듀얼 스텐 멀티포트 BR-W330GF · 25,900원~ (2026-12-24 확인 최저가)" aria-label="보랄 듀얼 스텐 멀티포트 BR-W330GF 사진 크게 보기">
+            <picture>
+              <source type="image/webp" srcset="assets/products/ep09-01-borral-400.webp 400w, assets/products/ep09-01-borral-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px">
+              <img src="assets/products/ep09-01-borral-800.jpg" srcset="assets/products/ep09-01-borral-400.jpg 400w, assets/products/ep09-01-borral-800.jpg 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px" width="800" height="600" loading="lazy" decoding="async" alt="흰·분홍·민트 세 가지 색상의 보랄 듀얼 스텐 멀티포트 0.8L BR-W330GF">
+            </picture>
+            <span class="role-badge tone-green">여행·듀얼전압 픽</span>
+            <span class="ep-tag">9호</span>
+            <span class="zoom-ico" aria-hidden="true">⤢</span>
+          </button>
+          <div class="pcard-body">
+            <p class="pbrand">보랄 · 듀얼 스텐 멀티포트</p>
+            <h3 class="pname">듀얼 스텐 멀티포트 BR-W330GF<span class="sub">0.8L · 3가지 색상 · 680g</span></h3>
+            <div class="pprice-row"><span class="pprice">25,900원~</span><span class="pcap">확인 최저가 · 2026-12-24</span></div>
+            <ul class="spec-chips" aria-label="핵심 스펙"><li>0.8L</li><li>110V·220V 겸용</li><li>680g</li></ul>
+            <dl class="verdict">
+              <div class="vgood"><dt>이런 분께 추천</dt><dd>여행·출장·캠핑에서 라면 물까지. 접이식 손잡이·파우치·분리형 플러그와 110V/220V 듀얼전압이에요.</dd></div>
+              <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>600W라 2,000W 제품보다 끓는 시간이 길어요. 가격비교 사이트에 800W로 표기된 곳도 있어 결제 전 고시를 봐야 해요.</dd></div>
+            </dl>
+            <a class="buy" href="https://link.coupang.com/a/jKdfTovZlY" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <!-- ep09-02 -->
+        <article class="pcard" id="ep09-02" data-cat="kitchen" data-live="1">
+          <button class="media-zoom" type="button" data-full-webp="assets/products/ep09-02-tefal-800.webp" data-full-jpg="assets/products/ep09-02-tefal-800.jpg" data-caption="테팔 이지 미니 전기 포트 KI141DK0 · 40,180원~ (2026-12-24 확인 최저가)" aria-label="테팔 이지 미니 전기 포트 KI141DK0 사진 크게 보기">
+            <picture>
+              <source type="image/webp" srcset="assets/products/ep09-02-tefal-400.webp 400w, assets/products/ep09-02-tefal-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px">
+              <img src="assets/products/ep09-02-tefal-800.jpg" srcset="assets/products/ep09-02-tefal-400.jpg 400w, assets/products/ep09-02-tefal-800.jpg 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px" width="800" height="600" loading="lazy" decoding="async" alt="스테인리스 바디에 검은 손잡이가 달린 테팔 이지 미니 전기 포트 0.7L KI141DK0">
+            </picture>
+            <span class="role-badge tone-sky">초경량 픽</span>
+            <span class="ep-tag">9호</span>
+            <span class="zoom-ico" aria-hidden="true">⤢</span>
+          </button>
+          <div class="pcard-body">
+            <p class="pbrand">테팔 · 이지 미니 전기 포트</p>
+            <h3 class="pname">이지 미니 전기 포트 KI141DK0<span class="sub">0.7L · 올스테인리스 · 550g</span></h3>
+            <div class="pprice-row"><span class="pprice">40,180원~</span><span class="pcap">확인 최저가 · 2026-12-24</span></div>
+            <ul class="spec-chips" aria-label="핵심 스펙"><li>0.7L</li><li>550g</li><li>올스테인리스</li></ul>
+            <dl class="verdict">
+              <div class="vgood"><dt>이런 분께 추천</dt><dd>서랍에 넣어 두고 오후마다 차 한 잔. 4종 중 가장 가벼운 550g에 표면 열차단·360도 회전 받침대예요.</dd></div>
+              <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>보온과 온도조절이 없어요. 무상보증 기간은 판매처 고시에 없어 확인이 필요해요.</dd></div>
+            </dl>
+            <a class="buy" href="https://link.coupang.com/a/jKdh8Vi3J6" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <!-- ep09-03 -->
+        <article class="pcard" id="ep09-03" data-cat="kitchen" data-live="1">
+          <button class="media-zoom" type="button" data-full-webp="assets/products/ep09-03-delonghi-seta-800.webp" data-full-jpg="assets/products/ep09-03-delonghi-seta-800.jpg" data-caption="드롱기 세타 전기주전자 KBS2000 · 56,000원~ (2026-12-24 확인 최저가, 바이올렛 기준)" aria-label="드롱기 세타 전기주전자 KBS2000 사진 크게 보기">
+            <picture>
+              <source type="image/webp" srcset="assets/products/ep09-03-delonghi-seta-400.webp 400w, assets/products/ep09-03-delonghi-seta-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px">
+              <img src="assets/products/ep09-03-delonghi-seta-800.jpg" srcset="assets/products/ep09-03-delonghi-seta-400.jpg 400w, assets/products/ep09-03-delonghi-seta-800.jpg 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px" width="800" height="600" loading="lazy" decoding="async" alt="실크 주름 같은 물결 무늬의 화이트 드롱기 세타 전기주전자 KBS2000.W">
+            </picture>
+            <span class="role-badge tone-orange">고속가열 픽</span>
+            <span class="ep-tag">9호</span>
+            <span class="zoom-ico" aria-hidden="true">⤢</span>
+          </button>
+          <div class="pcard-body">
+            <p class="pbrand">드롱기 · 세타 전기주전자</p>
+            <h3 class="pname">세타 전기주전자 KBS2000<span class="sub">0.8L · 2,000W · 4가지 색상</span></h3>
+            <div class="pprice-row"><span class="pprice">56,000원~</span><span class="pcap">확인 최저가(바이올렛) · 2026-12-24</span></div>
+            <ul class="spec-chips" aria-label="핵심 스펙"><li>0.8L</li><li>2,000W</li><li>4가지 색상</li></ul>
+            <dl class="verdict">
+              <div class="vgood"><dt>이런 분께 추천</dt><dd>빠른 가열과 디자인을 같이. 2,000W 고속 가열에 실크 주름 물결 무늬, 화이트·블랙·바이올렛·베이지 4색이에요.</dd></div>
+              <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>0.9kg으로 4종 중 가장 무겁고 보온·온도조절은 없어요. 화이트는 58,490원대로 값이 더 올라가요.</dd></div>
+            </dl>
+            <a class="buy" href="https://link.coupang.com/a/jKdkJwNHc4" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <!-- ep09-04 -->
+        <article class="pcard" id="ep09-04" data-cat="kitchen" data-live="1">
+          <button class="media-zoom" type="button" data-full-webp="assets/products/ep09-04-delonghi-ecl-800.webp" data-full-jpg="assets/products/ep09-04-delonghi-ecl-800.jpg" data-caption="드롱기 에클레티카 KBY2010.W · 130,400원~ (2026-12-24 확인 최저가)" aria-label="드롱기 에클레티카 KBY2010.W 사진 크게 보기">
+            <picture>
+              <source type="image/webp" srcset="assets/products/ep09-04-delonghi-ecl-400.webp 400w, assets/products/ep09-04-delonghi-ecl-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px">
+              <img src="assets/products/ep09-04-delonghi-ecl-800.jpg" srcset="assets/products/ep09-04-delonghi-ecl-400.jpg 400w, assets/products/ep09-04-delonghi-ecl-800.jpg 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 272px" width="800" height="600" loading="lazy" decoding="async" alt="디지털 온도 표시창이 있는 화이트 드롱기 에클레티카 KBY2010.W">
+            </picture>
+            <span class="role-badge tone-violet">9단계 온도조절 픽</span>
+            <span class="ep-tag">9호</span>
+            <span class="zoom-ico" aria-hidden="true">⤢</span>
+          </button>
+          <div class="pcard-body">
+            <p class="pbrand">드롱기 · 에클레티카</p>
+            <h3 class="pname">에클레티카 KBY2010.W<span class="sub">0.8L · 디지털 터치 받침대</span></h3>
+            <div class="pprice-row"><span class="pprice">130,400원~</span><span class="pcap">확인 최저가 · 2026-12-24</span></div>
+            <ul class="spec-chips" aria-label="핵심 스펙"><li>0.8L</li><li>9단계 40~100℃</li><li>20분 보온</li></ul>
+            <dl class="verdict">
+              <div class="vgood"><dt>이런 분께 추천</dt><dd>녹차·핸드드립·분유처럼 물 온도가 중요한 분. 4종 중 유일하게 9단계 온도조절과 20분 보온이 돼요.</dd></div>
+              <div class="vwarn"><dt>사기 전 아쉬운 점</dt><dd>값이 4종 중 가장 높고, 안전인증번호는 확인되지 않아요(전파 인증 R-R-D87-KBY2010만 확인). 공식 페이지 용량 표기가 0.7L로 적힌 곳도 있어요.</dd></div>
+            </dl>
+            <a class="buy" href="https://link.coupang.com/a/jKdlpSiCpo" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+      </div>
+      <p class="epnote">가격은 2026년 12월 24일 에누리·다나와와 각 판매처에서 확인한 최저가이고, 쿠팡 판매가와 다를 수 있습니다. 9호 버튼은 모델명으로 쿠팡 검색 결과를 여는 쿠팡 파트너스 링크입니다(구매 시 일정액의 수수료를 받을 수 있음). 2,000W 제품은 다른 발열 기기와 같은 멀티탭에 꽂지 말고 벽 콘센트에 단독으로 꽂아 주세요.</p>
+
+      <!-- 9호 전용 시각 선택 가이드 -->
+      <div class="tree-card" id="ep09-tree">
+        <div class="tree-head">
+          <h3>용도·예산별 의사결정 트리</h3>
+          <p>30초 만에 고르기 · 이미지를 누르면 크게 볼 수 있어요</p>
         </div>
-        <h3>미니 전기포트 추천 — 보랄·테팔·드롱기 세타·에클레티카 4종 비교</h3>
-        <p class="ep-desc">여행·출장까지 생각하면 보랄 BR-W330GF(0.8L·680g·110V/220V 겸용), 사무실 책상에서 가볍게 쓰려면 테팔 KI141DK0(550g·올스테인리스), 빠른 가열은 드롱기 세타 KBS2000(2,000W), 녹차·핸드드립까지면 드롱기 에클레티카 KBY2010.W(9단계 온도조절·20분 보온)입니다.</p>
-        <ul class="plist">
-          <li>
-            <div class="pinfo">
-              <span class="pname">보랄 듀얼 스텐 멀티포트 BR-W330GF</span>
-              <span class="pspec">0.8L · SUS304 스테인리스 · 680g · 110V/220V 겸용 · 600W · KC SU07654-25004 · 접이식 손잡이·파우치·분리형 플러그 · 2.5만 원대~</span>
-            </div>
-            <div class="pprice">25,900원~</div>
-            <div class="paction">
-              <a class="buy" href="https://link.coupang.com/a/jKdfTovZlY" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 ↗</a>
-            </div>
-          </li>
-          <li>
-            <div class="pinfo">
-              <span class="pname">테팔 이지 미니 전기 포트 KI141DK0</span>
-              <span class="pspec">0.7L · 올스테인리스 · 550g · 1,000~1,200W · KC JU07261-25001(HB-K209) · 표면 열차단·원터치 뚜껑·360도 회전 받침대 · 보온 없음 · 4만 원대~</span>
-            </div>
-            <div class="pprice">40,180원~</div>
-            <div class="paction">
-              <a class="buy" href="https://link.coupang.com/a/jKdh8Vi3J6" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 ↗</a>
-            </div>
-          </li>
-          <li>
-            <div class="pinfo">
-              <span class="pname">드롱기 세타 KBS2000</span>
-              <span class="pspec">0.8L · 스테인리스 · 0.9kg · 2,000W · KC SU07218-23006 · 화이트·블랙·바이올렛·베이지 4색 · 3중 안전 시스템 · 보온 없음 · 5.6만 원대~</span>
-            </div>
-            <div class="pprice">56,000원~</div>
-            <div class="paction">
-              <a class="buy" href="https://link.coupang.com/a/jKdkJwNHc4" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 ↗</a>
-            </div>
-          </li>
-          <li>
-            <div class="pinfo">
-              <span class="pname">드롱기 에클레티카 KBY2010.W</span>
-              <span class="pspec">0.8L · 스테인리스 · 2,000W · 9단계 온도조절(40~100℃) · 20분 보온 · 디지털 터치 받침대 · 전파 R-R-D87-KBY2010(안전인증번호 확인 불가) · 13만 원대~</span>
-            </div>
-            <div class="pprice">130,400원~</div>
-            <div class="paction">
-              <a class="buy" href="https://link.coupang.com/a/jKdlpSiCpo" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 검색 ↗</a>
-            </div>
-          </li>
-        </ul>
-        <p class="epnote">가격은 2026년 12월 24일 에누리·다나와와 각 판매처에서 확인한 최저가이고, 쿠팡 판매가와 다를 수 있습니다. 9호 버튼은 모델명으로 쿠팡 검색 결과를 여는 쿠팡 파트너스 링크입니다(구매 시 일정액의 수수료를 받을 수 있음). 2,000W 제품은 다른 발열 기기와 같은 멀티탭에 꽂지 말고 벽 콘센트에 단독으로 꽂아 주세요.</p>
-      </article>
+        <button class="tree-zoom" type="button" data-full-webp="assets/products/ep09-decision-tree-1200.webp" data-full-jpg="assets/products/ep09-decision-tree-1200.jpg" data-caption="용도·예산별 미니 전기포트 의사결정 트리 (2026-12-24 확인 기준)" aria-label="용도·예산별 미니 전기포트 의사결정 트리 크게 보기">
+          <picture>
+            <source type="image/webp" srcset="assets/products/ep09-decision-tree-640.webp 640w, assets/products/ep09-decision-tree-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 860px">
+            <img src="assets/products/ep09-decision-tree-1200.jpg" srcset="assets/products/ep09-decision-tree-640.jpg 640w, assets/products/ep09-decision-tree-1200.jpg 1200w" sizes="(max-width: 900px) 92vw, 860px" width="1200" height="760" loading="lazy" decoding="async" alt="용도·예산별 미니 전기포트 의사결정 트리 — 여행·출장은 보랄, 사무실은 테팔, 빠른 가열은 드롱기 세타, 온도조절은 드롱기 에클레티카">
+          </picture>
+          <span class="zoom-hint">클릭해서 크게 보기 ⤢</span>
+        </button>
+      </div>
+
+      <div class="quickpick" id="quickpick">
+        <div class="qp-head">
+          <h3>3초 고르기</h3>
+          <p>내 상황을 하나 누르면 맞는 모델을 카드에서 바로 짚어 드려요.</p>
+        </div>
+        <div class="qp-group" role="group" aria-label="용도로 고르기">
+          <span class="qp-label">용도로 고르기</span>
+          <div class="qp-btns">
+            <button class="qp-btn" type="button" data-pick="ep09-01" data-mini="보랄 BR-W330GF · 25,900원~" data-msg="110V/220V 겸용 680g, 접이식 손잡이·파우치로 여행·출장·캠핑에 맞아요.">✈ 여행·출장·캠핑</button>
+            <button class="qp-btn" type="button" data-pick="ep09-02" data-mini="테팔 KI141DK0 · 40,180원~" data-msg="550g 초경량·올스테인리스, 서랍에 넣어 두는 사무실 책상용이에요.">💼 사무실 책상·가볍게</button>
+            <button class="qp-btn" type="button" data-pick="ep09-03" data-mini="드롱기 세타 KBS2000 · 56,000원~" data-msg="2,000W 고속 가열에 4가지 색상, 디자인까지 챙기고 싶을 때예요.">⚡ 빠른 가열·디자인</button>
+            <button class="qp-btn" type="button" data-pick="ep09-04" data-mini="드롱기 에클레티카 KBY2010.W · 130,400원~" data-msg="40~100℃ 9단계 온도조절·20분 보온, 4종 중 유일해요.">🍵 온도조절·보온</button>
+          </div>
+        </div>
+        <div class="qp-group" role="group" aria-label="예산으로 고르기">
+          <span class="qp-label">예산으로 고르기</span>
+          <div class="qp-btns">
+            <button class="qp-btn" type="button" data-pick="ep09-01" data-mini="보랄 BR-W330GF · 25,900원~" data-msg="3만 원 이하 예산이면 보랄이 4종 중 유일해요.">₩ 3만원 이하</button>
+            <button class="qp-btn" type="button" data-pick="ep09-02" data-mini="테팔 KI141DK0 · 40,180원~" data-msg="3~5만 원대 예산이면 테팔 KI141DK0이에요.">₩ 3~5만원</button>
+            <button class="qp-btn" type="button" data-pick="ep09-03" data-mini="드롱기 세타 KBS2000 · 56,000원~" data-msg="5~8만 원대 예산이면 드롱기 세타 KBS2000이에요.">₩ 5~8만원</button>
+            <button class="qp-btn" type="button" data-pick="ep09-04" data-mini="드롱기 에클레티카 KBY2010.W · 130,400원~" data-msg="10만 원 이상 예산이면 9단계 온도조절·20분 보온의 에클레티카예요.">₩ 10만원 이상</button>
+          </div>
+        </div>
+        <p class="qp-result" id="qpResult" aria-live="polite">버튼을 고르면 추천 모델과 이유가 여기에 표시돼요.</p>
+      </div>
+
+      <div class="spec-block">
+        <h3 class="spec-title">9호 · 미니 전기포트 4종 핵심 스펙 <span>2026-12-24 확인 최저가</span></h3>
+        <p class="scroll-hint">↔ 표는 좌우로 밀어서 볼 수 있어요.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>제품</th><th>용량 · 무게</th><th>소비전력 · KC 인증 표기</th><th class="num">가격대</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>보랄 듀얼 스텐 멀티포트 BR-W330GF</td><td>0.8L · 680g · 110V/220V 겸용</td><td>600W · KC SU07654-25004</td><td class="num">25,900원~</td></tr>
+              <tr><td>테팔 이지 미니 전기 포트 KI141DK0</td><td>0.7L · 550g · 올스테인리스</td><td>1,000~1,200W · KC JU07261-25001</td><td class="num">40,180원~</td></tr>
+              <tr><td>드롱기 세타 KBS2000</td><td>0.8L · 0.9kg · 4가지 색상</td><td>2,000W · KC SU07218-23006</td><td class="num">56,000원~</td></tr>
+              <tr><td>드롱기 에클레티카 KBY2010.W</td><td>0.8L · 9단계 온도조절 · 20분 보온</td><td>2,000W · 안전인증번호 확인 불가(전파 R-R-D87-KBY2010)</td><td class="num">130,400원~</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote">9호 가격은 에누리·다나와와 각 판매처 공개 가격에서 2026년 12월 24일 확인한 값이고, 카드 할인·쿠폰에 따라 달라집니다. 9호의 쿠팡 버튼은 모델명 검색 결과로 연결됩니다.</p>
+      </div>
     </section>
+
+    <!-- 빈 검색 결과 -->
+    <div class="empty" id="noResults" hidden>
+      <strong>조건에 맞는 제품이 없습니다</strong>
+      <p>검색어를 바꾸거나 카테고리 필터를 초기화해 보세요.</p>
+      <button class="btn-ghost" id="emptyReset" type="button">필터 초기화</button>
+    </div>
 
     <!-- ===================== 10~15호 예정 ===================== -->
     <section id="ep10-15" aria-labelledby="ep10-title">
-      <div class="sec-head"><h2 id="ep10-title"><span class="dot"></span>10~15호 곧 업데이트</h2></div>
-      <p class="sec-sub">다음 6개 주제 자리입니다. 주제가 정해지는 대로 4종 비교와 링크를 채워 넣습니다.</p>
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="no-pill">NEXT</span> 다음 6개 주제 자리</div>
+        <h2 id="ep10-title">10~15호 곧 업데이트</h2>
+        <p class="sec-sub">다음 6개 주제 자리입니다. 주제가 정해지는 대로 실사 사진 카드와 4종 비교, 링크를 채워 넣습니다.</p>
+      </div>
       <div class="up-grid">
         <div class="up-card"><span class="no">10호</span><h3>준비 중</h3><p>주제 확정 후 4종 비교를 올립니다.</p></div>
         <div class="up-card"><span class="no">11호</span><h3>준비 중</h3><p>주제 확정 후 4종 비교를 올립니다.</p></div>
@@ -759,31 +1184,34 @@
 
     <!-- ===================== FAQ ===================== -->
     <section id="faq" aria-labelledby="faq-title">
-      <div class="sec-head"><h2 id="faq-title"><span class="dot"></span>자주 묻는 질문</h2></div>
-      <p class="sec-sub">숫자는 모두 2026년 12월 24일 기준입니다.</p>
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="no-pill">FAQ</span> 6문항 · 2026-12-24 기준</div>
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p class="sec-sub">숫자는 모두 2026년 12월 24일 기준입니다.</p>
+      </div>
       <div class="faq">
         <div class="qa">
-          <h3>Q. 책상용 멀티탭, 6구와 8구 중 뭐가 맞나요?</h3>
+          <h3><span class="q">Q.</span>책상용 멀티탭, 6구와 8구 중 뭐가 맞나요?</h3>
           <p>모니터·본체·스피커·공유기·충전기·스탠드까지가 6구이고, 모니터 2대나 프린터까지 올리면 8구가 편합니다. 콘센트마다 따로 끄고 싶으면 개별 스위치가 있는 6구(써지오 DH-1668-MT 18,520원, 파워존 W9ME615WT 35,640원), 메인 스위치 하나로 한꺼번에 끄려면 동양 DYM-G8C-SC(18,080원)나 필립스 SPN7080WA/61(35,910원)입니다. 가격은 2026년 12월 24일 쿠팡 판매가 기준입니다.</p>
         </div>
         <div class="qa">
-          <h3>Q. 4,000W 멀티탭이면 미니 히터도 꽂아도 되나요?</h3>
+          <h3><span class="q">Q.</span>4,000W 멀티탭이면 미니 히터도 꽂아도 되나요?</h3>
           <p>아니요. 히터·전기포트·드라이어 같은 발열 가전은 멀티탭이 아니라 벽 콘센트에 단독으로 꽂아야 합니다. 250V·16A를 곱한 4,000W는 최대치이고, 220V·16A 기준으로는 3,520W, 안전선(80%)은 2,816W입니다. 2,800W 제품의 안전선은 2,240W입니다.</p>
         </div>
         <div class="qa">
-          <h3>Q. 미니 전기포트 0.7L와 0.8L, 어느 쪽이 좋나요?</h3>
+          <h3><span class="q">Q.</span>미니 전기포트 0.7L와 0.8L, 어느 쪽이 좋나요?</h3>
           <p>0.8L는 800ml로 200ml 머그컵 기준 3~4잔, 0.7L는 2~3잔입니다. 무게는 테팔 KI141DK0이 550g으로 가장 가볍고, 보랄 BR-W330GF는 680g에 110V/220V 겸용이라 여행·출장에 맞습니다. 온도조절과 20분 보온이 필요하면 드롱기 에클레티카 KBY2010.W(9단계, 40~100℃)가 4종 중 유일합니다.</p>
         </div>
         <div class="qa">
-          <h3>Q. 2,000W 미니 전기포트는 회사 멀티탭에 꽂아도 되나요?</h3>
+          <h3><span class="q">Q.</span>2,000W 미니 전기포트는 회사 멀티탭에 꽂아도 되나요?</h3>
           <p>2,000W는 220V 기준 약 9A라서 단독으로는 16A 한도 안입니다. 다만 미니 히터·전자레인지 등 다른 발열 기기와 같은 멀티탭에 꽂으면 합산 전류가 넘을 수 있어 벽 콘센트나 다른 발열 기기와 겹치지 않는 자리가 안전합니다.</p>
         </div>
         <div class="qa">
-          <h3>Q. 8호·9호 가격은 언제 기준인가요?</h3>
+          <h3><span class="q">Q.</span>8호·9호 가격은 언제 기준인가요?</h3>
           <p>8호 멀티탭 4종은 2026년 12월 24일 쿠팡 판매가이고 선 길이 옵션에 따라 값이 달라집니다. 9호 미니 전기포트 4종은 2026년 12월 24일 에누리·다나와와 각 판매처에서 확인한 최저가입니다. 카드 할인과 쿠폰에 따라 결제 금액은 달라질 수 있습니다.</p>
         </div>
         <div class="qa">
-          <h3>Q. 1~7호 구매 링크는 어디에 있나요?</h3>
+          <h3><span class="q">Q.</span>1~7호 구매 링크는 어디에 있나요?</h3>
           <p>1~7호(미니 가습기·무선 키보드·모니터암·USB-C 멀티허브·모니터 라이트바·미니 히터·손목 받침대)는 제품명만 먼저 올렸고 구매 링크는 순차적으로 업데이트할 예정입니다. 8호 멀티탭과 9호 미니 전기포트는 지금 바로 연결돼 있습니다.</p>
         </div>
       </div>
@@ -803,6 +1231,207 @@
     <p class="fline">© 2026 deskpicknote</p>
   </div>
 </footer>
+
+<!-- ===================== 라이트박스 ===================== -->
+<dialog class="lightbox" id="lightbox" aria-labelledby="lbCaption">
+  <form method="dialog">
+    <button class="lb-close" type="submit" aria-label="닫기">✕</button>
+  </form>
+  <figure>
+    <picture>
+      <source id="lbSource" type="image/webp">
+      <img id="lbImg" alt="">
+    </picture>
+    <figcaption id="lbCaption"></figcaption>
+  </figure>
+</dialog>
+
+<script>
+(function(){
+  var qInput = document.getElementById('q');
+  var qClear = document.getElementById('qclear');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var liveBtn = document.getElementById('liveToggle');
+  var resetBtn = document.getElementById('resetAll');
+  var emptyReset = document.getElementById('emptyReset');
+  var countEl = document.getElementById('resultCount');
+  var summaryEl = document.getElementById('summary');
+  var ep17 = document.getElementById('ep01-07');
+  var ep08 = document.getElementById('ep08');
+  var ep09 = document.getElementById('ep09');
+  var ep1015 = document.getElementById('ep10-15');
+  var faqEl = document.getElementById('faq');
+  var emptyEl = document.getElementById('noResults');
+  var mcards = Array.prototype.slice.call(document.querySelectorAll('.mcard'));
+  var pcards = Array.prototype.slice.call(document.querySelectorAll('.pcard'));
+
+  var state = { q: '', cat: 'all', live: false };
+  var wasActive = false;
+
+  function isActive(){
+    return state.q.trim().length > 0 || state.cat !== 'all' || state.live;
+  }
+
+  function scrollToFirstResult(){
+    var target = null;
+    if(!ep17.classList.contains('is-empty')){ target = ep17; }
+    else if(!ep08.classList.contains('is-empty')){ target = ep08; }
+    else if(!ep09.classList.contains('is-empty')){ target = ep09; }
+    if(emptyEl && !emptyEl.hidden){ target = emptyEl; }
+    if(target){
+      try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e) { target.scrollIntoView(); }
+    }
+  }
+
+  function applyFilter(){
+    var terms = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var active = isActive();
+    summaryEl.hidden = active;
+
+    var visTopics = 0, visProducts = 0, visLive = 0;
+
+    mcards.forEach(function(card){
+      var hay = card.textContent.toLowerCase();
+      var ok = (state.cat === 'all' || card.dataset.cat === state.cat) && !state.live && terms.every(function(t){ return hay.indexOf(t) !== -1; });
+      card.hidden = !ok;
+      if(ok){ visTopics++; visProducts += 4; }
+    });
+
+    pcards.forEach(function(card){
+      var hay = card.textContent.toLowerCase();
+      var ok = (state.cat === 'all' || card.dataset.cat === state.cat) && (!state.live || card.dataset.live === '1') && terms.every(function(t){ return hay.indexOf(t) !== -1; });
+      card.hidden = !ok;
+      if(ok){ visProducts++; if(card.dataset.live === '1'){ visLive++; } }
+    });
+
+    var ep08Any = pcards.some(function(c){ return !c.hidden && c.dataset.cat === 'power'; });
+    var ep09Any = pcards.some(function(c){ return !c.hidden && c.dataset.cat === 'kitchen'; });
+    ep08.classList.toggle('is-empty', !ep08Any);
+    ep09.classList.toggle('is-empty', !ep09Any);
+    if(ep08Any){ visTopics++; }
+    if(ep09Any){ visTopics++; }
+
+    var ep17Any = mcards.some(function(c){ return !c.hidden; });
+    ep17.classList.toggle('is-empty', !ep17Any);
+
+    ep1015.classList.toggle('is-empty', active);
+    faqEl.classList.toggle('is-empty', active);
+
+    resetBtn.hidden = !active;
+    qClear.hidden = !state.q;
+
+    if(active){
+      countEl.textContent = '검색 결과 ' + visTopics + '개 주제 · ' + visProducts + '개 제품' + (visLive ? ' · 링크 열림 ' + visLive + '종' : '');
+    } else {
+      countEl.textContent = '9개 주제 · 36개 제품 · 지금 링크 열림 8종';
+    }
+
+    var none = active && visProducts === 0;
+    emptyEl.hidden = !none;
+
+    if(active && !wasActive){ scrollToFirstResult(); }
+    wasActive = active;
+  }
+
+  function resetFilters(){
+    state.q = '';
+    state.cat = 'all';
+    state.live = false;
+    qInput.value = '';
+    qClear.hidden = true;
+    chips.forEach(function(x){
+      var on = x.dataset.filter === 'all';
+      x.classList.toggle('is-on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    liveBtn.classList.remove('is-on');
+    liveBtn.setAttribute('aria-pressed', 'false');
+    applyFilter();
+  }
+
+  qInput.addEventListener('input', function(){ state.q = qInput.value; applyFilter(); });
+  qInput.addEventListener('search', function(){ state.q = qInput.value; applyFilter(); });
+  qClear.addEventListener('click', function(){ state.q = ''; qInput.value = ''; qInput.focus(); applyFilter(); });
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      state.cat = chip.dataset.filter;
+      chips.forEach(function(x){
+        var on = x === chip;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      applyFilter();
+    });
+  });
+
+  liveBtn.addEventListener('click', function(){
+    state.live = !state.live;
+    liveBtn.classList.toggle('is-on', state.live);
+    liveBtn.setAttribute('aria-pressed', state.live ? 'true' : 'false');
+    applyFilter();
+  });
+
+  resetBtn.addEventListener('click', resetFilters);
+  emptyReset.addEventListener('click', resetFilters);
+
+  // 필터가 켜진 상태에서 내부 앵커로 이동하면 먼저 필터를 풀어 대상이 보이게 한다
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(a && isActive()){
+      resetFilters();
+    }
+  });
+
+  // 3초 고르기
+  var qpBtns = Array.prototype.slice.call(document.querySelectorAll('.qp-btn'));
+  var qpResult = document.getElementById('qpResult');
+  qpBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.dataset.pick;
+      var card = document.getElementById(id);
+      if(!card){ return; }
+      if(card.hidden){ resetFilters(); }
+      pcards.forEach(function(c){ c.classList.remove('is-picked'); });
+      card.classList.add('is-picked');
+      qpBtns.forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      qpResult.classList.add('is-set');
+      qpResult.textContent = '';
+      qpResult.appendChild(document.createTextNode('추천: '));
+      var strong = document.createElement('strong');
+      strong.textContent = btn.dataset.mini;
+      qpResult.appendChild(strong);
+      qpResult.appendChild(document.createTextNode(' — ' + btn.dataset.msg));
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  // 라이트박스 (의사결정 트리 · 제품 사진 확대)
+  var lb = document.getElementById('lightbox');
+  var lbSource = document.getElementById('lbSource');
+  var lbImg = document.getElementById('lbImg');
+  var lbCaption = document.getElementById('lbCaption');
+  Array.prototype.slice.call(document.querySelectorAll('.media-zoom, .tree-zoom')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var innerImg = btn.querySelector('img');
+      lbSource.srcset = btn.dataset.fullWebp || '';
+      lbImg.src = btn.dataset.fullJpg || '';
+      lbImg.alt = innerImg ? innerImg.alt : '';
+      lbCaption.textContent = btn.dataset.caption || (innerImg ? innerImg.alt : '');
+      if(typeof lb.showModal === 'function'){ lb.showModal(); }
+    });
+  });
+  lb.addEventListener('click', function(e){
+    if(e.target === lb){ lb.close(); }
+  });
+
+  applyFilter();
+})();
+</script>
 
 </body>
 </html>

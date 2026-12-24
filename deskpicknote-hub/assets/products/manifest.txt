@@ -1,0 +1,9 @@
+ep08-01-seojio <- scratch/naver-tonight/08/0-naver-kit-08-multitap/02_사진/01_seojio_DH-1668-MT_6gu_640x640.jpg
+ep08-02-powerzone <- scratch/naver-tonight/08/0-naver-kit-08-multitap/02_사진/02_powerzone_W9ME615WT_6gu_640x640.png
+ep08-03-dongyang <- scratch/naver-tonight/08/0-naver-kit-08-multitap/02_사진/03_dongyang_DYM-G8C-SC_8gu_640x640.jpg
+ep08-04-philips <- scratch/naver-tonight/08/0-naver-kit-08-multitap/02_사진/04_philips_SPN7080WA_8gu_640x640.jpg
+ep09-01-borral <- scratch/naver-tonight/09/02_사진/img1.jpg
+ep09-02-tefal <- scratch/naver-tonight/09/02_사진/img2.jpg
+ep09-03-delonghi-seta <- scratch/naver-tonight/09/02_사진/img3.jpg
+ep09-04-delonghi-ecl <- scratch/naver-tonight/09/02_사진/img4.jpg
+ep09-decision-tree <- scratch/naver-tonight/09/08_의사결정트리.png
