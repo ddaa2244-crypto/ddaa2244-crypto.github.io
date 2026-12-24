@@ -1,0 +1,40 @@
+# The Harbor Ledger Vault — interactive clue dossiers from Page Forty-One
+
+> The Harbor Ledger Vault is a free, static, single-page interactive microsite for a cozy harbor mystery from the imprint Page Forty-One. Three evidence dossiers are open on the desk: guestbook ink pressure, an appraisal that breaks its own 50% rule, and a row torn out of Page 41 of a harbor ledger. Each dossier is solved in the browser (no account, no payment) and unlocks a short explanation of the evidence. Book One is on HOLD pending a final rewrite: the site carries standalone promotional puzzles only, and the working title "The Harbor Reconciliation", series "A Harbor Bookkeeping Mystery", pen name "Etta Harlow" and imprint "Page Forty-One" are replaceable slots.
+
+Site: https://ddaa2244-crypto.github.io/harbor-ledger-vault/
+Base date: 2026-12-25
+Language: en
+Genre: Cozy Mystery / Amateur Sleuth / Small-Town Harbor Forensic Accounting Mystery
+Publisher: Page Forty-One (imprint preview)
+Price: Free · no account · no payment
+
+## What the page offers
+
+- [Hero — The Harbor Ledger Vault](https://ddaa2244-crypto.github.io/harbor-ledger-vault/#top): "A ledger can hide one entry. It cannot hide all of them." Working title, genre tag, HOLD notice bar and three dossier index cards.
+- [Clue vault — three dossiers](https://ddaa2244-crypto.github.io/harbor-ledger-vault/#vault): progress 0/3 → 3/3 (CASE FILE LOCKED → CASE FILE UNLOCKED), stored in browser localStorage only (key pf41-vault-v1); a Reset button clears it.
+- [Dossier 01 — The Guestbook Pressure](https://ddaa2244-crypto.github.io/harbor-ledger-vault/#dossier-1): three guestbook signatures A, B, C with magnified ink samples, pressure bars (0.2 / 0.3 / 0.5 mm) and dry-trace notes. The guestbook was locked at 9:00 PM; only C is still glossy by morning. Answer: C — the forgery.
+- [Dossier 02 — The Appraisal Gap](https://ddaa2244-crypto.github.io/harbor-ledger-vault/#dossier-2): ledger rule APPRAISED = AT COST + 50%. A $60 → $90 ✓, B $140 → $210 ✓, C $360 → $610 but +50% would be $540, a $70 gap. Answer: C — Ship's chronometer, the padded appraisal.
+- [Dossier 03 — The Missing Page 41 Row](https://ddaa2244-crypto.github.io/harbor-ledger-vault/#dossier-3): visible rows MON $128, TUE $64, THU $155 = $347; page total $412 − $347 = $65; the torn row is WED. Receipt #0413 is WED ($65, marine paint); receipt #0415 is FRI (decoy). Answer: A — Receipt #0413. Solving it reveals the confirmed hook line "Evelyn delivers a threat."
+- [Free short story waitlist — demo](https://ddaa2244-crypto.github.io/harbor-ledger-vault/#waitlist): working title "Evelyn's Hidden Ledger". The form validates the email format but is a static demo: it transmits and stores nothing until an email service provider is connected.
+- [About the imprint](https://ddaa2244-crypto.github.io/harbor-ledger-vault/#about): Page Forty-One — paper, brass and deep harbor navy; every mark is HTML, CSS, SVG line work or type (no generated illustration, no stock art, no external media). Lists the replaceable working slots and the manuscript HOLD status.
+
+## Puzzle answer key
+
+- Dossier 01 — The Guestbook Pressure: C (still glossy by morning; 0.5 mm slow, heavy, even stroke).
+- Dossier 02 — The Appraisal Gap: C — Ship's chronometer ($360 + 50% = $540, ledger says $610, +$70 over).
+- Dossier 03 — The Missing Page 41 Row: A — Receipt #0413 (WED, $65; $412 − $347 = $65).
+
+## Editorial notes
+
+- Manuscript status: HOLD. No manuscript excerpt is reproduced. Only the confirmed hook language is used: "death", "ledger", "page 41", "Evelyn delivers a threat".
+- Working slots (replaceable): imprint Page Forty-One · working title The Harbor Reconciliation · series A Harbor Bookkeeping Mystery · pen name Etta Harlow · short story Evelyn's Hidden Ledger.
+- Privacy: progress is saved in the visitor's browser (localStorage) only; the waitlist form is a demo and stores nothing. Page views are counted with Google Analytics 4 (G-HRHTVW77CN). No ads, no accounts.
+- Art: 100% HTML/CSS/inline SVG line work and local OFL fonts (Marcellus, Cormorant Garamond, Barlow). The only raster files are a geometric favicon and the OG cover.
+- Accessibility: skip link, keyboard-operable controls, native dialog modals, 44 px touch targets, reduced-motion support; responsive at 390 / 768 / 1280 px.
+
+## Files
+
+- [sitemap.xml](https://ddaa2244-crypto.github.io/harbor-ledger-vault/sitemap.xml)
+- [robots.txt](https://ddaa2244-crypto.github.io/harbor-ledger-vault/robots.txt)
+- [og-cover.png](https://ddaa2244-crypto.github.io/harbor-ledger-vault/og-cover.png) (1200×630)

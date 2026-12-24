@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0C2830">
+  <link rel="icon" href="data:,">
+  <title>Page not found — The Harbor Ledger Vault | Page Forty-One</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --navy: #0c2830;
+      --navy-deep: #061a22;
+      --teal: #123c4a;
+      --paper: #f6ebd3;
+      --paper-hi: #fcf5e4;
+      --brass: #e2b76e;
+      --brass-bright: #f4d08d;
+      --ink: #1e2b33;
+      --ink-soft: #4d5c65;
+      --red: #b5442e;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      background-color: var(--navy);
+      background-image:
+        radial-gradient(ellipse at 78% 24%, rgba(226, 183, 110, 0.14), transparent 42%),
+        radial-gradient(ellipse at 12% 82%, rgba(27, 80, 97, 0.5), transparent 46%),
+        repeating-linear-gradient(90deg, rgba(246, 235, 211, 0.027) 0 1px, transparent 1px 76px),
+        repeating-linear-gradient(0deg, rgba(246, 235, 211, 0.018) 0 1px, transparent 1px 76px);
+      color: var(--paper);
+      font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .wrap { width: min(100%, 640px); }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      margin-bottom: 22px;
+      color: var(--brass);
+      text-decoration: none;
+    }
+    .brand svg { width: 38px; height: 38px; }
+    .brand span {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: var(--paper);
+    }
+    .sheet {
+      position: relative;
+      padding: clamp(24px, 5vw, 44px);
+      background-color: var(--paper-hi);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(30, 43, 51, 0.022) 0 1px, transparent 1px 4px),
+        radial-gradient(circle at 18% 24%, rgba(169, 124, 60, 0.075), transparent 42%);
+      border: 1px solid var(--brass);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      color: var(--ink);
+    }
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(30, 43, 51, 0.1);
+      pointer-events: none;
+    }
+    .sheet > * { position: relative; }
+    .kicker {
+      margin: 0 0 8px;
+      color: #7c5421;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+    .code {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 4px 9px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 7vw, 3.15rem);
+      font-weight: 400;
+      line-height: 1.04;
+      color: var(--navy);
+    }
+    p {
+      max-width: 50ch;
+      margin: 0 0 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: var(--paper);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .btn:hover { background: var(--teal); }
+    .btn:focus-visible { outline: 3px solid #7c5421; outline-offset: 3px; }
+    .foot {
+      margin-top: 18px;
+      color: rgba(246, 235, 211, 0.55);
+      font-size: 11px;
+      text-align: center;
+    }
+    .stamp {
+      position: absolute;
+      right: clamp(18px, 5vw, 40px);
+      bottom: clamp(20px, 5vw, 38px);
+      width: 72px;
+      height: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(181, 68, 46, 0.72);
+      border-radius: 50%;
+      color: var(--red);
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+      text-align: center;
+      transform: rotate(8deg);
+      opacity: 0.82;
+    }
+    .stamp strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    @media (max-width: 480px) {
+      .stamp { width: 58px; height: 58px; bottom: 16px; right: 16px; opacity: 0.55; }
+      .stamp strong { font-size: 1.15rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="brand" id="homeLink" href="./" aria-label="Page Forty-One home">
+      <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <rect x="1.5" y="1.5" width="41" height="41" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M10 10.5h10.5v23H10zM23.5 10.5H34v23H23.5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M22 11v22M13 15h5M13 19h5M26 15h5M26 19h5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M15.5 29.5c2.5-2.7 4.8-2.7 6.5-.4 1.7-2.3 4-2.3 6.5.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span>PAGE FORTY-ONE</span>
+    </a>
+    <main class="sheet">
+      <p class="kicker">THE HARBOR LEDGER VAULT · MISSING LEAF</p>
+      <span class="code">ERROR 404</span>
+      <h1>This page slipped out of the ledger.</h1>
+      <p>The leaf you asked for is not in the file. Return to the vault, open a dossier, and try another entry.</p>
+      <a class="btn" id="homeButton" href="./">Return to the vault</a>
+      <div class="stamp" aria-hidden="true"><span>PAGE</span><strong>404</strong><span>MISSING</span></div>
+    </main>
+    <p class="foot">Static preview · Page Forty-One</p>
+  </div>
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      var parts = window.location.pathname.split("/").filter(Boolean);
+      if (host.slice(-10) === "github.io") {
+        var base = parts.length > 1 ? "/" + parts[0] + "/" : "/";
+        document.getElementById("homeLink").setAttribute("href", base);
+        document.getElementById("homeButton").setAttribute("href", base);
+      }
+    })();
+  </script>
+</body>
+</html>
