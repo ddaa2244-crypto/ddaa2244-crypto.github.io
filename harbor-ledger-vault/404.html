@@ -194,7 +194,7 @@
     (function () {
       var host = window.location.hostname;
       var parts = window.location.pathname.split("/").filter(Boolean);
-      if (host.slice(-10) === "github.io") {
+      if (host.slice(-9) === "github.io") {
         var base = parts.length > 1 ? "/" + parts[0] + "/" : "/";
         document.getElementById("homeLink").setAttribute("href", base);
         document.getElementById("homeButton").setAttribute("href", base);
