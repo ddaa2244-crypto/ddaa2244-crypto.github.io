@@ -9,7 +9,7 @@ Language: ko-KR
 ## Sections
 - [일곱 친구](https://ddaa2244-crypto.github.io/poyonelle-hub/#friends): 7종 캐릭터 도감 — 한국어·English·日本語 이름, 종족, 대표색, 시그니처 컷과 캐릭터 시트.
 - [스토어](https://ddaa2244-crypto.github.io/poyonelle-hub/#stores): Payhip · Gumroad · BOOTH · Threadless · Redbubble 5개 스토어와 현재 판매 구성·가격.
-- [신규 굿즈 아트워크 28종](https://ddaa2244-crypto.github.io/poyonelle-hub/#goods): v3 굿즈 아트워크 — 1차 16종(슬로건 7 · 상황 컷 6 · 스티커·패턴 3) + Wave 2 12종(시즌 2 · 페어 2 · 직군·취향 4 · 미니·머그 4) (카테고리 필터, 작품별 영문 타이틀·캐릭터명·라이트박스).
+- [신규 굿즈 아트워크 40종](https://ddaa2244-crypto.github.io/poyonelle-hub/#goods): v3 굿즈 아트워크 — 1차 16종(슬로건 7 · 상황 컷 6 · 스티커·패턴 3) + Wave 2 12종(시즌 2 · 페어 2 · 직군·취향 4 · 미니·머그 4) + Wave 3 12종(반려동물·집사 2 · 헬스·러닝·다이어트 2 · 카페·디저트·야식 3 · 시험·공부·카공 2 · 여행·캠핑·휴가 3) (카테고리 필터, 작품별 영문 타이틀·캐릭터명·라이트박스).
 - [YouTube](https://ddaa2244-crypto.github.io/poyonelle-hub/#youtube): @poyonellestudio — 말 없는 4컷 만화 & 짧은 스토리 애니메이션 채널.
 - [공식 SNS](https://ddaa2244-crypto.github.io/poyonelle-hub/#sns): Instagram · TikTok @poyonellestudio — 2026-12-25 개설, 첫 게시물 준비 중.
 - [자주 묻는 질문](https://ddaa2244-crypto.github.io/poyonelle-hub/#about): 7문항.
@@ -43,13 +43,13 @@ Language: ko-KR
 ## Key facts
 - 현재 판매 중인 IP v2 Starter Pack은 누벨 · 블리노 · 투비리 · 베도니 · 티코리 5종 구성입니다. (투명 스티커 512×512·320×320·4200×4800px, 폰 배경화면 1080×1920px, 데스크톱 배경화면 1920×1080px — PNG 25장 + 미리보기·README·LICENSE·manifest)
 - 06 포비리(Pobiri)와 07 로조니(Rozoni)는 공식 캐릭터이며, 현재 스토어 등록은 되어 있지 않습니다.
-- 허브에 공개한 v3 굿즈 아트워크는 28종(1차 16종: 슬로건 7 · 상황 컷 6 · 스티커·패턴 3 + Wave 2 12종: 시즌 2 · 페어 2 · 직군·취향 4 · 미니·머그 4)이며, 각각 800×800 WebP 미리보기 이미지입니다. 스토어 등록 현황은 위 Stores 목록 기준입니다.
+- 허브에 공개한 v3 굿즈 아트워크는 40종(1차 16종: 슬로건 7 · 상황 컷 6 · 스티커·패턴 3 + Wave 2 12종: 시즌 2 · 페어 2 · 직군·취향 4 · 미니·머그 4 + Wave 3 12종: 반려동물·집사 2 · 헬스·러닝·다이어트 2 · 카페·디저트·야식 3 · 시험·공부·카공 2 · 여행·캠핑·휴가 3)이며, 각각 800×800 WebP 미리보기 이미지입니다. 스토어 등록 현황은 위 Stores 목록 기준입니다.
 - 스토어 가격과 구성은 2026-12-25 확인 기준이며 스토어에서 달라질 수 있습니다.
 - YouTube 채널은 열려 있고 첫 영상은 아직 올라오기 전입니다.
 - 공식 Instagram · TikTok 계정은 @poyonellestudio로 2026-12-25에 개설했으며, 아직 게시물은 없습니다. (팔로워·게시물 수는 아직 공개하지 않습니다.)
 - 공식 스토어 계정 표시 이름은 Blue Ocean Tools(blueoceantools)입니다.
 
-## v3 goods artwork (28)
+## v3 goods artwork (40)
 - A01 HUG FIRST. TALK LATER. — 누벨 Nuvel — 슬로건 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/a01-nuvel-hug-first.webp
 - A02 YOU GOT THIS! — 블리노 Blino — 슬로건 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/a02-blino-you-got-this.webp
 - A03 EIGHT ARMS. ZERO EXCUSES. — 투비리 Tubiri — 슬로건 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/a03-tubiri-eight-arms.webp
@@ -78,6 +78,18 @@ Language: ko-KR
 - W10 HANG IN THERE. — 로조니 Rozoni — 미니·머그 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w10-rozoni-hang-in-there.webp
 - W11 MUG LIFE. — 누벨 Nuvel — 미니·머그 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w11-nuvel-mug-life.webp
 - W12 YOU'RE MY CUP OF TEA — 티코리 Tikori — 미니·머그 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w12-tikori-cup-of-tea.webp
+- W3-01 I WORK FOR MY CAT. — 로조니 Rozoni — 고양이·집사 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-01-rozoni-cat-staff-id.webp
+- W3-02 RAIN OR SHINE, WE WALK. — 티코리 Tikori — 비 오는 산책 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-02-tikori-rain-or-shine-walk.webp
+- W3-03 I RUN FOR SNACKS. — 블리노 Blino — 헬스·러닝 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-03-blino-run-for-snacks.webp
+- W3-04 DIET STARTS TOMORROW. — 베도니 Bedoni — 다이어트 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-04-bedoni-diet-starts-tomorrow.webp
+- W3-05 COFFEE IS MY LOVE LANGUAGE. — 누벨 Nuvel — 카페·커피 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-05-nuvel-coffee-love-language.webp
+- W3-06 ALWAYS ROOM FOR CAKE. — 포비리 Pobiri — 케이크 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-06-pobiri-room-for-cake.webp
+- W3-07 MIDNIGHT NOODLES. — 투비리 Tubiri — 야식·컵라면 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-07-tubiri-midnight-noodles.webp
+- W3-08 SURVIVED EXAM WEEK. — 티코리 Tikori — 시험·공부 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-08-tikori-exam-week-survivor.webp
+- W3-09 CAFE STUDY CLUB. — 투비리 Tubiri — 카공·공부 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-09-tubiri-cafe-study-club.webp
+- W3-10 PASSPORT? CHECK. SNACKS? CHECK. — 누벨 Nuvel — 여행·짐싸기 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-10-nuvel-passport-snacks-check.webp
+- W3-11 OUT OF OFFICE. IN A TENT. — 베도니 Bedoni — 캠핑·텐트 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-11-bedoni-out-of-office-tent.webp
+- W3-12 BEACH HAIR, DON'T CARE. — 포비리 Pobiri — 휴가·바닷가 — https://ddaa2244-crypto.github.io/poyonelle-hub/assets/v3/w3-12-pobiri-beach-hair-dont-care.webp
 
 ## Disclosure
 - 스타터 팩 페이지에는 AI 이미지 생성 도구로 제작 후 직접 검수·리터치·패키징했다는 AI 고지가 표시되어 있습니다.
