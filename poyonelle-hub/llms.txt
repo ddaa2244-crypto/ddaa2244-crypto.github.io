@@ -3,12 +3,13 @@
 > Poyonelle Studio는 파스텔 유럽 동화 속 일곱 꼬마 친구 — 누벨(Nuvel) · 블리노(Blino) · 투비리(Tubiri) · 베도니(Bedoni) · 티코리(Tikori) · 포비리(Pobiri) · 로조니(Rozoni) — 를 만드는 오리지널 캐릭터 스튜디오입니다. 이 페이지는 캐릭터 소개, 공식 스토어 5곳, YouTube · Instagram · TikTok 공식 채널을 모은 공식 허브입니다.
 
 Site: https://ddaa2244-crypto.github.io/poyonelle-hub/
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 Language: ko-KR
 
 ## Sections
 - [일곱 친구](https://ddaa2244-crypto.github.io/poyonelle-hub/#friends): 7종 캐릭터 도감 — 한국어·English·日本語 이름, 종족, 대표색, 시그니처 컷과 캐릭터 시트.
 - [스토어](https://ddaa2244-crypto.github.io/poyonelle-hub/#stores): Payhip · Gumroad · BOOTH · Threadless · Redbubble 5개 스토어와 현재 판매 구성·가격.
+- [신규 굿즈 아트워크 16종](https://ddaa2244-crypto.github.io/poyonelle-hub/#goods): v3 굿즈 아트워크 — 슬로건 7종 · 상황 컷 6종 · 스티커·패턴 3종 (카테고리 필터, 작품별 영문 타이틀·캐릭터명·라이트박스).
 - [YouTube](https://ddaa2244-crypto.github.io/poyonelle-hub/#youtube): @poyonellestudio — 말 없는 4컷 만화 & 짧은 스토리 애니메이션 채널.
 - [공식 SNS](https://ddaa2244-crypto.github.io/poyonelle-hub/#sns): Instagram · TikTok @poyonellestudio — 2026-12-25 개설, 첫 게시물 준비 중.
 - [자주 묻는 질문](https://ddaa2244-crypto.github.io/poyonelle-hub/#about): 7문항.
@@ -42,6 +43,7 @@ Language: ko-KR
 ## Key facts
 - 현재 판매 중인 IP v2 Starter Pack은 누벨 · 블리노 · 투비리 · 베도니 · 티코리 5종 구성입니다. (투명 스티커 512×512·320×320·4200×4800px, 폰 배경화면 1080×1920px, 데스크톱 배경화면 1920×1080px — PNG 25장 + 미리보기·README·LICENSE·manifest)
 - 06 포비리(Pobiri)와 07 로조니(Rozoni)는 공식 캐릭터이며, 현재 스토어 등록은 되어 있지 않습니다.
+- 허브에 공개한 v3 굿즈 아트워크는 16종(슬로건 7 · 상황 컷 6 · 스티커·패턴 3)이며, 각각 800×800 WebP 미리보기 이미지입니다. 스토어 등록 현황은 위 Stores 목록 기준입니다.
 - 스토어 가격과 구성은 2026-12-25 확인 기준이며 스토어에서 달라질 수 있습니다.
 - YouTube 채널은 열려 있고 첫 영상은 아직 올라오기 전입니다.
 - 공식 Instagram · TikTok 계정은 @poyonellestudio로 2026-12-25에 개설했으며, 아직 게시물은 없습니다. (팔로워·게시물 수는 아직 공개하지 않습니다.)

@@ -16,7 +16,7 @@
 </script>
 <title>Poyonelle Studio — 일곱 꼬마 친구들의 파스텔 세계 | 공식 허브</title>
 <meta name="description" content="Poyonelle Studio 공식 허브. 누벨·블리노·투비리·베도니·티코리·포비리·로조니 일곱 친구의 캐릭터 소개와 Payhip·Gumroad·BOOTH·Threadless·Redbubble 스토어, YouTube · Instagram · TikTok @poyonellestudio를 한 곳에 모았어요.">
-<meta name="keywords" content="Poyonelle Studio, 누벨, Nuvel, 블리노, Blino, 투비리, Tubiri, 베도니, Bedoni, 티코리, Tikori, 포비리, Pobiri, 로조니, Rozoni, 오리지널 캐릭터, 캐릭터 스튜디오, 파스텔, 스티커, 배경화면, 디지털 스타터 팩, 페이히프, Payhip, Gumroad, BOOTH, Threadless, Redbubble, YouTube, Instagram, 인스타그램, TikTok, 틱톡">
+<meta name="keywords" content="Poyonelle Studio, 누벨, Nuvel, 블리노, Blino, 투비리, Tubiri, 베도니, Bedoni, 티코리, Tikori, 포비리, Pobiri, 로조니, Rozoni, 오리지널 캐릭터, 캐릭터 스튜디오, 파스텔, 스티커, 배경화면, 디지털 스타터 팩, 페이히프, Payhip, Gumroad, BOOTH, Threadless, Redbubble, YouTube, Instagram, 인스타그램, TikTok, 틱톡, 굿즈 아트워크, v3 아트워크, 슬로건, 스티커, 포스터">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Poyonelle Studio">
 <meta name="theme-color" content="#FFFBF6" media="(prefers-color-scheme: light)">
@@ -79,7 +79,7 @@
   "url": "https://ddaa2244-crypto.github.io/poyonelle-hub/",
   "inLanguage": "ko-KR",
   "datePublished": "2026-12-25",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-26",
   "description": "Poyonelle Studio 공식 허브. 누벨·블리노·투비리·베도니·티코리·포비리·로조니 일곱 친구의 캐릭터 소개와 공식 스토어, YouTube 채널.",
   "isPartOf": {
     "@type": "WebSite",
@@ -436,23 +436,29 @@ html[data-theme="dark"] .friend::after{box-shadow:inset 0 0 0 1px rgba(255,255,2
 .link-quiet:hover{color:var(--ink)}
 .store-note{margin-top:14px; font-size:12.5px; color:var(--muted)}
 
-/* ── store cards gallery ────────────────────────────────── */
-.cards-panel{min-width:0}
-.tabs{display:flex; gap:6px; overflow-x:auto; padding:3px 2px 12px; scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs [role="tab"]{flex:none; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); font-size:13.5px; font-weight:700; cursor:pointer; white-space:nowrap; transition:background .18s, color .18s, border-color .18s}
-.tabs [role="tab"]:hover{border-color:var(--line-strong); color:var(--ink)}
-.tabs [role="tab"][aria-selected="true"]{background:var(--ink); color:var(--paper); border-color:transparent}
-.tab-ratio{font-size:11px; font-weight:600; letter-spacing:.02em}
-.tab-panel{padding:18px; border:1px solid var(--line); border-radius:26px; background:var(--card); box-shadow:var(--shadow-sm)}
-.panel-note{margin-bottom:12px; font-size:12px; color:var(--muted)}
-.card-grid{display:grid; gap:12px}
-.card-grid.square{grid-template-columns:repeat(auto-fill, minmax(215px, 1fr))}
-.card-grid.wide{grid-template-columns:repeat(auto-fill, minmax(310px, 1fr))}
-.card-shot{width:100%; border-radius:16px; background:var(--paper-2); aspect-ratio:1/1}
-.card-grid.wide .card-shot{aspect-ratio:16/9}
-.card-shot img{object-fit:cover}
-.card-shot:hover{transform:translateY(-3px); border-color:var(--line-strong); box-shadow:var(--shadow-sm)}
+/* ── v3 goods gallery ───────────────────────────────────── */
+.goods-bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin-bottom:18px}
+.filters{display:flex; flex-wrap:wrap; gap:6px}
+.filter{display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); font-size:13.5px; font-weight:700; cursor:pointer; white-space:nowrap; transition:background .18s, color .18s, border-color .18s}
+.filter:hover{border-color:var(--line-strong); color:var(--ink)}
+.filter[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:transparent}
+.filter-n{font-family:var(--font-serif); font-weight:400; font-size:15px; line-height:1; opacity:.8}
+.goods-count{font-size:12.5px; font-weight:600; color:var(--faint); white-space:nowrap}
+.goods-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:18px}
+.good{display:flex; flex-direction:column; min-width:0; padding:12px; border:1px solid var(--line); border-radius:24px; background:var(--card); box-shadow:var(--shadow-sm); transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease}
+.good:hover{transform:translateY(-3px); border-color:var(--line-strong); box-shadow:var(--shadow)}
+.good-shot{width:100%; aspect-ratio:1/1; border-radius:18px; background:var(--paper-2); cursor:zoom-in}
+.good-shot:hover{transform:none}
+.good-shot img{width:100%; height:100%; object-fit:cover}
+.good-meta{display:flex; flex-direction:column; gap:3px; padding:12px 4px 4px}
+.good-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.good-cat{display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--line); font-size:11px; font-weight:700; letter-spacing:.02em; color:var(--accent); white-space:nowrap}
+.good-code{font-family:var(--font-serif); font-size:12px; letter-spacing:.06em; color:var(--faint)}
+.good-title{font-size:15px; font-weight:800; line-height:1.35; letter-spacing:-.005em; color:var(--ink)}
+.good-sub{font-family:var(--font-serif); font-style:italic; font-size:12.5px; line-height:1.35; color:var(--muted)}
+.good-char{font-size:12.5px; font-weight:600; color:var(--muted)}
+.good-char span{font-family:var(--font-serif); font-weight:400; font-size:13px; color:var(--ink)}
+.goods-note{margin-top:16px; font-size:12.5px; line-height:1.7; color:var(--muted)}
 
 /* ── YouTube ────────────────────────────────────────────── */
 .yt-card{
@@ -533,6 +539,7 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
   .friends{grid-template-columns:1fr}
   .friend{grid-template-columns:minmax(0, 210px) minmax(0,1fr)}
   .about-grid{grid-template-columns:1fr; gap:34px}
+  .goods-grid{grid-template-columns:repeat(3, minmax(0,1fr))}
 }
 @media (max-width: 900px){
   .hero-grid{grid-template-columns:1fr; gap:30px; padding-bottom:36px}
@@ -546,7 +553,7 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
 }
 @media (max-width: 640px){
   .wrap{padding:0 18px}
-  .nav a.nav-cards, .nav a.nav-sns{display:none}
+  .nav a.nav-goods, .nav a.nav-sns{display:none}
   .nav a{padding:0 9px; font-size:13px}
   .brand-name{font-size:19px}
   .brand img{width:34px; height:34px}
@@ -559,9 +566,13 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
   .friend{grid-template-columns:1fr; padding:14px; gap:12px}
   .friend-stage{max-width:320px; width:100%; margin:0 auto}
   .friend-body{padding:0 4px 4px}
-  .card-grid.square{grid-template-columns:repeat(2, minmax(0,1fr))}
-  .card-grid.wide{grid-template-columns:1fr}
-  .tab-panel{padding:12px}
+  .goods-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px}
+  .good{padding:8px; border-radius:20px}
+  .good-shot{border-radius:14px}
+  .good-meta{padding:10px 2px 2px}
+  .good-title{font-size:13.5px}
+  .good-sub, .good-char{font-size:11.5px}
+  .filter{min-height:40px; padding:0 12px; font-size:12.5px}
   .yt-card{padding:18px}
   .store{padding:18px}
   .sns-card{padding:16px; gap:12px}
@@ -597,9 +608,7 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
     <nav class="nav" aria-label="주요 섹션">
       <a href="#friends">친구들</a>
       <a href="#stores">스토어</a>
-      <!-- 2026-12-25: 카드 탭 숨김(#42123) · 되살리려면 주석 해제
-      <a href="#cards" class="nav-cards">카드</a>
-      -->
+      <a href="#goods" class="nav-goods">굿즈</a>
       <a href="#youtube">YouTube</a>
       <a href="#sns" class="nav-sns">SNS</a>
     </nav>
@@ -629,7 +638,7 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
         <ul class="hero-facts" aria-label="Poyonelle Studio 요약">
           <li><b>7</b> 오리지널 캐릭터</li>
           <li><b>5</b> 라이브 스토어</li>
-          <li><b>신규</b> 굿즈 준비 중</li>
+          <li><b>v3</b> 아트워크 16종</li>
         </ul>
       </div>
       <div class="hero-art">
@@ -960,33 +969,203 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
     </div>
   </section>
 
-  <!-- 2026-12-25 (#42123): 내부 기획서 스타일 공식 스토어 카드 42장 섹션 숨김 — 되살리려면 이 주석과 닫는 주석(아래)을 지우세요.
-  <section class="section" id="cards" aria-labelledby="cards-title">
+  <section class="section" id="goods" aria-labelledby="goods-title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-kicker">STORE CARDS · 42</p>
-        <h2 id="cards-title">공식 스토어 카드 42장</h2>
-        <p class="sec-lede">일곱 친구를 여섯 가지 카드 규격으로 담은 공식 이미지예요. 스토어별 탭을 누르고, 카드를 누르면 크게 볼 수 있어요.</p>
+        <p class="sec-kicker">V3 GOODS ARTWORK · 16</p>
+        <h2 id="goods-title">신규 굿즈 아트워크 16종</h2>
+        <p class="sec-lede">베스트셀러 구성을 참고해 새로 그린 Poyonelle Studio v3 굿즈 아트워크예요. 위트 있는 슬로건 7종 · 상황 컷 6종 · 스티커와 패턴 3종을 골라 보고, 작품을 누르면 크게 볼 수 있어요.</p>
       </div>
-      <div class="cards-panel">
-        <div class="tabs" role="tablist" aria-label="스토어 카드 종류">
-<button type="button" role="tab" id="tab-payhip" aria-controls="panel-payhip" aria-selected="true" tabindex="0">Payhip <span class="tab-ratio">1:1</span></button>
-<button type="button" role="tab" id="tab-gumroad-cover" aria-controls="panel-gumroad-cover" aria-selected="false" tabindex="-1">Gumroad 커버 <span class="tab-ratio">16:9</span></button>
-<button type="button" role="tab" id="tab-gumroad-thumb" aria-controls="panel-gumroad-thumb" aria-selected="false" tabindex="-1">Gumroad 썸네일 <span class="tab-ratio">1:1</span></button>
-<button type="button" role="tab" id="tab-booth" aria-controls="panel-booth" aria-selected="false" tabindex="-1">BOOTH <span class="tab-ratio">1:1</span></button>
-<button type="button" role="tab" id="tab-threadless" aria-controls="panel-threadless" aria-selected="false" tabindex="-1">Threadless <span class="tab-ratio">1:1</span></button>
-<button type="button" role="tab" id="tab-redbubble" aria-controls="panel-redbubble" aria-selected="false" tabindex="-1">Redbubble <span class="tab-ratio">1:1</span></button>
+      <div class="goods-bar">
+        <div class="filters" role="group" aria-label="굿즈 아트워크 카테고리">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">전체 <span class="filter-n">16</span></button>
+          <button type="button" class="filter" data-filter="slogan" aria-pressed="false">슬로건 <span class="filter-n">7</span></button>
+          <button type="button" class="filter" data-filter="scene" aria-pressed="false">상황 컷 <span class="filter-n">6</span></button>
+          <button type="button" class="filter" data-filter="sticker" aria-pressed="false">스티커·패턴 <span class="filter-n">3</span></button>
         </div>
-<div class="tab-panel" id="panel-payhip" role="tabpanel" aria-labelledby="tab-payhip"><p class="panel-note">Payhip 제품 커버 · 1:1 · 1200×1200 (표시용 800×800)</p><div class="card-grid square"><button class="zoom card-shot" type="button" data-full="assets/cards/payhip/01-nuvel.webp" data-caption="Payhip — 01 누벨 Nuvel (1:1)"><img src="assets/cards/payhip/01-nuvel.webp" alt="누벨 Nuvel — Payhip 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/payhip/02-blino.webp" data-caption="Payhip — 02 블리노 Blino (1:1)"><img src="assets/cards/payhip/02-blino.webp" alt="블리노 Blino — Payhip 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/payhip/03-tubiri.webp" data-caption="Payhip — 03 투비리 Tubiri (1:1)"><img src="assets/cards/payhip/03-tubiri.webp" alt="투비리 Tubiri — Payhip 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/payhip/04-bedoni.webp" data-caption="Payhip — 04 베도니 Bedoni (1:1)"><img src="assets/cards/payhip/04-bedoni.webp" alt="베도니 Bedoni — Payhip 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/payhip/05-tikori.webp" data-caption="Payhip — 05 티코리 Tikori (1:1)"><img src="assets/cards/payhip/05-tikori.webp" alt="티코리 Tikori — Payhip 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/payhip/06-pobiri.webp" data-caption="Payhip — 06 포비리 Pobiri (1:1)"><img src="assets/cards/payhip/06-pobiri.webp" alt="포비리 Pobiri — Payhip 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/payhip/07-rozoni.webp" data-caption="Payhip — 07 로조니 Rozoni (1:1)"><img src="assets/cards/payhip/07-rozoni.webp" alt="로조니 Rozoni — Payhip 카드" width="800" height="800" loading="lazy"></button></div></div>
-<div class="tab-panel" id="panel-gumroad-cover" role="tabpanel" aria-labelledby="tab-gumroad-cover" hidden><p class="panel-note">Gumroad 커버 · 16:9 · 1280×720</p><div class="card-grid wide"><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-cover/01-nuvel.webp" data-caption="Gumroad 커버 — 01 누벨 Nuvel (16:9)"><img src="assets/cards/gumroad-cover/01-nuvel.webp" alt="누벨 Nuvel — Gumroad 커버 카드" width="1280" height="720" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-cover/02-blino.webp" data-caption="Gumroad 커버 — 02 블리노 Blino (16:9)"><img src="assets/cards/gumroad-cover/02-blino.webp" alt="블리노 Blino — Gumroad 커버 카드" width="1280" height="720" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-cover/03-tubiri.webp" data-caption="Gumroad 커버 — 03 투비리 Tubiri (16:9)"><img src="assets/cards/gumroad-cover/03-tubiri.webp" alt="투비리 Tubiri — Gumroad 커버 카드" width="1280" height="720" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-cover/04-bedoni.webp" data-caption="Gumroad 커버 — 04 베도니 Bedoni (16:9)"><img src="assets/cards/gumroad-cover/04-bedoni.webp" alt="베도니 Bedoni — Gumroad 커버 카드" width="1280" height="720" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-cover/05-tikori.webp" data-caption="Gumroad 커버 — 05 티코리 Tikori (16:9)"><img src="assets/cards/gumroad-cover/05-tikori.webp" alt="티코리 Tikori — Gumroad 커버 카드" width="1280" height="720" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-cover/06-pobiri.webp" data-caption="Gumroad 커버 — 06 포비리 Pobiri (16:9)"><img src="assets/cards/gumroad-cover/06-pobiri.webp" alt="포비리 Pobiri — Gumroad 커버 카드" width="1280" height="720" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-cover/07-rozoni.webp" data-caption="Gumroad 커버 — 07 로조니 Rozoni (16:9)"><img src="assets/cards/gumroad-cover/07-rozoni.webp" alt="로조니 Rozoni — Gumroad 커버 카드" width="1280" height="720" loading="lazy"></button></div></div>
-<div class="tab-panel" id="panel-gumroad-thumb" role="tabpanel" aria-labelledby="tab-gumroad-thumb" hidden><p class="panel-note">Gumroad 썸네일 · 1:1 · 1200×1200 (표시용 800×800)</p><div class="card-grid square"><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-thumb/01-nuvel.webp" data-caption="Gumroad 썸네일 — 01 누벨 Nuvel (1:1)"><img src="assets/cards/gumroad-thumb/01-nuvel.webp" alt="누벨 Nuvel — Gumroad 썸네일 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-thumb/02-blino.webp" data-caption="Gumroad 썸네일 — 02 블리노 Blino (1:1)"><img src="assets/cards/gumroad-thumb/02-blino.webp" alt="블리노 Blino — Gumroad 썸네일 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-thumb/03-tubiri.webp" data-caption="Gumroad 썸네일 — 03 투비리 Tubiri (1:1)"><img src="assets/cards/gumroad-thumb/03-tubiri.webp" alt="투비리 Tubiri — Gumroad 썸네일 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-thumb/04-bedoni.webp" data-caption="Gumroad 썸네일 — 04 베도니 Bedoni (1:1)"><img src="assets/cards/gumroad-thumb/04-bedoni.webp" alt="베도니 Bedoni — Gumroad 썸네일 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-thumb/05-tikori.webp" data-caption="Gumroad 썸네일 — 05 티코리 Tikori (1:1)"><img src="assets/cards/gumroad-thumb/05-tikori.webp" alt="티코리 Tikori — Gumroad 썸네일 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-thumb/06-pobiri.webp" data-caption="Gumroad 썸네일 — 06 포비리 Pobiri (1:1)"><img src="assets/cards/gumroad-thumb/06-pobiri.webp" alt="포비리 Pobiri — Gumroad 썸네일 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/gumroad-thumb/07-rozoni.webp" data-caption="Gumroad 썸네일 — 07 로조니 Rozoni (1:1)"><img src="assets/cards/gumroad-thumb/07-rozoni.webp" alt="로조니 Rozoni — Gumroad 썸네일 카드" width="800" height="800" loading="lazy"></button></div></div>
-<div class="tab-panel" id="panel-booth" role="tabpanel" aria-labelledby="tab-booth" hidden><p class="panel-note">BOOTH 상품 이미지 · 1:1 · 1200×1200 (표시용 800×800)</p><div class="card-grid square"><button class="zoom card-shot" type="button" data-full="assets/cards/booth/01-nuvel.webp" data-caption="BOOTH — 01 누벨 Nuvel (1:1)"><img src="assets/cards/booth/01-nuvel.webp" alt="누벨 Nuvel — BOOTH 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/booth/02-blino.webp" data-caption="BOOTH — 02 블리노 Blino (1:1)"><img src="assets/cards/booth/02-blino.webp" alt="블리노 Blino — BOOTH 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/booth/03-tubiri.webp" data-caption="BOOTH — 03 투비리 Tubiri (1:1)"><img src="assets/cards/booth/03-tubiri.webp" alt="투비리 Tubiri — BOOTH 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/booth/04-bedoni.webp" data-caption="BOOTH — 04 베도니 Bedoni (1:1)"><img src="assets/cards/booth/04-bedoni.webp" alt="베도니 Bedoni — BOOTH 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/booth/05-tikori.webp" data-caption="BOOTH — 05 티코리 Tikori (1:1)"><img src="assets/cards/booth/05-tikori.webp" alt="티코리 Tikori — BOOTH 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/booth/06-pobiri.webp" data-caption="BOOTH — 06 포비리 Pobiri (1:1)"><img src="assets/cards/booth/06-pobiri.webp" alt="포비리 Pobiri — BOOTH 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/booth/07-rozoni.webp" data-caption="BOOTH — 07 로조니 Rozoni (1:1)"><img src="assets/cards/booth/07-rozoni.webp" alt="로조니 Rozoni — BOOTH 카드" width="800" height="800" loading="lazy"></button></div></div>
-<div class="tab-panel" id="panel-threadless" role="tabpanel" aria-labelledby="tab-threadless" hidden><p class="panel-note">Threadless 디자인 카드 · 1:1 · 2000×2000 (표시용 1000×1000)</p><div class="card-grid square"><button class="zoom card-shot" type="button" data-full="assets/cards/threadless/01-nuvel.webp" data-caption="Threadless — 01 누벨 Nuvel (1:1)"><img src="assets/cards/threadless/01-nuvel.webp" alt="누벨 Nuvel — Threadless 카드" width="1000" height="1000" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/threadless/02-blino.webp" data-caption="Threadless — 02 블리노 Blino (1:1)"><img src="assets/cards/threadless/02-blino.webp" alt="블리노 Blino — Threadless 카드" width="1000" height="1000" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/threadless/03-tubiri.webp" data-caption="Threadless — 03 투비리 Tubiri (1:1)"><img src="assets/cards/threadless/03-tubiri.webp" alt="투비리 Tubiri — Threadless 카드" width="1000" height="1000" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/threadless/04-bedoni.webp" data-caption="Threadless — 04 베도니 Bedoni (1:1)"><img src="assets/cards/threadless/04-bedoni.webp" alt="베도니 Bedoni — Threadless 카드" width="1000" height="1000" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/threadless/05-tikori.webp" data-caption="Threadless — 05 티코리 Tikori (1:1)"><img src="assets/cards/threadless/05-tikori.webp" alt="티코리 Tikori — Threadless 카드" width="1000" height="1000" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/threadless/06-pobiri.webp" data-caption="Threadless — 06 포비리 Pobiri (1:1)"><img src="assets/cards/threadless/06-pobiri.webp" alt="포비리 Pobiri — Threadless 카드" width="1000" height="1000" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/threadless/07-rozoni.webp" data-caption="Threadless — 07 로조니 Rozoni (1:1)"><img src="assets/cards/threadless/07-rozoni.webp" alt="로조니 Rozoni — Threadless 카드" width="1000" height="1000" loading="lazy"></button></div></div>
-<div class="tab-panel" id="panel-redbubble" role="tabpanel" aria-labelledby="tab-redbubble" hidden><p class="panel-note">Redbubble 업로드 카드 · 1:1 · 1200×1200 (표시용 800×800)</p><div class="card-grid square"><button class="zoom card-shot" type="button" data-full="assets/cards/redbubble/01-nuvel.webp" data-caption="Redbubble — 01 누벨 Nuvel (1:1)"><img src="assets/cards/redbubble/01-nuvel.webp" alt="누벨 Nuvel — Redbubble 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/redbubble/02-blino.webp" data-caption="Redbubble — 02 블리노 Blino (1:1)"><img src="assets/cards/redbubble/02-blino.webp" alt="블리노 Blino — Redbubble 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/redbubble/03-tubiri.webp" data-caption="Redbubble — 03 투비리 Tubiri (1:1)"><img src="assets/cards/redbubble/03-tubiri.webp" alt="투비리 Tubiri — Redbubble 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/redbubble/04-bedoni.webp" data-caption="Redbubble — 04 베도니 Bedoni (1:1)"><img src="assets/cards/redbubble/04-bedoni.webp" alt="베도니 Bedoni — Redbubble 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/redbubble/05-tikori.webp" data-caption="Redbubble — 05 티코리 Tikori (1:1)"><img src="assets/cards/redbubble/05-tikori.webp" alt="티코리 Tikori — Redbubble 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/redbubble/06-pobiri.webp" data-caption="Redbubble — 06 포비리 Pobiri (1:1)"><img src="assets/cards/redbubble/06-pobiri.webp" alt="포비리 Pobiri — Redbubble 카드" width="800" height="800" loading="lazy"></button><button class="zoom card-shot" type="button" data-full="assets/cards/redbubble/07-rozoni.webp" data-caption="Redbubble — 07 로조니 Rozoni (1:1)"><img src="assets/cards/redbubble/07-rozoni.webp" alt="로조니 Rozoni — Redbubble 카드" width="800" height="800" loading="lazy"></button></div></div>
+        <p class="goods-count" id="goodsCount" aria-live="polite">16종 표시 중</p>
       </div>
+      <div class="goods-grid" id="goodsGrid">
+<article class="good" data-cat="slogan">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/a01-nuvel-hug-first.webp" data-caption="HUG FIRST. TALK LATER. — 누벨 Nuvel · 슬로건 아트워크" aria-label="HUG FIRST. TALK LATER. 누벨 Nuvel — 크게 보기">
+    <img src="assets/v3/a01-nuvel-hug-first.webp" alt="HUG FIRST. TALK LATER. — 누벨 Nuvel 슬로건 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">슬로건</span><span class="good-code">A01</span></div>
+    <h3 class="good-title">HUG FIRST. TALK LATER.</h3>
+    <p class="good-sub">introvert approved</p>
+    <p class="good-char">누벨 <span lang="en">Nuvel</span></p>
+  </div>
+</article>
+<article class="good" data-cat="slogan">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/a02-blino-you-got-this.webp" data-caption="YOU GOT THIS! — 블리노 Blino · 슬로건 아트워크" aria-label="YOU GOT THIS! 블리노 Blino — 크게 보기">
+    <img src="assets/v3/a02-blino-you-got-this.webp" alt="YOU GOT THIS! — 블리노 Blino 슬로건 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">슬로건</span><span class="good-code">A02</span></div>
+    <h3 class="good-title">YOU GOT THIS!</h3>
+    <p class="good-sub">(i brought the spark)</p>
+    <p class="good-char">블리노 <span lang="en">Blino</span></p>
+  </div>
+</article>
+<article class="good" data-cat="slogan">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/a03-tubiri-eight-arms.webp" data-caption="EIGHT ARMS. ZERO EXCUSES. — 투비리 Tubiri · 슬로건 아트워크" aria-label="EIGHT ARMS. ZERO EXCUSES. 투비리 Tubiri — 크게 보기">
+    <img src="assets/v3/a03-tubiri-eight-arms.webp" alt="EIGHT ARMS. ZERO EXCUSES. — 투비리 Tubiri 슬로건 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">슬로건</span><span class="good-code">A03</span></div>
+    <h3 class="good-title">EIGHT ARMS. ZERO EXCUSES.</h3>
+    <p class="good-sub">(i&#x27;ll do it. all of it.)</p>
+    <p class="good-char">투비리 <span lang="en">Tubiri</span></p>
+  </div>
+</article>
+<article class="good" data-cat="slogan">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/a04-bedoni-5-more-minutes.webp" data-caption="5 MORE MINUTES. — 베도니 Bedoni · 슬로건 아트워크" aria-label="5 MORE MINUTES. 베도니 Bedoni — 크게 보기">
+    <img src="assets/v3/a04-bedoni-5-more-minutes.webp" alt="5 MORE MINUTES. — 베도니 Bedoni 슬로건 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">슬로건</span><span class="good-code">A04</span></div>
+    <h3 class="good-title">5 MORE MINUTES.</h3>
+    <p class="good-sub">(and five more.)</p>
+    <p class="good-char">베도니 <span lang="en">Bedoni</span></p>
+  </div>
+</article>
+<article class="good" data-cat="slogan">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/a05-tikori-i-heard-everything.webp" data-caption="I HEARD EVERYTHING. — 티코리 Tikori · 슬로건 아트워크" aria-label="I HEARD EVERYTHING. 티코리 Tikori — 크게 보기">
+    <img src="assets/v3/a05-tikori-i-heard-everything.webp" alt="I HEARD EVERYTHING. — 티코리 Tikori 슬로건 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">슬로건</span><span class="good-code">A05</span></div>
+    <h3 class="good-title">I HEARD EVERYTHING.</h3>
+    <p class="good-sub">big ears. tiny secrets.</p>
+    <p class="good-char">티코리 <span lang="en">Tikori</span></p>
+  </div>
+</article>
+<article class="good" data-cat="slogan">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/a06-pobiri-sorry-im-shy.webp" data-caption="SORRY, I&#x27;M SHY. — 포비리 Pobiri · 슬로건 아트워크" aria-label="SORRY, I&#x27;M SHY. 포비리 Pobiri — 크게 보기">
+    <img src="assets/v3/a06-pobiri-sorry-im-shy.webp" alt="SORRY, I&#x27;M SHY. — 포비리 Pobiri 슬로건 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">슬로건</span><span class="good-code">A06</span></div>
+    <h3 class="good-title">SORRY, I&#x27;M SHY.</h3>
+    <p class="good-sub">(and very excited.)</p>
+    <p class="good-char">포비리 <span lang="en">Pobiri</span></p>
+  </div>
+</article>
+<article class="good" data-cat="slogan">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/a07-rozoni-cool-face-warm-heart.webp" data-caption="COOL FACE. WARM HEART. — 로조니 Rozoni · 슬로건 아트워크" aria-label="COOL FACE. WARM HEART. 로조니 Rozoni — 크게 보기">
+    <img src="assets/v3/a07-rozoni-cool-face-warm-heart.webp" alt="COOL FACE. WARM HEART. — 로조니 Rozoni 슬로건 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">슬로건</span><span class="good-code">A07</span></div>
+    <h3 class="good-title">COOL FACE. WARM HEART.</h3>
+    <p class="good-sub">(don&#x27;t tell anyone)</p>
+    <p class="good-char">로조니 <span lang="en">Rozoni</span></p>
+  </div>
+</article>
+<article class="good" data-cat="scene">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/b01-rozoni-no-talkie-before-coffee.webp" data-caption="NO TALKIE BEFORE COFFEE — 로조니 Rozoni · 상황 컷 아트워크" aria-label="NO TALKIE BEFORE COFFEE 로조니 Rozoni — 크게 보기">
+    <img src="assets/v3/b01-rozoni-no-talkie-before-coffee.webp" alt="NO TALKIE BEFORE COFFEE — 로조니 Rozoni 상황 컷 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">상황 컷</span><span class="good-code">B01</span></div>
+    <h3 class="good-title">NO TALKIE BEFORE COFFEE</h3>
+    <p class="good-sub">- management</p>
+    <p class="good-char">로조니 <span lang="en">Rozoni</span></p>
+  </div>
+</article>
+<article class="good" data-cat="scene">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/b02-tubiri-working-from-home.webp" data-caption="WORKING FROM HOME — 투비리 Tubiri · 상황 컷 아트워크" aria-label="WORKING FROM HOME 투비리 Tubiri — 크게 보기">
+    <img src="assets/v3/b02-tubiri-working-from-home.webp" alt="WORKING FROM HOME — 투비리 Tubiri 상황 컷 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">상황 컷</span><span class="good-code">B02</span></div>
+    <h3 class="good-title">WORKING FROM HOME</h3>
+    <p class="good-sub">(allegedly)</p>
+    <p class="good-char">투비리 <span lang="en">Tubiri</span></p>
+  </div>
+</article>
+<article class="good" data-cat="scene">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/b03-pobiri-monday-already.webp" data-caption="MONDAY? ALREADY? — 포비리 Pobiri · 상황 컷 아트워크" aria-label="MONDAY? ALREADY? 포비리 Pobiri — 크게 보기">
+    <img src="assets/v3/b03-pobiri-monday-already.webp" alt="MONDAY? ALREADY? — 포비리 Pobiri 상황 컷 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">상황 컷</span><span class="good-code">B03</span></div>
+    <h3 class="good-title">MONDAY? ALREADY?</h3>
+    <p class="good-sub">send help (and snacks)</p>
+    <p class="good-char">포비리 <span lang="en">Pobiri</span></p>
+  </div>
+</article>
+<article class="good" data-cat="scene">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/b04-blino-3am-club.webp" data-caption="3 A.M. CLUB — 블리노 Blino · 상황 컷 아트워크" aria-label="3 A.M. CLUB 블리노 Blino — 크게 보기">
+    <img src="assets/v3/b04-blino-3am-club.webp" alt="3 A.M. CLUB — 블리노 Blino 상황 컷 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">상황 컷</span><span class="good-code">B04</span></div>
+    <h3 class="good-title">3 A.M. CLUB</h3>
+    <p class="good-sub">sleep is for tomorrow</p>
+    <p class="good-char">블리노 <span lang="en">Blino</span></p>
+  </div>
+</article>
+<article class="good" data-cat="scene">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/b05-tikori-exam-survival-mode.webp" data-caption="EXAM SURVIVAL MODE — 티코리 Tikori · 상황 컷 아트워크" aria-label="EXAM SURVIVAL MODE 티코리 Tikori — 크게 보기">
+    <img src="assets/v3/b05-tikori-exam-survival-mode.webp" alt="EXAM SURVIVAL MODE — 티코리 Tikori 상황 컷 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">상황 컷</span><span class="good-code">B05</span></div>
+    <h3 class="good-title">EXAM SURVIVAL MODE</h3>
+    <p class="good-sub">i read the title. twice.</p>
+    <p class="good-char">티코리 <span lang="en">Tikori</span></p>
+  </div>
+</article>
+<article class="good" data-cat="scene">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/b06-nuvel-bedoni-cozy-mode-on.webp" data-caption="COZY MODE: ON — 누벨 · 베도니 Nuvel · Bedoni · 상황 컷 아트워크" aria-label="COZY MODE: ON 누벨 · 베도니 Nuvel · Bedoni — 크게 보기">
+    <img src="assets/v3/b06-nuvel-bedoni-cozy-mode-on.webp" alt="COZY MODE: ON — 누벨 · 베도니 Nuvel · Bedoni 상황 컷 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">상황 컷</span><span class="good-code">B06</span></div>
+    <h3 class="good-title">COZY MODE: ON</h3>
+    <p class="good-sub">do not disturb (ever)</p>
+    <p class="good-char">누벨 · 베도니 <span lang="en">Nuvel · Bedoni</span></p>
+  </div>
+</article>
+<article class="good" data-cat="sticker">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/c01-seven-friends-diecut-sticker-sheet.webp" data-caption="Seven Little Friends — 일곱 친구 All 7 · 스티커·패턴 아트워크" aria-label="Seven Little Friends 일곱 친구 All 7 — 크게 보기">
+    <img src="assets/v3/c01-seven-friends-diecut-sticker-sheet.webp" alt="Seven Little Friends — 일곱 친구 All 7 스티커·패턴 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">스티커·패턴</span><span class="good-code">C01</span></div>
+    <h3 class="good-title">Seven Little Friends</h3>
+    <p class="good-sub">Die-cut sticker sheet</p>
+    <p class="good-char">일곱 친구 <span lang="en">All 7</span></p>
+  </div>
+</article>
+<article class="good" data-cat="sticker">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/c02-poyonelle-all-over-pattern-poster.webp" data-caption="All-over Pattern Poster — 일곱 친구 All 7 · 스티커·패턴 아트워크" aria-label="All-over Pattern Poster 일곱 친구 All 7 — 크게 보기">
+    <img src="assets/v3/c02-poyonelle-all-over-pattern-poster.webp" alt="All-over Pattern Poster — 일곱 친구 All 7 스티커·패턴 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">스티커·패턴</span><span class="good-code">C02</span></div>
+    <h3 class="good-title">All-over Pattern Poster</h3>
+    <p class="good-sub">Seven little friends</p>
+    <p class="good-char">일곱 친구 <span lang="en">All 7</span></p>
+  </div>
+</article>
+<article class="good" data-cat="sticker">
+  <button class="zoom good-shot" type="button" data-full="assets/v3/c03-seven-friends-7-moods-collage.webp" data-caption="7 Moods of Me — 일곱 친구 All 7 · 스티커·패턴 아트워크" aria-label="7 Moods of Me 일곱 친구 All 7 — 크게 보기">
+    <img src="assets/v3/c03-seven-friends-7-moods-collage.webp" alt="7 Moods of Me — 일곱 친구 All 7 스티커·패턴 아트워크" width="800" height="800" loading="lazy" decoding="async">
+  </button>
+  <div class="good-meta">
+    <div class="good-top"><span class="good-cat">스티커·패턴</span><span class="good-code">C03</span></div>
+    <h3 class="good-title">7 Moods of Me</h3>
+    <p class="good-sub">Mood cards collage</p>
+    <p class="good-char">일곱 친구 <span lang="en">All 7</span></p>
+  </div>
+</article>
+      </div>
+      <p class="goods-note">v3 아트워크 16종은 허브 공개용으로 최적화한 미리보기 이미지예요. 스토어 등록 소식은 스토어 섹션에서 가장 먼저 알려요.</p>
     </div>
   </section>
-  <!-- /cards 숨김 끝 -->
 
   <section class="section" id="youtube" aria-labelledby="youtube-title">
     <div class="wrap">
@@ -1045,6 +1224,7 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
         <p>친구들의 이야기는 YouTube의 말 없는 4컷 만화와 짧은 스토리 애니메이션으로 이어지고, 스티커 · 배경화면 · 프린트 굿즈는 다섯 개 스토어에서 만날 수 있어요.</p>
         <dl class="about-facts">
           <div><dt>캐릭터</dt><dd>7종 — 누벨 · 블리노 · 투비리 · 베도니 · 티코리 · 포비리 · 로조니</dd></div>
+          <div><dt>v3 아트워크</dt><dd>16종 — 슬로건 7 · 상황 컷 6 · 스티커·패턴 3</dd></div>
           <div><dt>이름 표기</dt><dd>한국어 · English · 日本語</dd></div>
           <div><dt>공식 스토어</dt><dd>Payhip · Gumroad · BOOTH · Threadless · Redbubble</dd></div>
           <div><dt>YouTube</dt><dd><a href="https://www.youtube.com/@poyonellestudio" target="_blank" rel="noopener">@poyonellestudio</a></dd></div>
@@ -1094,7 +1274,7 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
 </dialog>
 
 <script>
-/* Poyonelle Studio 공식 허브 — app.js (2026-12-25) */
+/* Poyonelle Studio 공식 허브 — app.js (2026-12-26) */
 (function () {
   'use strict';
 
@@ -1130,29 +1310,26 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
   }
   syncThemeBtn();
 
-  /* ── 스토어 카드 탭 ─────────────────────────────────── */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  function selectTab(idx, focus) {
-    tabs.forEach(function (tab, i) {
-      var on = i === idx;
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-      tab.tabIndex = on ? 0 : -1;
-      var panel = document.getElementById(tab.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !on;
-      if (on && focus) tab.focus();
+  /* ── v3 굿즈 카테고리 필터 ──────────────────────────── */
+  var filters = Array.prototype.slice.call(document.querySelectorAll('.filter[data-filter]'));
+  var goods = Array.prototype.slice.call(document.querySelectorAll('.good[data-cat]'));
+  var goodsCount = document.getElementById('goodsCount');
+  function applyGoodsFilter(key) {
+    var shown = 0;
+    filters.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === key ? 'true' : 'false');
     });
+    goods.forEach(function (g) {
+      var on = key === 'all' || g.getAttribute('data-cat') === key;
+      g.hidden = !on;
+      if (on) shown += 1;
+    });
+    if (goodsCount) goodsCount.textContent = shown + '종 표시 중';
   }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { selectTab(i, false); });
-    tab.addEventListener('keydown', function (ev) {
-      var k = ev.key, next = null;
-      if (k === 'ArrowRight' || k === 'ArrowDown') next = (i + 1) % tabs.length;
-      else if (k === 'ArrowLeft' || k === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
-      else if (k === 'Home') next = 0;
-      else if (k === 'End') next = tabs.length - 1;
-      if (next !== null) { ev.preventDefault(); selectTab(next, true); }
-    });
+  filters.forEach(function (b) {
+    b.addEventListener('click', function () { applyGoodsFilter(b.getAttribute('data-filter')); });
   });
+  if (filters.length) applyGoodsFilter('all');
 
   /* ── 이미지 확대 (lightbox) ─────────────────────────── */
   var dlg = document.getElementById('lightbox');
