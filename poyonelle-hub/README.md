@@ -1,0 +1,21 @@
+# poyonelle-hub — Poyonelle Studio 공식 허브
+
+- 라이브: https://ddaa2244-crypto.github.io/poyonelle-hub/
+- GitHub Pages(`ddaa2244-crypto/ddaa2244-crypto.github.io` main 브랜치 루트) `poyonelle-hub/` 폴더
+- 구성: `index.html` · `robots.txt` · `sitemap.xml` · `llms.txt` · `assets/` (캐릭터 컷 7 · 캐릭터 시트 7 · 스토어 카드 42 · 로고 · YouTube 배너 · OG 커버)
+- 기준일: 2026-12-25 · GA4 `G-HRHTVW77CN` (전사 통합 속성)
+
+## 자산 출처
+
+- 스토어 카드 42장: `memory/clones/0e4a8c3b-hyeongug27/pickle/2026-12-25-0427/received/0-0-poyonelle-7ip-store-assets-v2.zip` (v2 팩 42 PNG, 눈 검수 PASS) → WebP 최적화 (`assets/cards/…`)
+- 캐릭터 시그니처·마스터 시트: `ai-command-center/v2/` (관제실 미니앱 `12ff0a72`와 동일 파일)
+- 브랜드 엠블럼·YouTube 배너: `work/poyonelle-yt-brand/`
+
+## 이름 규칙
+
+- 확정 7종만 사용: 누벨 Nuvel ヌベル · 블리노 Blino ブリノ · 투비리 Tubiri トゥビリ · 베도니 Bedoni ベドニ · 티코리 Tikori ティコリ · 포비리 Pobiri ポビリ · 로조니 Rozoni ロゾニ
+- 구 캐릭터명·옛 영문 표기 0건 (배포 전 스캔 스크립트 `scan_qa.py` 참고)
+
+## 배포 방법
+
+`site/` 폴더 내용을 GitHub Pages 저장소의 `poyonelle-hub/`로 복사해 커밋·푸시한다 (다른 폴더는 건드리지 않음).

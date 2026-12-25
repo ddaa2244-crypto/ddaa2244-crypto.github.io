@@ -1,0 +1,51 @@
+# Poyonelle Studio — 공식 허브
+
+> Poyonelle Studio는 파스텔 유럽 동화 속 일곱 꼬마 친구 — 누벨(Nuvel) · 블리노(Blino) · 투비리(Tubiri) · 베도니(Bedoni) · 티코리(Tikori) · 포비리(Pobiri) · 로조니(Rozoni) — 를 만드는 오리지널 캐릭터 스튜디오입니다. 이 페이지는 캐릭터 소개, 공식 스토어 5곳, YouTube 채널, 공식 스토어 카드 42장을 모은 공식 허브입니다.
+
+Site: https://ddaa2244-crypto.github.io/poyonelle-hub/
+Last updated: 2026-12-25
+Language: ko-KR
+
+## Sections
+- [일곱 친구](https://ddaa2244-crypto.github.io/poyonelle-hub/#friends): 7종 캐릭터 도감 — 한국어·English·日本語 이름, 종족, 대표색, 시그니처 컷, 스토어 카드와 캐릭터 시트.
+- [스토어](https://ddaa2244-crypto.github.io/poyonelle-hub/#stores): Payhip · Gumroad · BOOTH · Threadless · Redbubble 5개 스토어와 현재 판매 구성·가격.
+- [스토어 카드 42장](https://ddaa2244-crypto.github.io/poyonelle-hub/#cards): Payhip(1:1) · Gumroad 커버(16:9) · Gumroad 썸네일(1:1) · BOOTH(1:1) · Threadless(1:1) · Redbubble(1:1) × 7종.
+- [YouTube](https://ddaa2244-crypto.github.io/poyonelle-hub/#youtube): @poyonellestudio — 말 없는 4컷 만화 & 짧은 스토리 애니메이션 채널.
+- [자주 묻는 질문](https://ddaa2244-crypto.github.io/poyonelle-hub/#about): 6문항.
+
+## Characters (7)
+- 01 누벨 (Nuvel / ヌベル) — 꼬마 구름설인 (Tiny Cloud Yeti) — 시그니처 컷 “나 안 삐졌어” — 대표색 #A9D6F5 — https://ddaa2244-crypto.github.io/poyonelle-hub/#friend-nuvel
+- 02 블리노 (Blino / ブリノ) — 꼬마 별불꽃 용 (Tiny Star-Spark Dragon) — 시그니처 컷 “나 화났어. (진짜)” — 대표색 #FF8F6B — https://ddaa2244-crypto.github.io/poyonelle-hub/#friend-blino
+- 03 투비리 (Tubiri / トゥビリ) — 꼬마 문어 (Tiny Octopus) — 시그니처 컷 “하나만 잡아도 돼요” — 대표색 #FFB3B8 — https://ddaa2244-crypto.github.io/poyonelle-hub/#friend-tubiri
+- 04 베도니 (Bedoni / ベドニ) — 잠꾸러기 아기 양 (Sleepy Baby Sheep) — 시그니처 컷 “하나, 둘… 둘?” — 대표색 #FFF7EA — https://ddaa2244-crypto.github.io/poyonelle-hub/#friend-bedoni
+- 05 티코리 (Tikori / ティコリ) — 꼬마 사막여우 (Tiny Fennec Fox) — 시그니처 컷 “어? 어라?” — 대표색 #F4A261 — https://ddaa2244-crypto.github.io/poyonelle-hub/#friend-tikori
+- 06 포비리 (Pobiri / ポビリ) — 꼬마 토끼 (Tiny Bunny) — 시그니처 컷 “흥! (당근 보면 풀려요)” — 대표색 #B8EAD5 — https://ddaa2244-crypto.github.io/poyonelle-hub/#friend-pobiri
+- 07 로조니 (Rozoni / ロゾニ) — 꼬마 고양이 (Tiny Kitten) — 시그니처 컷 “뭐? 할 말 있으면 빨리” — 대표색 #F4A7B9 — https://ddaa2244-crypto.github.io/poyonelle-hub/#friend-rozoni
+
+## Stores (live, verified 2026-12-25)
+- Payhip — IP v2 Starter Pack — US$3.00 — https://payhip.com/b/xGSs4 (샵: https://payhip.com/blueoceantools)
+- Gumroad — IP v2 Starter Pack — $3 — https://1733993739247.gumroad.com/l/ip-v2-starter-pack
+- BOOTH — IP v2 Starter Pack — ¥480 (일본어 리스팅) — https://blue-ocean-tools.booth.pm/items/9474781
+- Threadless — Poyonelle 5 designs: Nuvel · Blino · Tubiri · Bedoni · Tikori — https://blueoceantools.threadless.com/
+- Redbubble — Poyonelle 5 works: https://www.redbubble.com/people/blueoceantools/shop
+  - 누벨: https://www.redbubble.com/shop/ap/187084222
+  - 블리노: https://www.redbubble.com/shop/ap/187084284
+  - 투비리: https://www.redbubble.com/shop/ap/187084338
+  - 베도니: https://www.redbubble.com/shop/ap/187084525
+  - 티코리: https://www.redbubble.com/shop/ap/187084582
+
+## Other official links
+- YouTube @poyonellestudio (Poyonelle Studio, channel ID UC11HyD3u4rqFFVvEcZ073JQ) — https://www.youtube.com/@poyonellestudio
+
+## Key facts
+- 현재 판매 중인 IP v2 Starter Pack은 누벨 · 블리노 · 투비리 · 베도니 · 티코리 5종 구성입니다. (투명 스티커 512×512·320×320·4200×4800px, 폰 배경화면 1080×1920px, 데스크톱 배경화면 1920×1080px — PNG 25장 + 미리보기·README·LICENSE·manifest)
+- 06 포비리(Pobiri)와 07 로조니(Rozoni)는 공식 캐릭터이며, 현재 스토어 등록은 되어 있지 않습니다.
+- 스토어 가격과 구성은 2026-12-25 확인 기준이며 스토어에서 달라질 수 있습니다.
+- YouTube 채널은 열려 있고 첫 영상은 아직 올라오기 전입니다.
+- Poyonelle Studio의 공식 Instagram · TikTok 계정은 아직 없습니다.
+- 공식 스토어 계정 표시 이름은 Blue Ocean Tools(blueoceantools)입니다.
+
+## Disclosure
+- 스타터 팩 페이지에는 AI 이미지 생성 도구로 제작 후 직접 검수·리터치·패키징했다는 AI 고지가 표시되어 있습니다.
+- 이 페이지에는 후기·별점·판매량 같은 검증되지 않은 수치가 없습니다.
+
