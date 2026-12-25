@@ -66,7 +66,7 @@
   "alternateName": "Poyonelle Studio Official Hub",
   "url": "https://ddaa2244-crypto.github.io/poyonelle-hub/",
   "inLanguage": "ko-KR",
-  "description": "Poyonelle Studio 공식 허브 — 일곱 꼬마 친구, 공식 스토어 5곳, YouTube, 스토어 카드 42장"
+  "description": "Poyonelle Studio 공식 허브 — 일곱 꼬마 친구, 공식 스토어 5곳, YouTube"
 }
 </script>
 <script type="application/ld+json">
@@ -78,7 +78,7 @@
   "inLanguage": "ko-KR",
   "datePublished": "2026-12-25",
   "dateModified": "2026-12-25",
-  "description": "Poyonelle Studio 공식 허브. 누벨·블리노·투비리·베도니·티코리·포비리·로조니 일곱 친구의 캐릭터 소개와 공식 스토어, YouTube 채널, 스토어 카드 42장.",
+  "description": "Poyonelle Studio 공식 허브. 누벨·블리노·투비리·베도니·티코리·포비리·로조니 일곱 친구의 캐릭터 소개와 공식 스토어, YouTube 채널.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Poyonelle Studio",
@@ -564,7 +564,9 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
     <nav class="nav" aria-label="주요 섹션">
       <a href="#friends">친구들</a>
       <a href="#stores">스토어</a>
+      <!-- 2026-12-25: 카드 탭 숨김(#42123) · 되살리려면 주석 해제
       <a href="#cards" class="nav-cards">카드</a>
+      -->
       <a href="#youtube">YouTube</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false" title="라이트 · 다크 전환">
@@ -589,7 +591,7 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
         <ul class="hero-facts" aria-label="Poyonelle Studio 요약">
           <li><b>7</b> 오리지널 캐릭터</li>
           <li><b>5</b> 라이브 스토어</li>
-          <li><b>42</b> 스토어 카드</li>
+          <li><b>신규</b> 굿즈 준비 중</li>
         </ul>
       </div>
       <div class="hero-art">
@@ -615,7 +617,7 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
       <div class="sec-head">
         <p class="sec-kicker">CHARACTERS · 7</p>
         <h2 id="friends-title">일곱 친구를 소개해요</h2>
-        <p class="sec-lede">한국어 · English · 日本語, 세 가지 이름으로 불러요. 친구마다 다른 종족과 대표색, 시그니처 한 컷이 있어요. 「스토어 카드 · 캐릭터 시트 보기」를 누르면 더 크게 볼 수 있어요.</p>
+        <p class="sec-lede">한국어 · English · 日本語, 세 가지 이름으로 불러요. 친구마다 다른 종족과 대표색, 시그니처 한 컷이 있어요. 「시그니처 컷 · 캐릭터 시트 보기」를 누르면 더 크게 볼 수 있어요.</p>
       </div>
       <div class="friends">
 
@@ -635,10 +637,11 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
       <span class="friend-color" style="--sw:#A9D6F5">대표색 #A9D6F5</span>
     </div>
     <details class="friend-more">
-      <summary>스토어 카드 · 캐릭터 시트 보기</summary>
+      <summary>시그니처 컷 · 캐릭터 시트 보기</summary>
       <div class="more-grid">
-        <button class="zoom" type="button" data-full="assets/cards/payhip/01-nuvel.webp" data-caption="01 누벨 Nuvel — 스토어 카드 (Payhip 1:1)">
-          <img src="assets/cards/payhip/01-nuvel.webp" alt="누벨 Nuvel 스토어 카드" width="800" height="800" loading="lazy">
+        <!-- 2026-12-25: 스토어 카드(payhip) 기획서 이미지 숨김 → 캐릭터 시그니처 투명 컷으로 교체 -->
+        <button class="zoom" type="button" data-full="assets/characters/nuvel.webp" data-caption="01 누벨 Nuvel — 시그니처 컷 (투명 배경)">
+          <img src="assets/characters/nuvel.webp" alt="누벨 Nuvel 시그니처 컷 — 투명 배경" width="560" height="560" loading="lazy">
         </button>
         <button class="zoom" type="button" data-full="assets/sheets/nuvel.webp" data-caption="01 누벨 Nuvel — 캐릭터 시트 (턴어라운드 4면 + 표정 4종)">
           <img src="assets/sheets/nuvel.webp" alt="누벨 Nuvel 캐릭터 시트 — 턴어라운드 4면과 표정 4종" width="1000" height="667" loading="lazy">
@@ -664,10 +667,11 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
       <span class="friend-color" style="--sw:#FF8F6B">대표색 #FF8F6B</span>
     </div>
     <details class="friend-more">
-      <summary>스토어 카드 · 캐릭터 시트 보기</summary>
+      <summary>시그니처 컷 · 캐릭터 시트 보기</summary>
       <div class="more-grid">
-        <button class="zoom" type="button" data-full="assets/cards/payhip/02-blino.webp" data-caption="02 블리노 Blino — 스토어 카드 (Payhip 1:1)">
-          <img src="assets/cards/payhip/02-blino.webp" alt="블리노 Blino 스토어 카드" width="800" height="800" loading="lazy">
+        <!-- 2026-12-25: 스토어 카드(payhip) 기획서 이미지 숨김 → 캐릭터 시그니처 투명 컷으로 교체 -->
+        <button class="zoom" type="button" data-full="assets/characters/blino.webp" data-caption="02 블리노 Blino — 시그니처 컷 (투명 배경)">
+          <img src="assets/characters/blino.webp" alt="블리노 Blino 시그니처 컷 — 투명 배경" width="560" height="560" loading="lazy">
         </button>
         <button class="zoom" type="button" data-full="assets/sheets/blino.webp" data-caption="02 블리노 Blino — 캐릭터 시트 (턴어라운드 4면 + 표정 4종)">
           <img src="assets/sheets/blino.webp" alt="블리노 Blino 캐릭터 시트 — 턴어라운드 4면과 표정 4종" width="1000" height="667" loading="lazy">
@@ -693,10 +697,11 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
       <span class="friend-color" style="--sw:#FFB3B8">대표색 #FFB3B8</span>
     </div>
     <details class="friend-more">
-      <summary>스토어 카드 · 캐릭터 시트 보기</summary>
+      <summary>시그니처 컷 · 캐릭터 시트 보기</summary>
       <div class="more-grid">
-        <button class="zoom" type="button" data-full="assets/cards/payhip/03-tubiri.webp" data-caption="03 투비리 Tubiri — 스토어 카드 (Payhip 1:1)">
-          <img src="assets/cards/payhip/03-tubiri.webp" alt="투비리 Tubiri 스토어 카드" width="800" height="800" loading="lazy">
+        <!-- 2026-12-25: 스토어 카드(payhip) 기획서 이미지 숨김 → 캐릭터 시그니처 투명 컷으로 교체 -->
+        <button class="zoom" type="button" data-full="assets/characters/tubiri.webp" data-caption="03 투비리 Tubiri — 시그니처 컷 (투명 배경)">
+          <img src="assets/characters/tubiri.webp" alt="투비리 Tubiri 시그니처 컷 — 투명 배경" width="560" height="560" loading="lazy">
         </button>
         <button class="zoom" type="button" data-full="assets/sheets/tubiri.webp" data-caption="03 투비리 Tubiri — 캐릭터 시트 (턴어라운드 4면 + 표정 4종)">
           <img src="assets/sheets/tubiri.webp" alt="투비리 Tubiri 캐릭터 시트 — 턴어라운드 4면과 표정 4종" width="1000" height="667" loading="lazy">
@@ -722,10 +727,11 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
       <span class="friend-color" style="--sw:#FFF7EA">대표색 #FFF7EA</span>
     </div>
     <details class="friend-more">
-      <summary>스토어 카드 · 캐릭터 시트 보기</summary>
+      <summary>시그니처 컷 · 캐릭터 시트 보기</summary>
       <div class="more-grid">
-        <button class="zoom" type="button" data-full="assets/cards/payhip/04-bedoni.webp" data-caption="04 베도니 Bedoni — 스토어 카드 (Payhip 1:1)">
-          <img src="assets/cards/payhip/04-bedoni.webp" alt="베도니 Bedoni 스토어 카드" width="800" height="800" loading="lazy">
+        <!-- 2026-12-25: 스토어 카드(payhip) 기획서 이미지 숨김 → 캐릭터 시그니처 투명 컷으로 교체 -->
+        <button class="zoom" type="button" data-full="assets/characters/bedoni.webp" data-caption="04 베도니 Bedoni — 시그니처 컷 (투명 배경)">
+          <img src="assets/characters/bedoni.webp" alt="베도니 Bedoni 시그니처 컷 — 투명 배경" width="560" height="560" loading="lazy">
         </button>
         <button class="zoom" type="button" data-full="assets/sheets/bedoni.webp" data-caption="04 베도니 Bedoni — 캐릭터 시트 (턴어라운드 4면 + 표정 4종)">
           <img src="assets/sheets/bedoni.webp" alt="베도니 Bedoni 캐릭터 시트 — 턴어라운드 4면과 표정 4종" width="1000" height="667" loading="lazy">
@@ -751,10 +757,11 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
       <span class="friend-color" style="--sw:#F4A261">대표색 #F4A261</span>
     </div>
     <details class="friend-more">
-      <summary>스토어 카드 · 캐릭터 시트 보기</summary>
+      <summary>시그니처 컷 · 캐릭터 시트 보기</summary>
       <div class="more-grid">
-        <button class="zoom" type="button" data-full="assets/cards/payhip/05-tikori.webp" data-caption="05 티코리 Tikori — 스토어 카드 (Payhip 1:1)">
-          <img src="assets/cards/payhip/05-tikori.webp" alt="티코리 Tikori 스토어 카드" width="800" height="800" loading="lazy">
+        <!-- 2026-12-25: 스토어 카드(payhip) 기획서 이미지 숨김 → 캐릭터 시그니처 투명 컷으로 교체 -->
+        <button class="zoom" type="button" data-full="assets/characters/tikori.webp" data-caption="05 티코리 Tikori — 시그니처 컷 (투명 배경)">
+          <img src="assets/characters/tikori.webp" alt="티코리 Tikori 시그니처 컷 — 투명 배경" width="560" height="560" loading="lazy">
         </button>
         <button class="zoom" type="button" data-full="assets/sheets/tikori.webp" data-caption="05 티코리 Tikori — 캐릭터 시트 (턴어라운드 4면 + 표정 4종)">
           <img src="assets/sheets/tikori.webp" alt="티코리 Tikori 캐릭터 시트 — 턴어라운드 4면과 표정 4종" width="1000" height="667" loading="lazy">
@@ -780,10 +787,11 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
       <span class="friend-color" style="--sw:#B8EAD5">대표색 #B8EAD5</span>
     </div>
     <details class="friend-more">
-      <summary>스토어 카드 · 캐릭터 시트 보기</summary>
+      <summary>시그니처 컷 · 캐릭터 시트 보기</summary>
       <div class="more-grid">
-        <button class="zoom" type="button" data-full="assets/cards/payhip/06-pobiri.webp" data-caption="06 포비리 Pobiri — 스토어 카드 (Payhip 1:1)">
-          <img src="assets/cards/payhip/06-pobiri.webp" alt="포비리 Pobiri 스토어 카드" width="800" height="800" loading="lazy">
+        <!-- 2026-12-25: 스토어 카드(payhip) 기획서 이미지 숨김 → 캐릭터 시그니처 투명 컷으로 교체 -->
+        <button class="zoom" type="button" data-full="assets/characters/pobiri.webp" data-caption="06 포비리 Pobiri — 시그니처 컷 (투명 배경)">
+          <img src="assets/characters/pobiri.webp" alt="포비리 Pobiri 시그니처 컷 — 투명 배경" width="560" height="560" loading="lazy">
         </button>
         <button class="zoom" type="button" data-full="assets/sheets/pobiri.webp" data-caption="06 포비리 Pobiri — 캐릭터 시트 (턴어라운드 4면 + 표정 4종)">
           <img src="assets/sheets/pobiri.webp" alt="포비리 Pobiri 캐릭터 시트 — 턴어라운드 4면과 표정 4종" width="1000" height="667" loading="lazy">
@@ -809,10 +817,11 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
       <span class="friend-color" style="--sw:#F4A7B9">대표색 #F4A7B9</span>
     </div>
     <details class="friend-more">
-      <summary>스토어 카드 · 캐릭터 시트 보기</summary>
+      <summary>시그니처 컷 · 캐릭터 시트 보기</summary>
       <div class="more-grid">
-        <button class="zoom" type="button" data-full="assets/cards/payhip/07-rozoni.webp" data-caption="07 로조니 Rozoni — 스토어 카드 (Payhip 1:1)">
-          <img src="assets/cards/payhip/07-rozoni.webp" alt="로조니 Rozoni 스토어 카드" width="800" height="800" loading="lazy">
+        <!-- 2026-12-25: 스토어 카드(payhip) 기획서 이미지 숨김 → 캐릭터 시그니처 투명 컷으로 교체 -->
+        <button class="zoom" type="button" data-full="assets/characters/rozoni.webp" data-caption="07 로조니 Rozoni — 시그니처 컷 (투명 배경)">
+          <img src="assets/characters/rozoni.webp" alt="로조니 Rozoni 시그니처 컷 — 투명 배경" width="560" height="560" loading="lazy">
         </button>
         <button class="zoom" type="button" data-full="assets/sheets/rozoni.webp" data-caption="07 로조니 Rozoni — 캐릭터 시트 (턴어라운드 4면 + 표정 4종)">
           <img src="assets/sheets/rozoni.webp" alt="로조니 Rozoni 캐릭터 시트 — 턴어라운드 4면과 표정 4종" width="1000" height="667" loading="lazy">
@@ -913,6 +922,7 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
     </div>
   </section>
 
+  <!-- 2026-12-25 (#42123): 내부 기획서 스타일 공식 스토어 카드 42장 섹션 숨김 — 되살리려면 이 주석과 닫는 주석(아래)을 지우세요.
   <section class="section" id="cards" aria-labelledby="cards-title">
     <div class="wrap">
       <div class="sec-head">
@@ -938,6 +948,7 @@ dialog.lightbox::backdrop{background:rgba(18,12,22,.66); -webkit-backdrop-filter
       </div>
     </div>
   </section>
+  <!-- /cards 숨김 끝 -->
 
   <section class="section" id="youtube" aria-labelledby="youtube-title">
     <div class="wrap">

@@ -1,15 +1,14 @@
 # Poyonelle Studio — 공식 허브
 
-> Poyonelle Studio는 파스텔 유럽 동화 속 일곱 꼬마 친구 — 누벨(Nuvel) · 블리노(Blino) · 투비리(Tubiri) · 베도니(Bedoni) · 티코리(Tikori) · 포비리(Pobiri) · 로조니(Rozoni) — 를 만드는 오리지널 캐릭터 스튜디오입니다. 이 페이지는 캐릭터 소개, 공식 스토어 5곳, YouTube 채널, 공식 스토어 카드 42장을 모은 공식 허브입니다.
+> Poyonelle Studio는 파스텔 유럽 동화 속 일곱 꼬마 친구 — 누벨(Nuvel) · 블리노(Blino) · 투비리(Tubiri) · 베도니(Bedoni) · 티코리(Tikori) · 포비리(Pobiri) · 로조니(Rozoni) — 를 만드는 오리지널 캐릭터 스튜디오입니다. 이 페이지는 캐릭터 소개, 공식 스토어 5곳, YouTube 채널을 모은 공식 허브입니다.
 
 Site: https://ddaa2244-crypto.github.io/poyonelle-hub/
 Last updated: 2026-12-25
 Language: ko-KR
 
 ## Sections
-- [일곱 친구](https://ddaa2244-crypto.github.io/poyonelle-hub/#friends): 7종 캐릭터 도감 — 한국어·English·日本語 이름, 종족, 대표색, 시그니처 컷, 스토어 카드와 캐릭터 시트.
+- [일곱 친구](https://ddaa2244-crypto.github.io/poyonelle-hub/#friends): 7종 캐릭터 도감 — 한국어·English·日本語 이름, 종족, 대표색, 시그니처 컷과 캐릭터 시트.
 - [스토어](https://ddaa2244-crypto.github.io/poyonelle-hub/#stores): Payhip · Gumroad · BOOTH · Threadless · Redbubble 5개 스토어와 현재 판매 구성·가격.
-- [스토어 카드 42장](https://ddaa2244-crypto.github.io/poyonelle-hub/#cards): Payhip(1:1) · Gumroad 커버(16:9) · Gumroad 썸네일(1:1) · BOOTH(1:1) · Threadless(1:1) · Redbubble(1:1) × 7종.
 - [YouTube](https://ddaa2244-crypto.github.io/poyonelle-hub/#youtube): @poyonellestudio — 말 없는 4컷 만화 & 짧은 스토리 애니메이션 채널.
 - [자주 묻는 질문](https://ddaa2244-crypto.github.io/poyonelle-hub/#about): 6문항.
 

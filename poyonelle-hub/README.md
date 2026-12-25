@@ -2,7 +2,7 @@
 
 - 라이브: https://ddaa2244-crypto.github.io/poyonelle-hub/
 - GitHub Pages(`ddaa2244-crypto/ddaa2244-crypto.github.io` main 브랜치 루트) `poyonelle-hub/` 폴더
-- 구성: `index.html` · `robots.txt` · `sitemap.xml` · `llms.txt` · `assets/` (캐릭터 컷 7 · 캐릭터 시트 7 · 스토어 카드 42 · 로고 · YouTube 배너 · OG 커버)
+- 구성: `index.html` · `robots.txt` · `sitemap.xml` · `llms.txt` · `assets/` (캐릭터 컷 7 · 캐릭터 시트 7 · 로고 · YouTube 배너 · OG 커버 · 스토어 카드 42장은 2026-12-25 #42123으로 노출 숨김, 파일은 보존)
 - 기준일: 2026-12-25 · GA4 `G-HRHTVW77CN` (전사 통합 속성)
 
 ## 자산 출처
