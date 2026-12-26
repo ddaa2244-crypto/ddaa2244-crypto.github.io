@@ -297,27 +297,51 @@
   .tnote{font-size:12.5px;color:var(--ink-3);margin:9px 2px 0;line-height:1.65}
   .scroll-hint{display:none;font-size:12px;color:var(--ink-3);margin:0 2px 6px}
 
-  /* ===== ep09 decision tree + quick pick ===== */
-  .tree-card{margin-top:22px;background:linear-gradient(180deg,#10203a,#0d1a2f);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px}
-  .tree-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-  .tree-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;color:#f2f7fe}
-  .tree-head p{margin:0;font-size:12.5px;color:#8fa5c2;font-weight:600}
-  .tree-zoom{display:block;width:100%;max-width:880px;margin:0 auto;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#fff;position:relative;font-family:inherit}
-  .tree-zoom img{display:block;width:100%;height:auto}
-  .tree-zoom .zoom-hint{position:absolute;right:10px;bottom:10px;font-size:11.5px;font-weight:800;color:#fff;background:rgba(7,16,29,.82);border-radius:8px;padding:5px 9px}
-  .quickpick{margin-top:16px;background:linear-gradient(180deg,#10203a,#0d1a2f);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-  .qp-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-  .qp-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;color:#f2f7fe}
-  .qp-head p{margin:0;font-size:12.5px;color:#8fa5c2;font-weight:600}
-  .qp-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-  .qp-label{font-size:11.5px;font-weight:800;color:#8fa5c2;letter-spacing:.05em;min-width:84px}
-  .qp-btns{display:flex;gap:7px;flex-wrap:wrap}
-  .qp-btn{font-family:inherit;font-size:13px;font-weight:700;color:#d5e4f6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;cursor:pointer;letter-spacing:-0.01em;transition:background .12s,border-color .12s}
-  .qp-btn:hover{background:rgba(76,141,255,.16);border-color:var(--blue-line);color:#fff}
-  .qp-btn.is-on{background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:#69a4ff;color:#fff}
-  .qp-result{margin:10px 0 0;padding:11px 14px;border-radius:12px;background:var(--blue-soft);border:1px solid var(--blue-line);color:#c9dcf6;font-size:13.5px;font-weight:600;line-height:1.55}
-  .qp-result.is-set{color:#fff}
-  .qp-result strong{color:#ffd166}
+  /* ===== 9호 선택 가이드 (Tier-1 에디토리얼 3단계 · 01 → 02 → 03) ===== */
+  .dg{margin-top:22px;background:linear-gradient(180deg,#10203a,#0d1a2f);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px}
+  .dg-head{margin:0}
+  .dg-eyebrow{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.16em;color:#79adff}
+  .dg-head h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-0.025em;color:#f5f9ff;line-height:1.3}
+  .dg-sub{margin:6px 0 0;font-size:13px;color:#8fa5c2;font-weight:600;line-height:1.55}
+  .dg-step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;margin-top:14px;padding:15px 0 13px;border-top:1px solid rgba(255,255,255,.07)}
+  .dg-step:first-child{margin-top:18px}
+  .dg-no{font-family:Georgia,"Times New Roman",serif;font-size:15px;font-weight:700;color:#5d7ba3;letter-spacing:.04em;line-height:1.6;font-variant-numeric:tabular-nums}
+  .dg-step.is-done .dg-no{color:#8fb8ff}
+  .dg-step.is-current .dg-no{color:#79adff}
+  .dg-q h4{margin:0 0 9px;font-size:15px;font-weight:700;letter-spacing:-0.015em;color:#c6d6ea;line-height:1.4}
+  .dg-step.is-current .dg-q h4{color:#fff}
+  .dg-opts{display:flex;flex-wrap:wrap;gap:7px}
+  .dg-opt{font-family:inherit;font-size:13px;font-weight:600;color:#b9c9de;background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 13px;cursor:pointer;letter-spacing:-0.01em;line-height:1.35;text-align:left;transition:border-color .14s ease,color .14s ease,background .14s ease}
+  .dg-opt small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:#7f94b0;letter-spacing:0}
+  .dg-opt:hover{border-color:rgba(76,141,255,.55);color:#fff}
+  .dg-opt[aria-pressed="true"]{border-color:var(--blue);color:#fff;background:rgba(76,141,255,.12)}
+  .dg-opt[aria-pressed="true"] small{color:#b9cff5}
+  .dg-result{margin-top:16px;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.12)}
+  .dg-hint{margin:0;font-size:13.5px;color:#8fa5c2;font-weight:600;line-height:1.6}
+  .dg-rec-label{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.16em;color:#ffd166}
+  .dg-rec-name{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-0.025em;color:#f5f9ff;line-height:1.32}
+  .dg-rec-name .sub{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:#8fa5c2;letter-spacing:-0.01em}
+  .dg-rec-meta{margin:0 0 10px;font-size:13px;color:#9db2cd;font-weight:600;line-height:1.5}
+  .dg-rec-meta b{margin-right:2px;font-size:19px;font-weight:800;color:#ffd166;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+  .dg-rec-why{margin:0 0 4px;font-size:13.5px;line-height:1.6;color:#d7e5f6}
+  .dg-rec-warn{margin:0 0 14px;font-size:12.5px;line-height:1.6;color:#ffc966}
+  .dg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
+  .dg-jump{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--blue-line);border-radius:10px;font-size:13.5px;font-weight:700;color:#dbe8fb;text-decoration:none;transition:background .14s,border-color .14s,color .14s}
+  .dg-jump:hover{text-decoration:none;background:rgba(76,141,255,.14);border-color:var(--blue);color:#fff}
+  .dg-jump .arrow{font-size:13px;opacity:.9}
+  .dg-rec-note{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-size:12.5px;line-height:1.6;color:#8fa5c2}
+  .dg-rec-note a{color:#8fb8ff;font-weight:700}
+  .dg-all{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+  .dg-all > summary{font-size:13px;font-weight:700;color:#9db2cd;cursor:pointer;list-style:none}
+  .dg-all > summary::-webkit-details-marker{display:none}
+  .dg-all > summary::after{content:"+";margin-left:8px;color:#79adff;font-weight:800}
+  .dg-all[open] > summary::after{content:"–"}
+  .dg-all > summary:hover{color:#fff}
+  .dg-rows{margin:12px 0 0;display:grid;gap:0}
+  .dg-row{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:4px 14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06);font-size:13px;line-height:1.55}
+  .dg-row dt{color:#8fa5c2;font-weight:600}
+  .dg-row dd{margin:0;color:#d7e5f6}
+  .dg-row dd a{color:#8fb8ff;font-weight:700}
 
   /* ===== ep01~07 magazine cards ===== */
   .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -411,8 +435,12 @@
     .hero h1{font-size:32px}
     .pick{flex:0 0 128px}
     .faq{padding:2px 16px}
-    .tree-card,.quickpick{padding:15px 14px}
-    .tree-zoom .zoom-hint{display:none}
+    .dg{padding:16px 14px}
+    .dg-head h3{font-size:18px}
+    .dg-step{grid-template-columns:30px minmax(0,1fr);gap:2px 10px}
+    .dg-no{font-size:14px}
+    .dg-row{grid-template-columns:1fr;gap:2px}
+    .dg-opt{padding:9px 12px}
     .up-grid{grid-template-columns:repeat(2,1fr)}
     .lightbox img{max-height:70vh}
   }
@@ -1001,7 +1029,7 @@
       <div class="sec-head">
         <div class="sec-kicker"><span class="no-pill live">9호</span> 주방·소형가전 · 2026-12-24 확인 최저가 · 정품 실사 4종</div>
         <h2 id="ep09-title">미니 전기포트 4종 (0.7~0.8L) 비교</h2>
-        <p class="sec-sub">용량·무게·소비전력·온도조절로 비교했습니다. 아래 의사결정 트리와 3초 고르기로 내 용도에 맞는 한 대를 바로 찾아보세요.</p>
+        <p class="sec-sub">용량·무게·소비전력·온도조절로 비교했습니다. 아래 01→02→03 선택 가이드로 내 용도에 맞는 한 대를 바로 찾아보세요.</p>
       </div>
 
       <div class="pgrid">
@@ -1105,46 +1133,77 @@
       </div>
       <p class="epnote">가격은 2026년 12월 24일 에누리·다나와와 각 판매처에서 확인한 최저가이고, 쿠팡 판매가와 다를 수 있습니다. 9호 쿠팡 버튼은 쿠팡 상품 페이지로 바로 가는 쿠팡 파트너스 링크입니다(구매 시 일정액의 수수료를 받을 수 있음). 테팔 KI141DK0과 드롱기 에클레티카 KBY2010.W는 일치하는 쿠팡 상품을 확인하지 못해 링크를 두지 않았습니다. 2,000W 제품은 다른 발열 기기와 같은 멀티탭에 꽂지 말고 벽 콘센트에 단독으로 꽂아 주세요.</p>
 
-      <!-- 9호 전용 시각 선택 가이드 -->
-      <div class="tree-card" id="ep09-tree">
-        <div class="tree-head">
-          <h3>용도·예산별 의사결정 트리</h3>
-          <p>30초 만에 고르기 · 이미지를 누르면 크게 볼 수 있어요</p>
-        </div>
-        <button class="tree-zoom" type="button" data-full-webp="assets/products/ep09-decision-tree-1200.webp" data-full-jpg="assets/products/ep09-decision-tree-1200.jpg" data-caption="용도·예산별 미니 전기포트 의사결정 트리 (2026-12-24 확인 기준)" aria-label="용도·예산별 미니 전기포트 의사결정 트리 크게 보기">
-          <picture>
-            <source type="image/webp" srcset="assets/products/ep09-decision-tree-640.webp 640w, assets/products/ep09-decision-tree-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 860px">
-            <img src="assets/products/ep09-decision-tree-1200.jpg" srcset="assets/products/ep09-decision-tree-640.jpg 640w, assets/products/ep09-decision-tree-1200.jpg 1200w" sizes="(max-width: 900px) 92vw, 860px" width="1200" height="760" loading="lazy" decoding="async" alt="용도·예산별 미니 전기포트 의사결정 트리 — 여행·출장은 보랄, 사무실은 테팔, 빠른 가열은 드롱기 세타, 온도조절은 드롱기 에클레티카">
-          </picture>
-          <span class="zoom-hint">클릭해서 크게 보기 ⤢</span>
-        </button>
-      </div>
+      <!-- 9호 선택 가이드: Tier-1 에디토리얼 3단계(01 → 02 → 03). JS가 없으면 아래 '조건별 추천 전체 보기'만 펼쳐진다. -->
+      <section class="dg" id="ep09-tree" aria-labelledby="ep09-dg-title">
+        <header class="dg-head">
+          <p class="dg-eyebrow">DECISION GUIDE · 9호 미니 전기포트</p>
+          <h3 id="ep09-dg-title">용도·예산으로 고르기</h3>
+          <p class="dg-sub">01 → 02 → 03 순서로 고르면 맞는 한 대를 바로 짚어 드려요. 선택하면 해당 제품 카드로 이동합니다.</p>
+        </header>
 
-      <div class="quickpick" id="quickpick">
-        <div class="qp-head">
-          <h3>3초 고르기</h3>
-          <p>내 상황을 하나 누르면 맞는 모델을 카드에서 바로 짚어 드려요.</p>
-        </div>
-        <div class="qp-group" role="group" aria-label="용도로 고르기">
-          <span class="qp-label">용도로 고르기</span>
-          <div class="qp-btns">
-            <button class="qp-btn" type="button" data-pick="ep09-01" data-mini="보랄 BR-W330GF · 25,900원~" data-msg="110V/220V 겸용 680g, 접이식 손잡이·파우치로 여행·출장·캠핑에 맞아요.">✈ 여행·출장·캠핑</button>
-            <button class="qp-btn" type="button" data-pick="ep09-02" data-mini="테팔 KI141DK0 · 40,180원~" data-msg="550g 초경량·올스테인리스, 서랍에 넣어 두는 사무실 책상용이에요.">💼 사무실 책상·가볍게</button>
-            <button class="qp-btn" type="button" data-pick="ep09-03" data-mini="드롱기 세타 KBS2000 · 56,000원~" data-msg="2,000W 고속 가열에 4가지 색상, 디자인까지 챙기고 싶을 때예요.">⚡ 빠른 가열·디자인</button>
-            <button class="qp-btn" type="button" data-pick="ep09-04" data-mini="드롱기 에클레티카 KBY2010.W · 130,400원~" data-msg="40~100℃ 9단계 온도조절·20분 보온, 4종 중 유일해요.">🍵 온도조절·보온</button>
+        <div class="dg-live" id="ep09-dg-live" hidden>
+          <div class="dg-step is-current" data-dg-step="1">
+            <span class="dg-no" aria-hidden="true">01</span>
+            <div class="dg-q">
+              <h4 id="ep09-dg-q1">어디에서 쓸 건가요?</h4>
+              <div class="dg-opts" role="group" aria-labelledby="ep09-dg-q1">
+                <button class="dg-opt" type="button" data-dg-q="1" data-dg-val="travel" aria-pressed="false">여행·출장·캠핑<small>110V/220V 겸용 · 접이식 손잡이</small></button>
+                <button class="dg-opt" type="button" data-dg-q="1" data-dg-val="office" aria-pressed="false">사무실 책상<small>서랍에 넣어 두는 크기</small></button>
+                <button class="dg-opt" type="button" data-dg-q="1" data-dg-val="home" aria-pressed="false">집 주방<small>빠른 가열 · 0.8L</small></button>
+              </div>
+            </div>
+          </div>
+          <div class="dg-step" data-dg-step="2">
+            <span class="dg-no" aria-hidden="true">02</span>
+            <div class="dg-q">
+              <h4 id="ep09-dg-q2">물 온도를 맞춰야 하나요?</h4>
+              <div class="dg-opts" role="group" aria-labelledby="ep09-dg-q2">
+                <button class="dg-opt" type="button" data-dg-q="2" data-dg-val="temp" aria-pressed="false">네, 차·분유까지<small>40~100℃ 9단계 · 20분 보온</small></button>
+                <button class="dg-opt" type="button" data-dg-q="2" data-dg-val="boil" aria-pressed="false">아니요, 끓는 물이면 돼요<small>가열 속도·무게·값이 우선</small></button>
+              </div>
+            </div>
+          </div>
+          <div class="dg-step" data-dg-step="3">
+            <span class="dg-no" aria-hidden="true">03</span>
+            <div class="dg-q">
+              <h4 id="ep09-dg-q3">예산은 어느 정도인가요?</h4>
+              <div class="dg-opts" role="group" aria-labelledby="ep09-dg-q3">
+                <button class="dg-opt" type="button" data-dg-q="3" data-dg-val="b1" aria-pressed="false">3만 원 이하<small>보랄 25,900원~</small></button>
+                <button class="dg-opt" type="button" data-dg-q="3" data-dg-val="b2" aria-pressed="false">3~5만 원<small>테팔 40,180원~</small></button>
+                <button class="dg-opt" type="button" data-dg-q="3" data-dg-val="b3" aria-pressed="false">5~8만 원<small>드롱기 세타 56,000원~</small></button>
+                <button class="dg-opt" type="button" data-dg-q="3" data-dg-val="b4" aria-pressed="false">10만 원 이상<small>에클레티카 130,400원~</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dg-result" id="ep09-dg-result" aria-live="polite">
+            <p class="dg-hint" id="ep09-dg-hint">01에서 쓰는 곳을 고르면 여기에 추천이 나옵니다.</p>
+            <div class="dg-rec" id="ep09-dg-rec" hidden>
+              <p class="dg-rec-label">추천</p>
+              <h4 class="dg-rec-name" id="ep09-dg-name"></h4>
+              <p class="dg-rec-meta" id="ep09-dg-meta"></p>
+              <p class="dg-rec-why" id="ep09-dg-why"></p>
+              <p class="dg-rec-warn" id="ep09-dg-warn"></p>
+              <p class="dg-actions"><a class="dg-jump" id="ep09-dg-jump" href="#ep09-01">카드로 이동 <span class="arrow" aria-hidden="true">→</span></a></p>
+              <p class="dg-rec-note" id="ep09-dg-note" hidden></p>
+            </div>
           </div>
         </div>
-        <div class="qp-group" role="group" aria-label="예산으로 고르기">
-          <span class="qp-label">예산으로 고르기</span>
-          <div class="qp-btns">
-            <button class="qp-btn" type="button" data-pick="ep09-01" data-mini="보랄 BR-W330GF · 25,900원~" data-msg="3만 원 이하 예산이면 보랄이 4종 중 유일해요.">₩ 3만원 이하</button>
-            <button class="qp-btn" type="button" data-pick="ep09-02" data-mini="테팔 KI141DK0 · 40,180원~" data-msg="3~5만 원대 예산이면 테팔 KI141DK0이에요.">₩ 3~5만원</button>
-            <button class="qp-btn" type="button" data-pick="ep09-03" data-mini="드롱기 세타 KBS2000 · 56,000원~" data-msg="5~8만 원대 예산이면 드롱기 세타 KBS2000이에요.">₩ 5~8만원</button>
-            <button class="qp-btn" type="button" data-pick="ep09-04" data-mini="드롱기 에클레티카 KBY2010.W · 130,400원~" data-msg="10만 원 이상 예산이면 9단계 온도조절·20분 보온의 에클레티카예요.">₩ 10만원 이상</button>
-          </div>
-        </div>
-        <p class="qp-result" id="qpResult" aria-live="polite">버튼을 고르면 추천 모델과 이유가 여기에 표시돼요.</p>
-      </div>
+
+        <details class="dg-all" id="ep09-dg-all" open>
+          <summary>조건별 추천 전체 보기</summary>
+          <dl class="dg-rows">
+            <div class="dg-row"><dt>여행·출장·캠핑</dt><dd>110V/220V 겸용 · 680g → <a href="#ep09-01">보랄 BR-W330GF · 25,900원~</a></dd></div>
+            <div class="dg-row"><dt>사무실 책상</dt><dd>550g 초경량 · 올스테인리스 → <a href="#ep09-02">테팔 KI141DK0 · 40,180원~</a></dd></div>
+            <div class="dg-row"><dt>집 주방 · 빠른 가열</dt><dd>2,000W · 4가지 색상 → <a href="#ep09-03">드롱기 세타 KBS2000 · 56,000원~</a></dd></div>
+            <div class="dg-row"><dt>온도조절·보온</dt><dd>9단계 40~100℃ · 20분 보온 → <a href="#ep09-04">드롱기 에클레티카 KBY2010.W · 130,400원~</a></dd></div>
+            <div class="dg-row"><dt>예산 3만 원 이하</dt><dd><a href="#ep09-01">보랄 BR-W330GF · 25,900원~</a> (4종 중 유일)</dd></div>
+            <div class="dg-row"><dt>예산 3~5만 원</dt><dd><a href="#ep09-02">테팔 KI141DK0 · 40,180원~</a></dd></div>
+            <div class="dg-row"><dt>예산 5~8만 원</dt><dd><a href="#ep09-03">드롱기 세타 KBS2000 · 56,000원~</a></dd></div>
+            <div class="dg-row"><dt>예산 10만 원 이상</dt><dd><a href="#ep09-04">드롱기 에클레티카 KBY2010.W · 130,400원~</a></dd></div>
+          </dl>
+        </details>
+      </section>
 
       <div class="spec-block">
         <h3 class="spec-title">9호 · 미니 전기포트 4종 핵심 스펙 <span>2026-12-24 확인 최저가</span></h3>
@@ -1391,39 +1450,138 @@
     }
   });
 
-  // 3초 고르기
-  var qpBtns = Array.prototype.slice.call(document.querySelectorAll('.qp-btn'));
-  var qpResult = document.getElementById('qpResult');
-  qpBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var id = btn.dataset.pick;
-      var card = document.getElementById(id);
-      if(!card){ return; }
-      if(card.hidden){ resetFilters(); }
-      pcards.forEach(function(c){ c.classList.remove('is-picked'); });
-      card.classList.add('is-picked');
-      qpBtns.forEach(function(b){
-        var on = b === btn;
-        b.classList.toggle('is-on', on);
+  // 9호 선택 가이드 (Tier-1 에디토리얼 3단계: 01 → 02 → 03)
+  (function(){
+    var live = document.getElementById('ep09-dg-live');
+    if(!live){ return; }
+    var allBox = document.getElementById('ep09-dg-all');
+    var steps = Array.prototype.slice.call(live.querySelectorAll('.dg-step'));
+    var opts = Array.prototype.slice.call(live.querySelectorAll('.dg-opt'));
+    var hint = document.getElementById('ep09-dg-hint');
+    var rec = document.getElementById('ep09-dg-rec');
+    var recName = document.getElementById('ep09-dg-name');
+    var recMeta = document.getElementById('ep09-dg-meta');
+    var recWhy = document.getElementById('ep09-dg-why');
+    var recWarn = document.getElementById('ep09-dg-warn');
+    var recJump = document.getElementById('ep09-dg-jump');
+    var recNote = document.getElementById('ep09-dg-note');
+
+    var P = {
+      'ep09-01': {name:'보랄 듀얼 스텐 멀티포트 BR-W330GF', sub:'0.8L · 110V/220V 겸용 · 680g', price:'25,900원~', role:'여행·듀얼전압 픽', band:'b1', short:'보랄',
+        why:'110V/220V 겸용 680g, 접이식 손잡이·파우치로 여행·출장·캠핑에 맞아요.',
+        warn:'600W라 2,000W 제품보다 끓는 시간이 길어요. 가격비교 사이트에 800W로 표기된 곳도 있어 결제 전 고시를 확인하세요.'},
+      'ep09-02': {name:'테팔 이지 미니 전기 포트 KI141DK0', sub:'0.7L · 올스테인리스 · 550g', price:'40,180원~', role:'초경량 픽', band:'b2', short:'테팔',
+        why:'550g 초경량·올스테인리스, 서랍에 넣어 두는 사무실 책상용이에요.',
+        warn:'보온과 온도조절이 없어요. 일치하는 쿠팡 상품을 확인하지 못해 쿠팡 버튼을 두지 않은 모델이에요.'},
+      'ep09-03': {name:'드롱기 세타 전기주전자 KBS2000', sub:'0.8L · 2,000W · 4가지 색상', price:'56,000원~', role:'고속가열 픽', band:'b3', short:'드롱기 세타',
+        why:'2,000W 고속 가열에 4가지 색상, 디자인까지 챙기고 싶을 때예요.',
+        warn:'0.9kg으로 4종 중 가장 무겁고 보온·온도조절은 없어요. 화이트는 값이 조금 더 올라가요.'},
+      'ep09-04': {name:'드롱기 에클레티카 KBY2010.W', sub:'0.8L · 9단계 40~100℃ · 20분 보온', price:'130,400원~', role:'9단계 온도조절 픽', band:'b4', short:'에클레티카',
+        why:'40~100℃ 9단계 온도조절과 20분 보온, 4종 중 유일해요.',
+        warn:'값이 4종 중 가장 높고, 일치하는 쿠팡 상품을 확인하지 못해 쿠팡 버튼을 두지 않은 모델이에요.'}
+    };
+    var BAND_LABEL = { b1:'3만 원 이하', b2:'3~5만 원', b3:'5~8만 원', b4:'10만 원 이상' };
+    var Q1 = { travel:'ep09-01', office:'ep09-02', home:'ep09-03' };
+    var Q3 = { b1:'ep09-01', b2:'ep09-02', b3:'ep09-03', b4:'ep09-04' };
+    var state = { q1:null, q2:null, q3:null };
+
+    function pickId(){
+      if(state.q2 === 'temp'){ return 'ep09-04'; }
+      if(state.q1){ return Q1[state.q1]; }
+      if(state.q3){ return Q3[state.q3]; }
+      return null;
+    }
+
+    function render(){
+      opts.forEach(function(b){
+        var q = b.getAttribute('data-dg-q');
+        var v = b.getAttribute('data-dg-val');
+        var on = (q === '1' && state.q1 === v) || (q === '2' && state.q2 === v) || (q === '3' && state.q3 === v);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      qpResult.classList.add('is-set');
-      qpResult.textContent = '';
-      qpResult.appendChild(document.createTextNode('추천: '));
-      var strong = document.createElement('strong');
-      strong.textContent = btn.dataset.mini;
-      qpResult.appendChild(strong);
-      qpResult.appendChild(document.createTextNode(' — ' + btn.dataset.msg));
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  });
+      steps.forEach(function(s){
+        var n = s.getAttribute('data-dg-step');
+        var done = (n === '1' && !!state.q1) || (n === '2' && !!state.q2) || (n === '3' && !!state.q3);
+        s.classList.toggle('is-done', done);
+      });
+      var cur = !state.q1 ? '1' : (!state.q2 ? '2' : (!state.q3 ? '3' : null));
+      steps.forEach(function(s){ s.classList.toggle('is-current', s.getAttribute('data-dg-step') === cur); });
 
-  // 라이트박스 (의사결정 트리 · 제품 사진 확대)
+      var id = pickId();
+      if(!id){
+        rec.hidden = true;
+        hint.hidden = false;
+        hint.textContent = state.q2 === 'boil'
+          ? '온도조절이 필요 없다면 01에서 쓰는 곳이나 03에서 예산을 골라 주세요.'
+          : '01에서 쓰는 곳을 고르면 여기에 추천이 나옵니다.';
+        pcards.forEach(function(c){ c.classList.remove('is-picked'); });
+        return;
+      }
+      var p = P[id];
+      hint.hidden = true;
+      rec.hidden = false;
+      recName.textContent = p.name;
+      var sub = document.createElement('span');
+      sub.className = 'sub'; sub.textContent = p.sub; recName.appendChild(sub);
+      recMeta.innerHTML = '<b>' + p.price + '</b> · ' + p.role + ' · 확인 최저가 2026-12-24';
+      recWhy.textContent = p.why;
+      recWarn.textContent = '사기 전 확인 — ' + p.warn;
+      recJump.setAttribute('href', '#' + id);
+      recJump.textContent = p.short + ' 카드로 이동 ';
+      var ar = document.createElement('span'); ar.className = 'arrow'; ar.setAttribute('aria-hidden', 'true'); ar.textContent = '→';
+      recJump.appendChild(ar);
+      if(state.q3 && state.q3 !== p.band){
+        var altId = Q3[state.q3];
+        if(altId && altId !== id){
+          var alt = P[altId];
+          recNote.hidden = false;
+          recNote.innerHTML = '예산 ' + BAND_LABEL[state.q3] + '만 보면 <a href="#' + altId + '">' + alt.name + ' · ' + alt.price + '</a>도 맞아요.';
+        } else { recNote.hidden = true; }
+      } else if(state.q3 && state.q3 === p.band){
+        recNote.hidden = false;
+        recNote.textContent = '예산 ' + BAND_LABEL[state.q3] + ' 범위 안이에요.';
+      } else {
+        recNote.hidden = true;
+      }
+      pcards.forEach(function(c){ c.classList.toggle('is-picked', c.id === id); });
+    }
+
+    opts.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var q = btn.getAttribute('data-dg-q');
+        var v = btn.getAttribute('data-dg-val');
+        if(q === '1'){ state.q1 = (state.q1 === v) ? null : v; }
+        else if(q === '2'){ state.q2 = (state.q2 === v) ? null : v; }
+        else if(q === '3'){ state.q3 = (state.q3 === v) ? null : v; }
+        render();
+      });
+    });
+
+    // 추천 카드로 점프 (+ 카드 강조)
+    rec.addEventListener('click', function(e){
+      var a = e.target.closest ? e.target.closest('a[href^="#ep09-"]') : null;
+      if(!a){ return; }
+      var card = document.getElementById(a.getAttribute('href').slice(1));
+      if(!card){ return; }
+      e.preventDefault();
+      if(card.hidden){ resetFilters(); }
+      pcards.forEach(function(c){ c.classList.toggle('is-picked', c.id === card.id); });
+      try { card.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(err){ card.scrollIntoView(); }
+      if(history.replaceState){ history.replaceState(null, '', '#' + card.id); } else { location.hash = card.id; }
+    });
+
+    // JS 작동 시: 인터랙티브 단계 표시, 전체 보기는 접기
+    if(allBox){ allBox.open = false; }
+    live.hidden = false;
+    render();
+  })();
+
+  // 라이트박스 (제품 사진 확대)
   var lb = document.getElementById('lightbox');
   var lbSource = document.getElementById('lbSource');
   var lbImg = document.getElementById('lbImg');
   var lbCaption = document.getElementById('lbCaption');
-  Array.prototype.slice.call(document.querySelectorAll('.media-zoom, .tree-zoom')).forEach(function(btn){
+  Array.prototype.slice.call(document.querySelectorAll('.media-zoom')).forEach(function(btn){
     btn.addEventListener('click', function(){
       var innerImg = btn.querySelector('img');
       lbSource.srcset = btn.dataset.fullWebp || '';

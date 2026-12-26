@@ -7,10 +7,10 @@
 
 ## Tier-1 시각 리빌드 v2 (2026-12-24)
 
-- **정품 실사 사진 8장 + 9호 의사결정 트리**: `assets/products/` (WebP·JPG 각 120KB 이하, 4:3 화이트 프레임 800×600 / 썸네일 400×300 / 트리 1200×760·640×405). 원본 소스와 변환 스크립트는 작업 폴더 `work/deskpicknote-hub/build_assets_v2.py`, `assets/products/manifest.txt` 참고.
+- **정품 실사 사진 8장 (+구 트리 이미지 보관)**: `assets/products/` (WebP·JPG 각 120KB 이하, 4:3 화이트 프레임 800×600 / 썸네일 400×300). 2026-12-26 Tier-1 리디자인으로 무지개 박스형 의사결정 트리 이미지(`ep09-decision-tree-*`)는 화면에서 내려 더 이상 참조하지 않습니다(파일은 보관). 원본 소스와 변환 스크립트는 작업 폴더 `work/deskpicknote-hub/build_assets_v2.py`, `assets/products/manifest.txt` 참고.
 - **상단 인터랙션 바** (`#explore`): 실시간 키워드 검색(`#q`, 공백으로 여러 단어 AND 매칭) + 카테고리 필터 칩(`전체` · `전원·멀티탭` · `주방·소형가전` · `입력기기` · `거치·허브` · `건강·계절`) + `현재 링크 열림 8종` 토글 배지. 필터가 켜지면 요약 인덱스·10~15호·FAQ는 숨고 결과 섹션으로 자동 스크롤. 결과 없음 상태(`#noResults`)와 초기화 버튼 포함.
 - **8호·9호 제품 카드** (`.pgrid > .pcard`): 실사 사진(4:3, `object-fit: contain`, 클릭 시 `<dialog id="lightbox">` 확대) · 추천 역할 배지 · 가격 · 핵심 스펙 칩 3개 · `이런 분께 추천` / `사기 전 아쉬운 점` · 풀와이드 쿠팡 CTA(`rel="sponsored nofollow noopener"`).
-- **9호 시각 선택 가이드**: 의사결정 트리 이미지(클릭 확대) + `3초 고르기` 버튼(용도 4개·예산 4개 → 해당 카드로 스크롤·강조·추천 문구 표시).
+- **9호 선택 가이드 (Tier-1 에디토리얼 3단계, 2026-12-26 리디자인)**: `#ep09-tree` `.dg` — 01 어디에서 쓸 건가요? → 02 물 온도를 맞춰야 하나요? → 03 예산은 어느 정도인가요? 번호형 질문 + 1px 보더 미니멀 선택 버튼(활성 시 `--blue` 보더) + 즉시 추천 요약 라인(제품명·가격·역할·이유·사기 전 확인) + 해당 카드(`#ep09-01`~`#ep09-04`) 점프·카드 강조(`.is-picked`). 예산이 다르면 대안 제품 안내. JS 작동 시 인터랙티브, JS 없으면 `조건별 추천 전체 보기`(8행)만 펼쳐져 전체 확인 가능. 구 `3초 고르기`(`#quickpick`, 이모지 버튼)·트리 이미지 라이트박스는 제거.
 - **1~7호 매거진 카드** (`.mgrid > .mcard`): **정품 실사 사진 스트립(1200×450, `assets/ep/ep01`~`ep07`, WebP·JPG 1200w/640w, `loading="lazy"`, `object-fit:cover`) + 제품 4종**. 2026-12-26에 빈 사진 플레이스홀더(사진 슬롯 문구·리빌드 예정 칩·순차 업데이트 안내)를 전부 제거하고 1~7호 각 4종의 정품 실사 사진(img1~img4)을 16:6 가로 스트립으로 합쳐 교체했습니다(생성 스크립트 `work/deskpicknote-hub/build_ep_photos.py`, `ep_photo_manifest_2026-12-26.csv`). 제품별 링크 슬롯(`data-slot="ep01-01"` ~ `ep07-04`)과 쿠팡 링크 30종은 그대로 유지. 8·9호 스트립 `assets/ep/ep08-multitap`, `ep09-mini-kettle`도 같은 폴더에 있습니다(8·9호 카드는 4:3 제품 사진을 직접 사용).
 - **SEO/GEO 유지**: title·description·keywords·canonical·OG/Twitter, JSON-LD 3종(WebSite·CollectionPage ItemList 9·FAQPage 6문항), GA4, `robots.txt`·`sitemap.xml`·`llms.txt`, 공정위 대가성 고지 상·하단 2회 유지.
 
