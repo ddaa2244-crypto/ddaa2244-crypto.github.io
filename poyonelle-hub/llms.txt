@@ -23,12 +23,12 @@ Language: ko-KR
 - 06 포비리 (Pobiri / ポビリ) — 꼬마 토끼 (Tiny Bunny) — 시그니처 컷 “흥! (당근 보면 풀려요)” — 대표색 #B8EAD5 — https://ddaa2244-crypto.github.io/poyonelle-hub/#friend-pobiri
 - 07 로조니 (Rozoni / ロゾニ) — 꼬마 고양이 (Tiny Kitten) — 시그니처 컷 “뭐? 할 말 있으면 빨리” — 대표색 #F4A7B9 — https://ddaa2244-crypto.github.io/poyonelle-hub/#friend-rozoni
 
-## Stores (live, verified 2026-12-25)
+## Stores (live; v2 verified 2026-12-25, v3 links verified 2026-12-27)
 - Payhip — IP v2 Starter Pack — US$3.00 — https://payhip.com/b/xGSs4 (샵: https://payhip.com/blueoceantools)
 - Gumroad — IP v2 Starter Pack — $3 — https://1733993739247.gumroad.com/l/ip-v2-starter-pack
 - BOOTH — IP v2 Starter Pack — ¥480 (일본어 리스팅) — https://blue-ocean-tools.booth.pm/items/9474781
-- Threadless — Poyonelle 5 designs: Nuvel · Blino · Tubiri · Bedoni · Tikori — https://blueoceantools.threadless.com/
-- Redbubble — Poyonelle 5 works: https://www.redbubble.com/people/blueoceantools/shop
+- Threadless — Poyonelle 11 designs (Nuvel · Blino · Tubiri · Bedoni · Tikori + v3 A01~B03) — https://blueoceantools.threadless.com/
+- Redbubble — Poyonelle 11 works (5 characters + v3 A01~B03): https://www.redbubble.com/people/blueoceantools/shop
   - 누벨: https://www.redbubble.com/shop/ap/187084222
   - 블리노: https://www.redbubble.com/shop/ap/187084284
   - 투비리: https://www.redbubble.com/shop/ap/187084338
