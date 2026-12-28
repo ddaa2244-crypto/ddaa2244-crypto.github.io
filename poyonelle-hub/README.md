@@ -5,9 +5,10 @@
 - 구성: `index.html` · `robots.txt` · `sitemap.xml` · `llms.txt` · `assets/` (캐릭터 컷 7 · 캐릭터 시트 7 · 로고 · YouTube 배너 · OG 커버 · v3 굿즈 아트워크 52 · 스토어 카드 42장은 2026-12-25 #42123으로 노출 숨김, 파일은 보존)
 - 공식 SNS: Instagram https://www.instagram.com/poyonellestudio/ · TikTok https://www.tiktok.com/@poyonellestudio (2026-12-25 개설 · 게시물 0)
 - v3 굿즈 아트워크: 52종 (1차 16종: 슬로건 7 · 상황 컷 6 · 스티커·패턴 3 + Wave 2 12종: 시즌 2 · 페어 2 · 직군·취향 4 · 미니·머그 4 + Wave 3 12종: 반려동물·집사 2 · 헬스·러닝·다이어트 2 · 카페·디저트·야식 3 · 시험·공부·카공 2 · 여행·캠핑·휴가 3 + Wave 4 12종: 조용한 위로 — 감정·위로 2 · 책·독서 2 · 직군 2 · 관계·애정 3 · 생각·계절·회복 3) — 2026-12-26 공개 · Wave 4 2026-12-27 추가, `#goods` 섹션 (카테고리 필터 + 라이트박스)
-- 기준일: 2026-12-27 · GA4 `G-HRHTVW77CN` (전사 통합 속성)
+- 기준일: 2026-12-28 · GA4 `G-HRHTVW77CN` (전사 통합 속성)
 - v3 스토어 공개 6종(A01~A03 · B01~B03): Threadless · Redbubble · Payhip · Gumroad · BOOTH 5개 스토어 30개 링크를 `#goods` 해당 카드에 연결 (2026-12-27)
 - YouTube Tiny Moments EP.01 「밤 11시, 포비리의 다이어트 1일차... (11 PM Snack Trap)」 공개 (2026-12-27) — https://www.youtube.com/shorts/DHYezo5epps
+- YouTube Tiny Moments EP.02 「알람 7시, 베도니의 '딱 5분만' (5 More Minutes)」 공개 (2026-12-28) — https://www.youtube.com/shorts/L3UGjxiCNlE
 
 ## 자산 출처
 
