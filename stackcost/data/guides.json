@@ -1,0 +1,2358 @@
+{
+ "meta": {
+  "name": "StackCost SEO guides — metadata (batch 1 + batch 2 + batch 3)",
+  "checked_at": "2026-12-23",
+  "batch1_checked_at": "2026-12-22",
+  "batch2_checked_at": "2026-12-23",
+  "base_url": "https://ddaa2244-crypto.github.io/stackcost",
+  "guide_count": 30,
+  "batch1_guide_count": 10,
+  "batch2_guide_count": 10,
+  "batch3_guide_count": 10,
+  "batch2_apps_cited": 30,
+  "batch2_total_tco_cells": 175,
+  "batch2_custom_quote_cells": 18,
+  "batch3_apps_cited": 43,
+  "batch3_total_tco_cells": 237,
+  "batch3_custom_quote_cells": 19
+ },
+ "guides": [
+  {
+   "slug": "klaviyo-vs-mailchimp-pricing-2027",
+   "title": "Klaviyo vs Mailchimp Pricing (2027): Cheaper at 1,000–10,000 Orders?",
+   "meta_description": "Klaviyo and Mailchimp tie at 500, 2,500 and 5,000 contacts, then split: $310 vs $400 at 25,000 and $450 vs $720 at 50,000. Monthly costs, overage rules and who wins.",
+   "h1": "Klaviyo vs Mailchimp pricing: which is cheaper in 2027?",
+   "target_keyword": "klaviyo vs mailchimp pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Email marketing pricing",
+   "apps": [
+    "klaviyo",
+    "mailchimp",
+    "omnisend",
+    "mailerlite",
+    "brevo"
+   ],
+   "app_names": [
+    "Klaviyo",
+    "Mailchimp",
+    "Omnisend",
+    "MailerLite",
+    "Brevo"
+   ],
+   "official_url_count": 6,
+   "word_count": 1654,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/klaviyo-vs-mailchimp-pricing-2027.html",
+   "html_path": "site/guides/klaviyo-vs-mailchimp-pricing-2027.html",
+   "md_path": "site/guides/klaviyo-vs-mailchimp-pricing-2027.md",
+   "faq_count": 5,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-22",
+   "updated_at": "2026-12-22",
+   "related_guides": [
+    "cheaper-alternatives-to-klaviyo",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/klaviyo.html",
+     "label": "Klaviyo app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/mailchimp.html",
+     "label": "Mailchimp app page — plans, overage, TCO"
+    },
+    {
+     "href": "../compare/klaviyo-vs-mailchimp.html",
+     "label": "Klaviyo vs Mailchimp head-to-head"
+    },
+    {
+     "href": "../compare/klaviyo-vs-omnisend.html",
+     "label": "Klaviyo vs Omnisend"
+    },
+    {
+     "href": "../compare/mailerlite-vs-mailchimp.html",
+     "label": "MailerLite vs Mailchimp"
+    },
+    {
+     "href": "../categories/email-sms.html",
+     "label": "Email & SMS category ranking (6 apps)"
+    }
+   ],
+   "batch": "batch1"
+  },
+  {
+   "slug": "cheaper-alternatives-to-klaviyo",
+   "title": "4 Cheaper Alternatives to Klaviyo for Shopify (2026–2027 Pricing)",
+   "meta_description": "Klaviyo costs $100 at 1,000 orders and $720 at 10,000. MailerLite, Brevo, Omnisend and Mailchimp side by side, with savings, send caps and the trade-offs you pay for.",
+   "h1": "Cheaper alternatives to Klaviyo: four options priced at the same order volumes",
+   "target_keyword": "cheaper alternative to klaviyo",
+   "keyword_intent": "Commercial investigation",
+   "topic": "Email marketing pricing",
+   "apps": [
+    "klaviyo",
+    "mailerlite",
+    "brevo",
+    "omnisend",
+    "mailchimp"
+   ],
+   "app_names": [
+    "Klaviyo",
+    "MailerLite",
+    "Brevo",
+    "Omnisend",
+    "Mailchimp"
+   ],
+   "official_url_count": 6,
+   "word_count": 1918,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/cheaper-alternatives-to-klaviyo.html",
+   "html_path": "site/guides/cheaper-alternatives-to-klaviyo.html",
+   "md_path": "site/guides/cheaper-alternatives-to-klaviyo.md",
+   "faq_count": 5,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 2,
+   "published_at": "2026-12-22",
+   "updated_at": "2026-12-22",
+   "related_guides": [
+    "klaviyo-vs-mailchimp-pricing-2027",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/klaviyo.html",
+     "label": "Klaviyo app page"
+    },
+    {
+     "href": "../apps/mailerlite.html",
+     "label": "MailerLite app page"
+    },
+    {
+     "href": "../apps/brevo.html",
+     "label": "Brevo app page"
+    },
+    {
+     "href": "../apps/omnisend.html",
+     "label": "Omnisend app page"
+    },
+    {
+     "href": "../apps/mailchimp.html",
+     "label": "Mailchimp app page"
+    },
+    {
+     "href": "../compare/mailerlite-vs-klaviyo.html",
+     "label": "MailerLite vs Klaviyo"
+    },
+    {
+     "href": "../compare/brevo-vs-mailerlite.html",
+     "label": "Brevo vs MailerLite"
+    },
+    {
+     "href": "../compare/klaviyo-vs-omnisend.html",
+     "label": "Klaviyo vs Omnisend"
+    },
+    {
+     "href": "../categories/email-sms.html",
+     "label": "Email & SMS category ranking"
+    }
+   ],
+   "batch": "batch1"
+  },
+  {
+   "slug": "ecommerce-saas-hidden-fees",
+   "title": "Ecommerce SaaS Hidden Fees (2027): 14 Overage Traps That Raise the Bill",
+   "meta_description": "Ecommerce SaaS hidden fees: Klaviyo tier jumps, Gorgias per-ticket overage, Loox per-300-order add-ons, TaxJar filing credits and more, with the published rate for each.",
+   "h1": "Ecommerce SaaS hidden fees: 14 overage traps that raise the bill in 2027",
+   "target_keyword": "ecommerce saas hidden fees",
+   "keyword_intent": "Informational / commercial investigation",
+   "topic": "SaaS billing mechanics",
+   "apps": [
+    "klaviyo",
+    "mailchimp",
+    "omnisend",
+    "gorgias",
+    "intercom",
+    "recharge",
+    "skio",
+    "loox",
+    "smile-io",
+    "taxjar",
+    "zapier",
+    "shopify",
+    "appstle",
+    "make",
+    "pabbly-connect",
+    "shippo",
+    "easyship",
+    "aftership",
+    "richpanel",
+    "a2x",
+    "quickbooks-online",
+    "stripe",
+    "freshdesk",
+    "okendo",
+    "yotpo",
+    "paddle",
+    "lemon-squeezy"
+   ],
+   "app_names": [
+    "Klaviyo",
+    "Mailchimp",
+    "Omnisend",
+    "Gorgias",
+    "Intercom",
+    "Recharge",
+    "Skio",
+    "Loox",
+    "Smile.io",
+    "TaxJar",
+    "Zapier",
+    "Shopify",
+    "Appstle Subscriptions",
+    "Make",
+    "Pabbly Connect",
+    "Shippo",
+    "Easyship",
+    "AfterShip",
+    "Richpanel",
+    "A2X",
+    "QuickBooks Online",
+    "Stripe",
+    "Freshdesk",
+    "Okendo",
+    "Yotpo",
+    "Paddle",
+    "Lemon Squeezy"
+   ],
+   "official_url_count": 37,
+   "word_count": 2246,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/ecommerce-saas-hidden-fees.html",
+   "html_path": "site/guides/ecommerce-saas-hidden-fees.html",
+   "md_path": "site/guides/ecommerce-saas-hidden-fees.md",
+   "faq_count": 5,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 1,
+   "published_at": "2026-12-22",
+   "updated_at": "2026-12-22",
+   "related_guides": [
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "klaviyo-vs-mailchimp-pricing-2027"
+   ],
+   "v2_links": [
+    {
+     "href": "../methodology.html",
+     "label": "StackCost methodology — assumptions and hidden-fee flag definitions"
+    },
+    {
+     "href": "../data/tco-matrix.json",
+     "label": "60-app TCO matrix (JSON)"
+    },
+    {
+     "href": "../index.html",
+     "label": "StackCost — filter all 60 apps by hidden-fee flags"
+    },
+    {
+     "href": "../categories/email-sms.html",
+     "label": "Email & SMS category ranking"
+    },
+    {
+     "href": "../categories/helpdesk.html",
+     "label": "Helpdesk category ranking"
+    },
+    {
+     "href": "../categories/subscriptions-upsell.html",
+     "label": "Subscriptions & upsell category ranking"
+    },
+    {
+     "href": "../compare/klaviyo-vs-mailchimp.html",
+     "label": "Klaviyo vs Mailchimp"
+    }
+   ],
+   "batch": "batch1"
+  },
+  {
+   "slug": "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+   "title": "Ecommerce SaaS Stack Cost Breakdown: 5-Seat vs 25-Seat Teams (2027)",
+   "meta_description": "A 10-app Shopify stack costs $2,685–$2,979 a month at 5,000 orders before helpdesk. Add Gorgias, Freshdesk, Intercom, Zendesk or Richpanel at 5 and 25 seats.",
+   "h1": "E-commerce SaaS stack cost breakdown: 5-seat vs 25-seat support teams",
+   "target_keyword": "ecommerce saas stack cost breakdown",
+   "keyword_intent": "Commercial investigation",
+   "topic": "Stack TCO",
+   "apps": [
+    "shopify",
+    "klaviyo",
+    "judge-me",
+    "recharge",
+    "shippo",
+    "a2x",
+    "quickbooks-online",
+    "lifetimely",
+    "make",
+    "pagefly",
+    "gorgias",
+    "freshdesk",
+    "intercom",
+    "zendesk",
+    "richpanel"
+   ],
+   "app_names": [
+    "Shopify",
+    "Klaviyo",
+    "Judge.me",
+    "Recharge",
+    "Shippo",
+    "A2X",
+    "QuickBooks Online",
+    "Lifetimely",
+    "Make",
+    "PageFly",
+    "Gorgias",
+    "Freshdesk",
+    "Intercom",
+    "Zendesk",
+    "Richpanel"
+   ],
+   "official_url_count": 19,
+   "word_count": 2093,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/ecommerce-saas-stack-cost-breakdown-5-vs-25-seat.html",
+   "html_path": "site/guides/ecommerce-saas-stack-cost-breakdown-5-vs-25-seat.html",
+   "md_path": "site/guides/ecommerce-saas-stack-cost-breakdown-5-vs-25-seat.md",
+   "faq_count": 5,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 4,
+   "published_at": "2026-12-22",
+   "updated_at": "2026-12-22",
+   "related_guides": [
+    "ecommerce-saas-hidden-fees",
+    "gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing"
+   ],
+   "v2_links": [
+    {
+     "href": "../compare/stack-shopify-growth.html",
+     "label": "StackCost Shopify growth stack"
+    },
+    {
+     "href": "../compare/stack-shopify-launch.html",
+     "label": "StackCost Shopify launch stack"
+    },
+    {
+     "href": "../apps/shopify.html",
+     "label": "Shopify app page"
+    },
+    {
+     "href": "../apps/klaviyo.html",
+     "label": "Klaviyo app page"
+    },
+    {
+     "href": "../apps/recharge.html",
+     "label": "Recharge app page"
+    },
+    {
+     "href": "../apps/gorgias.html",
+     "label": "Gorgias app page"
+    },
+    {
+     "href": "../apps/zendesk.html",
+     "label": "Zendesk app page"
+    },
+    {
+     "href": "../apps/freshdesk.html",
+     "label": "Freshdesk app page"
+    },
+    {
+     "href": "../apps/intercom.html",
+     "label": "Intercom app page"
+    },
+    {
+     "href": "../apps/richpanel.html",
+     "label": "Richpanel app page"
+    },
+    {
+     "href": "../methodology.html",
+     "label": "Methodology — TCO assumptions"
+    }
+   ],
+   "batch": "batch1"
+  },
+  {
+   "slug": "gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing",
+   "title": "Gorgias vs Zendesk vs Freshdesk vs Intercom Pricing for Shopify (2027)",
+   "meta_description": "Ticket-based or per-seat? Helpdesk cost at 100–10,000 orders for Gorgias, Zendesk, Freshdesk, Intercom, Richpanel and Tidio, with overage rates and add-ons.",
+   "h1": "Gorgias vs Zendesk vs Freshdesk vs Intercom: helpdesk pricing for Shopify stores",
+   "target_keyword": "gorgias vs zendesk pricing shopify",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Helpdesk pricing",
+   "apps": [
+    "gorgias",
+    "zendesk",
+    "freshdesk",
+    "intercom",
+    "richpanel",
+    "tidio"
+   ],
+   "app_names": [
+    "Gorgias",
+    "Zendesk",
+    "Freshdesk",
+    "Intercom",
+    "Richpanel",
+    "Tidio"
+   ],
+   "official_url_count": 8,
+   "word_count": 2229,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing.html",
+   "html_path": "site/guides/gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing.html",
+   "md_path": "site/guides/gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-22",
+   "updated_at": "2026-12-22",
+   "related_guides": [
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/gorgias.html",
+     "label": "Gorgias app page"
+    },
+    {
+     "href": "../apps/zendesk.html",
+     "label": "Zendesk app page"
+    },
+    {
+     "href": "../apps/freshdesk.html",
+     "label": "Freshdesk app page"
+    },
+    {
+     "href": "../apps/intercom.html",
+     "label": "Intercom app page"
+    },
+    {
+     "href": "../apps/richpanel.html",
+     "label": "Richpanel app page"
+    },
+    {
+     "href": "../apps/tidio.html",
+     "label": "Tidio app page"
+    },
+    {
+     "href": "../compare/gorgias-vs-zendesk.html",
+     "label": "Gorgias vs Zendesk head-to-head"
+    },
+    {
+     "href": "../compare/freshdesk-vs-gorgias.html",
+     "label": "Freshdesk vs Gorgias"
+    },
+    {
+     "href": "../compare/intercom-vs-gorgias.html",
+     "label": "Intercom vs Gorgias"
+    },
+    {
+     "href": "../compare/freshdesk-vs-zendesk.html",
+     "label": "Freshdesk vs Zendesk"
+    },
+    {
+     "href": "../categories/helpdesk.html",
+     "label": "Helpdesk category ranking (6 apps)"
+    }
+   ],
+   "batch": "batch1"
+  },
+  {
+   "slug": "recharge-vs-skio-vs-appstle-pricing",
+   "title": "Recharge vs Skio vs Appstle: Subscription App Pricing at 1,000–10,000 Orders",
+   "meta_description": "Recharge charges $149 + 1.50% + $0.20 per order; Skio $599 + 1.25% + $0.20; Appstle uses revenue bands. Cost at 100–10,000 orders and what the formulas hide.",
+   "h1": "Recharge vs Skio vs Appstle: what subscription apps cost at 1,000 to 10,000 orders",
+   "target_keyword": "recharge vs skio pricing",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Subscription app pricing",
+   "apps": [
+    "recharge",
+    "skio",
+    "appstle"
+   ],
+   "app_names": [
+    "Recharge",
+    "Skio",
+    "Appstle Subscriptions"
+   ],
+   "official_url_count": 5,
+   "word_count": 1557,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/recharge-vs-skio-vs-appstle-pricing.html",
+   "html_path": "site/guides/recharge-vs-skio-vs-appstle-pricing.html",
+   "md_path": "site/guides/recharge-vs-skio-vs-appstle-pricing.md",
+   "faq_count": 5,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-22",
+   "updated_at": "2026-12-22",
+   "related_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/recharge.html",
+     "label": "Recharge app page"
+    },
+    {
+     "href": "../apps/skio.html",
+     "label": "Skio app page"
+    },
+    {
+     "href": "../apps/appstle.html",
+     "label": "Appstle Subscriptions app page"
+    },
+    {
+     "href": "../compare/recharge-vs-skio.html",
+     "label": "Recharge vs Skio head-to-head"
+    },
+    {
+     "href": "../categories/subscriptions-upsell.html",
+     "label": "Subscriptions & upsell category ranking"
+    },
+    {
+     "href": "../methodology.html",
+     "label": "Methodology — subscription share and AOV assumptions"
+    }
+   ],
+   "batch": "batch1"
+  },
+  {
+   "slug": "zapier-vs-make-vs-pabbly-connect-pricing",
+   "title": "Zapier vs Make vs Pabbly Connect Pricing: Cost per 10,000 Tasks (2027)",
+   "meta_description": "At 10,000 tasks a month: Zapier $193.50, Make $16, Pabbly $19. Automation cost from 100 to 10,000 tasks, cost per 1,000 tasks and the fine print on credits and overage.",
+   "h1": "Zapier vs Make vs Pabbly Connect: what 100 to 10,000 tasks cost",
+   "target_keyword": "zapier vs make pricing",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Automation pricing",
+   "apps": [
+    "zapier",
+    "make",
+    "pabbly-connect"
+   ],
+   "app_names": [
+    "Zapier",
+    "Make",
+    "Pabbly Connect"
+   ],
+   "official_url_count": 4,
+   "word_count": 1595,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/zapier-vs-make-vs-pabbly-connect-pricing.html",
+   "html_path": "site/guides/zapier-vs-make-vs-pabbly-connect-pricing.html",
+   "md_path": "site/guides/zapier-vs-make-vs-pabbly-connect-pricing.md",
+   "faq_count": 5,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-22",
+   "updated_at": "2026-12-22",
+   "related_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/zapier.html",
+     "label": "Zapier app page"
+    },
+    {
+     "href": "../apps/make.html",
+     "label": "Make app page"
+    },
+    {
+     "href": "../apps/pabbly-connect.html",
+     "label": "Pabbly Connect app page"
+    },
+    {
+     "href": "../compare/make-vs-zapier.html",
+     "label": "Make vs Zapier head-to-head"
+    },
+    {
+     "href": "../compare/zapier-vs-pabbly-connect.html",
+     "label": "Zapier vs Pabbly Connect"
+    },
+    {
+     "href": "../compare/make-vs-pabbly-connect.html",
+     "label": "Make vs Pabbly Connect"
+    },
+    {
+     "href": "../categories/automation-connectors.html",
+     "label": "Automation & connectors category ranking"
+    }
+   ],
+   "batch": "batch1"
+  },
+  {
+   "slug": "stripe-vs-paddle-vs-lemon-squeezy-fees",
+   "title": "Stripe vs Paddle vs Lemon Squeezy Fees: Real Cost on $60 Orders (2027)",
+   "meta_description": "Stripe charges 2.9% + $0.30 ($2.04 on a $60 order); Paddle and Lemon Squeezy charge 5% + $0.50 ($3.50). Fees to 10,000 orders, extras and when a merchant of record pays off.",
+   "h1": "Stripe vs Paddle vs Lemon Squeezy: what the fees cost on a $60 average order",
+   "target_keyword": "stripe vs paddle vs lemon squeezy fees",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Payment processing fees",
+   "apps": [
+    "stripe",
+    "paddle",
+    "lemon-squeezy"
+   ],
+   "app_names": [
+    "Stripe",
+    "Paddle",
+    "Lemon Squeezy"
+   ],
+   "official_url_count": 3,
+   "word_count": 1761,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/stripe-vs-paddle-vs-lemon-squeezy-fees.html",
+   "html_path": "site/guides/stripe-vs-paddle-vs-lemon-squeezy-fees.html",
+   "md_path": "site/guides/stripe-vs-paddle-vs-lemon-squeezy-fees.md",
+   "faq_count": 5,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 4,
+   "published_at": "2026-12-22",
+   "updated_at": "2026-12-22",
+   "related_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/stripe.html",
+     "label": "Stripe app page"
+    },
+    {
+     "href": "../apps/paddle.html",
+     "label": "Paddle app page"
+    },
+    {
+     "href": "../apps/lemon-squeezy.html",
+     "label": "Lemon Squeezy app page"
+    },
+    {
+     "href": "../compare/stripe-vs-paddle.html",
+     "label": "Stripe vs Paddle head-to-head"
+    },
+    {
+     "href": "../compare/stripe-vs-lemon-squeezy.html",
+     "label": "Stripe vs Lemon Squeezy"
+    },
+    {
+     "href": "../compare/paddle-vs-lemon-squeezy.html",
+     "label": "Paddle vs Lemon Squeezy"
+    },
+    {
+     "href": "../categories/payments-checkout.html",
+     "label": "Payments & merchant of record category"
+    }
+   ],
+   "batch": "batch1"
+  },
+  {
+   "slug": "judge-me-vs-loox-vs-okendo-vs-yotpo-pricing",
+   "title": "Judge.me vs Loox vs Okendo vs Yotpo Pricing: 1,000–5,000 Orders",
+   "meta_description": "Judge.me is a flat $15/month at any volume; Junip $29; Loox jumps to $199.99 at 1,000 orders. Six Shopify review apps at 100–10,000 orders with overage rules.",
+   "h1": "Judge.me vs Loox vs Okendo vs Yotpo: what Shopify review apps cost at 1,000 to 5,000 orders",
+   "target_keyword": "judge.me vs loox pricing",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Reviews & loyalty pricing",
+   "apps": [
+    "judge-me",
+    "loox",
+    "okendo",
+    "yotpo",
+    "stamped",
+    "junip",
+    "smile-io"
+   ],
+   "app_names": [
+    "Judge.me",
+    "Loox",
+    "Okendo",
+    "Yotpo",
+    "Stamped",
+    "Junip",
+    "Smile.io"
+   ],
+   "official_url_count": 11,
+   "word_count": 2191,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/judge-me-vs-loox-vs-okendo-vs-yotpo-pricing.html",
+   "html_path": "site/guides/judge-me-vs-loox-vs-okendo-vs-yotpo-pricing.html",
+   "md_path": "site/guides/judge-me-vs-loox-vs-okendo-vs-yotpo-pricing.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 2,
+   "published_at": "2026-12-22",
+   "updated_at": "2026-12-22",
+   "related_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/judge-me.html",
+     "label": "Judge.me app page"
+    },
+    {
+     "href": "../apps/loox.html",
+     "label": "Loox app page"
+    },
+    {
+     "href": "../apps/okendo.html",
+     "label": "Okendo app page"
+    },
+    {
+     "href": "../apps/yotpo.html",
+     "label": "Yotpo app page"
+    },
+    {
+     "href": "../apps/stamped.html",
+     "label": "Stamped app page"
+    },
+    {
+     "href": "../apps/junip.html",
+     "label": "Junip app page"
+    },
+    {
+     "href": "../compare/judge-me-vs-loox.html",
+     "label": "Judge.me vs Loox head-to-head"
+    },
+    {
+     "href": "../compare/judge-me-vs-yotpo.html",
+     "label": "Judge.me vs Yotpo"
+    },
+    {
+     "href": "../compare/okendo-vs-judge-me.html",
+     "label": "Okendo vs Judge.me"
+    },
+    {
+     "href": "../compare/loox-vs-stamped.html",
+     "label": "Loox vs Stamped"
+    },
+    {
+     "href": "../compare/junip-vs-judge-me.html",
+     "label": "Junip vs Judge.me"
+    },
+    {
+     "href": "../categories/reviews-loyalty.html",
+     "label": "Reviews & loyalty category ranking (7 apps)"
+    }
+   ],
+   "batch": "batch1"
+  },
+  {
+   "slug": "shipstation-vs-shippo-vs-easyship-pricing",
+   "title": "ShipStation vs Shippo vs Easyship Pricing at 1,000–10,000 Orders (2027)",
+   "meta_description": "At 1,000 shipments a month: Shippo $54, AfterShip $59, Easyship $69, ShipStation $149.99. Shipping software costs to 10,000 orders plus postage, API and overage rules.",
+   "h1": "ShipStation vs Shippo vs Easyship: shipping software cost at 1,000 to 10,000 orders",
+   "target_keyword": "shipstation vs shippo pricing",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Shipping software pricing",
+   "apps": [
+    "shipstation",
+    "shippo",
+    "easyship",
+    "aftership"
+   ],
+   "app_names": [
+    "ShipStation",
+    "Shippo",
+    "Easyship",
+    "AfterShip"
+   ],
+   "official_url_count": 6,
+   "word_count": 1732,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/shipstation-vs-shippo-vs-easyship-pricing.html",
+   "html_path": "site/guides/shipstation-vs-shippo-vs-easyship-pricing.html",
+   "md_path": "site/guides/shipstation-vs-shippo-vs-easyship-pricing.md",
+   "faq_count": 5,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-22",
+   "updated_at": "2026-12-22",
+   "related_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/shipstation.html",
+     "label": "ShipStation app page"
+    },
+    {
+     "href": "../apps/shippo.html",
+     "label": "Shippo app page"
+    },
+    {
+     "href": "../apps/easyship.html",
+     "label": "Easyship app page"
+    },
+    {
+     "href": "../apps/aftership.html",
+     "label": "AfterShip app page"
+    },
+    {
+     "href": "../compare/shippo-vs-shipstation.html",
+     "label": "ShipStation vs Shippo head-to-head"
+    },
+    {
+     "href": "../compare/shippo-vs-easyship.html",
+     "label": "Shippo vs Easyship"
+    },
+    {
+     "href": "../compare/easyship-vs-shipstation.html",
+     "label": "Easyship vs ShipStation"
+    },
+    {
+     "href": "../categories/shipping-returns.html",
+     "label": "Shipping & returns category ranking (6 apps)"
+    }
+   ],
+   "batch": "batch1"
+  },
+  {
+   "slug": "mailerlite-vs-brevo-pricing-2027",
+   "batch": "batch2",
+   "title": "MailerLite vs Brevo Pricing (2027): Cheaper Email at 500–10,000 Orders?",
+   "meta_description": "MailerLite Comfort is $49/month at 1,000 orders and Brevo Starter $32; at 10,000 orders Brevo moves to Standard at $249 vs $319. Tier tables, send caps and overage rules.",
+   "h1": "MailerLite vs Brevo pricing: which email platform is cheaper in 2027?",
+   "target_keyword": "mailerlite vs brevo pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Email marketing: MailerLite vs Brevo",
+   "comparison_pair": [
+    "brevo",
+    "mailerlite"
+   ],
+   "apps": [
+    "mailerlite",
+    "brevo",
+    "omnisend",
+    "mailchimp"
+   ],
+   "app_names": [
+    "MailerLite",
+    "Brevo",
+    "Omnisend",
+    "Mailchimp"
+   ],
+   "official_url_count": 5,
+   "word_count": 1840,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/mailerlite-vs-brevo-pricing-2027.html",
+   "html_path": "site/guides/mailerlite-vs-brevo-pricing-2027.html",
+   "md_path": "site/guides/mailerlite-vs-brevo-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 2,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "omnisend-vs-mailchimp-pricing-2027",
+    "klaviyo-vs-mailchimp-pricing-2027",
+    "cheaper-alternatives-to-klaviyo"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/mailerlite.html",
+     "label": "MailerLite app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/brevo.html",
+     "label": "Brevo app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/omnisend.html",
+     "label": "Omnisend app page"
+    },
+    {
+     "href": "../apps/mailchimp.html",
+     "label": "Mailchimp app page"
+    },
+    {
+     "href": "../compare/brevo-vs-mailerlite.html",
+     "label": "Brevo vs MailerLite head-to-head"
+    },
+    {
+     "href": "../compare/mailerlite-vs-mailchimp.html",
+     "label": "MailerLite vs Mailchimp"
+    },
+    {
+     "href": "../categories/email-sms.html",
+     "label": "Email & SMS category ranking (6 apps)"
+    }
+   ]
+  },
+  {
+   "slug": "omnisend-vs-mailchimp-pricing-2027",
+   "batch": "batch2",
+   "title": "Omnisend vs Mailchimp Pricing (2027): Cheaper at 500–10,000 Orders?",
+   "meta_description": "Omnisend Standard is $81/month at 1,000 orders vs Mailchimp Standard $100; at 10,000 orders it is $413 vs $450. Plan tiers, email caps, SMS rates and overage rules compared.",
+   "h1": "Omnisend vs Mailchimp pricing: which ecommerce email tool costs less in 2027?",
+   "target_keyword": "omnisend vs mailchimp pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Email marketing: Omnisend vs Mailchimp",
+   "comparison_pair": [
+    "mailchimp",
+    "omnisend"
+   ],
+   "apps": [
+    "omnisend",
+    "mailchimp",
+    "mailerlite",
+    "brevo"
+   ],
+   "app_names": [
+    "Omnisend",
+    "Mailchimp",
+    "MailerLite",
+    "Brevo"
+   ],
+   "official_url_count": 5,
+   "word_count": 1950,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/omnisend-vs-mailchimp-pricing-2027.html",
+   "html_path": "site/guides/omnisend-vs-mailchimp-pricing-2027.html",
+   "md_path": "site/guides/omnisend-vs-mailchimp-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 2,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "mailerlite-vs-brevo-pricing-2027",
+    "klaviyo-vs-mailchimp-pricing-2027",
+    "cheaper-alternatives-to-klaviyo"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/omnisend.html",
+     "label": "Omnisend app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/mailchimp.html",
+     "label": "Mailchimp app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/mailerlite.html",
+     "label": "MailerLite app page"
+    },
+    {
+     "href": "../apps/brevo.html",
+     "label": "Brevo app page"
+    },
+    {
+     "href": "../compare/klaviyo-vs-omnisend.html",
+     "label": "Klaviyo vs Omnisend"
+    },
+    {
+     "href": "../compare/mailerlite-vs-mailchimp.html",
+     "label": "MailerLite vs Mailchimp"
+    },
+    {
+     "href": "../categories/email-sms.html",
+     "label": "Email & SMS category ranking (6 apps)"
+    }
+   ]
+  },
+  {
+   "slug": "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027",
+   "batch": "batch2",
+   "title": "Lifetimely vs TrueProfit vs BeProfit Pricing (2027): Shopify Profit App Costs",
+   "meta_description": "Lifetimely $149, TrueProfit $100 and BeProfit $129 at 1,000 orders; at 10,000 orders $499 vs $655 vs custom. Order-band ladders, overage caps and quote-only tiers compared.",
+   "h1": "Lifetimely vs TrueProfit vs BeProfit pricing: what Shopify profit tracking costs in 2027",
+   "target_keyword": "lifetimely vs trueprofit pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Profit analytics pricing",
+   "comparison_pair": [
+    "beprofit",
+    "lifetimely",
+    "trueprofit"
+   ],
+   "apps": [
+    "lifetimely",
+    "trueprofit",
+    "beprofit",
+    "triple-whale",
+    "polar-analytics"
+   ],
+   "app_names": [
+    "Lifetimely",
+    "TrueProfit",
+    "BeProfit",
+    "Triple Whale",
+    "Polar Analytics"
+   ],
+   "official_url_count": 6,
+   "word_count": 2079,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/lifetimely-vs-trueprofit-vs-beprofit-pricing-2027.html",
+   "html_path": "site/guides/lifetimely-vs-trueprofit-vs-beprofit-pricing-2027.html",
+   "md_path": "site/guides/lifetimely-vs-trueprofit-vs-beprofit-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/lifetimely.html",
+     "label": "Lifetimely app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/trueprofit.html",
+     "label": "TrueProfit app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/beprofit.html",
+     "label": "BeProfit app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/triple-whale.html",
+     "label": "Triple Whale app page"
+    },
+    {
+     "href": "../apps/polar-analytics.html",
+     "label": "Polar Analytics app page"
+    },
+    {
+     "href": "../compare/lifetimely-vs-trueprofit.html",
+     "label": "Lifetimely vs TrueProfit head-to-head"
+    },
+    {
+     "href": "../compare/trueprofit-vs-beprofit.html",
+     "label": "TrueProfit vs BeProfit"
+    },
+    {
+     "href": "../categories/profit-analytics.html",
+     "label": "Profit & analytics category ranking (5 apps)"
+    }
+   ]
+  },
+  {
+   "slug": "aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027",
+   "batch": "batch2",
+   "title": "AfterSell vs Upsell.com vs Zipify OCU vs Rebuy Pricing (2027)",
+   "meta_description": "AfterSell bills by store orders, Zipify OCU by upsell revenue, Upsell.com by the higher of orders or revenue, Rebuy by per-package order bands. Costs at 100–10,000 orders.",
+   "h1": "Post-purchase upsell app pricing: AfterSell vs Upsell.com vs Zipify OCU vs Rebuy",
+   "target_keyword": "aftersell vs upsell.com pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Upsell app pricing",
+   "comparison_pair": [
+    "aftersell",
+    "rebuy",
+    "upsell-com",
+    "zipify-ocu"
+   ],
+   "apps": [
+    "aftersell",
+    "upsell-com",
+    "zipify-ocu",
+    "rebuy"
+   ],
+   "app_names": [
+    "AfterSell",
+    "Upsell.com (ex ReConvert)",
+    "Zipify OneClickUpsell",
+    "Rebuy"
+   ],
+   "official_url_count": 7,
+   "word_count": 2068,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027.html",
+   "html_path": "site/guides/aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027.html",
+   "md_path": "site/guides/aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 2,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "recharge-vs-skio-vs-appstle-pricing",
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/aftersell.html",
+     "label": "AfterSell app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/upsell-com.html",
+     "label": "Upsell.com app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/zipify-ocu.html",
+     "label": "Zipify OneClickUpsell app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/rebuy.html",
+     "label": "Rebuy app page — plans, overage, TCO"
+    },
+    {
+     "href": "../compare/zipify-ocu-vs-rebuy.html",
+     "label": "Zipify OCU vs Rebuy"
+    },
+    {
+     "href": "../compare/zipify-ocu-vs-aftersell.html",
+     "label": "Zipify OCU vs AfterSell"
+    },
+    {
+     "href": "../compare/rebuy-vs-aftersell.html",
+     "label": "Rebuy vs AfterSell"
+    },
+    {
+     "href": "../categories/subscriptions-upsell.html",
+     "label": "Subscriptions & upsell category ranking"
+    }
+   ]
+  },
+  {
+   "slug": "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027",
+   "batch": "batch2",
+   "title": "PageFly vs GemPages vs Shogun vs Replo Pricing (2027): Shopify Page Builders",
+   "meta_description": "PageFly from $24, GemPages $29, Shogun $39 and Replo $99 a month — flat prices that ignore order volume. Page limits, MTU caps, upsell fees and annual billing compared.",
+   "h1": "PageFly vs GemPages vs Shogun vs Replo pricing: what Shopify page builders cost in 2027",
+   "target_keyword": "pagefly vs gempages pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Page builder pricing",
+   "comparison_pair": [
+    "gempages",
+    "pagefly",
+    "replo",
+    "shogun"
+   ],
+   "apps": [
+    "pagefly",
+    "gempages",
+    "shogun",
+    "replo"
+   ],
+   "app_names": [
+    "PageFly",
+    "GemPages",
+    "Shogun",
+    "Replo"
+   ],
+   "official_url_count": 4,
+   "word_count": 2112,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027.html",
+   "html_path": "site/guides/pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027.html",
+   "md_path": "site/guides/pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 2,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "shopify-pricing-plans-2027",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/pagefly.html",
+     "label": "PageFly app page — plans and TCO"
+    },
+    {
+     "href": "../apps/gempages.html",
+     "label": "GemPages app page — plans and TCO"
+    },
+    {
+     "href": "../apps/shogun.html",
+     "label": "Shogun app page — plans and TCO"
+    },
+    {
+     "href": "../apps/replo.html",
+     "label": "Replo app page — plans and TCO"
+    },
+    {
+     "href": "../compare/pagefly-vs-gempages.html",
+     "label": "PageFly vs GemPages head-to-head"
+    },
+    {
+     "href": "../compare/shogun-vs-pagefly.html",
+     "label": "Shogun vs PageFly"
+    },
+    {
+     "href": "../compare/replo-vs-shogun.html",
+     "label": "Replo vs Shogun"
+    },
+    {
+     "href": "../categories/storefront.html",
+     "label": "Storefront category ranking"
+    }
+   ]
+  },
+  {
+   "slug": "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027",
+   "batch": "batch2",
+   "title": "A2X vs Synder vs TaxJar vs QuickBooks Online Pricing for Shopify (2027)",
+   "meta_description": "A2X $85, TaxJar $99, QuickBooks Online $38 and Synder from $65 at 1,000 orders. Order tiers, AutoFile credits, inventory-plan limits and the connector-plus-ledger stack total.",
+   "h1": "A2X vs Synder vs TaxJar vs QuickBooks Online: Shopify accounting and sales tax costs in 2027",
+   "target_keyword": "a2x vs synder pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Accounting and sales tax pricing",
+   "comparison_pair": [
+    "a2x",
+    "quickbooks-online",
+    "synder",
+    "taxjar"
+   ],
+   "apps": [
+    "a2x",
+    "synder",
+    "taxjar",
+    "quickbooks-online"
+   ],
+   "app_names": [
+    "A2X",
+    "Synder",
+    "TaxJar",
+    "QuickBooks Online"
+   ],
+   "official_url_count": 6,
+   "word_count": 2185,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027.html",
+   "html_path": "site/guides/a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027.html",
+   "md_path": "site/guides/a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "shopify-pricing-plans-2027",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/a2x.html",
+     "label": "A2X app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/synder.html",
+     "label": "Synder app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/taxjar.html",
+     "label": "TaxJar app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/quickbooks-online.html",
+     "label": "QuickBooks Online app page — plans and TCO"
+    },
+    {
+     "href": "../compare/a2x-vs-synder.html",
+     "label": "A2X vs Synder head-to-head"
+    },
+    {
+     "href": "../compare/a2x-vs-taxjar.html",
+     "label": "A2X vs TaxJar"
+    },
+    {
+     "href": "../compare/quickbooks-online-vs-a2x.html",
+     "label": "QuickBooks Online vs A2X"
+    },
+    {
+     "href": "../compare/taxjar-vs-quickbooks-online.html",
+     "label": "TaxJar vs QuickBooks Online"
+    },
+    {
+     "href": "../categories/accounting-tax.html",
+     "label": "Accounting & tax category ranking"
+    }
+   ]
+  },
+  {
+   "slug": "vendoo-vs-list-perfectly-vs-crosslist-pricing-2027",
+   "batch": "batch2",
+   "title": "Vendoo vs List Perfectly vs Crosslist Pricing (2027): Reseller App Costs",
+   "meta_description": "Vendoo $14.99, List Perfectly $29 and Crosslist $29.99 a month — flat plans that ignore order volume. Listing caps, AI credits, bulk tools and annual discounts compared.",
+   "h1": "Vendoo vs List Perfectly vs Crosslist: reseller crosslisting costs in 2027",
+   "target_keyword": "vendoo vs list perfectly pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Reseller crosslisting pricing",
+   "comparison_pair": [
+    "crosslist",
+    "list-perfectly",
+    "vendoo"
+   ],
+   "apps": [
+    "vendoo",
+    "list-perfectly",
+    "crosslist"
+   ],
+   "app_names": [
+    "Vendoo",
+    "List Perfectly",
+    "Crosslist"
+   ],
+   "official_url_count": 3,
+   "word_count": 1734,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/vendoo-vs-list-perfectly-vs-crosslist-pricing-2027.html",
+   "html_path": "site/guides/vendoo-vs-list-perfectly-vs-crosslist-pricing-2027.html",
+   "md_path": "site/guides/vendoo-vs-list-perfectly-vs-crosslist-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 2,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "shopify-pricing-plans-2027",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/vendoo.html",
+     "label": "Vendoo app page — plans and TCO"
+    },
+    {
+     "href": "../apps/list-perfectly.html",
+     "label": "List Perfectly app page — plans and TCO"
+    },
+    {
+     "href": "../apps/crosslist.html",
+     "label": "Crosslist app page — plans and TCO"
+    },
+    {
+     "href": "../compare/vendoo-vs-list-perfectly.html",
+     "label": "Vendoo vs List Perfectly head-to-head"
+    },
+    {
+     "href": "../compare/vendoo-vs-crosslist.html",
+     "label": "Vendoo vs Crosslist"
+    },
+    {
+     "href": "../compare/list-perfectly-vs-crosslist.html",
+     "label": "List Perfectly vs Crosslist"
+    },
+    {
+     "href": "../categories/reseller-sourcing.html",
+     "label": "Reseller & sourcing category ranking"
+    }
+   ]
+  },
+  {
+   "slug": "semrush-vs-ahrefs-vs-surfer-seo-pricing-2027",
+   "batch": "batch2",
+   "title": "Semrush vs Ahrefs vs Surfer SEO Pricing (2027): Which SEO Tool Is Worth It?",
+   "meta_description": "Semrush SEO $139, Ahrefs Lite $129 and Surfer Standard $119 a month on monthly billing. Keyword limits, AI prompt tracking, extra user fees and annual prices compared.",
+   "h1": "Semrush vs Ahrefs vs Surfer SEO pricing: what Shopify SEO tools cost in 2027",
+   "target_keyword": "semrush vs ahrefs pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "SEO tool pricing",
+   "comparison_pair": [
+    "ahrefs",
+    "semrush",
+    "surfer-seo"
+   ],
+   "apps": [
+    "semrush",
+    "ahrefs",
+    "surfer-seo"
+   ],
+   "app_names": [
+    "Semrush",
+    "Ahrefs",
+    "Surfer SEO"
+   ],
+   "official_url_count": 3,
+   "word_count": 1975,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/semrush-vs-ahrefs-vs-surfer-seo-pricing-2027.html",
+   "html_path": "site/guides/semrush-vs-ahrefs-vs-surfer-seo-pricing-2027.html",
+   "md_path": "site/guides/semrush-vs-ahrefs-vs-surfer-seo-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 2,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027",
+    "shopify-pricing-plans-2027",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/semrush.html",
+     "label": "Semrush app page — plans and TCO"
+    },
+    {
+     "href": "../apps/ahrefs.html",
+     "label": "Ahrefs app page — plans and TCO"
+    },
+    {
+     "href": "../apps/surfer-seo.html",
+     "label": "Surfer SEO app page — plans and TCO"
+    },
+    {
+     "href": "../compare/semrush-vs-ahrefs.html",
+     "label": "Semrush vs Ahrefs head-to-head"
+    },
+    {
+     "href": "../compare/ahrefs-vs-surfer-seo.html",
+     "label": "Ahrefs vs Surfer SEO"
+    },
+    {
+     "href": "../compare/semrush-vs-surfer-seo.html",
+     "label": "Semrush vs Surfer SEO"
+    },
+    {
+     "href": "../categories/seo-content.html",
+     "label": "SEO & content category ranking"
+    }
+   ]
+  },
+  {
+   "slug": "shopify-pricing-plans-2027",
+   "batch": "batch2",
+   "title": "Shopify Pricing Plans (2027): Basic vs Grow vs Advanced True Cost",
+   "meta_description": "Shopify Basic is $39/month, Grow $105 and Advanced $399 on monthly billing. Card rates, third-party transaction fees, staff limits and the real cost at 1,000 orders compared.",
+   "h1": "Shopify pricing plans in 2027: Basic vs Grow vs Advanced, and the fees that sit on top",
+   "target_keyword": "shopify pricing plans 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Shopify plan pricing",
+   "comparison_pair": [
+    "shopify"
+   ],
+   "apps": [
+    "shopify"
+   ],
+   "app_names": [
+    "Shopify"
+   ],
+   "official_url_count": 2,
+   "word_count": 1742,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/shopify-pricing-plans-2027.html",
+   "html_path": "site/guides/shopify-pricing-plans-2027.html",
+   "md_path": "site/guides/shopify-pricing-plans-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 2,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "stripe-vs-paddle-vs-lemon-squeezy-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/shopify.html",
+     "label": "Shopify app page — plans, fees, TCO"
+    },
+    {
+     "href": "../compare/stack-shopify-launch.html",
+     "label": "Shopify launch stack example"
+    },
+    {
+     "href": "../compare/stack-shopify-growth.html",
+     "label": "Shopify growth stack example"
+    },
+    {
+     "href": "../categories/storefront.html",
+     "label": "Storefront category ranking"
+    },
+    {
+     "href": "../methodology.html",
+     "label": "StackCost methodology — assumptions and TCO basis"
+    }
+   ]
+  },
+  {
+   "slug": "loop-returns-vs-aftership-returns-pricing-2027",
+   "batch": "batch2",
+   "title": "Loop Returns vs AfterShip Returns Pricing (2027): Shopify Returns App Costs",
+   "meta_description": "Loop Returns starts at $340/month for 1,000 annual returns or free Checkout+ software plus return shipping. AfterShip Returns Essentials runs $59–$2,399/month. What each includes.",
+   "h1": "Loop Returns vs AfterShip Returns pricing: what Shopify returns software costs in 2027",
+   "target_keyword": "loop returns vs aftership pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Returns app pricing",
+   "comparison_pair": [
+    "aftership",
+    "loop-returns"
+   ],
+   "apps": [
+    "loop-returns",
+    "aftership"
+   ],
+   "app_names": [
+    "Loop Returns",
+    "AfterShip"
+   ],
+   "official_url_count": 3,
+   "word_count": 1723,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/loop-returns-vs-aftership-returns-pricing-2027.html",
+   "html_path": "site/guides/loop-returns-vs-aftership-returns-pricing-2027.html",
+   "md_path": "site/guides/loop-returns-vs-aftership-returns-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 2,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "shipstation-vs-shippo-vs-easyship-pricing",
+    "ecommerce-saas-hidden-fees",
+    "shopify-pricing-plans-2027"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/loop-returns.html",
+     "label": "Loop Returns app page — plans and TCO"
+    },
+    {
+     "href": "../apps/aftership.html",
+     "label": "AfterShip app page — plans, tracking TCO"
+    },
+    {
+     "href": "../categories/shipping-returns.html",
+     "label": "Shipping & returns category ranking"
+    },
+    {
+     "href": "../methodology.html",
+     "label": "StackCost methodology — assumptions and TCO basis"
+    }
+   ]
+  },
+  {
+   "slug": "postscript-vs-klaviyo-sms-pricing-2027",
+   "batch": "batch3",
+   "title": "Postscript vs Klaviyo SMS Pricing (2027): Text Marketing Cost at 500–10,000 Orders",
+   "meta_description": "Postscript runs $49–$1,335/month at 100–10,000 orders for SMS; Klaviyo's email plan is $20–$720 with SMS metered separately at about $0.011 a message. Rates, carrier fees and caps.",
+   "h1": "Postscript vs Klaviyo SMS pricing: which text marketing setup costs less in 2027?",
+   "target_keyword": "postscript vs klaviyo sms pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "SMS marketing pricing",
+   "comparison_pair": [
+    "klaviyo",
+    "postscript"
+   ],
+   "apps": [
+    "postscript",
+    "klaviyo",
+    "omnisend",
+    "mailchimp"
+   ],
+   "app_names": [
+    "Postscript",
+    "Klaviyo",
+    "Omnisend",
+    "Mailchimp"
+   ],
+   "official_url_count": 4,
+   "word_count": 2156,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/postscript-vs-klaviyo-sms-pricing-2027.html",
+   "html_path": "site/guides/postscript-vs-klaviyo-sms-pricing-2027.html",
+   "md_path": "site/guides/postscript-vs-klaviyo-sms-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "klaviyo-vs-omnisend-pricing-2027",
+    "klaviyo-vs-mailchimp-pricing-2027",
+    "cheaper-alternatives-to-klaviyo"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/postscript.html",
+     "label": "Postscript app page — plans, carrier fees, TCO"
+    },
+    {
+     "href": "../apps/klaviyo.html",
+     "label": "Klaviyo app page — plans, SMS add-on, TCO"
+    },
+    {
+     "href": "../apps/omnisend.html",
+     "label": "Omnisend app page"
+    },
+    {
+     "href": "../apps/mailchimp.html",
+     "label": "Mailchimp app page"
+    },
+    {
+     "href": "../compare/klaviyo-vs-omnisend.html",
+     "label": "Klaviyo vs Omnisend head-to-head"
+    },
+    {
+     "href": "../compare/klaviyo-vs-mailchimp.html",
+     "label": "Klaviyo vs Mailchimp"
+    },
+    {
+     "href": "../categories/email-sms.html",
+     "label": "Email & SMS category ranking (6 apps)"
+    }
+   ]
+  },
+  {
+   "slug": "klaviyo-vs-omnisend-pricing-2027",
+   "batch": "batch3",
+   "title": "Klaviyo vs Omnisend Pricing (2027): Email Cost at 500–10,000 Orders",
+   "meta_description": "Klaviyo Email is $100/month at 1,000 orders vs Omnisend Standard $81; at 10,000 orders it is $720 vs $413. Tier ladders, send caps, SMS add-ons and overage rules compared.",
+   "h1": "Klaviyo vs Omnisend pricing: which email platform costs less in 2027?",
+   "target_keyword": "klaviyo vs omnisend pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Email marketing: Klaviyo vs Omnisend",
+   "comparison_pair": [
+    "klaviyo",
+    "omnisend"
+   ],
+   "apps": [
+    "klaviyo",
+    "omnisend",
+    "mailchimp",
+    "mailerlite",
+    "brevo"
+   ],
+   "app_names": [
+    "Klaviyo",
+    "Omnisend",
+    "Mailchimp",
+    "MailerLite",
+    "Brevo"
+   ],
+   "official_url_count": 6,
+   "word_count": 1942,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/klaviyo-vs-omnisend-pricing-2027.html",
+   "html_path": "site/guides/klaviyo-vs-omnisend-pricing-2027.html",
+   "md_path": "site/guides/klaviyo-vs-omnisend-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "mailerlite-vs-brevo-pricing-2027",
+    "omnisend-vs-mailchimp-pricing-2027",
+    "klaviyo-vs-mailchimp-pricing-2027"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/klaviyo.html",
+     "label": "Klaviyo app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/omnisend.html",
+     "label": "Omnisend app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/mailchimp.html",
+     "label": "Mailchimp app page"
+    },
+    {
+     "href": "../apps/mailerlite.html",
+     "label": "MailerLite app page"
+    },
+    {
+     "href": "../apps/brevo.html",
+     "label": "Brevo app page"
+    },
+    {
+     "href": "../compare/klaviyo-vs-omnisend.html",
+     "label": "Klaviyo vs Omnisend head-to-head"
+    },
+    {
+     "href": "../compare/klaviyo-vs-mailchimp.html",
+     "label": "Klaviyo vs Mailchimp"
+    },
+    {
+     "href": "../categories/email-sms.html",
+     "label": "Email & SMS category ranking (6 apps)"
+    }
+   ]
+  },
+  {
+   "slug": "smile-io-vs-yotpo-loyalty-pricing-2027",
+   "batch": "batch3",
+   "title": "Smile.io vs Yotpo Loyalty Pricing (2027): Rewards Program Costs for Shopify",
+   "meta_description": "Smile.io runs $0–$1,124/month at 100–10,000 orders on its published order bands; Yotpo Loyalty Pro starts at $199/month plus per-order rates. Plans, overages and suite costs compared.",
+   "h1": "Smile.io vs Yotpo Loyalty pricing: what a Shopify rewards program costs in 2027",
+   "target_keyword": "smile.io vs yotpo loyalty pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Loyalty program pricing",
+   "comparison_pair": [
+    "smile-io",
+    "yotpo"
+   ],
+   "apps": [
+    "smile-io",
+    "yotpo",
+    "stamped",
+    "okendo"
+   ],
+   "app_names": [
+    "Smile.io",
+    "Yotpo",
+    "Stamped",
+    "Okendo"
+   ],
+   "official_url_count": 7,
+   "word_count": 2103,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/smile-io-vs-yotpo-loyalty-pricing-2027.html",
+   "html_path": "site/guides/smile-io-vs-yotpo-loyalty-pricing-2027.html",
+   "md_path": "site/guides/smile-io-vs-yotpo-loyalty-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "judge-me-vs-loox-vs-okendo-vs-yotpo-pricing",
+    "cheapest-shopify-app-stack-2027",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/smile-io.html",
+     "label": "Smile.io app page — plans, overage, TCO"
+    },
+    {
+     "href": "../apps/yotpo.html",
+     "label": "Yotpo app page — reviews and loyalty plans"
+    },
+    {
+     "href": "../apps/okendo.html",
+     "label": "Okendo app page — reviews and loyalty products"
+    },
+    {
+     "href": "../apps/stamped.html",
+     "label": "Stamped app page — reviews, loyalty, repeat"
+    },
+    {
+     "href": "../compare/judge-me-vs-yotpo.html",
+     "label": "Judge.me vs Yotpo (reviews)"
+    },
+    {
+     "href": "../compare/loox-vs-stamped.html",
+     "label": "Loox vs Stamped (reviews)"
+    },
+    {
+     "href": "../categories/reviews-loyalty.html",
+     "label": "Reviews & loyalty category ranking (7 apps)"
+    }
+   ]
+  },
+  {
+   "slug": "tidio-vs-gorgias-pricing-2027",
+   "batch": "batch3",
+   "title": "Tidio vs Gorgias Pricing (2027): Live Chat Helpdesk Cost at 500–10,000 Orders",
+   "meta_description": "Gorgias prices by ticket ($10–$360/month at 100–10,000 orders); Tidio by conversation quota ($39–$525, with custom above 1,000). Plan ladders, overage and seat rules compared.",
+   "h1": "Tidio vs Gorgias pricing: which live chat helpdesk costs less in 2027?",
+   "target_keyword": "tidio vs gorgias pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Live chat helpdesk pricing",
+   "comparison_pair": [
+    "gorgias",
+    "tidio"
+   ],
+   "apps": [
+    "tidio",
+    "gorgias",
+    "richpanel",
+    "freshdesk",
+    "intercom"
+   ],
+   "app_names": [
+    "Tidio",
+    "Gorgias",
+    "Richpanel",
+    "Freshdesk",
+    "Intercom"
+   ],
+   "official_url_count": 7,
+   "word_count": 2182,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/tidio-vs-gorgias-pricing-2027.html",
+   "html_path": "site/guides/tidio-vs-gorgias-pricing-2027.html",
+   "md_path": "site/guides/tidio-vs-gorgias-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing",
+    "cheapest-shopify-app-stack-2027",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/tidio.html",
+     "label": "Tidio app page — plans, conversation quota, TCO"
+    },
+    {
+     "href": "../apps/gorgias.html",
+     "label": "Gorgias app page — plans, ticket overage, TCO"
+    },
+    {
+     "href": "../apps/richpanel.html",
+     "label": "Richpanel app page — seat and AI minimum"
+    },
+    {
+     "href": "../apps/freshdesk.html",
+     "label": "Freshdesk app page"
+    },
+    {
+     "href": "../apps/intercom.html",
+     "label": "Intercom app page"
+    },
+    {
+     "href": "../compare/gorgias-vs-zendesk.html",
+     "label": "Gorgias vs Zendesk"
+    },
+    {
+     "href": "../compare/gorgias-vs-richpanel.html",
+     "label": "Gorgias vs Richpanel"
+    },
+    {
+     "href": "../categories/helpdesk.html",
+     "label": "Helpdesk category ranking (6 apps)"
+    }
+   ]
+  },
+  {
+   "slug": "cin7-vs-quickbooks-online-pricing-2027",
+   "batch": "batch3",
+   "title": "Cin7 vs QuickBooks Online Pricing (2027): Inventory and Accounting Cost for Shopify",
+   "meta_description": "Cin7 Core is $349–$1,199/month by annual order cap; QuickBooks Online is $38–$140/month, with inventory tracking only on Plus at $140. Add A2X and TaxJar to complete the stack.",
+   "h1": "Cin7 vs QuickBooks Online pricing: inventory and accounting costs for Shopify in 2027",
+   "target_keyword": "cin7 vs quickbooks online pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Inventory management pricing",
+   "comparison_pair": [
+    "cin7",
+    "quickbooks-online"
+   ],
+   "apps": [
+    "cin7",
+    "quickbooks-online",
+    "a2x",
+    "taxjar"
+   ],
+   "app_names": [
+    "Cin7",
+    "QuickBooks Online",
+    "A2X",
+    "TaxJar"
+   ],
+   "official_url_count": 6,
+   "word_count": 2167,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/cin7-vs-quickbooks-online-pricing-2027.html",
+   "html_path": "site/guides/cin7-vs-quickbooks-online-pricing-2027.html",
+   "md_path": "site/guides/cin7-vs-quickbooks-online-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/cin7.html",
+     "label": "Cin7 app page — plans, order caps, add-ons"
+    },
+    {
+     "href": "../apps/quickbooks-online.html",
+     "label": "QuickBooks Online app page — plans, inventory tracking"
+    },
+    {
+     "href": "../apps/a2x.html",
+     "label": "A2X app page — Shopify payout posting"
+    },
+    {
+     "href": "../apps/taxjar.html",
+     "label": "TaxJar app page — sales tax automation"
+    },
+    {
+     "href": "../compare/quickbooks-online-vs-a2x.html",
+     "label": "QuickBooks Online vs A2X"
+    },
+    {
+     "href": "../compare/taxjar-vs-quickbooks-online.html",
+     "label": "TaxJar vs QuickBooks Online"
+    },
+    {
+     "href": "../categories/accounting-tax.html",
+     "label": "Accounting & tax category ranking (4 apps)"
+    },
+    {
+     "href": "../categories/reseller-sourcing.html",
+     "label": "Inventory category page"
+    }
+   ]
+  },
+  {
+   "slug": "printify-pricing-2027",
+   "batch": "batch3",
+   "title": "Printify Pricing (2027): Free vs Premium and Print-on-Demand Cost per Order",
+   "meta_description": "Printify's platform is $0 on the Free plan or $39/month for Premium ($24.99/month yearly). Production and shipping are paid per order. Premium break-even, fees and limits.",
+   "h1": "Printify pricing in 2027: Free vs Premium, and what print-on-demand really costs per order",
+   "target_keyword": "printify pricing 2027",
+   "keyword_intent": "Commercial pricing guide",
+   "topic": "Print-on-demand pricing",
+   "comparison_pair": [
+    "printify"
+   ],
+   "apps": [
+    "printify"
+   ],
+   "app_names": [
+    "Printify"
+   ],
+   "official_url_count": 2,
+   "word_count": 1819,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/printify-pricing-2027.html",
+   "html_path": "site/guides/printify-pricing-2027.html",
+   "md_path": "site/guides/printify-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "vendoo-vs-list-perfectly-vs-crosslist-pricing-2027",
+    "cheapest-shopify-app-stack-2027",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/printify.html",
+     "label": "Printify app page — plans, fees, break-even"
+    },
+    {
+     "href": "../compare/printify-vs-cin7.html",
+     "label": "Printify vs Cin7 — print-on-demand vs inventory"
+    },
+    {
+     "href": "../categories/reseller-sourcing.html",
+     "label": "Reseller & sourcing category ranking (5 apps)"
+    },
+    {
+     "href": "../methodology.html",
+     "label": "StackCost methodology — assumptions and TCO basis"
+    }
+   ]
+  },
+  {
+   "slug": "shipbob-pricing-2027",
+   "batch": "batch3",
+   "title": "ShipBob Pricing (2027): Fulfillment, Storage and Per-Order Cost vs Shipping Software",
+   "meta_description": "ShipBob publishes no price list: quotes cover implementation, receiving, storage, pick/pack and shipping, with free software. What shipping software like ShipStation costs instead at 100–10,000 orders.",
+   "h1": "ShipBob pricing in 2027: what quote-only fulfillment includes, and what the software alternative costs",
+   "target_keyword": "shipbob pricing 2027",
+   "keyword_intent": "Commercial pricing guide",
+   "topic": "Fulfillment pricing",
+   "comparison_pair": [
+    "shipbob",
+    "shipstation"
+   ],
+   "apps": [
+    "shipbob",
+    "shipstation",
+    "shippo",
+    "easyship"
+   ],
+   "app_names": [
+    "ShipBob",
+    "ShipStation",
+    "Shippo",
+    "Easyship"
+   ],
+   "official_url_count": 6,
+   "word_count": 2023,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/shipbob-pricing-2027.html",
+   "html_path": "site/guides/shipbob-pricing-2027.html",
+   "md_path": "site/guides/shipbob-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "shipstation-vs-shippo-vs-easyship-pricing",
+    "loop-returns-vs-aftership-returns-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/shipbob.html",
+     "label": "ShipBob app page — quote-based fulfillment"
+    },
+    {
+     "href": "../apps/shipstation.html",
+     "label": "ShipStation app page — plans and TCO"
+    },
+    {
+     "href": "../apps/shippo.html",
+     "label": "Shippo app page — plans and TCO"
+    },
+    {
+     "href": "../apps/easyship.html",
+     "label": "Easyship app page — plans and TCO"
+    },
+    {
+     "href": "../compare/shippo-vs-shipstation.html",
+     "label": "Shippo vs ShipStation"
+    },
+    {
+     "href": "../compare/easyship-vs-shipstation.html",
+     "label": "Easyship vs ShipStation"
+    },
+    {
+     "href": "../categories/shipping-returns.html",
+     "label": "Shipping & returns category ranking (6 apps)"
+    },
+    {
+     "href": "../methodology.html",
+     "label": "StackCost methodology — assumptions and TCO basis"
+    }
+   ]
+  },
+  {
+   "slug": "triple-whale-vs-polar-analytics-pricing-2027",
+   "batch": "batch3",
+   "title": "Triple Whale vs Polar Analytics Pricing (2027): Quote-Only Analytics Compared",
+   "meta_description": "Both Triple Whale and Polar Analytics publish plans but no dollar prices: quotes depend on annual GMV and modules. What is published, what to ask in a quote, and the published-price alternatives ($35–$499).",
+   "h1": "Triple Whale vs Polar Analytics pricing: what the quote-only analytics tools publish in 2027",
+   "target_keyword": "triple whale vs polar analytics pricing 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Quote-only analytics pricing",
+   "comparison_pair": [
+    "polar-analytics",
+    "triple-whale"
+   ],
+   "apps": [
+    "triple-whale",
+    "polar-analytics",
+    "lifetimely",
+    "trueprofit",
+    "beprofit"
+   ],
+   "app_names": [
+    "Triple Whale",
+    "Polar Analytics",
+    "Lifetimely",
+    "TrueProfit",
+    "BeProfit"
+   ],
+   "official_url_count": 6,
+   "word_count": 1996,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/triple-whale-vs-polar-analytics-pricing-2027.html",
+   "html_path": "site/guides/triple-whale-vs-polar-analytics-pricing-2027.html",
+   "md_path": "site/guides/triple-whale-vs-polar-analytics-pricing-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027",
+    "ecommerce-saas-hidden-fees",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/triple-whale.html",
+     "label": "Triple Whale app page — packages and quote basis"
+    },
+    {
+     "href": "../apps/polar-analytics.html",
+     "label": "Polar Analytics app page — modules and quote basis"
+    },
+    {
+     "href": "../apps/lifetimely.html",
+     "label": "Lifetimely app page — published tiers"
+    },
+    {
+     "href": "../apps/trueprofit.html",
+     "label": "TrueProfit app page — published tiers"
+    },
+    {
+     "href": "../apps/beprofit.html",
+     "label": "BeProfit app page — published tiers"
+    },
+    {
+     "href": "../compare/lifetimely-vs-trueprofit.html",
+     "label": "Lifetimely vs TrueProfit"
+    },
+    {
+     "href": "../compare/trueprofit-vs-beprofit.html",
+     "label": "TrueProfit vs BeProfit"
+    },
+    {
+     "href": "../categories/profit-analytics.html",
+     "label": "Profit analytics category ranking (5 apps)"
+    }
+   ]
+  },
+  {
+   "slug": "cheapest-shopify-app-stack-2027",
+   "batch": "batch3",
+   "title": "Cheapest Shopify App Stack (2027): $72 to $1,033 a Month at 100–10,000 Orders",
+   "meta_description": "The cheapest Shopify app stack costs $72/month at 100 orders, $128 at 500, $205 at 1,000, $451 at 5,000 and $1,033 at 10,000: Brevo, Loox or Judge.me, Gorgias or Freshdesk, Appstle, Shippo, Make and PageFly.",
+   "h1": "Cheapest Shopify app stack in 2027: what seven core apps cost at 100 to 10,000 orders",
+   "target_keyword": "cheapest shopify app stack 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Budget stack savings",
+   "comparison_pair": [
+    "appstle",
+    "brevo",
+    "freshdesk",
+    "gorgias",
+    "judge-me",
+    "loox",
+    "make",
+    "pagefly",
+    "shippo"
+   ],
+   "apps": [
+    "brevo",
+    "mailerlite",
+    "klaviyo",
+    "loox",
+    "judge-me",
+    "junip",
+    "yotpo",
+    "gorgias",
+    "freshdesk",
+    "intercom",
+    "appstle",
+    "recharge",
+    "skio",
+    "shippo",
+    "easyship",
+    "shipstation",
+    "make",
+    "pabbly-connect",
+    "zapier",
+    "pagefly",
+    "gempages",
+    "replo"
+   ],
+   "app_names": [
+    "Brevo",
+    "MailerLite",
+    "Klaviyo",
+    "Loox",
+    "Judge.me",
+    "Junip",
+    "Yotpo",
+    "Gorgias",
+    "Freshdesk",
+    "Intercom",
+    "Appstle Subscriptions",
+    "Recharge",
+    "Skio",
+    "Shippo",
+    "Easyship",
+    "ShipStation",
+    "Make",
+    "Pabbly Connect",
+    "Zapier",
+    "PageFly",
+    "GemPages",
+    "Replo"
+   ],
+   "official_url_count": 32,
+   "word_count": 2195,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/cheapest-shopify-app-stack-2027.html",
+   "html_path": "site/guides/cheapest-shopify-app-stack-2027.html",
+   "md_path": "site/guides/cheapest-shopify-app-stack-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "mailerlite-vs-brevo-pricing-2027",
+    "shopify-pricing-plans-2027"
+   ],
+   "v2_links": [
+    {
+     "href": "../compare/stack-shopify-launch.html",
+     "label": "Shopify launch stack example"
+    },
+    {
+     "href": "../compare/stack-shopify-growth.html",
+     "label": "Shopify growth stack example"
+    },
+    {
+     "href": "../apps/brevo.html",
+     "label": "Brevo app page"
+    },
+    {
+     "href": "../apps/judge-me.html",
+     "label": "Judge.me app page"
+    },
+    {
+     "href": "../apps/gorgias.html",
+     "label": "Gorgias app page"
+    },
+    {
+     "href": "../apps/appstle.html",
+     "label": "Appstle app page"
+    },
+    {
+     "href": "../apps/shippo.html",
+     "label": "Shippo app page"
+    },
+    {
+     "href": "../apps/make.html",
+     "label": "Make app page"
+    },
+    {
+     "href": "../categories/email-sms.html",
+     "label": "Email & SMS category ranking"
+    },
+    {
+     "href": "../methodology.html",
+     "label": "StackCost methodology — assumptions and TCO basis"
+    }
+   ]
+  },
+  {
+   "slug": "shopify-app-annual-billing-discounts-2027",
+   "batch": "batch3",
+   "title": "Shopify App Annual Billing Discounts (2027): What Yearly Plans Save on 12 Apps",
+   "meta_description": "Shopify plans save $120–$480 a year paid yearly; Gorgias 17%, Easyship 20%, AfterShip 18%, Appstle 20%, Shippo 10%, MailerLite 10%, Tidio two months free, Okendo 40% on Platform. What each discount excludes.",
+   "h1": "Shopify app annual billing discounts in 2027: what paying yearly actually saves",
+   "target_keyword": "shopify app annual billing discounts 2027",
+   "keyword_intent": "Commercial comparison",
+   "topic": "Annual billing savings",
+   "comparison_pair": [
+    "aftership",
+    "appstle",
+    "brevo",
+    "easyship",
+    "gorgias",
+    "mailchimp",
+    "mailerlite",
+    "okendo",
+    "richpanel",
+    "shippo",
+    "shopify",
+    "tidio"
+   ],
+   "apps": [
+    "shopify",
+    "mailerlite",
+    "brevo",
+    "mailchimp",
+    "gorgias",
+    "shippo",
+    "easyship",
+    "aftership",
+    "appstle",
+    "richpanel",
+    "tidio",
+    "okendo"
+   ],
+   "app_names": [
+    "Shopify",
+    "MailerLite",
+    "Brevo",
+    "Mailchimp",
+    "Gorgias",
+    "Shippo",
+    "Easyship",
+    "AfterShip",
+    "Appstle Subscriptions",
+    "Richpanel",
+    "Tidio",
+    "Okendo"
+   ],
+   "official_url_count": 21,
+   "word_count": 2191,
+   "canonical": "https://ddaa2244-crypto.github.io/stackcost/guides/shopify-app-annual-billing-discounts-2027.html",
+   "html_path": "site/guides/shopify-app-annual-billing-discounts-2027.html",
+   "md_path": "site/guides/shopify-app-annual-billing-discounts-2027.md",
+   "faq_count": 6,
+   "has_hidden_fees_box": true,
+   "has_verdict": true,
+   "table_count": 3,
+   "published_at": "2026-12-23",
+   "updated_at": "2026-12-23",
+   "related_guides": [
+    "shopify-pricing-plans-2027",
+    "cheapest-shopify-app-stack-2027",
+    "ecommerce-saas-hidden-fees"
+   ],
+   "v2_links": [
+    {
+     "href": "../apps/shopify.html",
+     "label": "Shopify app page — monthly and yearly plans"
+    },
+    {
+     "href": "../apps/gorgias.html",
+     "label": "Gorgias app page — plans and annual saving"
+    },
+    {
+     "href": "../apps/easyship.html",
+     "label": "Easyship app page — annual 20% saving"
+    },
+    {
+     "href": "../apps/aftership.html",
+     "label": "AfterShip app page — annual 18% saving"
+    },
+    {
+     "href": "../apps/appstle.html",
+     "label": "Appstle app page — yearly 20% saving"
+    },
+    {
+     "href": "../apps/richpanel.html",
+     "label": "Richpanel app page — annual seat price"
+    },
+    {
+     "href": "../apps/tidio.html",
+     "label": "Tidio app page — annual billing"
+    },
+    {
+     "href": "../apps/okendo.html",
+     "label": "Okendo app page — annual Platform pricing"
+    },
+    {
+     "href": "../compare/stack-shopify-launch.html",
+     "label": "Shopify launch stack example"
+    },
+    {
+     "href": "../categories/storefront.html",
+     "label": "Storefront category ranking"
+    }
+   ]
+  }
+ ]
+}

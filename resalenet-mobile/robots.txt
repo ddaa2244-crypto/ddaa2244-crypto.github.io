@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ddaa2244-crypto.github.io/resalenet-mobile/sitemap.xml

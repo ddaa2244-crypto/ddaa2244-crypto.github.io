@@ -1,0 +1,37 @@
+/* StackCost SEO guides — build-specific styles layered on assets/style.css */
+.guide-head .meta-line { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.guide-head h1 { margin-top: 6px; }
+.guide-head .byline { margin: 6px 0 0; }
+article.guide { max-width: 920px; }
+.toc { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin: 20px 0 10px; background: var(--soft); }
+.toc .toc-title { font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; margin: 0 0 6px; }
+.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+.toc li { margin: 3px 0; break-inside: avoid; }
+@media (max-width: 700px) { .toc ol { columns: 1; } }
+.table-wrap { margin: 10px 0 4px; }
+table caption { caption-side: top; text-align: left; font-weight: 700; padding: 10px 12px 6px; color: var(--ink); font-size: 14.5px; }
+.table-note { margin: 4px 0 16px; }
+.hidden-fees { margin: 28px 0 8px; padding: 16px 18px 14px; border-radius: 8px; border: 1px solid #f3d2bc; border-left: 4px solid var(--warn); background: var(--warn-soft); }
+.hidden-fees h2 { margin: 0 0 6px; font-size: 21px; color: #7c2d12; }
+.hidden-fees p { font-size: 14.5px; }
+.hidden-fees .checklist li { font-size: 14.5px; }
+.verdict-section { margin-top: 28px; }
+.verdict-section .verdict { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.verdict-section .panel h3 { font-size: 15.5px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+@media (max-width: 700px) { .verdict-section .verdict { grid-template-columns: 1fr; } }
+.source-list { list-style: none; padding: 0; margin: 10px 0 4px; }
+.source-list li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; overflow-wrap: anywhere; }
+.source-list li:last-child { border-bottom: 0; }
+.related-list { padding-left: 20px; }
+.related-list li { margin: 6px 0; }
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .guide-grid { grid-template-columns: 1fr; } }
+.guide-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+.guide-card h3 { margin: 0; font-size: 18.5px; }
+.guide-card h3 a { color: var(--ink); }
+.guide-card .kw { font-size: 12.5px; color: var(--muted); }
+.guide-card p { margin: 0; font-size: 14px; color: var(--muted); }
+.guide-card .meta-line { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.app-chip { display: inline-block; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--soft); }
+.app-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.index-table td, .index-table th { vertical-align: top; }

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recharge vs Skio vs Appstle: Subscription App Pricing at 1,000–10,000 Orders</title>
+<meta name="description" content="Recharge charges $149 + 1.50% + $0.20 per order; Skio $599 + 1.25% + $0.20; Appstle uses revenue bands. Cost at 100–10,000 orders and what the formulas hide.">
+<meta name="target-keyword" content="recharge vs skio pricing">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/stackcost/guides/recharge-vs-skio-vs-appstle-pricing.html">
+<meta property="og:title" content="Recharge vs Skio vs Appstle: Subscription App Pricing at 1,000–10,000 Orders">
+<meta property="og:description" content="Recharge charges $149 + 1.50% + $0.20 per order; Skio $599 + 1.25% + $0.20; Appstle uses revenue bands. Cost at 100–10,000 orders and what the formulas hide.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/stackcost/guides/recharge-vs-skio-vs-appstle-pricing.html">
+<meta property="og:site_name" content="StackCost">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/seo-guides.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Recharge vs Skio vs Appstle: Subscription App Pricing at 1,000–10,000 Orders", "description": "Recharge charges $149 + 1.50% + $0.20 per order; Skio $599 + 1.25% + $0.20; Appstle uses revenue bands. Cost at 100–10,000 orders and what the formulas hide.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Organization", "name": "StackCost", "url": "https://ddaa2244-crypto.github.io/stackcost/"}, "publisher": {"@type": "Organization", "name": "StackCost", "url": "https://ddaa2244-crypto.github.io/stackcost/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ddaa2244-crypto.github.io/stackcost/guides/recharge-vs-skio-vs-appstle-pricing.html"}, "articleSection": "Ecommerce SaaS pricing", "keywords": "recharge vs skio pricing, subscription app pricing, ecommerce saas pricing, shopify app pricing", "about": [{"@type": "Thing", "name": "Recharge"}, {"@type": "Thing", "name": "Skio"}, {"@type": "Thing", "name": "Appstle Subscriptions"}], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is cheaper, Recharge or Skio?", "acceptedAnswer": {"@type": "Answer", "text": "At 1,000 orders (250 subscription orders, $15,000 subscription GMV), Recharge Starter is $424/month and Skio Scale is $836.50/month. At 10,000 orders Recharge Scale is $2,874 and Skio $2,974. Skio costs more at every tier in our model: its 1.25% + $0.20 rate matches Recharge's Scale rate, but Skio's monthly base is $599 against Recharge's $149 on Starter (1.50% + $0.20) or $499 on Scale."}}, {"@type": "Question", "name": "How does Appstle charge 0% transaction fees?", "acceptedAnswer": {"@type": "Answer", "text": "Appstle prices by monthly subscription-revenue band: Free up to $500, Starter $10 up to $5,000, Business $30 up to $15,000, Business Premium $100 up to $100,000 and Enterprise $300 up to $500,000. There is no percentage cut, so at $15,000 subscription GMV Appstle is $30 against $424 (Recharge) and $836.50 (Skio)."}}, {"@type": "Question", "name": "Where do the 25% subscription share and $60 AOV come from?", "acceptedAnswer": {"@type": "Answer", "text": "They are StackCost modeling assumptions used to put every subscription app on the same meter, not vendor claims. Subscription GMV = orders × 25% × $60 = orders × $15; subscription orders = orders × 25%. If your mix or AOV differs, percentage-fee apps move with subscription revenue while Appstle moves only when you cross a revenue band (see the sensitivity table)."}}, {"@type": "Question", "name": "Is there a free plan?", "acceptedAnswer": {"@type": "Answer", "text": "Appstle has a free plan up to $500/month subscription revenue with 0% transaction fees. Recharge and Skio do not list a free plan; Skio's cheapest plan is Scale at $599/month on monthly billing ($499 annual)."}}, {"@type": "Question", "name": "What happens if my subscription revenue grows past a band?", "acceptedAnswer": {"@type": "Answer", "text": "For Appstle, passing the band limit locks the app to the Billing page until you upgrade or the next month begins. For Recharge and Skio, the percentage fee rises with revenue automatically, and Recharge's Scale plan becomes the cheaper of its two plans at 10,000 orders."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StackCost", "item": "https://ddaa2244-crypto.github.io/stackcost/index.html"}, {"@type": "ListItem", "position": 2, "name": "Cost guides", "item": "https://ddaa2244-crypto.github.io/stackcost/guides/index.html"}, {"@type": "ListItem", "position": 3, "name": "Recharge vs Skio vs Appstle: Subscription App Pricing at 1,000–10,000 Orders", "item": "https://ddaa2244-crypto.github.io/stackcost/guides/recharge-vs-skio-vs-appstle-pricing.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="../index.html">StackCost<span class="dot">.</span></a><nav class="site-nav" aria-label="Main"><a href="../index.html">All apps</a><a href="../index.html#categories">Categories</a><a href="../index.html#comparisons">Comparisons</a><a href="index.html">Cost guides</a><a href="../methodology.html">Methodology</a></nav></div></header>
+<main id="main" class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">StackCost</a> › <a href="index.html">Cost guides</a> › <span aria-current="page">Recharge vs Skio vs Appstle: what subscription apps cost at 1,000 to 10,000 orders</span></nav>
+<article class="guide" data-target-keyword="recharge vs skio pricing">
+<header class="guide-head">
+  <div class="meta-line">
+    <span class="pill green">Prices checked 2026-12-22</span>
+    <span class="pill">Target keyword: recharge vs skio pricing</span>
+    <span class="pill">Commercial comparison</span>
+    <span class="pill">3 apps cited</span>
+  </div>
+  <h1>Recharge vs Skio vs Appstle: what subscription apps cost at 1,000 to 10,000 orders</h1>
+  <p class="lede">Recharge and Skio take a monthly fee plus a percentage of subscription revenue and a per-order charge; Appstle takes a flat fee based on subscription revenue and no percentage. At 1,000 to 10,000 orders the gap between them is hundreds to thousands of dollars a month. The same assumptions are applied to all three below.</p>
+  <p class="small byline">StackCost · Published 2026-12-22 · Updated 2026-12-22 · USD list prices · <a href="recharge-vs-skio-vs-appstle-pricing.md">Read this guide as Markdown</a></p>
+</header>
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol>
+<li><a href="#formulas">The three pricing formulas</a></li>
+<li><a href="#cost-by-orders">Monthly cost at the same subscription volume</a></li>
+<li><a href="#worked-example">Where the bill comes from: two worked examples</a></li>
+<li><a href="#sensitivity">What changes when AOV is higher or lower</a></li>
+<li><a href="#hidden-fees">Hidden fees and fine print in subscription pricing</a></li>
+<li><a href="#verdict">Who should choose which subscription app</a></li>
+<li><a href="#faq">Frequently asked questions</a></li>
+<li><a href="#sources">Official pricing pages and sources</a></li>
+<li><a href="#related">Related guides and StackCost pages</a></li>
+</ol></nav>
+<h2 id="formulas">The three pricing formulas</h2>
+<p>The headline numbers are not comparable on their own: one is a base fee plus a percentage of revenue, another is the same formula at a higher base, and the third is a flat fee set by revenue band.</p>
+<div class="table-wrap">
+<table>
+<caption>How each subscription app builds its bill</caption>
+<thead><tr>
+<th scope="col">App</th>
+<th scope="col">Monthly base</th>
+<th scope="col">Variable fee</th>
+<th scope="col">Cheapest listed plan</th>
+<th scope="col">Free plan</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row" class="rowhead"><a href="../apps/recharge.html">Recharge</a></th>
+<td>Starter $149; Scale $499</td>
+<td>1.50% + $0.20 per transaction (Starter); 1.25% + $0.20 (Scale)</td>
+<td>Starter $149/month</td>
+<td>No free plan shown</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead"><a href="../apps/skio.html">Skio</a></th>
+<td>Scale $599 monthly ($499 annual)</td>
+<td>1.25% + $0.20 per subscription order</td>
+<td>Scale $599/month monthly</td>
+<td>No free plan</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead"><a href="../apps/appstle.html">Appstle Subscriptions</a></th>
+<td>Revenue bands: $0 to $300</td>
+<td>0% transaction fees</td>
+<td>Free up to $500/month subscription revenue</td>
+<td>Yes — up to $500/month revenue</td>
+</tr>
+</tbody></table></div>
+<p class="small table-note">Prices from each vendor&#x27;s official pricing page, checked 2026-12-22.</p>
+<h2 id="cost-by-orders">Monthly cost at the same subscription volume</h2>
+<p>Here is the same store — 25% of orders are subscription orders at a $60 average order value — priced by all three apps at 100 to 10,000 monthly orders. For Recharge we use the cheaper of Starter and Scale at each volume; for Appstle the cheapest band that covers the subscription revenue.</p>
+<div class="table-wrap">
+<table>
+<caption>Subscription app cost at 100–10,000 orders/month (USD, monthly billing)</caption>
+<thead><tr>
+<th scope="col">App</th>
+<th scope="col">Plan</th>
+<th scope="col" class="num">100 orders</th>
+<th scope="col" class="num">500 orders</th>
+<th scope="col" class="num">1,000 orders</th>
+<th scope="col" class="num">5,000 orders</th>
+<th scope="col" class="num">10,000 orders</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row" class="rowhead"><a href="../apps/recharge.html">Recharge</a></th>
+<td>Cheaper of Starter / Scale</td>
+<td class="num" data-app="recharge" data-bracket="100">$176.50</td>
+<td class="num" data-app="recharge" data-bracket="500">$286.50</td>
+<td class="num" data-app="recharge" data-bracket="1000">$424</td>
+<td class="num" data-app="recharge" data-bracket="5000">$1,524</td>
+<td class="num" data-app="recharge" data-bracket="10000">$2,874</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead"><a href="../apps/skio.html">Skio</a></th>
+<td>Scale, monthly billing</td>
+<td class="num" data-app="skio" data-bracket="100">$622.75</td>
+<td class="num" data-app="skio" data-bracket="500">$717.75</td>
+<td class="num" data-app="skio" data-bracket="1000">$836.50</td>
+<td class="num" data-app="skio" data-bracket="5000">$1,786.50</td>
+<td class="num" data-app="skio" data-bracket="10000">$2,974</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead"><a href="../apps/appstle.html">Appstle Subscriptions</a></th>
+<td>Cheapest revenue band</td>
+<td class="num" data-app="appstle" data-bracket="100">$10</td>
+<td class="num" data-app="appstle" data-bracket="500">$30</td>
+<td class="num" data-app="appstle" data-bracket="1000">$30</td>
+<td class="num" data-app="appstle" data-bracket="5000">$100</td>
+<td class="num" data-app="appstle" data-bracket="10000">$300</td>
+</tr>
+</tbody></table></div>
+<p class="small table-note">Subscription GMV = orders × 25% × $60 = orders × $15: $1,500 / $7,500 / $15,000 / $75,000 / $150,000. Subscription orders = orders × 25%: 25 / 125 / 250 / 1,250 / 2,500. Recharge at 10,000 orders uses Scale ($499 + 1.25% + $0.20 = $2,874) because it is cheaper than Starter ($2,899).</p>
+<h2 id="worked-example">Where the bill comes from: two worked examples</h2>
+<h3 id="example-1000">1,000 orders a month — $15,000 subscription GMV, 250 subscription orders</h3>
+<p><strong>Recharge Starter:</strong> $149 + 1.50% × $15,000 ($225) + $0.20 × 250 ($50) = <strong>$424/month</strong>. <strong>Skio Scale:</strong> $599 + 1.25% × $15,000 ($187.50) + $0.20 × 250 ($50) = <strong>$836.50/month</strong>. <strong>Appstle:</strong> subscription revenue of $15,000 sits in the Business band (up to $15,000) at <strong>$30/month</strong>.</p>
+<h3 id="example-10000">10,000 orders a month — $150,000 subscription GMV, 2,500 subscription orders</h3>
+<p><strong>Recharge Scale:</strong> $499 + 1.25% × $150,000 ($1,875) + $0.20 × 2,500 ($500) = <strong>$2,874/month</strong> (Starter would be $2,899). <strong>Skio Scale:</strong> $599 + $1,875 + $500 = <strong>$2,974/month</strong>. <strong>Appstle:</strong> $150,000 of subscription revenue sits in the Enterprise band (up to $500,000) at <strong>$300/month</strong>.</p>
+<h2 id="sensitivity">What changes when AOV is higher or lower</h2>
+<p>At 5,000 orders and a 25% subscription share (1,250 subscription orders), the average order value decides the subscription revenue that the percentage-fee apps charge on. Appstle only moves when the revenue crosses a band boundary.</p>
+<div class="table-wrap">
+<table>
+<caption>5,000 orders/month — cost at three average order values (25% subscription share)</caption>
+<thead><tr>
+<th scope="col">App</th>
+<th scope="col">$30 AOV ($37,500 GMV)</th>
+<th scope="col">$60 AOV ($75,000 GMV)</th>
+<th scope="col">$120 AOV ($150,000 GMV)</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row" class="rowhead">Recharge (cheaper plan)</th>
+<td>$961.50 (Starter)</td>
+<td>$1,524 (Starter)</td>
+<td>$2,624 (Scale)</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Skio Scale</th>
+<td>$1,317.75</td>
+<td>$1,786.50</td>
+<td>$2,974</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Appstle</th>
+<td>$100 (Business Premium)</td>
+<td>$100 (Business Premium)</td>
+<td>$300 (Enterprise)</td>
+</tr>
+</tbody></table></div>
+<p class="small table-note">Assumes 1,250 subscription orders and $0.20 per subscription order. At $30 AOV, Recharge Starter is $149 + $562.50 + $250 = $961.50; at $120 AOV, Recharge Scale ($499 + $1,875 + $500 = $2,624) beats Starter ($2,649).</p>
+<section id="hidden-fees" class="hidden-fees notice warn" aria-label="Hidden fees and fine print in subscription pricing">
+<h2>Hidden fees and fine print in subscription pricing</h2>
+<p>The percentage and the per-order fee are the model, not a surprise; these are the clauses that catch stores out.</p>
+<ul class="checklist">
+<li><strong>Recharge:</strong> 1.50% + $0.20 per transaction (Starter) or 1.25% + $0.20 (Scale) sits on top of the monthly fee. Concierge SMS is metered per segment. Custom volume rates are not published — sales required.</li>
+<li><strong>Skio:</strong> The 1.25% + $0.20 fee applies to the entire order total when any subscription product is in the order. Monthly billing is $599 vs $499 annual; the Loyalty add-on costs $549/month; Enterprise volume pricing requires sales.</li>
+<li><strong>Appstle:</strong> The plan is set by subscription revenue, not order count, so a price increase can move you up a band. Passing the band limit locks the app to the Billing page until you upgrade or the next month begins. APIs and webhooks are $50/month each below Enterprise; Enterprise Plus is custom.</li>
+<li><strong>All three:</strong> None of the plans includes payment processing. Card fees (Shopify Payments 2.9% + 30¢ on Basic, or Stripe/PayPal rates) apply on top of the subscription app fee.</li>
+</ul>
+</section>
+<section id="verdict" class="verdict-section">
+<h2>Who should choose which subscription app</h2>
+<p>The percentage-fee apps cost far more at scale. That is only worth paying if you need what they include.</p>
+<div class="verdict">
+<div class="panel"><h3>Choose Recharge if...</h3><p>You want a full subscription platform with a lower entry fee ($149/month) and can live with 1.50% + $0.20. It is the cheaper of the two percentage-fee apps at every volume in our model, and Scale ($499 + 1.25% + $0.20) takes over at 10,000 orders.</p></div>
+<div class="panel"><h3>Choose Skio if...</h3><p>You want Skio&#x27;s included feature set — build-a-box, advanced cancel flows, journey automation, SMS and analytics — and are prepared for a $599/month base plus 1.25% + $0.20. It costs $412.50 more than Recharge at 1,000 orders and $100 more at 10,000.</p></div>
+<div class="panel"><h3>Choose Appstle if...</h3><p>You want to keep the percentage: 0% transaction fees and revenue bands from Free to $300/month. At $15,000 subscription GMV it is $30 against $424 (Recharge) and $836.50 (Skio); the trade-off is fewer enterprise features and a hard lock when you pass a band.</p></div>
+<div class="panel"><h3>Model the percentage before deciding...</h3><p>At 10,000 orders and a $60 AOV, 1.25% of $150,000 is $1,875 a month — more than four times Appstle&#x27;s top band. If your subscription revenue will grow, put the percentage line into a 12-month budget, not just the monthly base fee.</p></div>
+</div></section>
+<section id="faq" class="faq-section">
+<h2>Frequently asked questions</h2>
+<details class="faq"><summary>Which is cheaper, Recharge or Skio?</summary><p>At 1,000 orders (250 subscription orders, $15,000 subscription GMV), Recharge Starter is $424/month and Skio Scale is $836.50/month. At 10,000 orders Recharge Scale is $2,874 and Skio $2,974. Skio costs more at every tier in our model: its 1.25% + $0.20 rate matches Recharge&#x27;s Scale rate, but Skio&#x27;s monthly base is $599 against Recharge&#x27;s $149 on Starter (1.50% + $0.20) or $499 on Scale.</p></details>
+<details class="faq"><summary>How does Appstle charge 0% transaction fees?</summary><p>Appstle prices by monthly subscription-revenue band: Free up to $500, Starter $10 up to $5,000, Business $30 up to $15,000, Business Premium $100 up to $100,000 and Enterprise $300 up to $500,000. There is no percentage cut, so at $15,000 subscription GMV Appstle is $30 against $424 (Recharge) and $836.50 (Skio).</p></details>
+<details class="faq"><summary>Where do the 25% subscription share and $60 AOV come from?</summary><p>They are StackCost modeling assumptions used to put every subscription app on the same meter, not vendor claims. Subscription GMV = orders × 25% × $60 = orders × $15; subscription orders = orders × 25%. If your mix or AOV differs, percentage-fee apps move with subscription revenue while Appstle moves only when you cross a revenue band (see the sensitivity table).</p></details>
+<details class="faq"><summary>Is there a free plan?</summary><p>Appstle has a free plan up to $500/month subscription revenue with 0% transaction fees. Recharge and Skio do not list a free plan; Skio&#x27;s cheapest plan is Scale at $599/month on monthly billing ($499 annual).</p></details>
+<details class="faq"><summary>What happens if my subscription revenue grows past a band?</summary><p>For Appstle, passing the band limit locks the app to the Billing page until you upgrade or the next month begins. For Recharge and Skio, the percentage fee rises with revenue automatically, and Recharge&#x27;s Scale plan becomes the cheaper of its two plans at 10,000 orders.</p></details>
+</section>
+<section id="sources" class="sources-section">
+<h2>Official pricing pages and sources (checked 2026-12-22)</h2>
+<p class="small">Every price in this guide was read from the vendor's own pricing page or an official vendor document on 2026-12-22. Plan prices are USD list prices; annual discounts and promotions are noted only where the text says so. Data: <a href="../data/sources.json">sources.json</a> · <a href="../data/tco-matrix.json">tco-matrix.json</a> · <a href="../methodology.html">methodology</a>.</p>
+<ul class="source-list">
+<li class="source-item" data-app="recharge"><strong>Recharge</strong> — <a href="https://rechargepayments.com/pricing/" rel="noopener">https://rechargepayments.com/pricing/</a> <span class="small">· checked 2026-12-22</span></li>
+<li class="source-item" data-app="skio"><strong>Skio</strong> — <a href="https://skio.com/pricing/" rel="noopener">https://skio.com/pricing/</a> · secondary: <a href="https://apps.shopify.com/skio" rel="noopener">https://apps.shopify.com/skio</a> <span class="small">· checked 2026-12-22</span></li>
+<li class="source-item" data-app="appstle"><strong>Appstle Subscriptions</strong> — <a href="https://appstle.com/products/appstle-subscriptions-pricing/" rel="noopener">https://appstle.com/products/appstle-subscriptions-pricing/</a> · secondary: <a href="https://help.appstle.com/en/articles/5276474-choose-the-right-appstle-subscriptions-plan" rel="noopener">https://help.appstle.com/en/articles/5276474-choose-the-right-appstle-subscriptions-plan</a> <span class="small">· checked 2026-12-22</span></li>
+</ul></section>
+<section id="related" class="related-section">
+<h2>Related guides and StackCost pages</h2>
+<ul class="related-list">
+<li><a href="./ecommerce-saas-hidden-fees.html">Ecommerce SaaS Hidden Fees (2027): 14 Overage Traps That Raise the Bill</a> <span class="small">— guide</span></li>
+<li><a href="./ecommerce-saas-stack-cost-breakdown-5-vs-25-seat.html">Ecommerce SaaS Stack Cost Breakdown: 5-Seat vs 25-Seat Teams (2027)</a> <span class="small">— guide</span></li>
+<li><a href="../apps/recharge.html">Recharge app page</a></li>
+<li><a href="../apps/skio.html">Skio app page</a></li>
+<li><a href="../apps/appstle.html">Appstle Subscriptions app page</a></li>
+<li><a href="../compare/recharge-vs-skio.html">Recharge vs Skio head-to-head</a></li>
+<li><a href="../categories/subscriptions-upsell.html">Subscriptions &amp; upsell category ranking</a></li>
+<li><a href="../methodology.html">Methodology — subscription share and AOV assumptions</a></li>
+</ul></section>
+</article>
+</main>
+<footer class="footer"><div class="wrap"><div>StackCost — an independent ecommerce app cost database. Prices are public list prices checked on 2026-12-22. Not affiliated with or endorsed by any vendor. This site is buying-decision information, not financial or legal advice.</div><div><a href="../methodology.html">Methodology &amp; corrections</a> · <a href="../index.html">All apps</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms.html">Terms &amp; disclaimer</a></div></div></footer>
+</body>
+</html>

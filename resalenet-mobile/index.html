@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="eBay·Poshmark·Mercari·Depop·Vinted 공개 수수료표로 실수령액과 최대 매입가를 오프라인에서 계산하는 설치형 PWA. 계정·서버 없이 기기에서만 계산하며, 공개 요율 확인일은 2026-12-22입니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/resalenet-mobile/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ResaleNet Mobile">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="ResaleNet Mobile — 리셀 수수료·실수령액 오프라인 계산기">
+<meta property="og:description" content="eBay·Poshmark·Mercari·Depop·Vinted 공개 수수료표로 실수령액과 최대 매입가를 오프라인에서 계산하는 설치형 PWA. 계정·서버 없이 기기에서만 계산하며, 공개 요율 확인일은 2026-12-22입니다.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/resalenet-mobile/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ResaleNet Mobile — 리셀 수수료·실수령액 오프라인 계산기">
+<meta name="twitter:description" content="eBay·Poshmark·Mercari·Depop·Vinted 공개 수수료표로 실수령액과 최대 매입가를 오프라인에서 계산하는 설치형 PWA. 계정·서버 없이 기기에서만 계산하며, 공개 요율 확인일은 2026-12-22입니다.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ResaleNet Mobile",
+  "alternateName": "ResaleNet Mobile — 리셀 수수료·실수령액 오프라인 계산기",
+  "url": "https://ddaa2244-crypto.github.io/resalenet-mobile/",
+  "description": "eBay·Poshmark·Mercari·Depop·Vinted 공개 수수료표로 실수령액과 최대 매입가를 오프라인에서 계산하는 설치형 PWA.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser; installable PWA)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "browserRequirements": "HTTPS and a Service Worker capable browser for offline use",
+  "featureList": [
+    "5개 마켓플레이스 실수령액 계산",
+    "최대 매입가(max buy) 계산",
+    "오프라인 Service Worker 캐시 v2.0.0",
+    "다크 모드와 인쇄·PDF 리포트",
+    "히스토리와 CSV 내보내기"
+  ],
+  "offers": [
+    {"@type": "Offer", "name": "기본 계산기", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://ddaa2244-crypto.github.io/resalenet-mobile/"},
+    {"@type": "Offer", "name": "Pro 월 구독", "price": "4.99", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://ddaa2244-crypto.github.io/resalenet-mobile/"},
+    {"@type": "Offer", "name": "Pro 연 구독", "price": "39.99", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://ddaa2244-crypto.github.io/resalenet-mobile/"},
+    {"@type": "Offer", "name": "Pro 평생(일회성)", "price": "19.00", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://ddaa2244-crypto.github.io/resalenet-mobile/"},
+    {"@type": "Offer", "name": "M2 + M7 번들", "price": "34.00", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "url": "https://ddaa2244-crypto.github.io/resalenet-mobile/"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ResaleNet Mobile은 무료인가요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "네. 수수료·실수령액·최대 매입가 계산기와 오프라인 사용, 히스토리, 인쇄 리포트는 무료입니다. Pro 월 $4.99·연 $39.99·평생 $19 옵션과 M2+M7 번들 $34는 계획된 유료 옵션이며 아직 판매하지 않습니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 마켓플레이스의 수수료를 계산하나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "eBay, Poshmark, Mercari, Depop, Vinted 다섯 곳의 공개 수수료표를 사용합니다. 각 플랫폼의 공개 수수료 페이지에서 2026-12-22에 확인한 요율이며, 설정 화면의 공식 수수료 출처에도 같은 날짜가 표시됩니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "인터넷 없이도 쓸 수 있나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "네. 홈 화면에 추가한 뒤 한 번 온라인에서 열면 Service Worker 캐시 v2.0.0이 앱 화면과 아이콘 15개를 미리 저장해 오프라인에서도 열립니다. 열 때마다 상태 배지가 Online 또는 Offline ready로 바뀝니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 금액이 서버로 전송되나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "아니요. 계산은 모두 기기의 브라우저 안에서 실행되고 서버·계정·분석 도구가 없습니다. 입력값, 테마 설정, 히스토리는 이 브라우저의 localStorage에만 저장되며 연결은 차단(connect-src 'none')되어 있습니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "수수료율은 언제 기준인가요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "2026-12-22에 각 플랫폼의 공개 수수료 페이지에서 확인한 요율입니다(엔진 v1.0.0). 카테고리, 프로모션, 스토어 플랜, 세금에 따라 실제 정산 금액이 달라질 수 있습니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "최대 매입가(max buy)는 무엇인가요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "목표 ROI %, 마진 %, 또는 이익 금액을 충족하면서 플랫폼 수수료와 내 포장·배송 비용을 뺀 뒤에도 목표를 지키는 가장 높은 구매가입니다. Check 탭에서 판정 배지(BUY·CHECK·PASS)와 함께 보여줍니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "아이폰과 안드로이드에서 홈 화면에 추가하려면 어떻게 하나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "아이폰은 Safari에서 공유 버튼 → 홈 화면에 추가 → 추가를 누릅니다(HTTPS 주소에서만 가능). 안드로이드는 Chrome에서 주소창 옆 ⋮ 메뉴 → 앱 설치 또는 홈 화면에 추가를 누릅니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과가 실제 정산 금액과 다를 수 있나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "네. 결과는 공개 수수료표를 바탕으로 한 계산이며 플랫폼과 제휴·보증 관계가 없습니다. 카테고리, 프로모션, 스토어 플랜, 세금과 환율에 따라 실제 정산 금액이 달라질 수 있으니 판매 전에 각 플랫폼의 공식 요금표를 확인하세요."}
+    }
+  ]
+}
+</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ResaleNet">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" href="./icons/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="./icons/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="stylesheet" href="./css/app.css">
+<title>ResaleNet Mobile — 리셀 수수료·실수령액 오프라인 계산기</title>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">$</span>
+      <span class="brand-name">ResaleNet <b>Mobile</b></span>
+    </div>
+    <div class="top-meta">
+      <span id="netPill" class="pill pill-ok">Online</span>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================= CHECK ============================= -->
+    <section class="panel panel-check" id="panel-check" data-panel="check" role="tabpanel" aria-labelledby="tab-check">
+
+      <div id="updateBanner" class="banner banner-update" hidden>
+        <span class="banner-text">새 버전이 준비되었습니다. 지금 업데이트하세요.</span>
+        <button type="button" id="updateApply" class="banner-btn">업데이트</button>
+        <button type="button" id="updateDismiss" class="banner-x" aria-label="업데이트 배너 닫기">×</button>
+      </div>
+
+      <div id="installBanner" class="banner" hidden>
+        <span class="banner-text">홈 화면에 추가하면 오프라인에서도 앱처럼 열립니다.</span>
+        <button type="button" id="installHow" class="banner-btn">방법</button>
+        <button type="button" id="installDismiss" class="banner-x" aria-label="배너 닫기">×</button>
+      </div>
+
+      <div class="price-row">
+        <label class="price-box" for="price">
+          <span class="price-label">예상 판매가</span>
+          <span class="price-entry">
+            <span class="cur" aria-hidden="true">$</span>
+            <input id="price" name="price" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0" maxlength="9" aria-label="예상 판매가 (달러)">
+          </span>
+        </label>
+        <button type="button" id="scanBtn" class="scan-btn" aria-haspopup="dialog" aria-controls="scanModal">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8"/><path d="M11 8v8"/><path d="M15 8v8"/><path d="M18 8v8"/></svg>
+          <span>스캔</span>
+        </button>
+      </div>
+
+      <div class="quick-row" id="quickRow" role="group" aria-label="빠른 금액">
+        <button type="button" class="quick" data-amount="5">$5</button>
+        <button type="button" class="quick" data-amount="10">$10</button>
+        <button type="button" class="quick" data-amount="15">$15</button>
+        <button type="button" class="quick" data-amount="20">$20</button>
+        <button type="button" class="quick" data-amount="30">$30</button>
+        <button type="button" class="quick" data-amount="50">$50</button>
+      </div>
+
+      <div class="quick-row adjust-row" id="adjustRow" role="group" aria-label="금액 조정">
+        <button type="button" class="quick adjust" data-step="-5" aria-label="5달러 빼기">−$5</button>
+        <button type="button" class="quick adjust" data-step="-1" aria-label="1달러 빼기">−$1</button>
+        <button type="button" class="quick adjust" data-step="1" aria-label="1달러 더하기">+$1</button>
+        <button type="button" class="quick adjust" data-step="5" aria-label="5달러 더하기">+$5</button>
+      </div>
+
+      <div class="opt-row">
+        <label class="opt" for="cost">
+          <span>매입가 $</span>
+          <input id="cost" name="cost" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="8">
+        </label>
+        <label class="opt" for="category">
+          <span>eBay 카테고리</span>
+          <select id="category" name="category"></select>
+        </label>
+        <label class="opt" for="extra">
+          <span>포장·배송 $</span>
+          <input id="extra" name="extra" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="8">
+        </label>
+      </div>
+
+      <section class="result" id="result" aria-live="polite" aria-atomic="false">
+        <div class="verdict-row">
+          <div id="verdictBadge" class="verdict verdict-none" role="status">—</div>
+          <div class="hero-nums">
+            <div class="hero-label">최대 매입가 <span id="outTarget" class="hero-target"></span></div>
+            <div class="hero-max" id="outMaxBuy">$0.00</div>
+            <div class="hero-sub" id="outBest">금액을 입력하세요</div>
+          </div>
+        </div>
+
+        <div class="strip" id="outStrip" aria-label="플랫폼별 실수령액"></div>
+
+        <div class="verdict-note">
+          <div class="verdict-headline" id="verdictHeadline">예상 판매가를 입력하세요</div>
+          <div class="verdict-detail" id="verdictDetail">금액을 입력하거나 $5~$50 빠른 버튼을 누르세요.</div>
+        </div>
+
+        <div class="profit-line" id="outProfit"></div>
+      </section>
+
+      <p class="fine">공식 공개 수수료표 기준 · 확인 2026-12-22 · <a href="#compare" class="fine-link" data-goto="compare">5개 마켓 상세 비교</a></p>
+
+      <div class="actions cta-bar" id="ctaBar">
+        <button type="button" id="printBtn" class="btn-secondary">PDF 리포트</button>
+        <button type="button" id="saveBtn" class="btn-primary" disabled>기록 저장</button>
+      </div>
+    </section>
+
+    <!-- ============================= COMPARE ============================= -->
+    <section class="panel" id="panel-compare" data-panel="compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="panel-head">
+        <h2>5개 마켓 비교</h2>
+        <p id="compareSummary" class="muted">예상 판매가를 입력하세요.</p>
+      </div>
+      <div id="compareList" class="cards"></div>
+      <p class="fine fine-left">수수료 규칙 확인일 2026-12-22 · 엔진 v1.0.0 · 공식 공개 수수료표 기준 계산값(세율·카테고리·프로모션·스토어 요금제에 따라 실제와 다를 수 있음) · 5개 플랫폼과 비제휴</p>
+      <div id="compareSources" class="sources"></div>
+    </section>
+
+    <!-- ============================= HISTORY ============================= -->
+    <section class="panel" id="panel-history" data-panel="history" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <div class="panel-head">
+        <h2>기록</h2>
+        <p id="historyCount" class="muted">0건</p>
+      </div>
+      <div class="hist-tools">
+        <input id="histSearch" type="search" placeholder="검색: 플랫폼·판정·금액·태그·날짜" aria-label="기록 검색" autocomplete="off">
+        <select id="histVerdict" aria-label="판정 필터">
+          <option value="all">전체</option>
+          <option value="BUY">BUY</option>
+          <option value="CHECK">CHECK</option>
+          <option value="PASS">PASS</option>
+        </select>
+      </div>
+      <div class="hist-actions">
+        <button type="button" id="csvBtn" class="btn-secondary">CSV 내보내기</button>
+        <button type="button" id="clearBtn" class="btn-ghost">전체 삭제</button>
+      </div>
+      <div id="histList" class="hist-list"></div>
+      <p class="fine fine-left">기록은 이 기기의 localStorage에만 저장됩니다. 서버 전송 없음. CSV는 현재 검색·필터 결과를 UTF-8(BOM)로 내보냅니다.</p>
+    </section>
+
+    <!-- ============================= SETTINGS ============================= -->
+    <section class="panel" id="panel-settings" data-panel="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <div class="panel-head">
+        <h2>설정</h2>
+        <p class="muted">기본값은 이 기기에만 저장됩니다.</p>
+      </div>
+
+      <form id="settingsForm" class="set-form" autocomplete="off" novalidate>
+        <fieldset>
+          <legend>화면 테마</legend>
+          <div class="theme-seg" id="themeSeg" role="group" aria-label="화면 테마">
+            <button type="button" class="theme-opt" data-theme-choice="auto" aria-pressed="true">Auto</button>
+            <button type="button" class="theme-opt" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" class="theme-opt" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          </div>
+          <p class="hint">Auto는 기기의 다크모드 설정(prefers-color-scheme)을 따릅니다. 선택은 이 기기에 저장됩니다.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>목표 수익 기준</legend>
+          <label class="row" for="setTargetType">
+            <span>기준</span>
+            <select id="setTargetType">
+              <option value="roi">ROI (매입가 대비) %</option>
+              <option value="margin">마진 (판매가 대비) %</option>
+              <option value="profit">목표 이익 $</option>
+            </select>
+          </label>
+          <label class="row" for="setTargetValue">
+            <span>목표값</span>
+            <span class="inwrap"><input id="setTargetValue" type="text" inputmode="decimal" maxlength="6"><em id="setTargetUnit">%</em></span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>기본 비용</legend>
+          <label class="row" for="setPackaging">
+            <span>포장비 $</span>
+            <input id="setPackaging" type="text" inputmode="decimal" maxlength="6">
+          </label>
+          <label class="row" for="setShipping">
+            <span>셀러 배송비 $</span>
+            <input id="setShipping" type="text" inputmode="decimal" maxlength="6">
+          </label>
+          <label class="row" for="setTaxRate">
+            <span>바이어 세율 %</span>
+            <input id="setTaxRate" type="text" inputmode="decimal" maxlength="5">
+          </label>
+          <label class="row" for="setCategory">
+            <span>eBay 기본 카테고리</span>
+            <select id="setCategory"></select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>플랫폼별 수수료 오버라이드</legend>
+          <p class="hint">켜면 그 플랫폼은 공식 수수료식 대신 <b>% + $고정</b>으로 계산합니다. 요율이 바뀌었을 때 임시로 맞춰 보는 용도입니다.</p>
+          <div id="overrideList" class="override-list"></div>
+        </fieldset>
+
+        <div class="actions actions-split">
+          <button type="submit" class="btn-primary" id="settingsSave">설정 저장</button>
+          <button type="button" class="btn-ghost" id="settingsReset">기본값으로</button>
+        </div>
+      </form>
+
+      <section class="card" id="installCard">
+        <h3>홈 화면에 추가</h3>
+        <p><b>iPhone (Safari):</b> 공유 버튼 <span class="kbd">공유</span> → <b>홈 화면에 추가</b> → <b>추가</b>. iOS는 HTTPS 주소에서만 홈 화면 앱으로 저장됩니다.</p>
+        <p><b>Android (Chrome):</b> 주소창 옆 <b>⋮</b> 메뉴 → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>.</p>
+        <p class="hint">설치 프롬프트는 브라우저가 제공할 때만 아래 버튼이 나타납니다.</p>
+        <button type="button" id="installBtn" class="btn-secondary" hidden>앱 설치</button>
+      </section>
+
+      <section class="card">
+        <h3>환경 상태 (실제 지원 여부)</h3>
+        <ul class="status-list">
+          <li><span>Service Worker (오프라인 캐시 v2.0.0)</span><b id="envSW">확인 중</b></li>
+          <li><span>바코드 API (BarcodeDetector)</span><b id="envBarcode">확인 중</b></li>
+          <li><span>카메라 API (getUserMedia)</span><b id="envCamera">확인 중</b></li>
+          <li><span>보안 컨텍스트 (HTTPS/localhost)</span><b id="envSecure">확인 중</b></li>
+          <li><span>홈 화면 앱 모드 (standalone)</span><b id="envStandalone">확인 중</b></li>
+        </ul>
+        <p class="hint">오프라인 정적 계산과 기록은 동작합니다. <b>실시간 마켓 시세 조회·사진 검색은 이 $0 오프라인 MVP에 미포함</b>입니다. <b>file://</b>로 열면 Service Worker가 동작하지 않으므로 로컬 서버 또는 HTTPS(GitHub Pages 등)로 여세요.</p>
+      </section>
+
+      <section class="card" id="sourcesCard">
+        <h3>공식 수수료 출처 · 확인일 <span id="checkedDate">2026-12-22</span></h3>
+        <div id="settingsSources" class="sources"></div>
+        <p class="hint">각 플랫폼의 공개 수수료 페이지에서 2026-12-22에 확인한 규칙입니다(엔진 v1.0.0). 요율은 바뀔 수 있습니다.</p>
+      </section>
+
+      <section class="card" id="legalCard">
+        <h3>약관 · 개인정보</h3>
+        <p class="hint">ResaleNet Mobile (ddaa2244-crypto.github.io/resalenet-mobile) — 공개 수수료표 기반 오프라인 실수령액·최대 매입가 계산기. 요율 확인일 2026-12-22. 계정·서버·추적 없음. 각 마켓플레이스와 제휴·보증 관계 없음. 문의: <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
+        <p><a href="./privacy.html">개인정보처리방침</a> · <a href="./terms.html">이용약관 및 면책</a></p>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- ============================= TAB BAR ============================= -->
+  <nav class="tabbar" aria-label="주요 탭" role="tablist">
+    <button type="button" class="tab is-active" id="tab-check" data-tab="check" role="tab" aria-selected="true" aria-controls="panel-check">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>Check</span>
+    </button>
+    <button type="button" class="tab" id="tab-compare" data-tab="compare" role="tab" aria-selected="false" aria-controls="panel-compare" tabindex="-1">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+      <span>Compare</span>
+    </button>
+    <button type="button" class="tab" id="tab-history" data-tab="history" role="tab" aria-selected="false" aria-controls="panel-history" tabindex="-1">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>
+      <span>History</span>
+    </button>
+    <button type="button" class="tab" id="tab-settings" data-tab="settings" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- ============================= SCAN MODAL ============================= -->
+  <div class="modal" id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scanTitle" hidden>
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="scanTitle">바코드 / 태그 스캔</h2>
+        <button type="button" id="scanClose" class="icon-btn" aria-label="닫기">×</button>
+      </div>
+
+      <p id="scanStatus" class="scan-status">확인 중…</p>
+
+      <div class="video-wrap" id="videoWrap" hidden>
+        <video id="scanVideo" playsinline muted></video>
+      </div>
+      <button type="button" id="scanStart" class="btn-secondary" hidden>카메라 시작</button>
+
+      <p class="hint">오프라인 $0 MVP에는 바코드→시세 조회가 없습니다. 읽은 코드는 <b>태그 메모</b>로만 저장되고, 판매가는 직접 입력합니다.</p>
+
+      <label class="row" for="scanTag">
+        <span>태그/바코드 메모</span>
+        <input id="scanTag" type="text" maxlength="40" placeholder="선택" autocomplete="off">
+      </label>
+
+      <div class="keypad" id="keypad" role="group" aria-label="금액 키패드">
+        <div class="keypad-display" id="keypadDisplay" aria-live="polite">$0</div>
+        <div class="keys">
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key key-fn" data-key="clear">C</button>
+          <button type="button" class="key" data-key="4">4</button>
+          <button type="button" class="key" data-key="5">5</button>
+          <button type="button" class="key" data-key="6">6</button>
+          <button type="button" class="key key-fn" data-key="back" aria-label="지우기">⌫</button>
+          <button type="button" class="key" data-key="7">7</button>
+          <button type="button" class="key" data-key="8">8</button>
+          <button type="button" class="key" data-key="9">9</button>
+          <button type="button" class="key" data-key=".">.</button>
+          <button type="button" class="key key-zero" data-key="0">0</button>
+        </div>
+        <button type="button" id="keypadApply" class="btn-primary">이 금액으로 계산</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<!-- ============================= PRINT / PDF REPORT ============================= -->
+<section id="printReport" class="print-report" aria-hidden="true"></section>
+
+<script src="./js/fees.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

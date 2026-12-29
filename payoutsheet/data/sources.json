@@ -1,0 +1,975 @@
+{
+ "meta": {
+  "name": "PayoutSheet SEO guides — sources and verification",
+  "project": "M1 PayoutSheet — English SEO comparison guides (batch 1 + batch 2, 20 guides)",
+  "checked_at": "2026-12-23",
+  "currency": "USD",
+  "base_url": "https://ddaa2244-crypto.github.io/payoutsheet",
+  "source_policy": "Rates, fees and policies were read from each platform's official pricing or help page on 2026-12-23 (KST). Where a platform does not publish a value, the guide says so; no estimate is substituted.",
+  "totals": {
+   "guides": 20,
+   "sources_registered": 65,
+   "official_urls_listed_across_guides": 213
+  }
+ },
+ "guides": [
+  {
+   "slug": "shopify-payout-reconciliation",
+   "title": "Shopify Payout Reconciliation: Match Payouts, Fees and Refunds (2027)",
+   "target_keyword": "shopify payout reconciliation",
+   "official_urls": [
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/reserves",
+    "https://help.shopify.com/en/manual/payments/chargebacks",
+    "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds",
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/using-shopify-payments-with-a-third-party-provider"
+   ]
+  },
+  {
+   "slug": "ecommerce-seller-fee-breakdown",
+   "title": "Ecommerce Seller Fee Breakdown 2027: Shopify, Etsy, Amazon, eBay, Stripe, Square, PayPal",
+   "target_keyword": "ecommerce seller fee breakdown",
+   "official_urls": [
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+    "https://sell.amazon.com/pricing",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
+    "https://stripe.com/payments/pricing",
+    "https://squareup.com/us/en/payments/our-fees",
+    "https://developer.squareup.com/docs/payments-pricing",
+    "https://www.paypal.com/us/business/paypal-business-fees"
+   ]
+  },
+  {
+   "slug": "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+   "title": "Net Margin Comparison 2027: Shopify, Etsy, Amazon, Stripe and Square on a $50 Sale",
+   "target_keyword": "net margin comparison ecommerce",
+   "official_urls": [
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+    "https://sell.amazon.com/pricing",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
+    "https://stripe.com/payments/pricing",
+    "https://squareup.com/us/en/payments/our-fees",
+    "https://developer.squareup.com/docs/payments-pricing",
+    "https://www.paypal.com/us/business/paypal-business-fees"
+   ]
+  },
+  {
+   "slug": "chargeback-fees-and-reserve-holds",
+   "title": "Chargeback Fees and Reserve Holds 2027: Shopify, Stripe, Square, PayPal, Etsy and Amazon",
+   "target_keyword": "chargeback fees and reserve holds",
+   "official_urls": [
+    "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/reserves",
+    "https://stripe.com/payments/pricing",
+    "https://docs.stripe.com/disputes",
+    "https://support.stripe.com/topics/reserves",
+    "https://squareup.com/help/us/en/article/3882-payment-disputes-walkthrough",
+    "https://www.paypal.com/us/business/paypal-business-fees",
+    "https://www.paypal.com/us/brc/article/account-reserves",
+    "https://www.paypal.com/us/cshelp/article/what-is-the-paypal-dispute-fee-and-why-was-i-charged-one-help349",
+    "https://help.etsy.com/hc/en-us/articles/4403482405527-Chargebacks-on-Etsy",
+    "https://help.etsy.com/hc/en-us/articles/360058722214-What-is-a-Payment-Account-Reserve",
+    "https://sell.amazon.com/pricing",
+    "https://export.ebay.com/sea-en/fees-regulations-policies/seller-fees/selling-fees-for-managed-payments-sellers/"
+   ]
+  },
+  {
+   "slug": "payment-settlement-timing",
+   "title": "Settlement Timing and Payout Schedules 2027: Shopify, Stripe, Square, Etsy, Amazon, eBay",
+   "target_keyword": "payment settlement timing",
+   "official_urls": [
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts",
+    "https://docs.stripe.com/payouts",
+    "https://docs.stripe.com/payments/balances",
+    "https://docs.stripe.com/payouts/instant-payouts",
+    "https://squareup.com/help/us/en/article/3807-deposit-options-with-square",
+    "https://help.etsy.com/hc/en-us/articles/360046998234-How-to-Receive-Your-Etsy-Payments-Deposit",
+    "https://help.etsy.com/hc/en-us/articles/115015747228-How-to-Manage-Your-Payment-Account",
+    "https://sell.amazon.com/blog/amazon-seller-payments",
+    "https://www.ebay.com/help/selling/getting-paid/payouts-work-managed-payments-sellers?id=4814",
+    "https://www.ebay.com/help/fees-billing/refunds-disputes-payments/handling-payment-disputes-managed-payments-seller?id=4799",
+    "https://www.paypal.com/us/cshelp/article/how-do-i-get-money-out-of-my-paypal-account-help394",
+    "https://www.paypal.com/us/cshelp/article/why-is-my-payment-on-hold-or-unavailable-help126"
+   ]
+  },
+  {
+   "slug": "shopify-payments-vs-stripe-fees",
+   "title": "Shopify Payments vs Stripe 2027: Fees and Third-Party Transaction Fees Compared",
+   "target_keyword": "shopify payments vs stripe",
+   "official_urls": [
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/using-shopify-payments-with-a-third-party-provider",
+    "https://stripe.com/payments/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds"
+   ]
+  },
+  {
+   "slug": "etsy-vs-shopify-payments-fees",
+   "title": "Etsy Fees vs Shopify Payments 2027: True Cost at 100, 500 and 2,000 Orders",
+   "target_keyword": "etsy vs shopify fees",
+   "official_urls": [
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+    "https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics",
+    "https://help.etsy.com/hc/en-us/articles/360002089188-How-to-Issue-a-Full-or-Partial-Refund-For-an-Order",
+    "https://help.etsy.com/hc/en-us/articles/360046998234-How-to-Receive-Your-Etsy-Payments-Deposit",
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds"
+   ]
+  },
+  {
+   "slug": "amazon-fba-vs-shopify-payout",
+   "title": "Amazon FBA vs Shopify Payout 2027: What You Keep on a $40 Sale",
+   "target_keyword": "amazon fba vs shopify payout",
+   "official_urls": [
+    "https://sell.amazon.com/pricing",
+    "https://sell.amazon.com/blog/amazon-professional-vs-individual-selling-plan",
+    "https://sell.amazon.com/pricing/optional-costs",
+    "https://sell.amazon.com/blog/amazon-seller-payments",
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing"
+   ]
+  },
+  {
+   "slug": "stripe-vs-square-processing-fees",
+   "title": "Stripe vs Square Processing Fees 2027: Online, In-Person and API",
+   "target_keyword": "stripe vs square processing fees",
+   "official_urls": [
+    "https://stripe.com/payments/pricing",
+    "https://docs.stripe.com/disputes",
+    "https://docs.stripe.com/payouts",
+    "https://docs.stripe.com/payouts/instant-payouts",
+    "https://squareup.com/us/en/pricing",
+    "https://squareup.com/us/en/payments/our-fees",
+    "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "https://developer.squareup.com/docs/payments-pricing",
+    "https://squareup.com/help/us/en/article/3882-payment-disputes-walkthrough",
+    "https://squareup.com/help/us/en/article/3807-deposit-options-with-square"
+   ]
+  },
+  {
+   "slug": "amazon-individual-vs-professional-plan-break-even",
+   "title": "Amazon Individual vs Professional Selling Plan 2027: Break-Even and Referral Fees",
+   "target_keyword": "amazon individual vs professional",
+   "official_urls": [
+    "https://sell.amazon.com/pricing",
+    "https://sell.amazon.com/blog/amazon-professional-vs-individual-selling-plan",
+    "https://sell.amazon.com/pricing/optional-costs",
+    "https://sell.amazon.com/blog/amazon-seller-payments"
+   ]
+  },
+  {
+   "slug": "tiktok-shop-us-seller-fees",
+   "title": "TikTok Shop US Seller Fees 2027: Referral Fee, Affiliate and Payouts",
+   "target_keyword": "tiktok shop us seller fees",
+   "official_urls": [
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5982454398175018&lang=en",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=2470273945257771&lang=en",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=1167036928444174&lang=en",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=2467877215749930",
+    "https://seller.tiktok.com/",
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+    "https://sell.amazon.com/pricing",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364",
+    "https://stripe.com/payments/pricing",
+    "https://www.paypal.com/us/business/paypal-business-fees"
+   ]
+  },
+  {
+   "slug": "ebay-selling-fees-and-payouts",
+   "title": "eBay Selling Fees and Payouts 2027: Final Value Fee, Categories and Credits",
+   "target_keyword": "ebay selling fees",
+   "official_urls": [
+    "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/fee-credits?id=4128",
+    "https://www.ebay.com/help/selling/getting-paid/payouts-work-managed-payments-sellers?id=4814",
+    "https://pages.ebay.com/ebay-is-managing-payments/",
+    "https://export.ebay.com/sea-en/fees-regulations-policies/seller-fees/selling-fees-for-managed-payments-sellers/",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/international-fees-ebay-global-sellers?id=5224",
+    "https://www.ebay.com/help/fees-billing/refunds-disputes-payments/handling-payment-disputes-managed-payments-seller?id=4799",
+    "https://www.shopify.com/pricing",
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "https://sell.amazon.com/pricing",
+    "https://www.paypal.com/us/business/paypal-business-fees",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en"
+   ]
+  },
+  {
+   "slug": "paypal-vs-stripe-checkout-fees",
+   "title": "PayPal vs Stripe Fees 2027: Checkout, Cards, International and Break-Even",
+   "target_keyword": "paypal vs stripe fees",
+   "official_urls": [
+    "https://www.paypal.com/us/business/paypal-business-fees",
+    "https://www.paypal.com/us/cshelp/article/what-is-the-chargeback-fee--help1302",
+    "https://www.paypal.com/us/cshelp/article/what-is-the-paypal-dispute-fee-and-why-was-i-charged-one-help349",
+    "https://www.paypal.com/us/brc/article/account-reserves",
+    "https://www.paypal.com/us/cshelp/article/why-is-my-payment-on-hold-or-unavailable-help126",
+    "https://stripe.com/payments/pricing",
+    "https://docs.stripe.com/disputes",
+    "https://docs.stripe.com/payouts",
+    "https://docs.stripe.com/payments/balances",
+    "https://support.stripe.com/questions/understanding-fees-for-refunded-payments",
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://squareup.com/us/en/payments/our-fees"
+   ]
+  },
+  {
+   "slug": "print-on-demand-fees-and-margins",
+   "title": "Print-on-Demand Fees and Margins 2027: Printful, Printify and Platform Costs",
+   "target_keyword": "print on demand fees",
+   "official_urls": [
+    "https://www.printful.com/pricing",
+    "https://help.printful.com/hc/en-us/articles/50261163157905-How-much-does-Printful-cost",
+    "https://printify.com/pricing/",
+    "https://help.printify.com/hc/en-us/articles/4483625875601-How-does-Printify-s-Premium-plan-work",
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+    "https://sell.amazon.com/pricing",
+    "https://sell.amazon.com/blog/amazon-professional-vs-individual-selling-plan",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
+    "https://stripe.com/payments/pricing",
+    "https://www.paypal.com/us/business/paypal-business-fees"
+   ]
+  },
+  {
+   "slug": "cross-border-currency-conversion-fees",
+   "title": "Cross-Border Currency Conversion Fees 2027: Shopify, Stripe, PayPal, Etsy, Amazon",
+   "target_keyword": "currency conversion fees ecommerce",
+   "official_urls": [
+    "https://help.shopify.com/en/manual/international/pricing/fees",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://stripe.com/payments/pricing",
+    "https://www.paypal.com/us/business/paypal-business-fees",
+    "https://help.etsy.com/hc/en-us/articles/360000344668-Currency-Conversion-Fees",
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "https://sell.amazon.com/programs/amazon-currency-converter",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/international-fees-ebay-global-sellers?id=5224",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/fee-credits?id=4128",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
+    "https://squareup.com/us/en/payments/our-fees",
+    "https://www.shopify.com/pricing"
+   ]
+  },
+  {
+   "slug": "refund-fees-by-platform",
+   "title": "Refund Fees by Platform 2027: What Shopify, Stripe, PayPal, Etsy, eBay and Amazon Keep",
+   "target_keyword": "refund fees",
+   "official_urls": [
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://support.stripe.com/questions/understanding-fees-for-refunded-payments",
+    "https://docs.stripe.com/refunds",
+    "https://www.paypal.com/us/business/paypal-business-fees",
+    "https://squareup.com/help/us/en/article/6116-process-refunds",
+    "https://help.etsy.com/hc/en-us/articles/360002089188-How-to-Issue-a-Full-or-Partial-Refund-For-an-Order",
+    "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/fee-credits?id=4128",
+    "https://sellercentral.amazon.com/help/hub/reference/external/G200336920",
+    "https://sell.amazon.com/pricing",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5982454398175018&lang=en",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en"
+   ]
+  },
+  {
+   "slug": "break-even-roas-ecommerce",
+   "title": "Break-Even ROAS by Channel 2027: What Ads Can Cost on a $50 Order",
+   "target_keyword": "break even roas ecommerce",
+   "official_urls": [
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+    "https://sell.amazon.com/pricing",
+    "https://sell.amazon.com/blog/amazon-professional-vs-individual-selling-plan",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
+    "https://stripe.com/payments/pricing",
+    "https://www.paypal.com/us/business/paypal-business-fees",
+    "https://squareup.com/us/en/payments/our-fees"
+   ]
+  },
+  {
+   "slug": "shopify-plan-break-even",
+   "title": "Shopify Plan Break-Even 2027: Basic vs Grow vs Advanced on Card Fees",
+   "target_keyword": "shopify plan comparison break even",
+   "official_urls": [
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/pricing-overview",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/using-shopify-payments-with-a-third-party-provider",
+    "https://help.shopify.com/en/manual/international/pricing/fees",
+    "https://stripe.com/payments/pricing",
+    "https://www.paypal.com/us/business/paypal-business-fees",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts"
+   ]
+  },
+  {
+   "slug": "high-ticket-ecommerce-fees",
+   "title": "High-Ticket Ecommerce Fees 2027: What a $150, $250 and $500 Sale Costs",
+   "target_keyword": "high ticket ecommerce fees",
+   "official_urls": [
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+    "https://sell.amazon.com/pricing",
+    "https://sell.amazon.com/pricing/optional-costs",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364",
+    "https://www.ebay.com/help/fees-billing/refunds-disputes-payments/handling-payment-disputes-managed-payments-seller?id=4799",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
+    "https://stripe.com/payments/pricing",
+    "https://docs.stripe.com/disputes",
+    "https://www.paypal.com/us/business/paypal-business-fees",
+    "https://squareup.com/us/en/payments/our-fees"
+   ]
+  },
+  {
+   "slug": "fee-inclusive-pricing-formula",
+   "title": "Fee-Inclusive Pricing 2027: Price a Product to Hit a 25% Margin on Any Channel",
+   "target_keyword": "fee inclusive pricing",
+   "official_urls": [
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+    "https://sell.amazon.com/pricing",
+    "https://sell.amazon.com/blog/amazon-professional-vs-individual-selling-plan",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
+    "https://stripe.com/payments/pricing",
+    "https://www.paypal.com/us/business/paypal-business-fees",
+    "https://squareup.com/us/en/payments/our-fees"
+   ]
+  }
+ ],
+ "sources": {
+  "amazon_optional": {
+   "name": "Amazon — Optional service costs",
+   "url": "https://sell.amazon.com/pricing/optional-costs",
+   "used_in": [
+    "amazon-fba-vs-shopify-payout",
+    "amazon-individual-vs-professional-plan-break-even",
+    "high-ticket-ecommerce-fees"
+   ]
+  },
+  "amazon_payments": {
+   "name": "Amazon — Seller payments",
+   "url": "https://sell.amazon.com/blog/amazon-seller-payments",
+   "used_in": [
+    "payment-settlement-timing",
+    "amazon-fba-vs-shopify-payout",
+    "amazon-individual-vs-professional-plan-break-even"
+   ]
+  },
+  "amazon_plans": {
+   "name": "Amazon — Individual vs Professional plan",
+   "url": "https://sell.amazon.com/blog/amazon-professional-vs-individual-selling-plan",
+   "used_in": [
+    "amazon-fba-vs-shopify-payout",
+    "amazon-individual-vs-professional-plan-break-even",
+    "print-on-demand-fees-and-margins",
+    "break-even-roas-ecommerce",
+    "fee-inclusive-pricing-formula"
+   ]
+  },
+  "amazon_pricing": {
+   "name": "Amazon — Standard selling fees",
+   "url": "https://sell.amazon.com/pricing",
+   "used_in": [
+    "ecommerce-seller-fee-breakdown",
+    "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+    "chargeback-fees-and-reserve-holds",
+    "amazon-fba-vs-shopify-payout",
+    "amazon-individual-vs-professional-plan-break-even",
+    "tiktok-shop-us-seller-fees",
+    "ebay-selling-fees-and-payouts",
+    "print-on-demand-fees-and-margins",
+    "refund-fees-by-platform",
+    "break-even-roas-ecommerce",
+    "high-ticket-ecommerce-fees",
+    "fee-inclusive-pricing-formula"
+   ]
+  },
+  "ebay_disputes": {
+   "name": "eBay Help — Payment disputes",
+   "url": "https://www.ebay.com/help/fees-billing/refunds-disputes-payments/handling-payment-disputes-managed-payments-seller?id=4799",
+   "used_in": [
+    "payment-settlement-timing",
+    "ebay-selling-fees-and-payouts",
+    "high-ticket-ecommerce-fees"
+   ]
+  },
+  "ebay_fees": {
+   "name": "eBay — Selling fees",
+   "url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364",
+   "used_in": [
+    "ecommerce-seller-fee-breakdown",
+    "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+    "tiktok-shop-us-seller-fees",
+    "ebay-selling-fees-and-payouts",
+    "print-on-demand-fees-and-margins",
+    "break-even-roas-ecommerce",
+    "high-ticket-ecommerce-fees",
+    "fee-inclusive-pricing-formula"
+   ]
+  },
+  "ebay_managed_payments": {
+   "name": "eBay — Managed payments fees",
+   "url": "https://export.ebay.com/sea-en/fees-regulations-policies/seller-fees/selling-fees-for-managed-payments-sellers/",
+   "used_in": [
+    "chargeback-fees-and-reserve-holds",
+    "ebay-selling-fees-and-payouts"
+   ]
+  },
+  "ebay_payouts": {
+   "name": "eBay Help — Payouts",
+   "url": "https://www.ebay.com/help/selling/getting-paid/payouts-work-managed-payments-sellers?id=4814",
+   "used_in": [
+    "payment-settlement-timing",
+    "ebay-selling-fees-and-payouts"
+   ]
+  },
+  "etsy_chargebacks": {
+   "name": "Etsy Help — Chargebacks",
+   "url": "https://help.etsy.com/hc/en-us/articles/4403482405527-Chargebacks-on-Etsy",
+   "used_in": [
+    "chargeback-fees-and-reserve-holds"
+   ]
+  },
+  "etsy_deposit": {
+   "name": "Etsy Help — Deposits",
+   "url": "https://help.etsy.com/hc/en-us/articles/360046998234-How-to-Receive-Your-Etsy-Payments-Deposit",
+   "used_in": [
+    "payment-settlement-timing",
+    "etsy-vs-shopify-payments-fees"
+   ]
+  },
+  "etsy_fee_basics": {
+   "name": "Etsy Help — Fee basics",
+   "url": "https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics",
+   "used_in": [
+    "etsy-vs-shopify-payments-fees"
+   ]
+  },
+  "etsy_fees": {
+   "name": "Etsy Help — Fees and taxes",
+   "url": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+   "used_in": [
+    "ecommerce-seller-fee-breakdown",
+    "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+    "etsy-vs-shopify-payments-fees",
+    "tiktok-shop-us-seller-fees",
+    "ebay-selling-fees-and-payouts",
+    "print-on-demand-fees-and-margins",
+    "cross-border-currency-conversion-fees",
+    "break-even-roas-ecommerce",
+    "high-ticket-ecommerce-fees",
+    "fee-inclusive-pricing-formula"
+   ]
+  },
+  "etsy_payment_account": {
+   "name": "Etsy Help — Payment account",
+   "url": "https://help.etsy.com/hc/en-us/articles/115015747228-How-to-Manage-Your-Payment-Account",
+   "used_in": [
+    "payment-settlement-timing"
+   ]
+  },
+  "etsy_processing": {
+   "name": "Etsy Help — Payment processing fees",
+   "url": "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+   "used_in": [
+    "ecommerce-seller-fee-breakdown",
+    "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+    "etsy-vs-shopify-payments-fees",
+    "tiktok-shop-us-seller-fees",
+    "print-on-demand-fees-and-margins",
+    "refund-fees-by-platform",
+    "break-even-roas-ecommerce",
+    "high-ticket-ecommerce-fees",
+    "fee-inclusive-pricing-formula"
+   ]
+  },
+  "etsy_refund": {
+   "name": "Etsy Help — Refunds",
+   "url": "https://help.etsy.com/hc/en-us/articles/360002089188-How-to-Issue-a-Full-or-Partial-Refund-For-an-Order",
+   "used_in": [
+    "etsy-vs-shopify-payments-fees",
+    "refund-fees-by-platform"
+   ]
+  },
+  "etsy_reserve": {
+   "name": "Etsy Help — Payment account reserve",
+   "url": "https://help.etsy.com/hc/en-us/articles/360058722214-What-is-a-Payment-Account-Reserve",
+   "used_in": [
+    "chargeback-fees-and-reserve-holds"
+   ]
+  },
+  "paypal_dispute_fee": {
+   "name": "PayPal — Dispute fee",
+   "url": "https://www.paypal.com/us/cshelp/article/what-is-the-paypal-dispute-fee-and-why-was-i-charged-one-help349",
+   "used_in": [
+    "chargeback-fees-and-reserve-holds",
+    "paypal-vs-stripe-checkout-fees"
+   ]
+  },
+  "paypal_fees": {
+   "name": "PayPal — Merchant fees",
+   "url": "https://www.paypal.com/us/business/paypal-business-fees",
+   "used_in": [
+    "ecommerce-seller-fee-breakdown",
+    "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+    "chargeback-fees-and-reserve-holds",
+    "tiktok-shop-us-seller-fees",
+    "ebay-selling-fees-and-payouts",
+    "paypal-vs-stripe-checkout-fees",
+    "print-on-demand-fees-and-margins",
+    "cross-border-currency-conversion-fees",
+    "refund-fees-by-platform",
+    "break-even-roas-ecommerce",
+    "shopify-plan-break-even",
+    "high-ticket-ecommerce-fees",
+    "fee-inclusive-pricing-formula"
+   ]
+  },
+  "paypal_holds": {
+   "name": "PayPal — Payment holds",
+   "url": "https://www.paypal.com/us/cshelp/article/why-is-my-payment-on-hold-or-unavailable-help126",
+   "used_in": [
+    "payment-settlement-timing",
+    "paypal-vs-stripe-checkout-fees"
+   ]
+  },
+  "paypal_reserves": {
+   "name": "PayPal — Account reserves",
+   "url": "https://www.paypal.com/us/brc/article/account-reserves",
+   "used_in": [
+    "chargeback-fees-and-reserve-holds",
+    "paypal-vs-stripe-checkout-fees"
+   ]
+  },
+  "paypal_withdraw": {
+   "name": "PayPal — Withdrawing funds",
+   "url": "https://www.paypal.com/us/cshelp/article/how-do-i-get-money-out-of-my-paypal-account-help394",
+   "used_in": [
+    "payment-settlement-timing"
+   ]
+  },
+  "shopify_chargeback_process": {
+   "name": "Shopify Help — Responding to chargebacks",
+   "url": "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process",
+   "used_in": [
+    "shopify-payout-reconciliation",
+    "chargeback-fees-and-reserve-holds"
+   ]
+  },
+  "shopify_chargebacks": {
+   "name": "Shopify Help — Chargebacks",
+   "url": "https://help.shopify.com/en/manual/payments/chargebacks",
+   "used_in": [
+    "shopify-payout-reconciliation"
+   ]
+  },
+  "shopify_payments_fees": {
+   "name": "Shopify Help — Payments fees",
+   "url": "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments",
+   "used_in": [
+    "shopify-payout-reconciliation",
+    "ecommerce-seller-fee-breakdown",
+    "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+    "shopify-payments-vs-stripe-fees",
+    "etsy-vs-shopify-payments-fees",
+    "amazon-fba-vs-shopify-payout",
+    "tiktok-shop-us-seller-fees",
+    "paypal-vs-stripe-checkout-fees",
+    "print-on-demand-fees-and-margins",
+    "cross-border-currency-conversion-fees",
+    "refund-fees-by-platform",
+    "break-even-roas-ecommerce",
+    "shopify-plan-break-even",
+    "high-ticket-ecommerce-fees",
+    "fee-inclusive-pricing-formula"
+   ]
+  },
+  "shopify_payout_details": {
+   "name": "Shopify Help — Payout details",
+   "url": "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details",
+   "used_in": [
+    "shopify-payout-reconciliation"
+   ]
+  },
+  "shopify_payout_timing": {
+   "name": "Shopify Help — Payout timing",
+   "url": "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing",
+   "used_in": [
+    "shopify-payout-reconciliation",
+    "payment-settlement-timing",
+    "amazon-fba-vs-shopify-payout"
+   ]
+  },
+  "shopify_payouts": {
+   "name": "Shopify Help — Payments payouts",
+   "url": "https://help.shopify.com/en/manual/payments/shopify-payments/payouts",
+   "used_in": [
+    "shopify-payout-reconciliation",
+    "payment-settlement-timing",
+    "shopify-plan-break-even"
+   ]
+  },
+  "shopify_pricing": {
+   "name": "Shopify — Pricing",
+   "url": "https://www.shopify.com/pricing",
+   "used_in": [
+    "shopify-payout-reconciliation",
+    "ecommerce-seller-fee-breakdown",
+    "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+    "shopify-payments-vs-stripe-fees",
+    "etsy-vs-shopify-payments-fees",
+    "amazon-fba-vs-shopify-payout",
+    "tiktok-shop-us-seller-fees",
+    "ebay-selling-fees-and-payouts",
+    "paypal-vs-stripe-checkout-fees",
+    "print-on-demand-fees-and-margins",
+    "cross-border-currency-conversion-fees",
+    "break-even-roas-ecommerce",
+    "shopify-plan-break-even",
+    "high-ticket-ecommerce-fees",
+    "fee-inclusive-pricing-formula"
+   ]
+  },
+  "shopify_refunds": {
+   "name": "Shopify Help — Refunds",
+   "url": "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds",
+   "used_in": [
+    "shopify-payout-reconciliation",
+    "shopify-payments-vs-stripe-fees",
+    "etsy-vs-shopify-payments-fees",
+    "refund-fees-by-platform"
+   ]
+  },
+  "shopify_reserves": {
+   "name": "Shopify Help — Reserves",
+   "url": "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/reserves",
+   "used_in": [
+    "shopify-payout-reconciliation",
+    "chargeback-fees-and-reserve-holds"
+   ]
+  },
+  "shopify_third_party": {
+   "name": "Shopify Help — Third-party provider",
+   "url": "https://help.shopify.com/en/manual/payments/shopify-payments/using-shopify-payments-with-a-third-party-provider",
+   "used_in": [
+    "shopify-payout-reconciliation",
+    "shopify-payments-vs-stripe-fees",
+    "shopify-plan-break-even"
+   ]
+  },
+  "square_api_pricing": {
+   "name": "Square Developer — API pricing",
+   "url": "https://developer.squareup.com/docs/payments-pricing",
+   "used_in": [
+    "ecommerce-seller-fee-breakdown",
+    "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+    "stripe-vs-square-processing-fees"
+   ]
+  },
+  "square_disputes": {
+   "name": "Square Support — Payment disputes",
+   "url": "https://squareup.com/help/us/en/article/3882-payment-disputes-walkthrough",
+   "used_in": [
+    "chargeback-fees-and-reserve-holds",
+    "stripe-vs-square-processing-fees"
+   ]
+  },
+  "square_fee_help": {
+   "name": "Square Support — Square fees",
+   "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+   "used_in": [
+    "stripe-vs-square-processing-fees"
+   ]
+  },
+  "square_fees": {
+   "name": "Square — Fees",
+   "url": "https://squareup.com/us/en/payments/our-fees",
+   "used_in": [
+    "ecommerce-seller-fee-breakdown",
+    "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+    "stripe-vs-square-processing-fees",
+    "paypal-vs-stripe-checkout-fees",
+    "cross-border-currency-conversion-fees",
+    "break-even-roas-ecommerce",
+    "high-ticket-ecommerce-fees",
+    "fee-inclusive-pricing-formula"
+   ]
+  },
+  "square_pricing": {
+   "name": "Square — Pricing",
+   "url": "https://squareup.com/us/en/pricing",
+   "used_in": [
+    "stripe-vs-square-processing-fees"
+   ]
+  },
+  "square_transfers": {
+   "name": "Square Support — Transfer options",
+   "url": "https://squareup.com/help/us/en/article/3807-deposit-options-with-square",
+   "used_in": [
+    "payment-settlement-timing",
+    "stripe-vs-square-processing-fees"
+   ]
+  },
+  "stripe_balances": {
+   "name": "Stripe Docs — Settlement time",
+   "url": "https://docs.stripe.com/payments/balances",
+   "used_in": [
+    "payment-settlement-timing",
+    "paypal-vs-stripe-checkout-fees"
+   ]
+  },
+  "stripe_disputes": {
+   "name": "Stripe Docs — Disputes",
+   "url": "https://docs.stripe.com/disputes",
+   "used_in": [
+    "chargeback-fees-and-reserve-holds",
+    "stripe-vs-square-processing-fees",
+    "paypal-vs-stripe-checkout-fees",
+    "high-ticket-ecommerce-fees"
+   ]
+  },
+  "stripe_instant": {
+   "name": "Stripe Docs — Instant payouts",
+   "url": "https://docs.stripe.com/payouts/instant-payouts",
+   "used_in": [
+    "payment-settlement-timing",
+    "stripe-vs-square-processing-fees"
+   ]
+  },
+  "stripe_payouts": {
+   "name": "Stripe Docs — Payouts",
+   "url": "https://docs.stripe.com/payouts",
+   "used_in": [
+    "payment-settlement-timing",
+    "stripe-vs-square-processing-fees",
+    "paypal-vs-stripe-checkout-fees"
+   ]
+  },
+  "stripe_pricing": {
+   "name": "Stripe — Payments pricing",
+   "url": "https://stripe.com/payments/pricing",
+   "used_in": [
+    "ecommerce-seller-fee-breakdown",
+    "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+    "chargeback-fees-and-reserve-holds",
+    "shopify-payments-vs-stripe-fees",
+    "stripe-vs-square-processing-fees",
+    "tiktok-shop-us-seller-fees",
+    "paypal-vs-stripe-checkout-fees",
+    "print-on-demand-fees-and-margins",
+    "cross-border-currency-conversion-fees",
+    "break-even-roas-ecommerce",
+    "shopify-plan-break-even",
+    "high-ticket-ecommerce-fees",
+    "fee-inclusive-pricing-formula"
+   ]
+  },
+  "stripe_reserves": {
+   "name": "Stripe Support — Reserves",
+   "url": "https://support.stripe.com/topics/reserves",
+   "used_in": [
+    "chargeback-fees-and-reserve-holds"
+   ]
+  },
+  "tiktok_referral": {
+   "name": "TikTok Shop — Referral fees",
+   "url": "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
+   "used_in": [
+    "ecommerce-seller-fee-breakdown",
+    "net-margin-comparison-shopify-etsy-amazon-stripe-square",
+    "tiktok-shop-us-seller-fees",
+    "ebay-selling-fees-and-payouts",
+    "print-on-demand-fees-and-margins",
+    "cross-border-currency-conversion-fees",
+    "refund-fees-by-platform",
+    "break-even-roas-ecommerce",
+    "high-ticket-ecommerce-fees",
+    "fee-inclusive-pricing-formula"
+   ]
+  },
+  "amazon_currency_converter": {
+   "name": "Amazon — Currency Converter for Sellers",
+   "url": "https://sell.amazon.com/programs/amazon-currency-converter",
+   "used_in": [
+    "cross-border-currency-conversion-fees"
+   ]
+  },
+  "amazon_refund_fee": {
+   "name": "Amazon Seller Central Help — Refund administration fee (sign-in required)",
+   "url": "https://sellercentral.amazon.com/help/hub/reference/external/G200336920",
+   "used_in": [
+    "refund-fees-by-platform"
+   ]
+  },
+  "ebay_fee_credits": {
+   "name": "eBay Help — Fee credits",
+   "url": "https://www.ebay.com/help/selling/fees-credits-invoices/fee-credits?id=4128",
+   "used_in": [
+    "ebay-selling-fees-and-payouts",
+    "cross-border-currency-conversion-fees",
+    "refund-fees-by-platform"
+   ]
+  },
+  "ebay_international_fees": {
+   "name": "eBay Help — International fees for eBay global sellers",
+   "url": "https://www.ebay.com/help/selling/fees-credits-invoices/international-fees-ebay-global-sellers?id=5224",
+   "used_in": [
+    "ebay-selling-fees-and-payouts",
+    "cross-border-currency-conversion-fees"
+   ]
+  },
+  "ebay_managing_payments_page": {
+   "name": "eBay — eBay is managing payments (payouts)",
+   "url": "https://pages.ebay.com/ebay-is-managing-payments/",
+   "used_in": [
+    "ebay-selling-fees-and-payouts"
+   ]
+  },
+  "etsy_currency": {
+   "name": "Etsy Help — Currency conversion fees",
+   "url": "https://help.etsy.com/hc/en-us/articles/360000344668-Currency-Conversion-Fees",
+   "used_in": [
+    "cross-border-currency-conversion-fees"
+   ]
+  },
+  "paypal_chargeback_fee": {
+   "name": "PayPal — Chargeback fee",
+   "url": "https://www.paypal.com/us/cshelp/article/what-is-the-chargeback-fee--help1302",
+   "used_in": [
+    "paypal-vs-stripe-checkout-fees"
+   ]
+  },
+  "printful_help_cost": {
+   "name": "Printful Help — How much does Printful cost?",
+   "url": "https://help.printful.com/hc/en-us/articles/50261163157905-How-much-does-Printful-cost",
+   "used_in": [
+    "print-on-demand-fees-and-margins"
+   ]
+  },
+  "printful_pricing": {
+   "name": "Printful — Pricing",
+   "url": "https://www.printful.com/pricing",
+   "used_in": [
+    "print-on-demand-fees-and-margins"
+   ]
+  },
+  "printify_help_premium": {
+   "name": "Printify Help — How does Printify's Premium plan work?",
+   "url": "https://help.printify.com/hc/en-us/articles/4483625875601-How-does-Printify-s-Premium-plan-work",
+   "used_in": [
+    "print-on-demand-fees-and-margins"
+   ]
+  },
+  "printify_pricing": {
+   "name": "Printify — Pricing",
+   "url": "https://printify.com/pricing/",
+   "used_in": [
+    "print-on-demand-fees-and-margins"
+   ]
+  },
+  "shopify_currency_conversion": {
+   "name": "Shopify Help — Fees and costs for selling in local currencies",
+   "url": "https://help.shopify.com/en/manual/international/pricing/fees",
+   "used_in": [
+    "cross-border-currency-conversion-fees",
+    "shopify-plan-break-even"
+   ]
+  },
+  "shopify_pricing_overview": {
+   "name": "Shopify Help — Fees and billing for Shopify pricing plans",
+   "url": "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/pricing-overview",
+   "used_in": [
+    "shopify-plan-break-even"
+   ]
+  },
+  "square_refunds": {
+   "name": "Square Support — Manage customer refunds",
+   "url": "https://squareup.com/help/us/en/article/6116-process-refunds",
+   "used_in": [
+    "refund-fees-by-platform"
+   ]
+  },
+  "stripe_docs_refunds": {
+   "name": "Stripe Docs — Refund and cancel payments",
+   "url": "https://docs.stripe.com/refunds",
+   "used_in": [
+    "refund-fees-by-platform"
+   ]
+  },
+  "stripe_refunds": {
+   "name": "Stripe Support — Fees for refunded payments",
+   "url": "https://support.stripe.com/questions/understanding-fees-for-refunded-payments",
+   "used_in": [
+    "paypal-vs-stripe-checkout-fees",
+    "refund-fees-by-platform"
+   ]
+  },
+  "tiktok_affiliate": {
+   "name": "TikTok Shop — Affiliate orders page FAQ",
+   "url": "https://seller-us.tiktok.com/university/essay?knowledge_id=2467877215749930",
+   "used_in": [
+    "tiktok-shop-us-seller-fees"
+   ]
+  },
+  "tiktok_fee_updates": {
+   "name": "TikTok Shop — Referral fee updates and refund administration fee",
+   "url": "https://seller-us.tiktok.com/university/essay?knowledge_id=5982454398175018&lang=en",
+   "used_in": [
+    "tiktok-shop-us-seller-fees",
+    "refund-fees-by-platform"
+   ]
+  },
+  "tiktok_finances": {
+   "name": "TikTok Shop — Finances page FAQ (payouts)",
+   "url": "https://seller-us.tiktok.com/university/essay?knowledge_id=2470273945257771&lang=en",
+   "used_in": [
+    "tiktok-shop-us-seller-fees"
+   ]
+  },
+  "tiktok_seller": {
+   "name": "TikTok Shop — Seller sign-up",
+   "url": "https://seller.tiktok.com/",
+   "used_in": [
+    "tiktok-shop-us-seller-fees"
+   ]
+  },
+  "tiktok_settlement": {
+   "name": "TikTok Shop — Finance & Settlement 101",
+   "url": "https://seller-us.tiktok.com/university/essay?knowledge_id=1167036928444174&lang=en",
+   "used_in": [
+    "tiktok-shop-us-seller-fees"
+   ]
+  }
+ }
+}

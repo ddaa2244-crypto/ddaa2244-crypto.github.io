@@ -1,0 +1,1651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResaleNet &mdash; net payout &amp; max buy for resellers</title>
+<meta name="description" content="Free Chrome extension that shows your net payout on eBay, Poshmark, Mercari, Depop and Vinted after fees, plus the most you can pay and still profit.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/resalenet/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ResaleNet">
+<meta property="og:title" content="ResaleNet — $38 on Poshmark is not $38. You keep $30.40.">
+<meta property="og:description" content="Free Chrome extension that reads the listing price and shows your net payout after marketplace fees, plus the most you can pay and still profit.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/resalenet/">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ResaleNet — what you actually keep after resale fees">
+<meta name="twitter:description" content="Free Chrome extension: net payout and max buy on eBay, Poshmark, Mercari, Depop and Vinted. No account, no server, offline.">
+
+<!-- Theme colour and inline SVG favicon (no external file required) -->
+<meta name="theme-color" content="#0c4a36">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c4a36'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ER%3C/text%3E%3C/svg%3E">
+
+<!-- Structured data: SoftwareApplication and FAQPage (see assets/*.json) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ResaleNet",
+  "alternateName": "ResaleNet: Net Payout for Resellers",
+  "applicationCategory": "BrowserApplication",
+  "applicationSubCategory": "Resale fee calculator Chrome extension",
+  "operatingSystem": "Google Chrome (Manifest V3) on Windows, macOS, Linux and ChromeOS",
+  "softwareVersion": "1.0.0",
+  "datePublished": "2026-12-22",
+  "url": "https://ddaa2244-crypto.github.io/resalenet/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://ddaa2244-crypto.github.io/resalenet/"
+  },
+  "isAccessibleForFree": true,
+  "description": "Chrome extension that shows a seller's net payout after platform fees on eBay, Poshmark, Mercari, Depop and Vinted listing pages, and the maximum purchase price or lowest acceptable offer for a target ROI, margin or profit.",
+  "featureList": [
+    "Listing page panel with net payout, fee breakdown and max buy price",
+    "Compare one sale across eBay, Poshmark, Mercari, Depop and Vinted",
+    "Calculator with eBay category rates, buyer shipping, buyer tax, label upgrades and supplies",
+    "Offer tab with Accept or Counter verdict and lowest acceptable price",
+    "Bundle comparison for selling items separately or as one bundle",
+    "Custom fee rate override in Settings with official rate and checked date kept visible",
+    "U.S. seller fee rules checked 2026-12-22 with source shown on every result",
+    "Works offline: no account, no server, no network requests"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "ResaleNet",
+    "email": "ddaa2244@gmail.com"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where does the calculator get its fee numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From the platforms' own fee pages, read on December 22, 2026. Every platform row in the calculator carries the link and the checked date. The exact rules are listed in the table above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on every eBay category?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It covers the categories where the rate differs the most: most categories, books/movies/music, trading cards and collectibles, coins, women's bags, jewelry, watches, guitars and athletic shoes. eBay Store subscription rates, insertion fees, optional listing upgrades and seller-performance surcharges are not included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about a \"Best Offer\" or accepted offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An accepted offer changes the final sale price, and on some sold listings the price shown can be the original asking price instead of the accepted offer. ResaleNet warns you when a listing shows Best Offer, and you can type in the actual accepted price at any time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the Poshmark warning say $15.06?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because Poshmark charges a flat $2.95 under $15 and 20% from $15. $14.99 keeps $12.04, $15.00 keeps $12.00, and $15.06 is the first price above $15 that keeps more than $14.99 did ($12.05)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, while it is in development. A paid tier for cross-market history and alerts is planned later; the fee calculator itself stays free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install the extension?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is not on the Chrome Web Store yet. Open chrome://extensions, turn on Developer mode, choose \"Load unpacked\" and select the extension folder from the project. The extension then runs on eBay, Poshmark, Mercari, Depop and Vinted listing pages."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #101828;
+    --sub: #5b6675;
+    --faint: #8b95a3;
+    --line: #dde3df;
+    --bg: #f5f7f5;
+    --paper: #ffffff;
+    --green: #0c4a36;
+    --green-2: #0f7a4c;
+    --mint: #eaf4ee;
+    --mint-line: #bfdccb;
+    --amber: #7a4a02;
+    --amber-bg: #fff6e5;
+    --amber-line: #f2cf8a;
+    --red: #b42318;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--green); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(245, 247, 245, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 18px; letter-spacing: -0.2px; color: var(--green); text-decoration: none; }
+  .logo-mark { width: 13px; height: 13px; border-radius: 4px; background: var(--green); box-shadow: inset 0 -4px 0 #7ee8b0; display: inline-block; }
+  .nav-links { display: flex; gap: 22px; font-size: 14px; }
+  .nav-links a { color: var(--sub); text-decoration: none; font-weight: 500; }
+  .nav-links a:hover { color: var(--ink); }
+  .pill { font-size: 12px; font-weight: 600; color: var(--green); background: var(--mint); border: 1px solid var(--mint-line); border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+
+  .hero { padding: 72px 0 36px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--green-2); margin-bottom: 14px; }
+  h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.08; letter-spacing: -1.6px; font-weight: 700; max-width: 900px; }
+  h1 .accent { color: var(--green); }
+  .lede { margin-top: 20px; font-size: 18px; line-height: 1.55; color: var(--sub); max-width: 720px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn { display: inline-block; background: var(--green); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 20px; border-radius: 10px; border: 1px solid var(--green); cursor: pointer; }
+  .btn:hover { background: #0a3f2e; }
+  .btn.ghost { background: transparent; color: var(--green); border-color: #b9cfc4; }
+  .btn.ghost:hover { background: var(--mint); }
+  .fine { margin-top: 18px; font-size: 13px; color: var(--faint); max-width: 680px; }
+
+  section.block { padding: 46px 0; }
+  section.block + section.block { border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.8px; line-height: 1.2; font-weight: 700; }
+  .subhead { margin-top: 8px; color: var(--sub); font-size: 16px; max-width: 700px; }
+
+  /* Calculator */
+  .calc { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 18px; margin-top: 22px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: #edf1ef; border-radius: 10px; padding: 4px; margin-bottom: 14px; }
+  .seg button { border: 0; background: transparent; border-radius: 8px; padding: 8px 4px; font-size: 13px; font-weight: 600; color: var(--sub); cursor: pointer; }
+  .seg button.on { background: #fff; color: var(--green); box-shadow: 0 1px 2px rgba(16,24,40,0.12); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px 12px; }
+  .f { display: flex; flex-direction: column; gap: 3px; }
+  .f span { font-size: 12px; font-weight: 600; color: var(--sub); }
+  .f input, .f select { height: 38px; border: 1px solid #cfd6dc; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 15px; background: #fff; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .f input:focus, .f select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(12,74,54,0.14); }
+  .target-row { display: flex; gap: 6px; }
+  .target-row input { flex: 1 1 auto; min-width: 0; }
+  .target-row select { flex: 0 0 108px; }
+  .wide { grid-column: 1 / -1; }
+  .hide { display: none !important; }
+
+  .out-hero { padding-bottom: 12px; border-bottom: 1px solid #eef2ef; }
+  .out-label { font-size: 11px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--sub); }
+  .out-big { font-size: 52px; font-weight: 700; letter-spacing: -1.8px; line-height: 1.05; color: var(--green); font-variant-numeric: tabular-nums; }
+  .out-sub { font-size: 14px; color: var(--sub); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .warn { margin-top: 12px; border: 1px solid var(--mint-line); background: #f0f5f2; color: #1f4436; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.45; }
+  .warn.warning { background: var(--amber-bg); border-color: var(--amber-line); color: var(--amber); }
+  .warn b { display: block; font-size: 14px; }
+  .lines { margin-top: 12px; display: grid; gap: 9px; }
+  .line-main { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .line-label { font-weight: 600; font-size: 15px; color: #344054; }
+  .line-amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .line-detail { font-size: 12.5px; color: var(--sub); line-height: 1.4; }
+  .stats { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { background: #f7f9f8; border: 1px solid #e4eae6; border-radius: 10px; padding: 10px 12px; }
+  .stat.key { background: var(--mint); border-color: var(--mint-line); }
+  .stat .k { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--sub); }
+  .stat .v { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .stat .s { font-size: 12px; color: var(--sub); }
+  .pos { color: var(--green-2); }
+  .neg { color: var(--red); }
+  .notes { margin-top: 12px; font-size: 12.5px; color: var(--sub); line-height: 1.5; }
+  .src-line { margin-top: 14px; padding-top: 10px; border-top: 1px solid #eef2ef; font-size: 12.5px; color: var(--faint); }
+
+  /* Rule cards */
+  .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+  .rule { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .rule h3 { font-size: 16px; letter-spacing: -0.2px; margin-bottom: 6px; }
+  .rule p { font-size: 14px; color: var(--sub); }
+  .rule table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .rule td { padding: 4px 0; border-top: 1px solid #eef2ef; }
+  .rule td:last-child { text-align: right; font-weight: 600; }
+  .rule .tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--green); background: var(--mint); border-radius: 999px; padding: 2px 8px; margin-bottom: 8px; }
+  .rule .tag.warn-tag { color: var(--amber); background: var(--amber-bg); }
+
+  /* Features */
+  .feat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+  .feat .item { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .feat h3 { font-size: 17px; margin-bottom: 5px; letter-spacing: -0.2px; }
+  .feat p { font-size: 14.5px; color: var(--sub); }
+
+  /* Fee table */
+  .table-wrap { margin-top: 20px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+  table.fees { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 820px; }
+  table.fees th { text-align: left; font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--sub); padding: 11px 14px; background: #f8faf9; border-bottom: 1px solid var(--line); }
+  table.fees td { padding: 11px 14px; border-bottom: 1px solid #eef2ef; vertical-align: top; }
+  table.fees tr:last-child td { border-bottom: 0; }
+  table.fees td.name { font-weight: 700; white-space: nowrap; }
+  table.fees td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.fees td.checked { white-space: nowrap; color: var(--sub); }
+
+  /* Is / isn't */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+  .two ul { margin: 10px 0 0 18px; font-size: 15px; color: var(--sub); }
+  .two li { margin-bottom: 6px; }
+
+  /* FAQ */
+  details { border-top: 1px solid var(--line); padding: 14px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--green); font-weight: 700; }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: 8px; color: var(--sub); font-size: 15px; max-width: 780px; }
+
+  footer { padding: 34px 0 46px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12.5px; line-height: 1.6; }
+  footer .logo { font-size: 15px; margin-bottom: 8px; }
+
+  @media (max-width: 860px) {
+    .calc, .rules, .feat, .two { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  #legal { padding: 28px 0 10px; border-top: 1px solid var(--line); margin-top: 18px; }
+  #legal h2 { font-size: 20px; margin: 20px 0 6px; }
+  #legal p, #legal li { color: var(--sub); font-size: 14px; line-height: 1.65; }
+  #legal ul { padding-left: 18px; margin: 8px 0 8px 18px; }
+  #legal .fineprint { font-size: 12.5px; color: var(--faint); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#"><span class="logo-mark"></span>ResaleNet</a>
+    <nav class="nav-links">
+      <a href="#calculator">Calculator</a>
+      <a href="#rules">What people miss</a>
+      <a href="#fees">Fee sources</a>
+      <a href="#faq">FAQ</a>
+      <a href="#legal">Legal</a>
+    </nav>
+    <span class="pill">Chrome extension · in development</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Net payout calculator for resellers</p>
+    <h1>$38 on Poshmark is not $38. You keep <span class="accent">$30.40</span> — and <span class="accent">$23.15</span> after a $5 label upgrade and $2.25 in supplies.</h1>
+    <p class="lede">ResaleNet puts the real number on the listing page: what lands in your balance after eBay, Poshmark, Mercari, Depop and Vinted fees, and the most you can pay for an item and still hit your margin.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#calculator">Try the calculator</a>
+      <a class="btn ghost" href="#fees">Fee rules it uses</a>
+    </div>
+    <p class="fine">Free while in development. No account, no server, no tracking. Fee rules were checked against each platform's own pages on Dec 22, 2026 — the date and link are shown with every result.</p>
+  </section>
+
+  <section class="block" id="calculator">
+    <h2>Try it with a real listing</h2>
+    <p class="subhead">Same math as the extension. Change the platform and watch the fee, the payout and the max buy price move.</p>
+
+    <div class="calc">
+      <div class="card">
+        <div class="seg" id="seg" role="group" aria-label="Platform"></div>
+        <div class="grid2">
+          <label class="f"><span>Sale price</span><input id="in-price" type="text" inputmode="decimal" value="38" autocomplete="off"></label>
+          <label class="f"><span>Buyer pays shipping</span><input id="in-buyer-ship" type="text" inputmode="decimal" value="0" autocomplete="off"></label>
+          <label class="f"><span>You pay shipping</span><input id="in-seller-ship" type="text" inputmode="decimal" value="5" autocomplete="off"></label>
+          <label class="f"><span>Supplies</span><input id="in-packaging" type="text" inputmode="decimal" value="2.25" autocomplete="off"></label>
+          <label class="f"><span>Item cost</span><input id="in-cost" type="text" inputmode="decimal" value="" placeholder="optional" autocomplete="off"></label>
+          <label class="f"><span>Buyer tax %</span><input id="in-tax" type="text" inputmode="decimal" value="0" autocomplete="off"></label>
+          <label class="f wide" id="cat-wrap"><span>eBay category</span><select id="in-cat"></select></label>
+          <label class="f wide"><span>Target</span>
+            <div class="target-row">
+              <input id="in-target" type="text" inputmode="decimal" value="30" autocomplete="off">
+              <select id="in-target-type">
+                <option value="roi">ROI %</option>
+                <option value="margin">Margin %</option>
+                <option value="profit">Profit $</option>
+              </select>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="out-hero">
+          <div class="out-label">You keep (net payout)</div>
+          <div class="out-big" id="out-net">—</div>
+          <div class="out-sub" id="out-sub"></div>
+        </div>
+        <div id="out-warnings"></div>
+        <div class="lines" id="out-lines"></div>
+        <div class="stats">
+          <div class="stat key">
+            <div class="k">Max buy</div>
+            <div class="v" id="out-maxbuy">—</div>
+            <div class="s" id="out-maxbuy-sub"></div>
+          </div>
+          <div class="stat">
+            <div class="k">Net profit</div>
+            <div class="v" id="out-profit">—</div>
+            <div class="s" id="out-profit-sub">enter item cost</div>
+          </div>
+          <div class="stat">
+            <div class="k">ROI on cost</div>
+            <div class="v" id="out-roi">—</div>
+            <div class="s">profit ÷ total cost</div>
+          </div>
+          <div class="stat">
+            <div class="k">Margin on sale</div>
+            <div class="v" id="out-margin">—</div>
+            <div class="s">profit ÷ sale price</div>
+          </div>
+        </div>
+        <div class="notes" id="out-notes"></div>
+        <div class="src-line" id="out-src"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="rules">
+    <h2>The parts that trip people up</h2>
+    <p class="subhead">These are the fee rules that change the answer, with the official wording behind each one.</p>
+
+    <div class="rules">
+      <div class="rule">
+        <span class="tag warn-tag">Poshmark $15 step</span>
+        <h3>The $15 line costs you money</h3>
+        <p>Under $15 Poshmark takes a flat $2.95. At $15 it switches to 20%. A $15.00 sale keeps less than a $14.99 sale.</p>
+        <table>
+          <tr><td>$14.99 → flat $2.95</td><td>$12.04 kept</td></tr>
+          <tr><td>$15.00 → 20% ($3.00)</td><td>$12.00 kept</td></tr>
+          <tr><td>$15.05 → 20% ($3.01)</td><td>$12.04 kept</td></tr>
+          <tr><td>$15.06 → 20% ($3.01)</td><td>$12.05 kept</td></tr>
+        </table>
+      </div>
+
+      <div class="rule">
+        <span class="tag">eBay total amount of the sale</span>
+        <h3>eBay charges its fee on shipping and tax too</h3>
+        <p>The 13.6% (most categories) is charged on item price + shipping the buyer pays + sales tax. Add the $0.40 per-order fee for orders over $10.</p>
+        <table>
+          <tr><td>$30 item + $8 shipping + 6% tax</td><td>$40.28 base</td></tr>
+          <tr><td>13.6% of $40.28 + $0.40</td><td>$5.88 fee</td></tr>
+          <tr><td>You receive $38.00 − $5.88</td><td>$32.12</td></tr>
+        </table>
+      </div>
+
+      <div class="rule">
+        <span class="tag">eBay per-order fee step</span>
+        <h3>$10.00 vs $10.01 on eBay</h3>
+        <p>The per-order fee is $0.30 at $10.00 or less and $0.40 above $10.00, so a $10.01 order can net less than a $10.00 one.</p>
+        <table>
+          <tr><td>$10.00 order</td><td>$8.34 kept</td></tr>
+          <tr><td>$10.01 order</td><td>$8.25 kept</td></tr>
+          <tr><td>First total that beats $10.00</td><td>$10.13</td></tr>
+        </table>
+      </div>
+
+      <div class="rule">
+        <span class="tag">eBay athletic shoes $150 step</span>
+        <h3>Shoes over $150 are charged 8%, with no per-order fee</h3>
+        <p>For men's and women's athletic shoes, a total amount of the sale of $150 or more is charged 8% and no per-order fee. Below $150 it is 13.6% + $0.40.</p>
+        <table>
+          <tr><td>$149.99 total</td><td>$129.19 kept</td></tr>
+          <tr><td>$150.00 total</td><td>$138.00 kept</td></tr>
+        </table>
+      </div>
+
+      <div class="rule">
+        <span class="tag">eBay category rates</span>
+        <h3>13.6% is not every category</h3>
+        <p>Books, movies and music are 15.3%. Women's bags are 15% up to $2,000, then 9%. Jewelry is 15% up to $5,000, then 9%. Watches are 15% / 6.5% / 3%. Guitars are 6.7%.</p>
+        <table>
+          <tr><td>Books, movies, music (up to $7,500)</td><td>15.3%</td></tr>
+          <tr><td>Women's bags (up to $2,000)</td><td>15%</td></tr>
+          <tr><td>Watches (first $1,000)</td><td>15%</td></tr>
+          <tr><td>Guitars &amp; basses</td><td>6.7%</td></tr>
+        </table>
+      </div>
+
+      <div class="rule">
+        <span class="tag">Mercari · Depop · Vinted</span>
+        <h3>The other three work differently</h3>
+        <p>Mercari charges 10% on item price + buyer-paid shipping. Depop charges no selling fee in the U.S., but 3.3% + $0.45 processing on item, shipping and tax. Vinted charges sellers no fee; the buyer pays 5% + $0.70.</p>
+        <table>
+          <tr><td>Mercari $38 sale</td><td>$3.80 fee</td></tr>
+          <tr><td>Depop $38 sale</td><td>$1.70 fee</td></tr>
+          <tr><td>Vinted $38 sale</td><td>$0.00 fee</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <h2>What the Chrome extension does</h2>
+    <p class="subhead">One small panel in the corner of the listing page. It reads the price already on the page and does the arithmetic.</p>
+    <div class="feat">
+      <div class="item">
+        <h3>On the listing page</h3>
+        <p>A collapsible panel shows your net payout, the fee breakdown and the most you can pay, using the price it finds on the page. If it cannot find a price, type it in.</p>
+      </div>
+      <div class="item">
+        <h3>Compare five platforms</h3>
+        <p>Enter one sale price and see what you keep on Poshmark, eBay, Mercari, Depop and Vinted side by side, with the platform that pays the most marked.</p>
+      </div>
+      <div class="item">
+        <h3>Max buy price</h3>
+        <p>Set a target ROI, margin or dollar profit. ResaleNet works backward from the sale price, fees and your shipping and supplies to the highest price you can pay for the item.</p>
+      </div>
+      <div class="item">
+        <h3>Offers and bundles</h3>
+        <p>Simulate an offer as a percent or dollar amount and see the lowest price you can accept for your target. Compare selling items separately against one bundle. Warnings flag the Poshmark $15 step and the eBay $10 and $150 steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="fees">
+    <h2>Fee rules, sources, and the day they were checked</h2>
+    <p class="subhead">Every rate below was read on the platform's own page on December 22, 2026. If a platform changes a fee before the extension is updated, the Settings tab lets you enter your own rate.</p>
+    <div class="table-wrap">
+      <table class="fees">
+        <thead>
+          <tr><th>Platform</th><th>Rule used (U.S. sellers)</th><th>Charged on</th><th>Effective</th><th>Source</th><th>Checked</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">eBay</td>
+            <td>Most categories 13.6% up to $7,500 per item, then 2.35%. Per-order fee $0.30 for orders $10.00 or less, $0.40 over $10.00. Category rates: books/movies/music 15.3%; trading cards &amp; collectibles 13.25%; women's bags 15% / 9% at $2,000; jewelry 15% / 9% at $5,000; watches 15% / 6.5% / 3%; guitars 6.7%; athletic shoes 8% at $150+ (no per-order fee). Optional 1.65% international fee.</td>
+            <td class="num">Total amount of the sale: item + shipping + sales tax</td>
+            <td class="num">Table read Dec 22, 2026 (no Store subscription)</td>
+            <td><a href="https://www.ebay.com/help/selling/fees-credits-invoices/fee-tables?id=4822" target="_blank" rel="noopener noreferrer">eBay — Selling fees</a></td>
+            <td class="checked">2026-12-22</td>
+          </tr>
+          <tr>
+            <td class="name">Poshmark</td>
+            <td>$2.95 flat on sales under $15; 20% on $15 and up (you keep 80%). Buyer pays the shipping label and sales tax.</td>
+            <td class="num">Final order price</td>
+            <td class="num">Fee Policy v1.7, effective Nov 25, 2024</td>
+            <td><a href="https://www.poshmark.com/terms#fee-policy" target="_blank" rel="noopener noreferrer">Poshmark — Fee Policy</a></td>
+            <td class="checked">2026-12-22</td>
+          </tr>
+          <tr>
+            <td class="name">Mercari</td>
+            <td>10% selling fee. No separate payment processing fee on new or updated listings. Buyer pays a 3.6% Buyer Protection fee.</td>
+            <td class="num">Item price + buyer-paid shipping</td>
+            <td class="num">Selling fee effective Jan 6, 2025 (help page updated Oct 23, 2026)</td>
+            <td><a href="https://www.mercari.com/us/help_center/article/169/" target="_blank" rel="noopener noreferrer">Mercari — Fees on Mercari</a></td>
+            <td class="checked">2026-12-22</td>
+          </tr>
+          <tr>
+            <td class="name">Depop</td>
+            <td>No Depop selling fee for U.S. sellers. Depop Payments processing 3.3% + $0.45. Boosted listings 12%.</td>
+            <td class="num">Processing: item + shipping + tax</td>
+            <td class="num">Boost rate for new listings from Mar 23, 2026</td>
+            <td><a href="https://depophelp.zendesk.com/hc/en-gb/articles/360001791127-Seller-fees-and-charges" target="_blank" rel="noopener noreferrer">Depop — Seller fees and charges</a></td>
+            <td class="checked">2026-12-22</td>
+          </tr>
+          <tr>
+            <td class="name">Vinted</td>
+            <td>No seller fee; you keep 100% of the item price. Buyers pay the Vinted fee (usually 5% + $0.70) and shipping. Optional bumps are paid by the seller.</td>
+            <td class="num">Buyer-paid fees, not deducted from the seller</td>
+            <td class="num">Price List last updated Oct 8, 2026</td>
+            <td><a href="https://www.vinted.com/pricelist" target="_blank" rel="noopener noreferrer">Vinted — Price List</a></td>
+            <td class="checked">2026-12-22</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>What this is, and what it isn't</h2>
+    <div class="two">
+      <div class="card">
+        <h3>What it is</h3>
+        <ul>
+          <li>An independent calculator built on each platform's published fee rules.</li>
+          <li>Deterministic arithmetic: same inputs, same answer, with the source and the date it was checked.</li>
+          <li>A tool that runs entirely in your browser and works offline.</li>
+          <li>Honest about rounding: platforms don't publish their rounding rules, so a real payout can differ by a cent.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What it isn't</h3>
+        <ul>
+          <li>Not affiliated with, endorsed by, or sponsored by eBay, Poshmark, Mercari, Depop or Vinted.</li>
+          <li>Not an automation or listing tool. It does not post, offer, message or touch your accounts.</li>
+          <li>Not a data collector. No account, no analytics, nothing sent to a server.</li>
+          <li>Not a promise about what an item will sell for. It only does the fee math on the price you give it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <h2>Questions</h2>
+    <details open>
+      <summary>Where does the calculator get its fee numbers?</summary>
+      <p>From the platforms' own fee pages, read on December 22, 2026. Every platform row in the calculator carries the link and the checked date. The exact rules are listed in the table above.</p>
+    </details>
+    <details>
+      <summary>Does it work on every eBay category?</summary>
+      <p>It covers the categories where the rate differs the most: most categories, books/movies/music, trading cards and collectibles, coins, women's bags, jewelry, watches, guitars and athletic shoes. eBay Store subscription rates, insertion fees, optional listing upgrades and seller-performance surcharges are not included.</p>
+    </details>
+    <details>
+      <summary>What about a "Best Offer" or accepted offer?</summary>
+      <p>An accepted offer changes the final sale price, and on some sold listings the price shown can be the original asking price instead of the accepted offer. ResaleNet warns you when a listing shows Best Offer, and you can type in the actual accepted price at any time.</p>
+    </details>
+    <details>
+      <summary>Why does the Poshmark warning say $15.06?</summary>
+      <p>Because Poshmark charges a flat $2.95 under $15 and 20% from $15. $14.99 keeps $12.04, $15.00 keeps $12.00, and $15.06 is the first price above $15 that keeps more than $14.99 did ($12.05).</p>
+    </details>
+    <details>
+      <summary>Is it free?</summary>
+      <p>Yes, while it is in development. A paid tier for cross-market history and alerts is planned later; the fee calculator itself stays free.</p>
+    </details>
+    <details>
+      <summary>How do I install the extension?</summary>
+      <p>It is not on the Chrome Web Store yet. Open chrome://extensions, turn on Developer mode, choose "Load unpacked" and select the <code>extension</code> folder from the project. The extension then runs on eBay, Poshmark, Mercari, Depop and Vinted listing pages.</p>
+    </details>
+  </section>
+</main>
+
+<section id="legal" class="wrap">
+  <h2>Privacy policy</h2>
+  <p><strong>Last updated: December 22, 2026</strong></p>
+  <p>ResaleNet runs entirely in your browser. It has no account, no server and no network connection.</p>
+  <ul>
+    <li><strong>What it reads:</strong> the listing price text on the eBay, Poshmark, Mercari, Depop or Vinted listing page you are viewing (or the Product JSON-LD / meta price when present), used in place on that page to run the fee calculation. It is never stored and never leaves the page.</li>
+    <li><strong>What is stored:</strong> only your own settings in Chrome local extension storage (<code>chrome.storage.local</code>) on this device: target ROI, margin or profit; typical shipping and supplies amounts; buyer tax percentage; default eBay category; custom fee overrides; and whether the panel is collapsed. Uninstalling the extension removes them.</li>
+    <li><strong>What is not collected:</strong> names, email addresses, account data, payment data, authentication information, personal communications, location, browsing history, user activity, and website content beyond the listing price text described above.</li>
+    <li><strong>No analytics, no advertising, no trackers, no third-party code.</strong> All scripts, styles, icons and fee tables are inside the extension package; the extension makes no network requests of any kind.</li>
+    <li><strong>Sharing:</strong> nothing is shared, sold, rented or transferred to anyone. There is nothing to share: the extension has no server and no analytics.</li>
+  </ul>
+
+<!-- ============================== A2 · LIMITED USE (insert right after "Sharing and sale of data") ============================== -->
+  <section id="limited-use">
+    <h2>Limited Use</h2>
+    <p>ResaleNet's use of information received from Chrome, Chrome extensions APIs and the marketplace pages you visit is limited to the single purpose described above: calculating a seller's net payout after platform fees and the maximum purchase price for an item. The use of information received from Chrome extensions APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. ResaleNet does not sell or transfer this information to third parties, does not use or transfer it for purposes unrelated to that single purpose, and does not use or transfer it to determine creditworthiness or for lending purposes. ResaleNet does not collect or transmit any user data off your device.</p>
+  </section>
+
+<!-- ============================== B · TERMS OF USE ============================== -->
+  <h2>Terms of use</h2>
+  <p><strong>Last updated: December 22, 2026</strong></p>
+  <p>ResaleNet is a free Chrome extension provided "as is" and "as available", without warranties of any kind, express or implied, including fitness for a particular purpose and accuracy.</p>
+  <ul>
+    <li><strong>Reference tool only.</strong> Fee rules, rates and category tables are compiled from publicly published platform documentation checked on the dates shown in the extension and in <code>store/listing-seo.md</code>. Platform fees change; the platform's own agreement and your payout statement control. Re-check rates before relying on a number.</li>
+    <li><strong>Not professional advice.</strong> ResaleNet is not accounting, tax, legal or financial advice. Check anything that matters with your statements and your accountant.</li>
+    <li><strong>No guarantee.</strong> Results are arithmetic on the numbers you enter or the price read from the page; no profit, payout or outcome is guaranteed. Rounding may differ by a cent.</li>
+    <li><strong>No action on your accounts.</strong> ResaleNet does not connect to your marketplace accounts, list items, send offers or automate any action.</li>
+    <li><strong>Limitation of liability.</strong> To the maximum extent permitted by law, the publisher is not liable for any indirect, incidental or consequential loss arising from use of the extension.</li>
+    <li><strong>Your data stays yours.</strong> See the Privacy policy above.</li>
+    <li><strong>Paid tiers.</strong> No paid plan, subscription or checkout exists today. Any Pro tier or bundle shown on the landing page is a plan, not an offer.</li>
+    <li><strong>Trademarks.</strong> eBay, Poshmark, Mercari, Depop and Vinted are trademarks of their respective owners. ResaleNet is independent and is not affiliated with, endorsed by or sponsored by any of them. Platform names are used only to describe their published fee rules.</li>
+    <li><strong>Contact</strong>: <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></li>
+  </ul>
+
+<!-- ============================== C · FEE & ACCURACY DISCLAIMER ============================== -->
+  <p class="fineprint">Fee rules were checked against each platform's publicly available fee page on December 22, 2026 and are included for planning only; rates, categories, regions and fee structures can change at any time. ResaleNet applies U.S. seller rules in USD and excludes the items listed on each platform's fee card (for example eBay Store subscriptions, insertion fees, listing upgrades, seller performance surcharges and buyer-side fees). ResaleNet is independent and not affiliated with, endorsed by or sponsored by any marketplace.</p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><span class="logo-mark"></span>ResaleNet</div>
+    <p>ResaleNet is an independent tool and is not affiliated with, endorsed by, or sponsored by eBay, Poshmark, Mercari, Depop, or Vinted. Platform names are used only to describe their published fee rules. Fee rules checked December 22, 2026. Platforms can change fees at any time; confirm on the platform's own fee page before relying on a number.</p>
+    <p>Contact: <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> · Privacy policy: <a href="privacy-policy.html">privacy-policy.html</a> · <a href="#legal">Terms &amp; disclaimer</a></p>
+  </div>
+</footer>
+
+<script>
+/*!
+ * ResaleNet fee engine v1.0.0
+ * Deterministic, offline fee math for U.S. sellers on eBay, Poshmark, Mercari, Depop and Vinted.
+ * No network calls, no dependencies. Runs in the browser (window.ResaleNetFees) and in Node (module.exports).
+ *
+ * Fee rules were checked against the platforms' own pages on 2026-12-22 (RULES_CHECKED).
+ * Sources and the exact wording of each rule are in SOURCES below and in store/LISTING.md.
+ * Rates change. Anything not confirmed on an official page is marked in the notes as an estimate.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.ResaleNetFees = factory();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var RULES_CHECKED = '2026-12-22';
+  var ENGINE_VERSION = '1.0.0';
+  var PLATFORM_ORDER = ['poshmark', 'ebay', 'mercari', 'depop', 'vinted'];
+
+  /* ------------------------------------------------------------------ *
+   * Sources (all read on RULES_CHECKED)
+   * ------------------------------------------------------------------ */
+  var SOURCES = {
+    ebay: {
+      key: 'ebay',
+      name: 'eBay',
+      url: 'https://www.ebay.com/help/selling/fees-credits-invoices/fee-tables?id=4822',
+      urlLabel: 'eBay — Selling fees',
+      effective: 'Fee table as published on 2026-12-22 (rates for sellers without a Store subscription)',
+      checked: RULES_CHECKED,
+      headline: '13.6% + $0.40 per order (most categories)',
+      rule: 'Final value fee is a percentage of the total amount of the sale (item price, handling, shipping collected from the buyer, and sales tax) plus a per-order fee: $0.30 for orders of $10.00 or less, $0.40 for orders over $10.00. Most categories 13.6% up to $7,500 per item, then 2.35%. Category rates and tiers differ (see EBAY_CATEGORIES).'
+    },
+    poshmark: {
+      key: 'poshmark',
+      name: 'Poshmark',
+      url: 'https://www.poshmark.com/terms#fee-policy',
+      urlLabel: 'Poshmark — Fee Policy (v1.7)',
+      effective: 'U.S. Fee Policy v1.7, effective November 25, 2024',
+      checked: RULES_CHECKED,
+      headline: '$2.95 under $15, then 20%',
+      rule: 'Seller fee on the final order price: $2.95 flat for sales under $15; 20% for sales of $15 and above (you keep 80%). Shipping and sales tax are paid by the buyer and are not part of the fee. Poshmark traces the current text to poshmark.com/terms#fee-policy and poshmark.com/posh_guide/get_started_on_poshmark.'
+    },
+    mercari: {
+      key: 'mercari',
+      name: 'Mercari',
+      url: 'https://www.mercari.com/us/help_center/article/169/',
+      urlLabel: 'Mercari — Fees on Mercari',
+      effective: 'Selling fee effective January 6, 2025 (help page updated October 23, 2026)',
+      checked: RULES_CHECKED,
+      headline: '10% of item + buyer-paid shipping',
+      rule: 'A 10% selling fee is charged on the combined item price and buyer-paid shipping. No separate payment processing fee applies to listings created or updated on or after January 6, 2025. Buyers pay a 3.6% Buyer Protection fee. Direct deposit cash-out is $0; Instant Pay is $3.'
+    },
+    depop: {
+      key: 'depop',
+      name: 'Depop',
+      url: 'https://depophelp.zendesk.com/hc/en-gb/articles/360001791127-Seller-fees-and-charges',
+      urlLabel: 'Depop — Seller fees and charges',
+      effective: 'U.S. sellers; boosted-listing rate for new listings from March 23, 2026',
+      checked: RULES_CHECKED,
+      headline: 'No selling fee · 3.3% + $0.45 processing',
+      rule: 'No Depop selling fee is charged to U.S. sellers. Depop Payments (Stripe) processing fee: 3.3% + $0.45 on the item sale price plus shipping costs and any applicable taxes. Boosted listings: 12% of the item price (and shipping if you did not use a Depop label). Buyers pay a marketplace fee of up to 5% + up to $1.'
+    },
+    vinted: {
+      key: 'vinted',
+      name: 'Vinted',
+      url: 'https://www.vinted.com/pricelist',
+      urlLabel: 'Vinted — Price List (U.S.)',
+      effective: 'Price List last updated October 8, 2026',
+      checked: RULES_CHECKED,
+      headline: 'No seller fee · buyer pays 5% + $0.70',
+      rule: 'There are no selling fees on Vinted in the U.S. — you keep 100% of the item price. Buyers pay the Vinted fee (usually 5% + $0.70) and shipping (vinted.com/help/26, vinted.com/how_it_works). Optional item bumps are paid by the seller.'
+    }
+  };
+
+  /* ------------------------------------------------------------------ *
+   * eBay U.S. category table (fees page, checked 2026-12-22)
+   * tiers: [upper bound of the portion, rate], applied to the total amount of the sale.
+   * ------------------------------------------------------------------ */
+  var EBAY_CATEGORIES = {
+    most: {
+      key: 'most',
+      label: 'Most categories',
+      rateLabel: '13.6%',
+      tiers: [[7500, 0.136], [Infinity, 0.0235]],
+      perOrder: true
+    },
+    books: {
+      key: 'books',
+      label: 'Books, movies & TV, music',
+      rateLabel: '15.3%',
+      tiers: [[7500, 0.153], [Infinity, 0.0235]],
+      perOrder: true
+    },
+    collectibles: {
+      key: 'collectibles',
+      label: 'Trading cards, comics, collectibles',
+      rateLabel: '13.25%',
+      tiers: [[7500, 0.1325], [Infinity, 0.0235]],
+      perOrder: true
+    },
+    coins: {
+      key: 'coins',
+      label: 'Coins & paper money (not bullion)',
+      rateLabel: '13.25%',
+      tiers: [[7500, 0.1325], [Infinity, 0.0235]],
+      perOrder: true
+    },
+    womens_bags: {
+      key: 'womens_bags',
+      label: "Women's bags & handbags",
+      rateLabel: '15% / 9%',
+      tiers: [[2000, 0.15], [Infinity, 0.09]],
+      perOrder: true
+    },
+    jewelry: {
+      key: 'jewelry',
+      label: 'Jewelry (not watches)',
+      rateLabel: '15% / 9%',
+      tiers: [[5000, 0.15], [Infinity, 0.09]],
+      perOrder: true
+    },
+    watches: {
+      key: 'watches',
+      label: 'Watches, parts & accessories',
+      rateLabel: '15% / 6.5% / 3%',
+      tiers: [[1000, 0.15], [7500, 0.065], [Infinity, 0.03]],
+      perOrder: true
+    },
+    guitars: {
+      key: 'guitars',
+      label: 'Guitars & basses',
+      rateLabel: '6.7%',
+      tiers: [[7500, 0.067], [Infinity, 0.0235]],
+      perOrder: true
+    },
+    athletic_shoes: {
+      key: 'athletic_shoes',
+      label: 'Athletic shoes',
+      rateLabel: '8% at $150+',
+      athleticShoes: true,
+      perOrder: true
+    }
+  };
+
+  /* ------------------------------------------------------------------ *
+   * Small numeric helpers (all money is rounded to whole cents)
+   * ------------------------------------------------------------------ */
+  function round2(x) {
+    if (!Number.isFinite(x)) return 0;
+    return Math.round(Number((x * 100).toFixed(6))) / 100;
+  }
+  function round1(x) {
+    if (!Number.isFinite(x)) return 0;
+    return Math.round(x * 10) / 10;
+  }
+  function floor2(x) {
+    if (!Number.isFinite(x)) return 0;
+    return Math.floor(x * 100 + 1e-7) / 100;
+  }
+  function num(v) {
+    if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+    if (v == null) return 0;
+    var n = parseFloat(String(v).replace(/[^0-9.\-]/g, ''));
+    return Number.isFinite(n) ? n : 0;
+  }
+  function nonNeg(v) {
+    v = round2(num(v));
+    return v > 0 ? v : 0;
+  }
+
+  function formatUSD(n) {
+    n = Number.isFinite(n) ? n : 0;
+    var neg = n < -0.004;
+    var parts = Math.abs(n).toFixed(2).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + parts[0] + '.' + parts[1];
+  }
+  function formatPct(n) {
+    if (!Number.isFinite(n)) return '—';
+    return (Math.round(n * 10) / 10).toFixed(1) + '%';
+  }
+
+  /* ------------------------------------------------------------------ *
+   * eBay helpers
+   * ------------------------------------------------------------------ */
+  function ebayTiered(amount, tiers) {
+    var fee = 0;
+    var prev = 0;
+    for (var i = 0; i < tiers.length; i++) {
+      var cap = tiers[i][0];
+      var rate = tiers[i][1];
+      var top = Math.min(amount, cap);
+      if (top > prev) fee += (top - prev) * rate;
+      if (amount <= cap) break;
+      prev = cap;
+    }
+    return fee;
+  }
+
+  function ebayPerOrder(total) {
+    return total <= 10 ? 0.30 : 0.40;
+  }
+
+  /* Net payout for an eBay order with no seller-paid costs. Used for threshold hints. */
+  function ebayNetAtTotal(total, categoryKey, international) {
+    total = round2(total);
+    var cat = EBAY_CATEGORIES[categoryKey] || EBAY_CATEGORIES.most;
+    var fvf;
+    var perOrder;
+    if (cat.athleticShoes) {
+      if (total >= 150) {
+        fvf = round2(total * 0.08);
+        perOrder = 0;
+      } else {
+        fvf = round2(total * 0.136);
+        perOrder = ebayPerOrder(total);
+      }
+    } else {
+      fvf = round2(ebayTiered(total, cat.tiers));
+      perOrder = ebayPerOrder(total);
+    }
+    var intl = international ? round2(total * 0.0165) : 0;
+    return round2(total - fvf - perOrder - intl);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Poshmark $15 step helpers
+   * ------------------------------------------------------------------ */
+  function poshmarkFeeAt(price) {
+    price = round2(num(price));
+    if (price <= 0) return 0;
+    return price < 15 ? 2.95 : round2(price * 0.20);
+  }
+  function poshmarkNetAt(price) {
+    price = round2(num(price));
+    if (price <= 0) return 0;
+    return round2(price - poshmarkFeeAt(price));
+  }
+  function poshmarkCliff(price) {
+    price = round2(num(price));
+    var net1499 = poshmarkNetAt(14.99);
+    var net1500 = poshmarkNetAt(15.00);
+    var first = null;
+    for (var c = 1500; c <= 2000; c++) {
+      if (poshmarkNetAt(c / 100) > net1499) {
+        first = c / 100;
+        break;
+      }
+    }
+    return {
+      threshold: 15,
+      netAt14_99: net1499,
+      netAt15_00: net1500,
+      firstPriceToBeat: first,
+      netAtFirstPriceToBeat: first == null ? null : poshmarkNetAt(first),
+      inCliffBand: price >= 15 && first != null && price < first,
+      nearBelow: price >= 14 && price < 15,
+      netAtPrice: poshmarkNetAt(price)
+    };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Input normalisation
+   * ------------------------------------------------------------------ */
+  function normalizeTarget(t) {
+    t = t || {};
+    var type = t.type === 'margin' || t.type === 'profit' ? t.type : 'roi';
+    var value = num(t.value);
+    if (!(value > 0)) value = type === 'roi' ? 30 : (type === 'margin' ? 25 : 10);
+    return { type: type, value: value };
+  }
+
+  function normalizeInput(input) {
+    input = input || {};
+    var platform = SOURCES[input.platform] ? input.platform : 'ebay';
+    var price = nonNeg(input.price);
+    var buyerShipping = nonNeg(input.buyerShipping);
+    var taxRate = Math.max(0, num(input.taxRate));
+    var taxAmount;
+    if (taxRate > 0) {
+      taxAmount = round2((price + buyerShipping) * taxRate / 100);
+    } else {
+      taxAmount = nonNeg(input.taxAmount);
+    }
+    var categoryKey = EBAY_CATEGORIES[input.category] ? input.category : 'most';
+    var custom = input.customFee && input.customFee.enabled ? input.customFee : null;
+    return {
+      platform: platform,
+      price: price,
+      buyerShipping: buyerShipping,
+      taxRate: taxRate,
+      taxAmount: taxAmount,
+      category: categoryKey,
+      international: !!input.international,
+      boosted: !!input.boosted,
+      usesPlatformLabel: input.usesPlatformLabel !== false,
+      sellerShipping: nonNeg(input.sellerShipping),
+      packaging: nonNeg(input.packaging),
+      otherCost: nonNeg(input.otherCost),
+      sourcingCost: nonNeg(input.sourcingCost),
+      target: normalizeTarget(input.target),
+      customFee: custom
+    };
+  }
+
+  /* Base the platform fee is normally charged on (also used for a custom override). */
+  function feeBaseFor(platform, n) {
+    switch (platform) {
+      case 'ebay': return round2(n.price + n.buyerShipping + n.taxAmount);
+      case 'poshmark': return n.price;
+      case 'mercari': return round2(n.price + n.buyerShipping);
+      case 'depop': return round2(n.price + n.buyerShipping + n.taxAmount);
+      case 'vinted': return n.price;
+      default: return n.price;
+    }
+  }
+
+  /* Money the seller receives before fees (what is in their payout). */
+  function payoutBaseFor(platform, n) {
+    switch (platform) {
+      case 'ebay':
+      case 'mercari':
+        return round2(n.price + n.buyerShipping);
+      case 'depop':
+        return round2(n.price + (n.usesPlatformLabel ? 0 : n.buyerShipping));
+      case 'poshmark':
+      case 'vinted':
+        return n.price;
+      default:
+        return n.price;
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Core fee computation for one sale
+   * ------------------------------------------------------------------ */
+  function computeCore(n) {
+    var platform = n.platform;
+    var price = n.price;
+    var lines = [];
+    var notes = [];
+    var buyerFee = 0;
+    var buyerFeeNote = '';
+    var buyerFeeIsEstimate = false;
+    var detail = {};
+
+    if (n.customFee && price > 0) {
+      var base = feeBaseFor(platform, n);
+      var pct = Math.max(0, num(n.customFee.pct));
+      var fixed = nonNeg(n.customFee.fixed);
+      var customAmount = round2(round2(base * pct / 100) + fixed);
+      lines.push({
+        key: 'custom',
+        label: SOURCES[platform].name + ' fee (custom override)',
+        amount: customAmount,
+        detail: pct + '% + ' + formatUSD(fixed) + ' on ' + formatUSD(base)
+      });
+    } else if (price > 0) {
+      if (platform === 'ebay') {
+        var cat = EBAY_CATEGORIES[n.category] || EBAY_CATEGORIES.most;
+        var total = round2(price + n.buyerShipping + n.taxAmount);
+        var fvf, perOrder = 0, fvfDetail;
+        if (cat.athleticShoes) {
+          if (total >= 150) {
+            fvf = round2(total * 0.08);
+            perOrder = 0;
+            fvfDetail = '8% of ' + formatUSD(total) + ' (athletic shoes, $150+ total: 8%, no per-order fee)';
+          } else {
+            fvf = round2(total * 0.136);
+            perOrder = ebayPerOrder(total);
+            fvfDetail = '13.6% of ' + formatUSD(total) + ' (athletic shoes under $150 total)';
+          }
+        } else {
+          fvf = round2(ebayTiered(total, cat.tiers));
+          perOrder = cat.perOrder === false ? 0 : ebayPerOrder(total);
+          fvfDetail = cat.rateLabel + ' of ' + formatUSD(total) + ' total amount of the sale (item + shipping + tax)';
+        }
+        lines.push({ key: 'ebay_fvf', label: 'Final value fee (' + cat.rateLabel + ')', amount: fvf, detail: fvfDetail });
+        if (perOrder > 0) {
+          lines.push({
+            key: 'ebay_per_order',
+            label: 'Per-order fee',
+            amount: perOrder,
+            detail: total <= 10 ? '$0.30 for orders of $10.00 or less' : '$0.40 for orders over $10.00'
+          });
+        }
+        if (n.international) {
+          var intl = round2(total * 0.0165);
+          lines.push({ key: 'ebay_international', label: 'International fee (1.65%)', amount: intl, detail: 'Buyer outside the U.S. and not using eBay International Shipping' });
+        }
+        detail.totalSale = total;
+        detail.category = cat.key;
+        detail.perOrder = perOrder;
+        buyerFeeNote = 'Buyer pays the item price, shipping and sales tax. eBay charges its fee on all of it, including tax.';
+      } else if (platform === 'poshmark') {
+        var pfee = poshmarkFeeAt(price);
+        lines.push({
+          key: 'poshmark_fee',
+          label: price < 15 ? 'Poshmark flat fee (under $15)' : 'Poshmark fee (20%)',
+          amount: pfee,
+          detail: price < 15 ? '$2.95 flat on sales under $15' : '20% of the sale price — you keep 80%'
+        });
+        buyerFeeNote = 'Buyer pays the PoshPost label ($6.49 up to 5 lb) and sales tax. Neither is part of your fee.';
+        if (n.buyerShipping > 0) notes.push('Poshmark buyers pay shipping through a Poshmark label. Buyer-paid shipping is not part of your payout.');
+      } else if (platform === 'mercari') {
+        var mbase = round2(price + n.buyerShipping);
+        var mfee = round2(mbase * 0.10);
+        lines.push({
+          key: 'mercari_fee',
+          label: 'Mercari selling fee (10%)',
+          amount: mfee,
+          detail: '10% of item price + buyer-paid shipping (' + formatUSD(mbase) + ')'
+        });
+        buyerFee = round2(mbase * 0.036);
+        buyerFeeNote = 'Buyer pays a 3.6% Buyer Protection fee (' + formatUSD(buyerFee) + ') at checkout. Direct deposit cash-out is $0; Instant Pay is $3.';
+      } else if (platform === 'depop') {
+        var dbase = round2(price + n.buyerShipping + n.taxAmount);
+        var processing = round2(round2(dbase * 0.033) + 0.45);
+        lines.push({
+          key: 'depop_processing',
+          label: 'Depop Payments processing fee',
+          amount: processing,
+          detail: '3.3% + $0.45 on item, shipping and tax (' + formatUSD(dbase) + ') · no Depop selling fee for U.S. sellers'
+        });
+        if (n.boosted) {
+          var boostBase = round2(price + (n.usesPlatformLabel ? 0 : n.buyerShipping));
+          var boost = round2(boostBase * 0.12);
+          lines.push({
+            key: 'depop_boost',
+            label: 'Boosted listing fee (12%)',
+            amount: boost,
+            detail: '12% of ' + formatUSD(boostBase) + ' (item price' + (n.usesPlatformLabel ? '' : ' + shipping') + ')'
+          });
+        }
+        buyerFee = round2(price * 0.05 + 1);
+        buyerFeeIsEstimate = true;
+        buyerFeeNote = 'Buyer pays a marketplace fee of up to 5% + $1 (up to about ' + formatUSD(buyerFee) + ' here).';
+        if (n.buyerShipping > 0 && n.usesPlatformLabel) notes.push('You are using a Depop label, so the buyer\'s shipping payment goes to the label, not your payout. The processing fee still includes shipping.');
+      } else if (platform === 'vinted') {
+        lines.push({ key: 'vinted_fee', label: 'Vinted selling fee', amount: 0, detail: 'No seller fee in the U.S. — you keep 100% of the item price' });
+        buyerFee = round2(0.70 + price * 0.05);
+        buyerFeeNote = 'Buyer pays the Vinted fee: $0.70 + 5% of the item price (about ' + formatUSD(buyerFee) + ' here), plus shipping.';
+        if (n.buyerShipping > 0) notes.push('Vinted buyers pay shipping through prepaid labels. Buyer-paid shipping is not part of your payout.');
+      }
+    }
+
+    var totalFees = 0;
+    for (var i = 0; i < lines.length; i++) totalFees += lines[i].amount;
+    totalFees = round2(totalFees);
+
+    var payoutBase = payoutBaseFor(platform, n);
+    var netPayout = round2(payoutBase - totalFees);
+
+    return {
+      platform: platform,
+      price: price,
+      buyerShipping: n.buyerShipping,
+      taxRate: n.taxRate,
+      taxAmount: n.taxAmount,
+      payoutBase: payoutBase,
+      feeLines: lines,
+      totalFees: totalFees,
+      netPayout: netPayout,
+      buyerFee: buyerFee,
+      buyerFeeIsEstimate: buyerFeeIsEstimate,
+      buyerFeeNote: buyerFeeNote,
+      notes: notes,
+      detail: detail
+    };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Max buy price (reverse calculation from the sale price)
+   * ------------------------------------------------------------------ */
+  function maxBuyFromCore(core, costs, target) {
+    var nonSourcing = round2(costs.sellerShipping + costs.packaging + costs.otherCost);
+    var raw;
+    var targetText;
+    if (target.type === 'roi') {
+      var r = target.value / 100;
+      if (1 + r <= 0) {
+        raw = -1;
+      } else {
+        raw = core.netPayout / (1 + r) - nonSourcing;
+      }
+      targetText = formatPct(target.value) + ' ROI';
+    } else if (target.type === 'margin') {
+      raw = core.netPayout - nonSourcing - (target.value / 100) * core.price;
+      targetText = formatPct(target.value) + ' margin';
+    } else {
+      raw = core.netPayout - nonSourcing - target.value;
+      targetText = formatUSD(target.value) + ' profit';
+    }
+    if (core.price <= 0) raw = -1; // no sale, no max buy
+    var feasible = raw >= 0;
+    return {
+      maxBuy: feasible ? floor2(raw) : 0,
+      raw: round2(raw),
+      feasible: feasible,
+      breakevenBuy: Math.max(0, floor2(core.netPayout - nonSourcing)),
+      targetType: target.type,
+      targetValue: target.value,
+      targetText: targetText,
+      nonSourcingCosts: nonSourcing
+    };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Warnings
+   * ------------------------------------------------------------------ */
+  function buildWarnings(core, n, costs, maxBuy) {
+    var out = [];
+    var platform = core.platform;
+
+    if (platform === 'poshmark' && !(n.customFee && core.price > 0)) {
+      var cliff = poshmarkCliff(core.price);
+      if (cliff.inCliffBand) {
+        out.push({
+          code: 'poshmark-cliff',
+          level: 'warning',
+          title: 'Poshmark $15 step',
+          message: 'At ' + formatUSD(core.price) + ' you keep ' + formatUSD(cliff.netAtPrice) + '. $14.99 keeps ' + formatUSD(cliff.netAt14_99) +
+            '. Raise the price to ' + formatUSD(cliff.firstPriceToBeat) + ' to keep ' + formatUSD(cliff.netAtFirstPriceToBeat) + '.'
+        });
+      } else if (cliff.nearBelow) {
+        out.push({
+          code: 'poshmark-cliff',
+          level: 'info',
+          title: 'Poshmark $15 step',
+          message: 'Poshmark takes $2.95 under $15 and 20% from $15. $14.99 keeps ' + formatUSD(cliff.netAt14_99) + '; $15.00 keeps ' + formatUSD(cliff.netAt15_00) +
+            '; ' + formatUSD(cliff.firstPriceToBeat) + ' is the first price that beats $14.99.'
+        });
+      }
+    }
+
+    if (platform === 'ebay' && !(n.customFee && core.price > 0) && core.price > 0) {
+      var cat = EBAY_CATEGORIES[n.category] || EBAY_CATEGORIES.most;
+      var total = core.detail.totalSale;
+      if (cat.athleticShoes) {
+        if (total >= 140 && total < 150) {
+          var net14999 = ebayNetAtTotal(149.99, 'athletic_shoes', false);
+          var net150 = ebayNetAtTotal(150, 'athletic_shoes', false);
+          out.push({
+            code: 'ebay-shoes-step',
+            level: 'info',
+            title: 'Athletic shoes: $150 step',
+            message: 'At a $150.00 total (item + shipping + tax) the fee drops to 8% with no per-order fee. A $150.00 total nets ' +
+              formatUSD(net150) + ' vs ' + formatUSD(net14999) + ' at $149.99. This sale is ' + formatUSD(round2(150 - total)) + ' below the step.'
+          });
+        }
+      } else if (total > 10) {
+        var netAt10 = ebayNetAtTotal(10, cat.key, false);
+        var firstBeat = null;
+        for (var c = 1001; c <= 1300; c++) {
+          if (ebayNetAtTotal(c / 100, cat.key, false) > netAt10) {
+            firstBeat = c / 100;
+            break;
+          }
+        }
+        if (firstBeat != null && total < firstBeat) {
+          out.push({
+            code: 'ebay-order-step',
+            level: 'info',
+            title: 'eBay per-order fee step',
+            message: 'Orders over $10.00 pay a $0.40 per-order fee instead of $0.30. A $10.00 order nets ' + formatUSD(netAt10) +
+              '; a $10.01 order nets ' + formatUSD(ebayNetAtTotal(10.01, cat.key, false)) + '. ' + formatUSD(firstBeat) + ' is the first total that beats $10.00.'
+          });
+        }
+      }
+    }
+
+    if (core.price > 0 && core.netPayout < 0) {
+      out.push({
+        code: 'negative-payout',
+        level: 'warning',
+        title: 'Fees exceed the sale price',
+        message: 'After fees this sale leaves ' + formatUSD(core.netPayout) + '. Raise the price or sell elsewhere.'
+      });
+    }
+
+    var netProfit = round2(core.netPayout - maxBuy.nonSourcingCosts - costs.sourcingCost);
+    var invested = round2(maxBuy.nonSourcingCosts + costs.sourcingCost);
+    if (costs.sourcingCost > 0 && netProfit < 0) {
+      out.push({
+        code: 'negative-profit',
+        level: 'warning',
+        title: 'Loss at this price',
+        message: 'At ' + formatUSD(costs.sourcingCost) + ' cost you lose ' + formatUSD(Math.abs(netProfit)) +
+          '. Your break-even purchase price is ' + formatUSD(maxBuy.breakevenBuy) + '.'
+      });
+    } else if (costs.sourcingCost > 0 && maxBuy.feasible && costs.sourcingCost > maxBuy.maxBuy && netProfit >= 0) {
+      out.push({
+        code: 'above-target',
+        level: 'warning',
+        title: 'Above your target',
+        message: 'At ' + formatUSD(costs.sourcingCost) + ' cost you are above the ' + formatUSD(maxBuy.maxBuy) + ' max for ' + maxBuy.targetText + '.'
+      });
+    }
+    if (!maxBuy.feasible && core.price > 0) {
+      out.push({
+        code: 'target-unreachable',
+        level: 'info',
+        title: 'No room for that target',
+        message: 'At this sale price, fees and selling costs leave nothing for a ' + maxBuy.targetText + ' at any purchase price.'
+      });
+    }
+
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Public: calculate one sale in full
+   * ------------------------------------------------------------------ */
+  function calculate(input) {
+    var n = normalizeInput(input);
+    var core = computeCore(n);
+    var costs = {
+      sellerShipping: n.sellerShipping,
+      packaging: n.packaging,
+      otherCost: n.otherCost,
+      sourcingCost: n.sourcingCost
+    };
+    var nonSourcing = round2(costs.sellerShipping + costs.packaging + costs.otherCost);
+    var invested = round2(nonSourcing + costs.sourcingCost);
+    var netProfit = round2(core.netPayout - nonSourcing - costs.sourcingCost);
+    var roiPct = invested > 0 ? round1((netProfit / invested) * 100) : null;
+    var marginPct = core.price > 0 ? round1((netProfit / core.price) * 100) : null;
+    var maxBuy = maxBuyFromCore(core, costs, n.target);
+    var warnings = buildWarnings(core, n, costs, maxBuy);
+
+    return {
+      platform: core.platform,
+      platformName: SOURCES[core.platform].name,
+      price: core.price,
+      buyerShipping: core.buyerShipping,
+      taxRate: core.taxRate,
+      taxAmount: core.taxAmount,
+      payoutBase: core.payoutBase,
+      feeLines: core.feeLines,
+      totalFees: core.totalFees,
+      netPayout: core.netPayout,
+      buyerFee: core.buyerFee,
+      buyerFeeIsEstimate: core.buyerFeeIsEstimate,
+      buyerFeeNote: core.buyerFeeNote,
+      notes: core.notes,
+      costs: costs,
+      nonSourcingCosts: nonSourcing,
+      invested: invested,
+      netProfit: netProfit,
+      roiPct: roiPct,
+      marginPct: marginPct,
+      target: n.target,
+      maxBuy: maxBuy,
+      breakevenBuy: maxBuy.breakevenBuy,
+      warnings: warnings,
+      source: SOURCES[core.platform],
+      rulesChecked: RULES_CHECKED,
+      engineVersion: ENGINE_VERSION
+    };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Public: max buy price only
+   * ------------------------------------------------------------------ */
+  function maxBuyPrice(input) {
+    var n = normalizeInput(input);
+    var core = computeCore(n);
+    var costs = { sellerShipping: n.sellerShipping, packaging: n.packaging, otherCost: n.otherCost, sourcingCost: 0 };
+    return maxBuyFromCore(core, costs, n.target);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Public: lowest price to accept for the target
+   * ------------------------------------------------------------------ */
+  function meetsTarget(res, target) {
+    if (res.price <= 0) return false;
+    if (target.type === 'roi') {
+      if (res.invested <= 0) return res.netProfit >= 0;
+      return res.netProfit >= (target.value / 100) * res.invested - 1e-9;
+    }
+    if (target.type === 'margin') {
+      return res.netProfit >= (target.value / 100) * res.price - 1e-9;
+    }
+    return res.netProfit >= target.value - 1e-9;
+  }
+
+  function searchMinPrice(baseInput, target, loCents, hiCents) {
+    function ok(c) {
+      return meetsTarget(calculate(Object.assign({}, baseInput, { price: c / 100 })), target);
+    }
+    if (!ok(hiCents)) return null;
+    var lo = loCents;
+    var hi = hiCents;
+    while (lo < hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (ok(mid)) hi = mid; else lo = mid + 1;
+    }
+    return lo / 100;
+  }
+
+  function minimumAcceptPrice(input) {
+    var n = normalizeInput(input);
+    var target = n.target;
+    var base = Object.assign({}, input, { platform: n.platform });
+
+    function findFrom(startCents) {
+      var hi = startCents;
+      for (var k = 0; k < 24; k++) {
+        hi *= 2;
+        if (hi > 100000000) return null;
+        var found = searchMinPrice(base, target, startCents, hi);
+        if (found != null) return found;
+      }
+      return null;
+    }
+
+    if (n.platform === 'poshmark' && !(n.customFee && n.customFee.enabled)) {
+      // Two increasing stretches: under $15 (flat fee) and from the first price above the $15 step.
+      var cliff = poshmarkCliff(15);
+      var startAbove = cliff.firstPriceToBeat ? Math.round(cliff.firstPriceToBeat * 100) : 1506;
+      var belowFound = null;
+      if (meetsTarget(calculate(Object.assign({}, base, { price: 14.99 })), target)) {
+        belowFound = searchMinPrice(base, target, 1, 1499);
+      }
+      var aboveFound = null;
+      if (meetsTarget(calculate(Object.assign({}, base, { price: startAbove / 100 })), target)) {
+        aboveFound = searchMinPrice(base, target, startAbove, 149999);
+      } else {
+        aboveFound = findFrom(startAbove);
+      }
+      var candidates = [belowFound, aboveFound].filter(function (v) { return v != null; });
+      if (!candidates.length) return { found: false, price: null, target: target };
+      var min = Math.min.apply(null, candidates);
+      return { found: true, price: min, target: target };
+    }
+
+    var found = findFrom(1);
+    return { found: found != null, price: found, target: target };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Public: compare the same sale across all five platforms
+   * ------------------------------------------------------------------ */
+  function comparePlatforms(input) {
+    input = input || {};
+    var results = PLATFORM_ORDER.map(function (p) {
+      var r = calculate(Object.assign({}, input, { platform: p }));
+      return {
+        platform: p,
+        platformName: r.platformName,
+        totalFees: r.totalFees,
+        netPayout: r.netPayout,
+        netProfit: r.netProfit,
+        roiPct: r.roiPct,
+        marginPct: r.marginPct,
+        maxBuy: r.maxBuy.maxBuy,
+        warnings: r.warnings
+      };
+    });
+    var ranked = results.slice().sort(function (a, b) {
+      if (b.netPayout !== a.netPayout) return b.netPayout - a.netPayout;
+      return PLATFORM_ORDER.indexOf(a.platform) - PLATFORM_ORDER.indexOf(b.platform);
+    });
+    return { results: results, ranked: ranked, best: ranked[0] };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Public: separate sales vs one bundle
+   * ------------------------------------------------------------------ */
+  function compareBundle(input) {
+    input = input || {};
+    var platform = SOURCES[input.platform] ? input.platform : 'poshmark';
+    var rawItems = Array.isArray(input.items) ? input.items : [];
+    var items = rawItems.map(function (it) {
+      return typeof it === 'number' ? { price: it } : { price: num(it && it.price) };
+    }).filter(function (it) { return it.price > 0; });
+    if (!items.length) return null;
+
+    var common = {
+      platform: platform,
+      buyerShipping: nonNeg(input.buyerShipping),
+      taxRate: Math.max(0, num(input.taxRate)),
+      taxAmount: nonNeg(input.taxAmount),
+      category: input.category,
+      international: !!input.international,
+      boosted: !!input.boosted,
+      usesPlatformLabel: input.usesPlatformLabel !== false
+    };
+
+    var separateFees = 0;
+    var separateNet = 0;
+    var separateRevenue = 0;
+    var sepLines = [];
+    for (var i = 0; i < items.length; i++) {
+      var r = computeCore(normalizeInput(Object.assign({}, common, { price: items[i].price })));
+      separateFees += r.totalFees;
+      separateNet += r.netPayout;
+      separateRevenue += r.price;
+      sepLines.push({ price: r.price, fees: r.totalFees, netPayout: r.netPayout });
+    }
+    var bundle = computeCore(normalizeInput(Object.assign({}, common, { price: nonNeg(input.bundlePrice), buyerShipping: 0 })));
+    var res = {
+      platform: platform,
+      platformName: SOURCES[platform].name,
+      items: sepLines,
+      separate: {
+        revenue: round2(separateRevenue),
+        fees: round2(separateFees),
+        netPayout: round2(separateNet)
+      },
+      bundle: {
+        revenue: bundle.price,
+        fees: bundle.totalFees,
+        netPayout: bundle.netPayout
+      },
+      difference: round2(bundle.netPayout - separateNet),
+      winner: 'tie',
+      note: ''
+    };
+    if (res.difference > 0.004) res.winner = 'bundle';
+    else if (res.difference < -0.004) res.winner = 'separate';
+    if (platform === 'ebay') {
+      res.note = 'eBay charges one per-order fee per checkout. Separate sales here assume separate orders; a bundle bought in one checkout pays the per-order fee once.';
+    } else if (platform === 'vinted') {
+      res.note = 'Vinted has no seller fee, so bundling does not change your payout. It saves the buyer one shipping fee.';
+    } else if (platform === 'depop') {
+      res.note = 'Depop charges one 3.3% + $0.45 processing fee per payment. Separate sales here assume separate payments; a bundle paid once pays the $0.45 once.';
+    } else if (platform === 'mercari') {
+      res.note = 'Mercari charges 10% per sale. Separate sales here assume separate orders.';
+    }
+    return res;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Public: parse a price out of page text ("US $38.00", "$1,299.50")
+   * ------------------------------------------------------------------ */
+  function parseMoney(text) {
+    if (typeof text === 'number') return Number.isFinite(text) ? round2(text) : null;
+    if (!text) return null;
+    var s = String(text).replace(/\u00a0/g, ' ').replace(/[^\d.,\-]/g, ' ').replace(/\s+/g, ' ').trim();
+    // Take the first numeric token.
+    var m = s.match(/-?\d[\d,.\s]*/);
+    if (!m) return null;
+    // U.S. format: commas are thousands separators.
+    var token = m[0].replace(/[\s,]/g, '');
+    var v = parseFloat(token);
+    if (!Number.isFinite(v)) return null;
+    return round2(v);
+  }
+
+  return {
+    RULES_CHECKED: RULES_CHECKED,
+    ENGINE_VERSION: ENGINE_VERSION,
+    PLATFORM_ORDER: PLATFORM_ORDER,
+    SOURCES: SOURCES,
+    EBAY_CATEGORIES: EBAY_CATEGORIES,
+    calculate: calculate,
+    maxBuyPrice: maxBuyPrice,
+    minimumAcceptPrice: minimumAcceptPrice,
+    comparePlatforms: comparePlatforms,
+    compareBundle: compareBundle,
+    poshmarkCliff: poshmarkCliff,
+    poshmarkFeeAt: poshmarkFeeAt,
+    poshmarkNetAt: poshmarkNetAt,
+    ebayNetAtTotal: ebayNetAtTotal,
+    parseMoney: parseMoney,
+    formatUSD: formatUSD,
+    formatPct: formatPct,
+    round2: round2,
+    num: num
+  };
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var F = window.ResaleNetFees;
+  if (!F) return;
+  var platforms = F.PLATFORM_ORDER;
+  var current = 'poshmark';
+
+  function $(id) { return document.getElementById(id); }
+  function num(id) { return F.num($(id).value); }
+  function money(v) { return (v < 0 ? '\u2212' : '') + F.formatUSD(Math.abs(v)); }
+  function pct(v) { return F.formatPct(v); }
+  function setText(id, t) { var e = $(id); if (e) e.textContent = t; }
+
+  var catSel = $('in-cat');
+  Object.keys(F.EBAY_CATEGORIES).forEach(function (k) {
+    var o = document.createElement('option');
+    o.value = k;
+    o.textContent = F.EBAY_CATEGORIES[k].label;
+    catSel.appendChild(o);
+  });
+
+  function buildSeg() {
+    var seg = $('seg');
+    seg.innerHTML = '';
+    platforms.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = F.SOURCES[p].name;
+      if (p === current) b.className = 'on';
+      b.addEventListener('click', function () { current = p; buildSeg(); render(); });
+      seg.appendChild(b);
+    });
+    $('cat-wrap').className = 'f wide' + (current === 'ebay' ? '' : ' hide');
+  }
+
+  function render() {
+    var price = num('in-price');
+    var cat = $('in-cat').value || 'most';
+    var input = {
+      platform: current,
+      price: price,
+      buyerShipping: num('in-buyer-ship'),
+      taxRate: num('in-tax'),
+      category: cat,
+      sellerShipping: num('in-seller-ship'),
+      packaging: num('in-packaging'),
+      sourcingCost: num('in-cost'),
+      target: { type: $('in-target-type').value || 'roi', value: num('in-target') || 30 }
+    };
+
+    var linesBox = $('out-lines');
+    var warnBox = $('out-warnings');
+    var notesBox = $('out-notes');
+    linesBox.innerHTML = '';
+    warnBox.innerHTML = '';
+    notesBox.textContent = '';
+
+    if (!(price > 0)) {
+      setText('out-net', '\u2014');
+      setText('out-sub', 'Enter a sale price');
+      setText('out-maxbuy', '\u2014');
+      setText('out-maxbuy-sub', '');
+      setText('out-profit', '\u2014');
+      setText('out-roi', '\u2014');
+      setText('out-margin', '\u2014');
+      setText('out-src', '');
+      return;
+    }
+
+    var r = F.calculate(input);
+    setText('out-net', F.formatUSD(r.netPayout));
+    $('out-net').className = 'out-big' + (r.netPayout < 0 ? ' neg' : '');
+    var sub = F.formatUSD(r.price) + ' sale';
+    if (r.payoutBase > r.price + 0.001) sub += ' + ' + F.formatUSD(r.buyerShipping) + ' shipping';
+    sub += ' \u2212 ' + F.formatUSD(r.totalFees) + ' in fees';
+    setText('out-sub', sub);
+
+    r.warnings.slice(0, 2).forEach(function (w) {
+      var d = document.createElement('div');
+      d.className = 'warn ' + (w.level || 'info');
+      var b = document.createElement('b');
+      b.textContent = w.title;
+      d.appendChild(b);
+      d.appendChild(document.createTextNode(w.message));
+      warnBox.appendChild(d);
+    });
+
+    r.feeLines.forEach(function (ln) {
+      var row = document.createElement('div');
+      row.className = 'line';
+      var main = document.createElement('div');
+      main.className = 'line-main';
+      var l = document.createElement('span');
+      l.className = 'line-label';
+      l.textContent = ln.label;
+      var a = document.createElement('span');
+      a.className = 'line-amt';
+      a.textContent = F.formatUSD(ln.amount);
+      main.appendChild(l);
+      main.appendChild(a);
+      row.appendChild(main);
+      if (ln.detail) {
+        var det = document.createElement('div');
+        det.className = 'line-detail';
+        det.textContent = ln.detail;
+        row.appendChild(det);
+      }
+      linesBox.appendChild(row);
+    });
+
+    setText('out-maxbuy', r.maxBuy.feasible ? F.formatUSD(r.maxBuy.maxBuy) : '\u2014');
+    setText('out-maxbuy-sub', r.maxBuy.feasible ? 'at ' + r.maxBuy.targetText : 'no room at this price');
+
+    if (r.costs.sourcingCost > 0) {
+      setText('out-profit', money(r.netProfit));
+      $('out-profit').className = 'v ' + (r.netProfit < 0 ? 'neg' : 'pos');
+      setText('out-profit-sub', 'after ' + F.formatUSD(r.invested) + ' invested');
+      setText('out-roi', r.roiPct == null ? '\u2014' : pct(r.roiPct));
+      setText('out-margin', r.marginPct == null ? '\u2014' : pct(r.marginPct));
+    } else {
+      setText('out-profit', '\u2014');
+      $('out-profit').className = 'v';
+      setText('out-profit-sub', 'enter item cost');
+      setText('out-roi', '\u2014');
+      setText('out-margin', '\u2014');
+    }
+
+    var note = r.notes.slice();
+    if (r.buyerFeeNote) note.push('Buyer side: ' + r.buyerFeeNote);
+    notesBox.textContent = note.join(' ');
+
+    setText('out-src', 'Fee rule: ' + r.source.urlLabel + ' \u00b7 ' + r.source.effective + ' \u00b7 checked ' + r.source.checked + '. Fees are rounded to the cent; a platform may round differently.');
+  }
+
+  var ids = ['in-price', 'in-buyer-ship', 'in-seller-ship', 'in-packaging', 'in-cost', 'in-tax', 'in-target', 'in-target-type', 'in-cat'];
+  ids.forEach(function (id) {
+    var e = $(id);
+    if (!e) return;
+    e.addEventListener('input', render);
+    e.addEventListener('change', render);
+  });
+
+  buildSeg();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HomeNICU — Baby Care Log</title>
+  <meta name="description" content="Offline personal observation log for your baby's feeding, diapers, weight and temperature. Not a medical device and not medical advice.">
+  <meta name="theme-color" content="#1F3247">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="HomeNICU">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ddaa2244-crypto.github.io/homenicu/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HomeNICU">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="HomeNICU — Baby Care Log">
+  <meta property="og:description" content="Offline personal observation log for your baby's feeding, diapers, weight and temperature. Not a medical device and not medical advice.">
+  <meta property="og:url" content="https://ddaa2244-crypto.github.io/homenicu/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HomeNICU — Baby Care Log">
+  <meta name="twitter:description" content="Offline personal observation log for feeding, diapers, weight and temperature. Not a medical device and not medical advice.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "HomeNICU — Baby Care Log",
+    "url": "https://ddaa2244-crypto.github.io/homenicu/",
+    "description": "Offline personal observation log for feeding, diapers, weight and temperature. Not a medical device and not medical advice.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any (web browser; installable PWA)",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://ddaa2244-crypto.github.io/homenicu/"}
+  }
+  </script>
+</head>
+<body data-view="feed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header">
+    <div class="header-top">
+      <a class="brand" href="#feed" aria-label="HomeNICU — go to Feeding">
+        <img class="brand-mark" src="./icons/icon-192.png" alt="" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-name">HomeNICU</span>
+          <span class="brand-sub" id="headerBaby">Baby · Care log</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btnReport" aria-label="7-day report" title="7-day report">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnInfo" aria-label="Notice and privacy" title="Notice and privacy">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 11v5M12 7.6v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnSettings" aria-label="Settings and data" title="Settings and data">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M4 12h4M12 12h8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="8" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="disclaimer-banner" role="note" aria-label="Important notice">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 3l9 16H3L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4M12 16.6v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span class="banner-text"><strong>Observation log only.</strong> Not a medical device, diagnosis, or medical advice.</span>
+      <button type="button" class="link-btn banner-link" data-open-info>Read notice</button>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+
+    <!-- ===================== FEEDING ===================== -->
+    <section class="view" id="view-feed" data-view="feed" hidden aria-labelledby="feedHeading">
+      <div class="view-inner">
+        <h1 class="view-title" id="feedHeading">Feeding</h1>
+
+        <div class="stat-row" aria-label="Feeding summary">
+          <div class="stat-card">
+            <span class="stat-label">Today's intake</span>
+            <strong class="stat-value" id="feedTodayTotal">0 mL</strong>
+            <span class="stat-hint" id="feedTodayCount">0 feeds</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Since last feed</span>
+            <strong class="stat-value" id="feedElapsed">—</strong>
+            <span class="stat-hint" id="feedLastAt">No feeds yet</span>
+          </div>
+        </div>
+
+        <form id="feedForm" class="card entry-form" novalidate>
+          <div class="form-head">
+            <h2 id="feedFormTitle">Add a feed</h2>
+            <button type="button" class="link-btn" id="feedCancelEdit" hidden>Cancel edit</button>
+          </div>
+
+          <div class="field">
+            <label for="feedTime">Time</label>
+            <input type="datetime-local" id="feedTime" required>
+          </div>
+
+          <fieldset class="field">
+            <legend>Type</legend>
+            <div class="chip-grid">
+              <label class="chip-choice"><input type="radio" name="feedMethod" value="breast_left"><span>Breast · Left</span></label>
+              <label class="chip-choice"><input type="radio" name="feedMethod" value="breast_right"><span>Breast · Right</span></label>
+              <label class="chip-choice"><input type="radio" name="feedMethod" value="breast_both"><span>Breast · Both</span></label>
+              <label class="chip-choice"><input type="radio" name="feedMethod" value="expressed"><span>Pumped milk</span></label>
+              <label class="chip-choice"><input type="radio" name="feedMethod" value="formula"><span>Formula</span></label>
+              <label class="chip-choice"><input type="radio" name="feedMethod" value="mixed"><span>Mixed</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field" id="feedDurationField">
+              <label for="feedDuration">Duration <span class="opt">(min)</span></label>
+              <input type="number" id="feedDuration" inputmode="numeric" min="0" max="600" step="1" placeholder="e.g. 15">
+            </div>
+            <div class="field">
+              <label for="feedAmount">Amount <span class="opt">(<span id="feedUnitLabel">mL</span>)</span></label>
+              <input type="number" id="feedAmount" inputmode="decimal" min="0" max="5000" step="0.1" placeholder="optional">
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label-like" id="feedPresetLabel">Quick add</span>
+            <div class="preset-row" id="feedPresets" role="group" aria-labelledby="feedPresetLabel"></div>
+          </div>
+
+          <div class="field">
+            <label for="feedNote">Note <span class="opt">(optional)</span></label>
+            <input type="text" id="feedNote" maxlength="200" autocomplete="off" placeholder="e.g. paused to burp">
+          </div>
+
+          <p class="form-error" id="feedError" role="alert" hidden></p>
+          <button type="submit" class="btn primary block" id="feedSubmit">Save feed</button>
+        </form>
+
+        <div class="section-head"><h2>Feeding timeline</h2></div>
+        <div id="feedList" class="timeline" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== DIAPER ===================== -->
+    <section class="view" id="view-diaper" data-view="diaper" hidden aria-labelledby="diaperHeading">
+      <div class="view-inner">
+        <h1 class="view-title" id="diaperHeading">Diaper</h1>
+
+        <div class="stat-row one" aria-label="Diaper summary">
+          <div class="stat-card">
+            <span class="stat-label">Today's changes</span>
+            <strong class="stat-value" id="diaperTodayTotal">0</strong>
+            <span class="stat-hint" id="diaperTodayBreakdown">Wet 0 · Dirty 0 · Both 0</span>
+          </div>
+        </div>
+
+        <form id="diaperForm" class="card entry-form" novalidate>
+          <div class="form-head">
+            <h2 id="diaperFormTitle">Add a diaper change</h2>
+            <button type="button" class="link-btn" id="diaperCancelEdit" hidden>Cancel edit</button>
+          </div>
+
+          <div class="field">
+            <label for="diaperTime">Time</label>
+            <input type="datetime-local" id="diaperTime" required>
+          </div>
+
+          <fieldset class="field">
+            <legend>Type</legend>
+            <div class="chip-grid three">
+              <label class="chip-choice"><input type="radio" name="diaperKind" value="wet"><span>Wet</span></label>
+              <label class="chip-choice"><input type="radio" name="diaperKind" value="dirty"><span>Dirty</span></label>
+              <label class="chip-choice"><input type="radio" name="diaperKind" value="both"><span>Both</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Observation tags <span class="opt">(optional, for your notes — not a diagnosis)</span></legend>
+            <p class="tag-group-label">Color</p>
+            <div class="chip-grid">
+              <label class="chip-choice"><input type="checkbox" name="diaperTags" value="yellow"><span>Yellow</span></label>
+              <label class="chip-choice"><input type="checkbox" name="diaperTags" value="green"><span>Green</span></label>
+              <label class="chip-choice"><input type="checkbox" name="diaperTags" value="brown"><span>Brown</span></label>
+              <label class="chip-choice"><input type="checkbox" name="diaperTags" value="dark"><span>Dark</span></label>
+              <label class="chip-choice"><input type="checkbox" name="diaperTags" value="red_flecks"><span>Red flecks</span></label>
+              <label class="chip-choice"><input type="checkbox" name="diaperTags" value="pale"><span>Pale</span></label>
+            </div>
+            <p class="tag-group-label">Texture</p>
+            <div class="chip-grid">
+              <label class="chip-choice"><input type="checkbox" name="diaperTags" value="seedy"><span>Seedy</span></label>
+              <label class="chip-choice"><input type="checkbox" name="diaperTags" value="watery"><span>Watery</span></label>
+              <label class="chip-choice"><input type="checkbox" name="diaperTags" value="soft"><span>Soft</span></label>
+              <label class="chip-choice"><input type="checkbox" name="diaperTags" value="firm"><span>Firm</span></label>
+              <label class="chip-choice"><input type="checkbox" name="diaperTags" value="mucousy"><span>Mucousy</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="diaperNote">Note <span class="opt">(optional)</span></label>
+            <input type="text" id="diaperNote" maxlength="200" autocomplete="off" placeholder="e.g. small amount">
+          </div>
+
+          <p class="form-error" id="diaperError" role="alert" hidden></p>
+          <button type="submit" class="btn primary block" id="diaperSubmit">Save diaper change</button>
+        </form>
+
+        <div class="section-head"><h2>Diaper timeline</h2></div>
+        <div id="diaperList" class="timeline" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== WEIGHT / TEMP ===================== -->
+    <section class="view" id="view-growth" data-view="growth" hidden aria-labelledby="growthHeading">
+      <div class="view-inner">
+        <h1 class="view-title" id="growthHeading">Weight &amp; Temp</h1>
+
+        <div class="stat-row" aria-label="Latest measurements">
+          <div class="stat-card">
+            <span class="stat-label">Latest weight</span>
+            <strong class="stat-value" id="growthLatestWeight">—</strong>
+            <span class="stat-hint" id="growthLatestWeightHint">No entries yet</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Latest temperature</span>
+            <strong class="stat-value" id="growthLatestTemp">—</strong>
+            <span class="stat-hint" id="growthLatestTempHint">No entries yet</span>
+          </div>
+        </div>
+
+        <form id="growthForm" class="card entry-form" novalidate>
+          <div class="form-head">
+            <h2 id="growthFormTitle">Add a measurement</h2>
+            <button type="button" class="link-btn" id="growthCancelEdit" hidden>Cancel edit</button>
+          </div>
+
+          <div class="field">
+            <label for="growthTime">Time</label>
+            <input type="datetime-local" id="growthTime" required>
+          </div>
+
+          <fieldset class="field">
+            <legend>Weight <span class="opt">(optional)</span></legend>
+            <div id="weightGroupG" class="unit-input">
+              <input type="number" id="weightG" inputmode="decimal" min="0" max="30000" step="1" aria-label="Weight in grams" placeholder="e.g. 3240">
+              <span class="unit-suffix">g</span>
+            </div>
+            <div id="weightGroupLb" class="unit-input two" hidden>
+              <input type="number" id="weightLb" inputmode="decimal" min="0" max="70" step="0.1" aria-label="Weight pounds" placeholder="lb">
+              <span class="unit-suffix">lb</span>
+              <input type="number" id="weightOz" inputmode="decimal" min="0" max="16" step="0.1" aria-label="Weight ounces" placeholder="oz">
+              <span class="unit-suffix">oz</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Temperature <span class="opt">(optional)</span></legend>
+            <div class="unit-input">
+              <input type="number" id="tempValue" inputmode="decimal" min="0" max="200" step="0.1" aria-label="Temperature" placeholder="e.g. 36.8">
+              <span class="unit-suffix" id="tempUnitLabel">°C</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Measurement site <span class="opt">(optional — observation record only)</span></legend>
+            <div class="chip-grid">
+              <label class="chip-choice"><input type="radio" name="growthSite" value="axillary"><span>Axillary</span></label>
+              <label class="chip-choice"><input type="radio" name="growthSite" value="rectal"><span>Rectal</span></label>
+              <label class="chip-choice"><input type="radio" name="growthSite" value="forehead"><span>Forehead</span></label>
+              <label class="chip-choice"><input type="radio" name="growthSite" value="ear"><span>Ear</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="growthNote">Note <span class="opt">(optional)</span></label>
+            <input type="text" id="growthNote" maxlength="200" autocomplete="off" placeholder="e.g. before morning feed">
+          </div>
+
+          <p class="form-error" id="growthError" role="alert" hidden></p>
+          <button type="submit" class="btn primary block" id="growthSubmit">Save measurement</button>
+        </form>
+
+        <div class="section-head"><h2>Measurement timeline</h2></div>
+        <div id="growthList" class="timeline" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 7-DAY REPORT ===================== -->
+    <section class="view view-report" id="view-report" data-view="report" hidden aria-labelledby="reportHeading">
+      <div class="view-inner report-inner">
+        <div class="report-toolbar no-print">
+          <button type="button" class="btn ghost" id="reportBack">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back
+          </button>
+          <button type="button" class="btn primary" id="reportPrint">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            Print / Save PDF
+          </button>
+        </div>
+
+        <article class="report" id="reportSheet" aria-labelledby="reportHeading">
+          <header class="report-head">
+            <div class="report-head-text">
+              <p class="report-kicker">HomeNICU · Observation Summary</p>
+              <h1 id="reportHeading">7-Day Care Summary</h1>
+              <p class="report-meta" id="reportMeta"></p>
+            </div>
+            <img class="report-logo" src="./icons/icon-192.png" alt="" width="48" height="48">
+          </header>
+
+          <p class="report-purpose">A caregiver's record of observations for sharing with your pediatrician or care team. It is not a diagnosis, a clinical assessment, or medical advice.</p>
+
+          <div class="report-summary" id="reportSummary" aria-label="7-day totals"></div>
+
+          <section class="report-section" aria-labelledby="reportTableHeading">
+            <h2 id="reportTableHeading">By day</h2>
+            <div class="table-wrap">
+              <table class="data-table" id="reportTable"></table>
+            </div>
+          </section>
+
+          <section class="report-section" aria-labelledby="reportChartsHeading">
+            <h2 id="reportChartsHeading">Trends</h2>
+            <div class="charts">
+              <figure class="chart-card">
+                <figcaption>Daily feeding volume <span class="cap-unit" id="capFeedUnit">(mL)</span></figcaption>
+                <div class="chart-box" id="chartFeed"></div>
+              </figure>
+              <figure class="chart-card">
+                <figcaption>Daily diaper changes</figcaption>
+                <div class="chart-box" id="chartDiaper"></div>
+                <div class="legend" aria-hidden="true">
+                  <span class="legend-item"><i class="swatch c-wet"></i>Wet</span>
+                  <span class="legend-item"><i class="swatch c-dirty"></i>Dirty</span>
+                  <span class="legend-item"><i class="swatch c-both"></i>Both</span>
+                </div>
+              </figure>
+              <figure class="chart-card">
+                <figcaption>Weight trend <span class="cap-unit" id="capWeightUnit">(g)</span></figcaption>
+                <div class="chart-box" id="chartWeight"></div>
+              </figure>
+              <figure class="chart-card">
+                <figcaption>Temperature trend <span class="cap-unit" id="capTempUnit">(°C)</span></figcaption>
+                <div class="chart-box" id="chartTemp"></div>
+              </figure>
+            </div>
+          </section>
+
+          <footer class="report-foot">
+            <p><strong>Data basis:</strong> <span id="reportBasis"></span></p>
+            <p class="report-notice"><strong>Notice:</strong> This app is a personal observation log for general wellness and caregiving organization only. It is NOT a medical device, does NOT diagnose, treat, cure, or prevent any disease, and does NOT replace clinical monitoring or professional medical advice. If you have concerns about your baby's health, contact your pediatrician or local emergency services immediately.</p>
+            <p class="report-printline">Printed from HomeNICU (offline PWA) · records stay on the caregiver's device · <span id="reportPrintedAt"></span></p>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p><strong>HomeNICU</strong> is a personal observation log for general wellness and caregiving organization only. It is <strong>not a medical device</strong>, does not diagnose, treat, cure, or prevent any disease, and does not replace professional medical advice.</p>
+    <p>All records are stored only on this device (<code>localStorage</code>). No account, no cloud sync, no analytics, no ads. Export a JSON backup or delete everything at any time in Settings.</p>
+    <button type="button" class="link-btn" data-open-info>Full notice &amp; privacy</button>
+    <p class="footer-version">HomeNICU v1.0.0 · MVP</p>
+  </footer>
+
+  <nav class="tabbar" aria-label="Main sections">
+    <a class="tab" href="#feed" data-tab="feed">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M10 3h4M11 3v3.5L7.6 14a3 3 0 0 0 2.7 4.3h3.4a3 3 0 0 0 2.7-4.3L13 6.5V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.4 13.5h7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Feeding</span>
+    </a>
+    <a class="tab" href="#diaper" data-tab="diaper">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 5h16v6a8 8 0 0 1-16 0V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 5v3M16 5v3M4 9h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Diaper</span>
+    </a>
+    <a class="tab" href="#growth" data-tab="growth">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 4a2 2 0 0 1 2 2v6.3a4 4 0 1 1-4 0V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>
+      <span>W&amp;T</span>
+    </a>
+  </nav>
+
+  <!-- ===================== ONBOARDING MODAL ===================== -->
+  <div class="modal-backdrop" id="modalOnboard" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+      <div class="modal-head">
+        <h2 id="onboardTitle">Welcome to HomeNICU</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modalOnboard" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="modal-lead">A calm, private place to jot down feeds, diaper changes, weight and temperature — for pediatrician visits. Everything stays on this device.</p>
+      <form id="onboardForm" novalidate>
+        <div class="field">
+          <label for="onboardName">Baby's nickname <span class="opt">(optional)</span></label>
+          <input type="text" id="onboardName" maxlength="30" autocomplete="off" placeholder="Baby">
+          <p class="hint">Shown only on this device. Leave blank to use “Baby”.</p>
+        </div>
+        <p class="label-like">Feeding amount</p>
+        <div class="segmented" role="radiogroup" aria-label="Feeding unit">
+          <label class="seg"><input type="radio" name="onboardFeedUnit" value="mL" checked><span>mL</span></label>
+          <label class="seg"><input type="radio" name="onboardFeedUnit" value="oz"><span>oz</span></label>
+        </div>
+        <p class="label-like">Weight</p>
+        <div class="segmented" role="radiogroup" aria-label="Weight unit">
+          <label class="seg"><input type="radio" name="onboardWeightUnit" value="g" checked><span>g</span></label>
+          <label class="seg"><input type="radio" name="onboardWeightUnit" value="lb+oz"><span>lb + oz</span></label>
+        </div>
+        <p class="label-like">Temperature</p>
+        <div class="segmented" role="radiogroup" aria-label="Temperature unit">
+          <label class="seg"><input type="radio" name="onboardTempUnit" value="°C" checked><span>°C</span></label>
+          <label class="seg"><input type="radio" name="onboardTempUnit" value="°F"><span>°F</span></label>
+        </div>
+        <p class="modal-note">HomeNICU is a personal observation log for general wellness and caregiving organization only. It is <strong>not a medical device</strong> and does not diagnose, treat, cure, or prevent any disease. If you have concerns about your baby's health, contact your pediatrician or local emergency services.</p>
+        <p class="modal-note">Private by design: no account, no cloud, no analytics, no ads. Records are saved only in this browser.</p>
+        <button type="submit" class="btn primary block" id="onboardStart">Start logging</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== INFO MODAL ===================== -->
+  <div class="modal-backdrop" id="modalInfo" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <div class="modal-head">
+        <h2 id="infoTitle">Important notice &amp; privacy</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modalInfo" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="notice-block">
+        <h3>Not a medical device</h3>
+        <p>This app is a personal observation log for general wellness and caregiving organization only. It is NOT a medical device, does NOT diagnose, treat, cure, or prevent any disease, and does NOT replace clinical monitoring or professional medical advice. If you have concerns about your baby's health, contact your pediatrician or local emergency services immediately.</p>
+        <p lang="ko">이 앱은 일반 웰니스 및 양육 기록 정리를 위한 개인 관찰 일지입니다. 의료기기가 아니며, 어떤 질병도 진단·치료·완치·예방하지 않습니다. 임상 모니터링이나 전문 의료진의 조언을 대신하지 않습니다. 아기의 건강이 걱정되면 즉시 소아과 의사 또는 지역 응급 서비스에 연락하세요.</p>
+      </div>
+
+      <div class="notice-block">
+        <h3>What this app does — and does not do</h3>
+        <ul>
+          <li>It records what you enter: feeding times and amounts, diaper changes, weight, temperature, site and notes.</li>
+          <li>It shows plain totals and charts of your own entries. It has no thresholds, alerts, risk scores, or “normal / abnormal” judgments.</li>
+          <li>It does not give medical advice, dosing, or treatment suggestions. Always follow your care team's instructions.</li>
+          <li>Designed in line with the general-wellness scope of the FDA General Wellness Policy and the intent of Apple App Store Review Guidelines 1.4.1 (Medical/Health Apps) and 5.1.3 (Health and Health Research): no diagnosis claims, no health data advertising or data mining.</li>
+        </ul>
+      </div>
+
+      <div class="notice-block">
+        <h3>Privacy — local only</h3>
+        <ul>
+          <li>All records are stored only in this browser's <code>localStorage</code> on this device.</li>
+          <li>No account, no sign-in, no cloud sync, no server upload.</li>
+          <li>No analytics (including GA4), no advertising, no tracking pixels, no third-party scripts, no external fonts or CDNs.</li>
+          <li>You can export a JSON backup or CSV file at any time, and delete all data in Settings.</li>
+          <li>Clearing your browser's site data or uninstalling the app removes the records — keep a JSON backup if you want to move devices.</li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn primary block" data-close-modal="modalInfo">Close</button>
+    </div>
+  </div>
+
+  <!-- ===================== SETTINGS MODAL ===================== -->
+  <div class="modal-backdrop" id="modalSettings" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Settings &amp; data</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modalSettings" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" novalidate>
+        <div class="field">
+          <label for="setBabyName">Baby's nickname <span class="opt">(optional)</span></label>
+          <input type="text" id="setBabyName" maxlength="30" autocomplete="off" placeholder="Baby">
+        </div>
+        <p class="label-like">Feeding amount</p>
+        <div class="segmented" role="radiogroup" aria-label="Feeding unit">
+          <label class="seg"><input type="radio" name="setFeedUnit" value="mL"><span>mL</span></label>
+          <label class="seg"><input type="radio" name="setFeedUnit" value="oz"><span>oz</span></label>
+        </div>
+        <p class="label-like">Weight</p>
+        <div class="segmented" role="radiogroup" aria-label="Weight unit">
+          <label class="seg"><input type="radio" name="setWeightUnit" value="g"><span>g</span></label>
+          <label class="seg"><input type="radio" name="setWeightUnit" value="lb+oz"><span>lb + oz</span></label>
+        </div>
+        <p class="label-like">Temperature</p>
+        <div class="segmented" role="radiogroup" aria-label="Temperature unit">
+          <label class="seg"><input type="radio" name="setTempUnit" value="°C"><span>°C</span></label>
+          <label class="seg"><input type="radio" name="setTempUnit" value="°F"><span>°F</span></label>
+        </div>
+        <button type="submit" class="btn primary block" id="setSave">Save settings</button>
+      </form>
+
+      <hr class="divider">
+
+      <h3 class="subhead">Your data</h3>
+      <p class="hint" id="dataSummary">0 records on this device.</p>
+      <div class="data-grid">
+        <button type="button" class="btn ghost" id="btnExportJson">Export JSON backup</button>
+        <button type="button" class="btn ghost" id="btnExportCsv">Export CSV</button>
+        <label class="btn ghost file-btn" for="importFile">Import JSON backup
+          <input type="file" id="importFile" accept="application/json,.json">
+        </label>
+        <button type="button" class="btn danger" id="btnReset">Delete all data</button>
+      </div>
+      <p class="hint" id="importHint" role="status"></p>
+
+      <hr class="divider">
+
+      <button type="button" class="link-btn" id="settingsInfo">Read the full notice &amp; privacy</button>
+      <p class="hint version-line">HomeNICU v1.0.0 · MVP · offline PWA · no account, no analytics, no ads</p>
+    </div>
+  </div>
+
+  <!-- ===================== CONFIRM MODAL ===================== -->
+  <div class="modal-backdrop" id="modalConfirm" hidden>
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmMessage" class="confirm-message"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toastMessage"></span>
+    <button type="button" class="toast-action" id="toastAction" hidden></button>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

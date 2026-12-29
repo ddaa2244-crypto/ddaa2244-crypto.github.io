@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology — how StackCost calculates ecommerce app TCO</title>
+<meta name="description" content="How StackCost turns public pricing pages into monthly cost at 100 to 10,000 orders: assumptions, plan choice, exclusions, verification and corrections.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/stackcost/methodology.html">
+<meta property="og:title" content="Methodology — how StackCost calculates ecommerce app TCO">
+<meta property="og:description" content="How StackCost turns public pricing pages into monthly cost at 100 to 10,000 orders: assumptions, plan choice, exclusions, verification and corrections.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/stackcost/methodology.html">
+<meta property="og:site_name" content="StackCost">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ddaa2244-crypto.github.io/stackcost/index.html"}, {"@type": "ListItem", "position": 2, "name": "Methodology", "item": "https://ddaa2244-crypto.github.io/stackcost/methodology.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does StackCost calculate monthly cost?", "acceptedAnswer": {"@type": "Answer", "text": "Each app's public list price is mapped to the monthly order volume using fixed assumptions: 5 contacts per order, 4 marketing emails per contact for Brevo, 15 tickets per 100 orders, 25% subscription orders at $60 AOV, 1 shipment per order, 1 automation task or credit per order, 5% of GMV as upsell revenue for Zipify OneClickUpsell, and payment fees on $60 AOV."}}, {"@type": "Question", "name": "Are rankings paid?", "acceptedAnswer": {"@type": "Answer", "text": "No. The default ordering is by estimated monthly cost. Paid sponsored placements, when they exist, are labelled and never change a TCO figure or the cost order."}}, {"@type": "Question", "name": "Why do some apps show Custom quote?", "acceptedAnswer": {"@type": "Answer", "text": "Those vendors price by annual GMV, module stack or fulfillment volume and do not publish a price table. We do not estimate a number for them."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">StackCost<span class="dot">.</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">All apps</a>
+      <a href="index.html#categories">Categories</a>
+      <a href="index.html#comparisons">Comparisons</a>
+      <a href="guides/index.html">Cost guides</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="submit.html">List your app</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<p class="breadcrumb"><a href="index.html">Home</a> / Methodology</p>
+<h1>How StackCost calculates monthly cost</h1>
+<p class="lede">StackCost is a small, independent database of ecommerce app prices. Every number starts from the vendor's own public pricing page, read on a dated check. This page explains what is measured, what is assumed, and what is not included.</p>
+
+<h2>What we record for each app</h2>
+<ul class="clean">
+  <li><strong>Official pricing URL</strong> and the date the page was checked (all 60 apps: 2026-12-22).</li>
+  <li><strong>Published plans</strong>: plan names, monthly prices, included units and the notes printed beside them.</li>
+  <li><strong>The billing meter</strong>: contacts, orders, tickets, shipments, seats, revenue or transaction value.</li>
+  <li><strong>Overage and hidden-fee rules</strong>: per-order rates, caps, add-ons, minimums, discounts that expire, annual-only pricing.</li>
+  <li><strong>Contract and cancellation terms</strong> as stated on the pricing page or its FAQ.</li>
+</ul>
+
+<h2>Turning order volume into each app's meter</h2>
+<p>Pricing pages use different meters, so comparing them requires fixed assumptions. They are the same for every app and at every order volume:</p>
+<div class="table-wrap"><table class="method-table">
+  <thead><tr><th>What</th><th>Formula</th><th>Why this assumption</th></tr></thead>
+  <tbody>
+    <tr><td>Active contacts / profiles</td><td>monthly orders x 5</td><td>A store with 1,000 orders a month typically has a list several times larger than its monthly buyer count. 5x keeps the tiers comparable across email platforms.</td></tr>
+    <tr><td>Contacts at 100 orders</td><td>500 (floor used by most email tiers)</td><td>Every email app starts its paid tiers at or below 500 contacts.</td></tr>
+    <tr><td>SMS messages (Postscript)</td><td>contacts x 2 = orders x 10</td><td>One full-list campaign plus roughly one automated message per contact per month.</td></tr>
+    <tr><td>Support tickets / conversations</td><td>orders x 15%</td><td>15 tickets per 100 orders is a common ecommerce contact rate for comparisons (not a benchmark claim).</td></tr>
+    <tr><td>Helpdesk seats (per-seat apps)</td><td>max(1, ceil(tickets / 150))</td><td>One agent per 150 tickets a month. Used for Zendesk, Richpanel, Intercom and Freshdesk.</td></tr>
+    <tr><td>Subscription orders and GMV</td><td>orders x 25% at $60 AOV</td><td>Used for Recharge, Skio and Appstle: 25% of orders are subscription orders and each is worth $60.</td></tr>
+    <tr><td>Marketing emails per contact (Brevo)</td><td>orders x 5 contacts x 4 emails</td><td>A weekly campaign plus automation. Brevo's tier sets both monthly email volume and stored contacts.</td></tr>
+    <tr><td>Automation tasks / credits (Make, Zapier, Pabbly Connect)</td><td>orders x 1</td><td>One task or credit per monthly order for a simple order-to-sheet sync; paid tiers start at their smallest allowance.</td></tr>
+    <tr><td>Upsell revenue (Zipify OneClickUpsell)</td><td>GMV x 5% = orders x $60 x 0.05</td><td>OCU's tier price follows upsell revenue; 5% of GMV is a planning assumption, not a benchmark claim.</td></tr>
+    <tr><td>Payment fees (Stripe, Paddle, Lemon Squeezy)</td><td>orders x $60 AOV x percentage + fixed fee</td><td>Payment platforms are priced on transaction value, so the same $60 AOV assumption is used.</td></tr>
+    <tr><td>Shipments</td><td>orders (1 shipment per order)</td><td>Used for ShipStation, AfterShip Tracking, Shippo and Easyship.</td></tr>
+    <tr><td>Billing term and currency</td><td>USD, monthly billing unless the page only shows annual</td><td>Annual discounts are noted in the app's pricing notes but not applied to the TCO number, except Smile Plus, Replo and Surfer SEO where annual billing is the displayed list price.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Which plan we price</h2>
+<p>For each volume we use the <strong>cheapest published self-serve plan that covers the volume</strong>, adding the published overage rate when that is cheaper than moving up a plan (for example Gorgias Starter with overage at 1,500 tickets versus Pro). Specific choices that are not purely mechanical:</p>
+<ul class="clean">
+  <li><strong>Klaviyo</strong>: Email plan (not the Marketing bundle).</li>
+  <li><strong>Omnisend</strong>: Standard plan at its regular monthly price (the pricing page defaults to a 3-month 30% discount, which is not used).</li>
+  <li><strong>Mailchimp</strong>: Standard plan (Essentials lacks full automation flows; Standard is the closest match to the other email platforms).</li>
+  <li><strong>Postscript</strong>: Starter plan with the $49 monthly minimum and the published average US carrier fee ($0.00435/SMS).</li>
+  <li><strong>Zendesk</strong>: Suite Team at the displayed "paid yearly" agent price (Support Team excludes AI Agents, messaging and telephony).</li>
+  <li><strong>Tidio</strong>: "With Lyro AI" quotas on monthly billing (human-only quotas are listed in the app's plan table for comparison).</li>
+  <li><strong>AfterSell</strong>: Post-Purchase plan (Complete and Pre-Purchase are listed in its plan table).</li>
+  <li><strong>ShipStation</strong>: Standard plan (Starter prices are noted in the basis line).</li>
+  <li><strong>Shopify</strong>: Basic plan on monthly billing, excluding card processing fees.</li>
+  <li><strong>MailerLite</strong>: Comfort plan on monthly billing (cheapest paid plan with the full template suite); Power is listed in the plan table.</li>
+  <li><strong>Brevo</strong>: Starter plan; assumes 4 marketing emails per contact per month, and moves to Standard at 10,000 orders because Starter stops at 100,000 emails.</li>
+  <li><strong>Okendo</strong>: Okendo Reviews product (not the full Platform bundle); monthly billing.</li>
+  <li><strong>Junip</strong>: Core plan (lowest paid plan; the Free plan exists with fewer features).</li>
+  <li><strong>Intercom / Freshdesk</strong>: Essential / Growth at the monthly seat or agent price; Fin outcomes and Freddy AI sessions beyond the included 500 are excluded.</li>
+  <li><strong>Rebuy</strong>: Cart &amp; Merchandising package only, monthly billing.</li>
+  <li><strong>Zipify OneClickUpsell</strong>: Unlimited plan at the tier for upsell revenue equal to 5% of GMV.</li>
+  <li><strong>Shippo / Easyship</strong>: Pro (Shippo) and Plus / Premier / Scale (Easyship) at the shipment tier covering one shipment per order.</li>
+  <li><strong>Shogun / Replo</strong>: Build ($39/month) and Starter billed annually ($99/month, regular $119).</li>
+  <li><strong>A2X / TaxJar / QuickBooks Online</strong>: A2X for Shopify single store (post-November 14, 2026 prices); TaxJar Starter; QuickBooks Simple Start. <strong>Synder</strong> is quote-based because its page states the final price depends on unpublished transaction limits.</li>
+  <li><strong>Vendoo / List Perfectly / Crosslist / Printify</strong>: Starter, Simple, Bronze and Free plans; reseller plans are flat per seller. <strong>Cin7</strong>: cheapest plan whose annual sale-order cap covers 12 x monthly orders.</li>
+  <li><strong>Make / Zapier / Pabbly Connect</strong>: 1 task or credit per order; the smallest paid tier is used where the free allowance does not cover the volume.</li>
+  <li><strong>Stripe / Paddle / Lemon Squeezy</strong>: payment rates on $60 AOV (Stripe Payments 2.9% + $0.30; Paddle and Lemon Squeezy 5% + $0.50).</li>
+  <li><strong>Semrush / Ahrefs / Surfer SEO</strong>: SEO plan, Lite plan and Standard regular price (billed yearly).</li>
+</ul>
+
+<h2>What is NOT included</h2>
+<ul class="clean">
+  <li>Taxes, VAT, sales tax on the subscription, and currency conversion.</li>
+  <li>Payment processing and card fees are excluded, except in the <strong>Payments &amp; merchant of record</strong> category where payment rates are the product being priced (and in Recharge's subscription transaction fees, which are part of its published TCO).</li>
+  <li>Postage and carrier costs, ad spend, and cost of goods.</li>
+  <li>Optional add-ons unless they were the only way to run the volume tested (e.g. none: add-ons are listed but excluded).</li>
+  <li>Implementation, migration, onboarding or agency services.</li>
+  <li>Any negotiated or contract rate. We only use public list prices.</li>
+  <li>Quoted apps: Triple Whale, Polar Analytics, ShipBob and Loop Returns do not publish enough to price at each volume, and Synder publishes only 'from' prices; they are listed as "Custom quote" and left out of the numeric ranking. Some apps are quote-only at higher brackets (Yotpo at 10,000 orders, Tidio above 1,000 conversations, BeProfit above 1,000 orders, Rebuy above 5,000 orders) or lower brackets (Loop Returns at every volume).</li>
+</ul>
+
+<h2>How prices are verified</h2>
+<ol class="clean">
+  <li><strong>Official source only.</strong> Each app's pricing page is opened directly (GET) on the check date. Where a vendor's pricing page is interactive (Klaviyo, Omnisend, Mailchimp, Yotpo, Tidio, AfterShip, MailerLite, Okendo), the selector is set to the exact volume in the table and the displayed price is recorded.</li>
+  <li><strong>Shopify App Store listings</strong> are used only when they are the vendor's own published plan cards (for example Gorgias, Loox, Stamped, Appstle, Okendo, Junip and Easyship). Both URLs are shown on the app page.</li>
+  <li><strong>Hidden-fee flags</strong> (Overage / tier jump, Paid add-on, Annual / contract, Quote / custom) are derived deterministically from each app's hidden-fee checklist and TCO; the same flags drive the index filters and the <a href="data/tco-matrix.json">60 × 5 TCO matrix</a>.</li>
+  <li><strong>No third-party prices.</strong> Comparison blogs and "pricing explained" articles are not used as sources. Where we mention a third-party report, it is labelled.</li>
+  <li><strong>No paid edits.</strong> Vendors cannot buy a better rank, a changed price, or the removal of a watch-out. Paid placements are labelled "Sponsored" and never change the numeric TCO order.</li>
+  <li><strong>We do not claim to have used every app.</strong> This database verifies public pricing pages; it is not a hands-on review site.</li>
+</ol>
+
+<h2>Known limitations</h2>
+<ul class="clean">
+  <li>Prices, tiers and promotions change often. The check date is printed next to every listing; confirm on the vendor page before buying.</li>
+  <li>TCO figures are arithmetic on published list prices plus the documented assumptions above. If your contact-to-order ratio or AOV differs, the tier you land in will differ too.</li>
+  <li>Some vendors display annual-billing prices by default or show limited-time discounts; we note these on each app page but use the regular monthly list price in the ranking.</li>
+  <li>Dynamic pricing pages (Omnisend, Klaviyo, Mailchimp, Yotpo, Tidio, AfterShip, MailerLite, Okendo) were read through their selectors on 2026-12-22. Some pages also serve different prices by region; all figures are USD.</li>
+  <li>The TCO matrix (<a href="data/tco-matrix.json">data/tco-matrix.json</a>) is generated by build.py from the same data/apps.json; it carries 60 apps x 5 order brackets, null/custom flags, hidden-fee flags and category ranks.</li>
+  <li>Taxes, payment processing, postage and add-ons are not in the numbers.</li>
+</ul>
+
+<h2>Corrections</h2>
+<p>If a price is wrong or out of date, email <a href="mailto:ddaa2244@gmail.com?subject=Price%20correction">our corrections desk</a> with the app name, the field, and the official URL that shows the current value. We re-read the page and update the listing and its check date. Vendors are welcome to send corrections too; corrections do not change rank except through the corrected number.</p>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div>StackCost — an independent ecommerce app cost database. Prices are public list prices checked on 2026-12-22. Not affiliated with or endorsed by any vendor. This site is buying-decision information, not financial or legal advice.</div>
+    <div><a href="methodology.html">Methodology &amp; corrections</a> · <a href="submit.html">List your app</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms &amp; disclaimer</a></div>
+  </div>
+</footer>
+<script src="assets/app-data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

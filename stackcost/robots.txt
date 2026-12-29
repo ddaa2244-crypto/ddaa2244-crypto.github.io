@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ddaa2244-crypto.github.io/stackcost/sitemap.xml
+Sitemap: https://ddaa2244-crypto.github.io/stackcost/sitemap-guides.xml

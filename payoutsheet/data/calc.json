@@ -1,0 +1,7686 @@
+{
+ "meta": {
+  "name": "PayoutSheet SEO guides — calculations",
+  "checked_at": "2026-12-23",
+  "engine": {
+   "engine": "PayoutSheetCore from deliverables/0-mvp-m1-payoutsheet-v2/app/index.html (read-only)",
+   "version": "2.0.0",
+   "build_date": "2026-12-22",
+   "checked": "2026-12-22",
+   "source_html": "deliverables/0-mvp-m1-payoutsheet-v2/app/index.html",
+   "generated_at": "2026-12-23"
+  },
+  "square_note": "Square is not one of the 7 built-in PayoutSheet channels; Square figures are calculated from Square's published US rates with the same arithmetic. See m1data.py.",
+  "notes": [
+   "One order = one unit, USD.",
+   "margin_50: price $50, COGS $15, seller shipping $6, customer shipping $0, tax 0%, target margin 25%, ads 10% of price, return rate 3%, 100 units/month.",
+   "default_inputs: PayoutSheet v2 default simulator inputs (price $49.99, COGS $18.50, ship $6.50, customer shipping $4.95, tax 8.25%, ads 10%, returns 3%, 100 units)."
+  ]
+ },
+ "engine_calc": {
+  "meta": {
+   "engine": "PayoutSheetCore from deliverables/0-mvp-m1-payoutsheet-v2/app/index.html (read-only)",
+   "version": "2.0.0",
+   "build_date": "2026-12-22",
+   "checked": "2026-12-22",
+   "source_html": "deliverables/0-mvp-m1-payoutsheet-v2/app/index.html",
+   "generated_at": "2026-12-23"
+  },
+  "fee_at": {
+   "10": {
+    "inputs": {
+     "price": 10,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 0.59,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 0.59
+       }
+      ],
+      "netProceeds": 9.41,
+      "netProfit": 9.41,
+      "marginPct": 94.1,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 6.91,
+      "salesTax": 0,
+      "totalCharge": 10,
+      "expectedRevenue": 10
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 0.59,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 0.59
+       }
+      ],
+      "netProceeds": 9.41,
+      "netProfit": 9.41,
+      "marginPct": 94.1,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 6.91,
+      "salesTax": 0,
+      "totalCharge": 10,
+      "expectedRevenue": 10
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 3,
+      "fee": 0.6,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $10.00 — official most categories",
+        "amount": 0.6
+       }
+      ],
+      "netProceeds": 9.4,
+      "netProfit": 9.4,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 6.9,
+      "salesTax": 0,
+      "totalCharge": 10,
+      "expectedRevenue": 10
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 4,
+      "fee": 0.84,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 0.84
+       }
+      ],
+      "netProceeds": 9.16,
+      "netProfit": 9.16,
+      "marginPct": 91.6,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 6.66,
+      "salesTax": 0,
+      "totalCharge": 10,
+      "expectedRevenue": 10
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 1.4,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $10.00 (price + shipping)",
+        "amount": 0.65
+       },
+       {
+        "label": "Payment processing 3% × $10.00 + $0.25",
+        "amount": 0.55
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 8.6,
+      "netProfit": 8.6,
+      "marginPct": 86,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 6.1,
+      "salesTax": 0,
+      "totalCharge": 10,
+      "expectedRevenue": 10
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 1.66,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 1.36
+       },
+       {
+        "label": "Per-order fee (order $10 or less)",
+        "amount": 0.3
+       }
+      ],
+      "netProceeds": 8.34,
+      "netProfit": 8.34,
+      "marginPct": 83.4,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 5.84,
+      "salesTax": 0,
+      "totalCharge": 10,
+      "expectedRevenue": 10
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 2.49,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 1.5
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 7.51,
+      "netProfit": 7.51,
+      "marginPct": 75.1,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 5.01,
+      "salesTax": 0,
+      "totalCharge": 10,
+      "expectedRevenue": 10
+     }
+    ]
+   },
+   "15": {
+    "inputs": {
+     "price": 15,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 0.74,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 0.74
+       }
+      ],
+      "netProceeds": 14.26,
+      "netProfit": 14.26,
+      "marginPct": 95.07,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 10.51,
+      "salesTax": 0,
+      "totalCharge": 15,
+      "expectedRevenue": 15
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 0.74,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 0.74
+       }
+      ],
+      "netProceeds": 14.26,
+      "netProfit": 14.26,
+      "marginPct": 95.07,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 10.51,
+      "salesTax": 0,
+      "totalCharge": 15,
+      "expectedRevenue": 15
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 3,
+      "fee": 0.9,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $15.00 — official most categories",
+        "amount": 0.9
+       }
+      ],
+      "netProceeds": 14.1,
+      "netProfit": 14.1,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 10.35,
+      "salesTax": 0,
+      "totalCharge": 15,
+      "expectedRevenue": 15
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 4,
+      "fee": 1.01,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 1.01
+       }
+      ],
+      "netProceeds": 13.99,
+      "netProfit": 13.99,
+      "marginPct": 93.27,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 10.24,
+      "salesTax": 0,
+      "totalCharge": 15,
+      "expectedRevenue": 15
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 1.88,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $15.00 (price + shipping)",
+        "amount": 0.98
+       },
+       {
+        "label": "Payment processing 3% × $15.00 + $0.25",
+        "amount": 0.7
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 13.12,
+      "netProfit": 13.12,
+      "marginPct": 87.47,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 9.37,
+      "salesTax": 0,
+      "totalCharge": 15,
+      "expectedRevenue": 15
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 2.44,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 2.04
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 12.56,
+      "netProfit": 12.56,
+      "marginPct": 83.73,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 8.81,
+      "salesTax": 0,
+      "totalCharge": 15,
+      "expectedRevenue": 15
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 3.24,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 2.25
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 11.76,
+      "netProfit": 11.76,
+      "marginPct": 78.4,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 8.01,
+      "salesTax": 0,
+      "totalCharge": 15,
+      "expectedRevenue": 15
+     }
+    ]
+   },
+   "20": {
+    "inputs": {
+     "price": 20,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 0.88,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 0.88
+       }
+      ],
+      "netProceeds": 19.12,
+      "netProfit": 19.12,
+      "marginPct": 95.6,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 14.12,
+      "salesTax": 0,
+      "totalCharge": 20,
+      "expectedRevenue": 20
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 0.88,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 0.88
+       }
+      ],
+      "netProceeds": 19.12,
+      "netProfit": 19.12,
+      "marginPct": 95.6,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 14.12,
+      "salesTax": 0,
+      "totalCharge": 20,
+      "expectedRevenue": 20
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 1.19,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 1.19
+       }
+      ],
+      "netProceeds": 18.81,
+      "netProfit": 18.81,
+      "marginPct": 94.05,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 13.81,
+      "salesTax": 0,
+      "totalCharge": 20,
+      "expectedRevenue": 20
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 1.2,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $20.00 — official most categories",
+        "amount": 1.2
+       }
+      ],
+      "netProceeds": 18.8,
+      "netProfit": 18.8,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 13.8,
+      "salesTax": 0,
+      "totalCharge": 20,
+      "expectedRevenue": 20
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 2.35,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $20.00 (price + shipping)",
+        "amount": 1.3
+       },
+       {
+        "label": "Payment processing 3% × $20.00 + $0.25",
+        "amount": 0.85
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 17.65,
+      "netProfit": 17.65,
+      "marginPct": 88.25,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 12.65,
+      "salesTax": 0,
+      "totalCharge": 20,
+      "expectedRevenue": 20
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 3.12,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 2.72
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 16.88,
+      "netProfit": 16.88,
+      "marginPct": 84.4,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 11.88,
+      "salesTax": 0,
+      "totalCharge": 20,
+      "expectedRevenue": 20
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 3.99,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 3
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 16.01,
+      "netProfit": 16.01,
+      "marginPct": 80.05,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 11.01,
+      "salesTax": 0,
+      "totalCharge": 20,
+      "expectedRevenue": 20
+     }
+    ]
+   },
+   "25": {
+    "inputs": {
+     "price": 25,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 1.03,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 1.03
+       }
+      ],
+      "netProceeds": 23.97,
+      "netProfit": 23.97,
+      "marginPct": 95.88,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 17.72,
+      "salesTax": 0,
+      "totalCharge": 25,
+      "expectedRevenue": 25
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 1.03,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 1.03
+       }
+      ],
+      "netProceeds": 23.97,
+      "netProfit": 23.97,
+      "marginPct": 95.88,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 17.72,
+      "salesTax": 0,
+      "totalCharge": 25,
+      "expectedRevenue": 25
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 1.36,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 1.36
+       }
+      ],
+      "netProceeds": 23.64,
+      "netProfit": 23.64,
+      "marginPct": 94.56,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 17.39,
+      "salesTax": 0,
+      "totalCharge": 25,
+      "expectedRevenue": 25
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 1.5,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $25.00 — official most categories",
+        "amount": 1.5
+       }
+      ],
+      "netProceeds": 23.5,
+      "netProfit": 23.5,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 17.25,
+      "salesTax": 0,
+      "totalCharge": 25,
+      "expectedRevenue": 25
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 2.83,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $25.00 (price + shipping)",
+        "amount": 1.63
+       },
+       {
+        "label": "Payment processing 3% × $25.00 + $0.25",
+        "amount": 1
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 22.17,
+      "netProfit": 22.17,
+      "marginPct": 88.68,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 15.92,
+      "salesTax": 0,
+      "totalCharge": 25,
+      "expectedRevenue": 25
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 3.8,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 3.4
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 21.2,
+      "netProfit": 21.2,
+      "marginPct": 84.8,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 14.95,
+      "salesTax": 0,
+      "totalCharge": 25,
+      "expectedRevenue": 25
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 4.74,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 3.75
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 20.26,
+      "netProfit": 20.26,
+      "marginPct": 81.04,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 14.01,
+      "salesTax": 0,
+      "totalCharge": 25,
+      "expectedRevenue": 25
+     }
+    ]
+   },
+   "30": {
+    "inputs": {
+     "price": 30,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 1.17,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 1.17
+       }
+      ],
+      "netProceeds": 28.83,
+      "netProfit": 28.83,
+      "marginPct": 96.1,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 21.33,
+      "salesTax": 0,
+      "totalCharge": 30,
+      "expectedRevenue": 30
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 1.17,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 1.17
+       }
+      ],
+      "netProceeds": 28.83,
+      "netProfit": 28.83,
+      "marginPct": 96.1,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 21.33,
+      "salesTax": 0,
+      "totalCharge": 30,
+      "expectedRevenue": 30
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 1.54,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 1.54
+       }
+      ],
+      "netProceeds": 28.46,
+      "netProfit": 28.46,
+      "marginPct": 94.87,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 20.96,
+      "salesTax": 0,
+      "totalCharge": 30,
+      "expectedRevenue": 30
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 1.8,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $30.00 — official most categories",
+        "amount": 1.8
+       }
+      ],
+      "netProceeds": 28.2,
+      "netProfit": 28.2,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 20.7,
+      "salesTax": 0,
+      "totalCharge": 30,
+      "expectedRevenue": 30
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 3.3,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $30.00 (price + shipping)",
+        "amount": 1.95
+       },
+       {
+        "label": "Payment processing 3% × $30.00 + $0.25",
+        "amount": 1.15
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 26.7,
+      "netProfit": 26.7,
+      "marginPct": 89,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 19.2,
+      "salesTax": 0,
+      "totalCharge": 30,
+      "expectedRevenue": 30
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 4.48,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 4.08
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 25.52,
+      "netProfit": 25.52,
+      "marginPct": 85.07,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 18.02,
+      "salesTax": 0,
+      "totalCharge": 30,
+      "expectedRevenue": 30
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 5.49,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 4.5
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 24.51,
+      "netProfit": 24.51,
+      "marginPct": 81.7,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 17.01,
+      "salesTax": 0,
+      "totalCharge": 30,
+      "expectedRevenue": 30
+     }
+    ]
+   },
+   "40": {
+    "inputs": {
+     "price": 40,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 1.46,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 1.46
+       }
+      ],
+      "netProceeds": 38.54,
+      "netProfit": 38.54,
+      "marginPct": 96.35,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 28.54,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 1.46,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 1.46
+       }
+      ],
+      "netProceeds": 38.54,
+      "netProfit": 38.54,
+      "marginPct": 96.35,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 28.54,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 1.89,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 1.89
+       }
+      ],
+      "netProceeds": 38.11,
+      "netProfit": 38.11,
+      "marginPct": 95.28,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 28.11,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 2.4,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $40.00 — official most categories",
+        "amount": 2.4
+       }
+      ],
+      "netProceeds": 37.6,
+      "netProfit": 37.6,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 27.6,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 4.25,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $40.00 (price + shipping)",
+        "amount": 2.6
+       },
+       {
+        "label": "Payment processing 3% × $40.00 + $0.25",
+        "amount": 1.45
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 35.75,
+      "netProfit": 35.75,
+      "marginPct": 89.38,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 25.75,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 5.84,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 5.44
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 34.16,
+      "netProfit": 34.16,
+      "marginPct": 85.4,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 24.16,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 6.99,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 6
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 33.01,
+      "netProfit": 33.01,
+      "marginPct": 82.53,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 23.01,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     }
+    ]
+   },
+   "50": {
+    "inputs": {
+     "price": 50,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 1.75,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 1.75
+       }
+      ],
+      "netProceeds": 48.25,
+      "netProfit": 48.25,
+      "marginPct": 96.5,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 35.75,
+      "salesTax": 0,
+      "totalCharge": 50,
+      "expectedRevenue": 50
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 1.75,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 1.75
+       }
+      ],
+      "netProceeds": 48.25,
+      "netProfit": 48.25,
+      "marginPct": 96.5,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 35.75,
+      "salesTax": 0,
+      "totalCharge": 50,
+      "expectedRevenue": 50
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 2.24,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 2.24
+       }
+      ],
+      "netProceeds": 47.76,
+      "netProfit": 47.76,
+      "marginPct": 95.52,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 35.26,
+      "salesTax": 0,
+      "totalCharge": 50,
+      "expectedRevenue": 50
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 3,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $50.00 — official most categories",
+        "amount": 3
+       }
+      ],
+      "netProceeds": 47,
+      "netProfit": 47,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 34.5,
+      "salesTax": 0,
+      "totalCharge": 50,
+      "expectedRevenue": 50
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 5.2,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $50.00 (price + shipping)",
+        "amount": 3.25
+       },
+       {
+        "label": "Payment processing 3% × $50.00 + $0.25",
+        "amount": 1.75
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 44.8,
+      "netProfit": 44.8,
+      "marginPct": 89.6,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 32.3,
+      "salesTax": 0,
+      "totalCharge": 50,
+      "expectedRevenue": 50
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 7.2,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 6.8
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 42.8,
+      "netProfit": 42.8,
+      "marginPct": 85.6,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 30.3,
+      "salesTax": 0,
+      "totalCharge": 50,
+      "expectedRevenue": 50
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 8.49,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 7.5
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 41.51,
+      "netProfit": 41.51,
+      "marginPct": 83.02,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 29.01,
+      "salesTax": 0,
+      "totalCharge": 50,
+      "expectedRevenue": 50
+     }
+    ]
+   },
+   "100": {
+    "inputs": {
+     "price": 100,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 3.2,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 3.2
+       }
+      ],
+      "netProceeds": 96.8,
+      "netProfit": 96.8,
+      "marginPct": 96.8,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 71.8,
+      "salesTax": 0,
+      "totalCharge": 100,
+      "expectedRevenue": 100
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 3.2,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 3.2
+       }
+      ],
+      "netProceeds": 96.8,
+      "netProfit": 96.8,
+      "marginPct": 96.8,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 71.8,
+      "salesTax": 0,
+      "totalCharge": 100,
+      "expectedRevenue": 100
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 3.98,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 3.98
+       }
+      ],
+      "netProceeds": 96.02,
+      "netProfit": 96.02,
+      "marginPct": 96.02,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 71.02,
+      "salesTax": 0,
+      "totalCharge": 100,
+      "expectedRevenue": 100
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 6,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $100.00 — official most categories",
+        "amount": 6
+       }
+      ],
+      "netProceeds": 94,
+      "netProfit": 94,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 69,
+      "salesTax": 0,
+      "totalCharge": 100,
+      "expectedRevenue": 100
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 9.95,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $100.00 (price + shipping)",
+        "amount": 6.5
+       },
+       {
+        "label": "Payment processing 3% × $100.00 + $0.25",
+        "amount": 3.25
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 90.05,
+      "netProfit": 90.05,
+      "marginPct": 90.05,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 65.05,
+      "salesTax": 0,
+      "totalCharge": 100,
+      "expectedRevenue": 100
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 14,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 13.6
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 86,
+      "netProfit": 86,
+      "marginPct": 86,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 61,
+      "salesTax": 0,
+      "totalCharge": 100,
+      "expectedRevenue": 100
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 15.99,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 15
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 84.01,
+      "netProfit": 84.01,
+      "marginPct": 84.01,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 59.01,
+      "salesTax": 0,
+      "totalCharge": 100,
+      "expectedRevenue": 100
+     }
+    ]
+   },
+   "150": {
+    "inputs": {
+     "price": 150,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 4.65,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 4.65
+       }
+      ],
+      "netProceeds": 145.35,
+      "netProfit": 145.35,
+      "marginPct": 96.9,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 107.85,
+      "salesTax": 0,
+      "totalCharge": 150,
+      "expectedRevenue": 150
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 4.65,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 4.65
+       }
+      ],
+      "netProceeds": 145.35,
+      "netProfit": 145.35,
+      "marginPct": 96.9,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 107.85,
+      "salesTax": 0,
+      "totalCharge": 150,
+      "expectedRevenue": 150
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 5.73,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 5.73
+       }
+      ],
+      "netProceeds": 144.27,
+      "netProfit": 144.27,
+      "marginPct": 96.18,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 106.77,
+      "salesTax": 0,
+      "totalCharge": 150,
+      "expectedRevenue": 150
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 9,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $150.00 — official most categories",
+        "amount": 9
+       }
+      ],
+      "netProceeds": 141,
+      "netProfit": 141,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 103.5,
+      "salesTax": 0,
+      "totalCharge": 150,
+      "expectedRevenue": 150
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 14.7,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $150.00 (price + shipping)",
+        "amount": 9.75
+       },
+       {
+        "label": "Payment processing 3% × $150.00 + $0.25",
+        "amount": 4.75
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 135.3,
+      "netProfit": 135.3,
+      "marginPct": 90.2,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 97.8,
+      "salesTax": 0,
+      "totalCharge": 150,
+      "expectedRevenue": 150
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 20.8,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 20.4
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 129.2,
+      "netProfit": 129.2,
+      "marginPct": 86.13,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 91.7,
+      "salesTax": 0,
+      "totalCharge": 150,
+      "expectedRevenue": 150
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 23.49,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 22.5
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 126.51,
+      "netProfit": 126.51,
+      "marginPct": 84.34,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 89.01,
+      "salesTax": 0,
+      "totalCharge": 150,
+      "expectedRevenue": 150
+     }
+    ]
+   },
+   "200": {
+    "inputs": {
+     "price": 200,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 6.1,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 6.1
+       }
+      ],
+      "netProceeds": 193.9,
+      "netProfit": 193.9,
+      "marginPct": 96.95,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 143.9,
+      "salesTax": 0,
+      "totalCharge": 200,
+      "expectedRevenue": 200
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 6.1,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 6.1
+       }
+      ],
+      "netProceeds": 193.9,
+      "netProfit": 193.9,
+      "marginPct": 96.95,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 143.9,
+      "salesTax": 0,
+      "totalCharge": 200,
+      "expectedRevenue": 200
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 7.47,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 7.47
+       }
+      ],
+      "netProceeds": 192.53,
+      "netProfit": 192.53,
+      "marginPct": 96.27,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 142.53,
+      "salesTax": 0,
+      "totalCharge": 200,
+      "expectedRevenue": 200
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 12,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $200.00 — official most categories",
+        "amount": 12
+       }
+      ],
+      "netProceeds": 188,
+      "netProfit": 188,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 138,
+      "salesTax": 0,
+      "totalCharge": 200,
+      "expectedRevenue": 200
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 19.45,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $200.00 (price + shipping)",
+        "amount": 13
+       },
+       {
+        "label": "Payment processing 3% × $200.00 + $0.25",
+        "amount": 6.25
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 180.55,
+      "netProfit": 180.55,
+      "marginPct": 90.28,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 130.55,
+      "salesTax": 0,
+      "totalCharge": 200,
+      "expectedRevenue": 200
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 27.6,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 27.2
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 172.4,
+      "netProfit": 172.4,
+      "marginPct": 86.2,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 122.4,
+      "salesTax": 0,
+      "totalCharge": 200,
+      "expectedRevenue": 200
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 30.99,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 30
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 169.01,
+      "netProfit": 169.01,
+      "marginPct": 84.51,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 119.01,
+      "salesTax": 0,
+      "totalCharge": 200,
+      "expectedRevenue": 200
+     }
+    ]
+   },
+   "250": {
+    "inputs": {
+     "price": 250,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 7.55,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 7.55
+       }
+      ],
+      "netProceeds": 242.45,
+      "netProfit": 242.45,
+      "marginPct": 96.98,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 179.95,
+      "salesTax": 0,
+      "totalCharge": 250,
+      "expectedRevenue": 250
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 7.55,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 7.55
+       }
+      ],
+      "netProceeds": 242.45,
+      "netProfit": 242.45,
+      "marginPct": 96.98,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 179.95,
+      "salesTax": 0,
+      "totalCharge": 250,
+      "expectedRevenue": 250
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 9.22,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 9.22
+       }
+      ],
+      "netProceeds": 240.78,
+      "netProfit": 240.78,
+      "marginPct": 96.31,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 178.28,
+      "salesTax": 0,
+      "totalCharge": 250,
+      "expectedRevenue": 250
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 15,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $250.00 — official most categories",
+        "amount": 15
+       }
+      ],
+      "netProceeds": 235,
+      "netProfit": 235,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 172.5,
+      "salesTax": 0,
+      "totalCharge": 250,
+      "expectedRevenue": 250
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 24.2,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $250.00 (price + shipping)",
+        "amount": 16.25
+       },
+       {
+        "label": "Payment processing 3% × $250.00 + $0.25",
+        "amount": 7.75
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 225.8,
+      "netProfit": 225.8,
+      "marginPct": 90.32,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 163.3,
+      "salesTax": 0,
+      "totalCharge": 250,
+      "expectedRevenue": 250
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 34.4,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 34
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 215.6,
+      "netProfit": 215.6,
+      "marginPct": 86.24,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 153.1,
+      "salesTax": 0,
+      "totalCharge": 250,
+      "expectedRevenue": 250
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 38.49,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 37.5
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 211.51,
+      "netProfit": 211.51,
+      "marginPct": 84.6,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 149.01,
+      "salesTax": 0,
+      "totalCharge": 250,
+      "expectedRevenue": 250
+     }
+    ]
+   },
+   "28": {
+    "inputs": {
+     "price": 28,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 1.11,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 1.11
+       }
+      ],
+      "netProceeds": 26.89,
+      "netProfit": 26.89,
+      "marginPct": 96.04,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 19.89,
+      "salesTax": 0,
+      "totalCharge": 28,
+      "expectedRevenue": 28
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 1.11,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 1.11
+       }
+      ],
+      "netProceeds": 26.89,
+      "netProfit": 26.89,
+      "marginPct": 96.04,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 19.89,
+      "salesTax": 0,
+      "totalCharge": 28,
+      "expectedRevenue": 28
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 1.47,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 1.47
+       }
+      ],
+      "netProceeds": 26.53,
+      "netProfit": 26.53,
+      "marginPct": 94.75,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 19.53,
+      "salesTax": 0,
+      "totalCharge": 28,
+      "expectedRevenue": 28
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 1.68,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $28.00 — official most categories",
+        "amount": 1.68
+       }
+      ],
+      "netProceeds": 26.32,
+      "netProfit": 26.32,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 19.32,
+      "salesTax": 0,
+      "totalCharge": 28,
+      "expectedRevenue": 28
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 3.11,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $28.00 (price + shipping)",
+        "amount": 1.82
+       },
+       {
+        "label": "Payment processing 3% × $28.00 + $0.25",
+        "amount": 1.09
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 24.89,
+      "netProfit": 24.89,
+      "marginPct": 88.89,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 17.89,
+      "salesTax": 0,
+      "totalCharge": 28,
+      "expectedRevenue": 28
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 4.21,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 3.81
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 23.79,
+      "netProfit": 23.79,
+      "marginPct": 84.96,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 16.79,
+      "salesTax": 0,
+      "totalCharge": 28,
+      "expectedRevenue": 28
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 5.19,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 4.2
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 22.81,
+      "netProfit": 22.81,
+      "marginPct": 81.46,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 15.81,
+      "salesTax": 0,
+      "totalCharge": 28,
+      "expectedRevenue": 28
+     }
+    ]
+   },
+   "75": {
+    "inputs": {
+     "price": 75,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 2.48,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 2.48
+       }
+      ],
+      "netProceeds": 72.52,
+      "netProfit": 72.52,
+      "marginPct": 96.69,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 53.77,
+      "salesTax": 0,
+      "totalCharge": 75,
+      "expectedRevenue": 75
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 2.48,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 2.48
+       }
+      ],
+      "netProceeds": 72.52,
+      "netProfit": 72.52,
+      "marginPct": 96.69,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 53.77,
+      "salesTax": 0,
+      "totalCharge": 75,
+      "expectedRevenue": 75
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 3.11,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 3.11
+       }
+      ],
+      "netProceeds": 71.89,
+      "netProfit": 71.89,
+      "marginPct": 95.85,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 53.14,
+      "salesTax": 0,
+      "totalCharge": 75,
+      "expectedRevenue": 75
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 4.5,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $75.00 — official most categories",
+        "amount": 4.5
+       }
+      ],
+      "netProceeds": 70.5,
+      "netProfit": 70.5,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 51.75,
+      "salesTax": 0,
+      "totalCharge": 75,
+      "expectedRevenue": 75
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 7.58,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $75.00 (price + shipping)",
+        "amount": 4.88
+       },
+       {
+        "label": "Payment processing 3% × $75.00 + $0.25",
+        "amount": 2.5
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 67.42,
+      "netProfit": 67.42,
+      "marginPct": 89.89,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 48.67,
+      "salesTax": 0,
+      "totalCharge": 75,
+      "expectedRevenue": 75
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 10.6,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 10.2
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 64.4,
+      "netProfit": 64.4,
+      "marginPct": 85.87,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 45.65,
+      "salesTax": 0,
+      "totalCharge": 75,
+      "expectedRevenue": 75
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 12.24,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 11.25
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 62.76,
+      "netProfit": 62.76,
+      "marginPct": 83.68,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 44.01,
+      "salesTax": 0,
+      "totalCharge": 75,
+      "expectedRevenue": 75
+     }
+    ]
+   },
+   "300": {
+    "inputs": {
+     "price": 300,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 9,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 9
+       }
+      ],
+      "netProceeds": 291,
+      "netProfit": 291,
+      "marginPct": 97,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 216,
+      "salesTax": 0,
+      "totalCharge": 300,
+      "expectedRevenue": 300
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 9,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 9
+       }
+      ],
+      "netProceeds": 291,
+      "netProfit": 291,
+      "marginPct": 97,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 216,
+      "salesTax": 0,
+      "totalCharge": 300,
+      "expectedRevenue": 300
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 10.96,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 10.96
+       }
+      ],
+      "netProceeds": 289.04,
+      "netProfit": 289.04,
+      "marginPct": 96.35,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 214.04,
+      "salesTax": 0,
+      "totalCharge": 300,
+      "expectedRevenue": 300
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 18,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $300.00 — official most categories",
+        "amount": 18
+       }
+      ],
+      "netProceeds": 282,
+      "netProfit": 282,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 207,
+      "salesTax": 0,
+      "totalCharge": 300,
+      "expectedRevenue": 300
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 28.95,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $300.00 (price + shipping)",
+        "amount": 19.5
+       },
+       {
+        "label": "Payment processing 3% × $300.00 + $0.25",
+        "amount": 9.25
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 271.05,
+      "netProfit": 271.05,
+      "marginPct": 90.35,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 196.05,
+      "salesTax": 0,
+      "totalCharge": 300,
+      "expectedRevenue": 300
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 41.2,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 40.8
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 258.8,
+      "netProfit": 258.8,
+      "marginPct": 86.27,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 183.8,
+      "salesTax": 0,
+      "totalCharge": 300,
+      "expectedRevenue": 300
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 45.99,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 45
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 254.01,
+      "netProfit": 254.01,
+      "marginPct": 84.67,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 179.01,
+      "salesTax": 0,
+      "totalCharge": 300,
+      "expectedRevenue": 300
+     }
+    ]
+   },
+   "500": {
+    "inputs": {
+     "price": 500,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 14.8,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 14.8
+       }
+      ],
+      "netProceeds": 485.2,
+      "netProfit": 485.2,
+      "marginPct": 97.04,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 360.2,
+      "salesTax": 0,
+      "totalCharge": 500,
+      "expectedRevenue": 500
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 14.8,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 14.8
+       }
+      ],
+      "netProceeds": 485.2,
+      "netProfit": 485.2,
+      "marginPct": 97.04,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 360.2,
+      "salesTax": 0,
+      "totalCharge": 500,
+      "expectedRevenue": 500
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 17.94,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 17.94
+       }
+      ],
+      "netProceeds": 482.06,
+      "netProfit": 482.06,
+      "marginPct": 96.41,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 357.06,
+      "salesTax": 0,
+      "totalCharge": 500,
+      "expectedRevenue": 500
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 30,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $500.00 — official most categories",
+        "amount": 30
+       }
+      ],
+      "netProceeds": 470,
+      "netProfit": 470,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 345,
+      "salesTax": 0,
+      "totalCharge": 500,
+      "expectedRevenue": 500
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 47.95,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $500.00 (price + shipping)",
+        "amount": 32.5
+       },
+       {
+        "label": "Payment processing 3% × $500.00 + $0.25",
+        "amount": 15.25
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 452.05,
+      "netProfit": 452.05,
+      "marginPct": 90.41,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 327.05,
+      "salesTax": 0,
+      "totalCharge": 500,
+      "expectedRevenue": 500
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 68.4,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 68
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 431.6,
+      "netProfit": 431.6,
+      "marginPct": 86.32,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 306.6,
+      "salesTax": 0,
+      "totalCharge": 500,
+      "expectedRevenue": 500
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 75.99,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 75
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 424.01,
+      "netProfit": 424.01,
+      "marginPct": 84.8,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 299.01,
+      "salesTax": 0,
+      "totalCharge": 500,
+      "expectedRevenue": 500
+     }
+    ]
+   }
+  },
+  "default_inputs": {
+   "inputs": {
+    "price": 49.99,
+    "cogs": 18.5,
+    "shipCost": 6.5,
+    "custShip": 4.95,
+    "taxRatePct": 8.25,
+    "targetMarginPct": 25,
+    "adMode": "pct",
+    "adValue": 10,
+    "returnRatePct": 3,
+    "monthlyUnits": 100,
+    "plans": {
+     "shopify": "basic",
+     "shopifyMode": "shopify_payments",
+     "amazon": "individual",
+     "amazonCategory": "home_kitchen",
+     "ebayCategory": "most",
+     "tiktok": "standard_6",
+     "stripe": "domestic",
+     "paypal": "checkout"
+    },
+    "overrides": {}
+   },
+   "channels": [
+    {
+     "id": "shopify",
+     "label": "Shopify Payments (US)",
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "rank": 1,
+     "fee": 2.02,
+     "feeComponents": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 2.02
+      }
+     ],
+     "netProceeds": 51.27,
+     "netProfit": 21.27,
+     "marginPct": 39.92,
+     "roiPct": 70.91,
+     "bepPrice": 24.63,
+     "targetPrice": 36.67,
+     "maxBuyPrice": 26.45,
+     "salesTax": 4.53,
+     "totalCharge": 59.47,
+     "expectedRevenue": 53.29
+    },
+    {
+     "id": "stripe",
+     "label": "Stripe (US)",
+     "planLabel": "Domestic card — 2.9% + $0.30",
+     "rank": 2,
+     "fee": 2.02,
+     "feeComponents": [
+      {
+       "label": "Stripe 2.9% + $0.30 — Domestic card",
+       "amount": 2.02
+      }
+     ],
+     "netProceeds": 51.27,
+     "netProfit": 21.27,
+     "marginPct": 39.92,
+     "roiPct": 70.91,
+     "bepPrice": 24.63,
+     "targetPrice": 36.67,
+     "maxBuyPrice": 26.45,
+     "salesTax": 4.53,
+     "totalCharge": 59.47,
+     "expectedRevenue": 53.29
+    },
+    {
+     "id": "paypal",
+     "label": "PayPal (US merchant)",
+     "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+     "rank": 3,
+     "fee": 2.57,
+     "feeComponents": [
+      {
+       "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+       "amount": 2.57
+      }
+     ],
+     "netProceeds": 50.72,
+     "netProfit": 20.72,
+     "marginPct": 38.89,
+     "roiPct": 69.08,
+     "bepPrice": 25.08,
+     "targetPrice": 37.43,
+     "maxBuyPrice": 25.9,
+     "salesTax": 4.53,
+     "totalCharge": 59.47,
+     "expectedRevenue": 53.29
+    },
+    {
+     "id": "tiktok",
+     "label": "TikTok Shop (US)",
+     "planLabel": "6% referral",
+     "rank": 4,
+     "fee": 3.3,
+     "feeComponents": [
+      {
+       "label": "Referral fee 6% × $54.94 — official most categories",
+       "amount": 3.3
+      }
+     ],
+     "netProceeds": 49.99,
+     "netProfit": 19.99,
+     "marginPct": 37.52,
+     "roiPct": 66.64,
+     "bepPrice": 25.31,
+     "targetPrice": 38.23,
+     "maxBuyPrice": 25.17,
+     "salesTax": 4.53,
+     "totalCharge": 59.47,
+     "expectedRevenue": 53.29
+    },
+    {
+     "id": "etsy",
+     "label": "Etsy (US seller)",
+     "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+     "rank": 5,
+     "fee": 5.81,
+     "feeComponents": [
+      {
+       "label": "Transaction fee 6.5% × $54.94 (price + shipping)",
+       "amount": 3.57
+      },
+      {
+       "label": "Payment processing 3% × $59.47 + $0.25",
+       "amount": 2.03
+      },
+      {
+       "label": "Listing / auto-renew $0.20 per unit",
+       "amount": 0.2
+      }
+     ],
+     "netProceeds": 47.48,
+     "netProfit": 17.48,
+     "marginPct": 32.81,
+     "roiPct": 58.28,
+     "bepPrice": 27.35,
+     "targetPrice": 42.13,
+     "maxBuyPrice": 22.66,
+     "salesTax": 4.53,
+     "totalCharge": 59.47,
+     "expectedRevenue": 53.29
+    },
+    {
+     "id": "ebay",
+     "label": "eBay (US, managed payments)",
+     "planLabel": "Most categories",
+     "rank": 6,
+     "fee": 8.49,
+     "feeComponents": [
+      {
+       "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 8.09
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ],
+     "netProceeds": 44.8,
+     "netProfit": 14.8,
+     "marginPct": 27.78,
+     "roiPct": 49.34,
+     "bepPrice": 29.5,
+     "targetPrice": 46.9,
+     "maxBuyPrice": 19.98,
+     "salesTax": 4.53,
+     "totalCharge": 59.47,
+     "expectedRevenue": 53.29
+    },
+    {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Individual $0.99/item · Home & Kitchen",
+     "rank": 7,
+     "fee": 9.23,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 8.24
+      },
+      {
+       "label": "Individual plan $0.99 per item sold",
+       "amount": 0.99
+      }
+     ],
+     "netProceeds": 44.06,
+     "netProfit": 14.06,
+     "marginPct": 26.39,
+     "roiPct": 46.88,
+     "bepPrice": 30.46,
+     "targetPrice": 48.44,
+     "maxBuyPrice": 19.24,
+     "salesTax": 4.53,
+     "totalCharge": 59.47,
+     "expectedRevenue": 53.29
+    }
+   ]
+  },
+  "margin_50": {
+   "inputs": {
+    "price": 50,
+    "cogs": 15,
+    "shipCost": 6,
+    "custShip": 0,
+    "taxRatePct": 0,
+    "targetMarginPct": 25,
+    "adMode": "pct",
+    "adValue": 10,
+    "returnRatePct": 3,
+    "monthlyUnits": 100,
+    "plans": {
+     "shopify": "basic",
+     "shopifyMode": "shopify_payments",
+     "amazon": "individual",
+     "amazonCategory": "home_kitchen",
+     "ebayCategory": "most",
+     "tiktok": "standard_6",
+     "stripe": "domestic",
+     "paypal": "checkout"
+    },
+    "overrides": {}
+   },
+   "channels": [
+    {
+     "id": "shopify",
+     "label": "Shopify Payments (US)",
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "rank": 1,
+     "fee": 1.75,
+     "feeComponents": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 1.75
+      }
+     ],
+     "netProceeds": 46.75,
+     "netProfit": 20.75,
+     "marginPct": 42.78,
+     "roiPct": 79.81,
+     "bepPrice": 25.32,
+     "targetPrice": 35.59,
+     "maxBuyPrice": 23.63,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "stripe",
+     "label": "Stripe (US)",
+     "planLabel": "Domestic card — 2.9% + $0.30",
+     "rank": 2,
+     "fee": 1.75,
+     "feeComponents": [
+      {
+       "label": "Stripe 2.9% + $0.30 — Domestic card",
+       "amount": 1.75
+      }
+     ],
+     "netProceeds": 46.75,
+     "netProfit": 20.75,
+     "marginPct": 42.78,
+     "roiPct": 79.81,
+     "bepPrice": 25.32,
+     "targetPrice": 35.59,
+     "maxBuyPrice": 23.63,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "paypal",
+     "label": "PayPal (US merchant)",
+     "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+     "rank": 3,
+     "fee": 2.24,
+     "feeComponents": [
+      {
+       "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+       "amount": 2.24
+      }
+     ],
+     "netProceeds": 46.26,
+     "netProfit": 20.26,
+     "marginPct": 41.77,
+     "roiPct": 77.92,
+     "bepPrice": 25.74,
+     "targetPrice": 36.27,
+     "maxBuyPrice": 23.14,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "tiktok",
+     "label": "TikTok Shop (US)",
+     "planLabel": "6% referral",
+     "rank": 4,
+     "fee": 3,
+     "feeComponents": [
+      {
+       "label": "Referral fee 6% × $50.00 — official most categories",
+       "amount": 3
+      }
+     ],
+     "netProceeds": 45.5,
+     "netProfit": 19.5,
+     "marginPct": 40.21,
+     "roiPct": 75,
+     "bepPrice": 25.93,
+     "targetPrice": 37,
+     "maxBuyPrice": 22.38,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "etsy",
+     "label": "Etsy (US seller)",
+     "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+     "rank": 5,
+     "fee": 5.2,
+     "feeComponents": [
+      {
+       "label": "Transaction fee 6.5% × $50.00 (price + shipping)",
+       "amount": 3.25
+      },
+      {
+       "label": "Payment processing 3% × $50.00 + $0.25",
+       "amount": 1.75
+      },
+      {
+       "label": "Listing / auto-renew $0.20 per unit",
+       "amount": 0.2
+      }
+     ],
+     "netProceeds": 43.3,
+     "netProfit": 17.3,
+     "marginPct": 35.67,
+     "roiPct": 66.54,
+     "bepPrice": 27.68,
+     "targetPrice": 40.29,
+     "maxBuyPrice": 20.18,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "ebay",
+     "label": "eBay (US, managed payments)",
+     "planLabel": "Most categories",
+     "rank": 6,
+     "fee": 7.2,
+     "feeComponents": [
+      {
+       "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 6.8
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ],
+     "netProceeds": 41.3,
+     "netProfit": 15.3,
+     "marginPct": 31.55,
+     "roiPct": 58.85,
+     "bepPrice": 29.15,
+     "targetPrice": 43.54,
+     "maxBuyPrice": 18.18,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Individual $0.99/item · Home & Kitchen",
+     "rank": 7,
+     "fee": 8.49,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 7.5
+      },
+      {
+       "label": "Individual plan $0.99 per item sold",
+       "amount": 0.99
+      }
+     ],
+     "netProceeds": 40.01,
+     "netProfit": 14.01,
+     "marginPct": 28.89,
+     "roiPct": 53.88,
+     "bepPrice": 30.54,
+     "targetPrice": 46.06,
+     "maxBuyPrice": 16.89,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    }
+   ]
+  },
+  "margin_50_pro": {
+   "inputs": {
+    "price": 50,
+    "cogs": 15,
+    "shipCost": 6,
+    "custShip": 0,
+    "taxRatePct": 0,
+    "targetMarginPct": 25,
+    "adMode": "pct",
+    "adValue": 10,
+    "returnRatePct": 3,
+    "monthlyUnits": 100,
+    "plans": {
+     "shopify": "basic",
+     "shopifyMode": "shopify_payments",
+     "amazon": "professional",
+     "amazonCategory": "home_kitchen",
+     "ebayCategory": "most",
+     "tiktok": "standard_6",
+     "stripe": "domestic",
+     "paypal": "checkout"
+    },
+    "overrides": {}
+   },
+   "channels": [
+    {
+     "id": "shopify",
+     "label": "Shopify Payments (US)",
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "rank": 1,
+     "fee": 1.75,
+     "feeComponents": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 1.75
+      }
+     ],
+     "netProceeds": 46.75,
+     "netProfit": 20.75,
+     "marginPct": 42.78,
+     "roiPct": 79.81,
+     "bepPrice": 25.32,
+     "targetPrice": 35.59,
+     "maxBuyPrice": 23.63,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "stripe",
+     "label": "Stripe (US)",
+     "planLabel": "Domestic card — 2.9% + $0.30",
+     "rank": 2,
+     "fee": 1.75,
+     "feeComponents": [
+      {
+       "label": "Stripe 2.9% + $0.30 — Domestic card",
+       "amount": 1.75
+      }
+     ],
+     "netProceeds": 46.75,
+     "netProfit": 20.75,
+     "marginPct": 42.78,
+     "roiPct": 79.81,
+     "bepPrice": 25.32,
+     "targetPrice": 35.59,
+     "maxBuyPrice": 23.63,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "paypal",
+     "label": "PayPal (US merchant)",
+     "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+     "rank": 3,
+     "fee": 2.24,
+     "feeComponents": [
+      {
+       "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+       "amount": 2.24
+      }
+     ],
+     "netProceeds": 46.26,
+     "netProfit": 20.26,
+     "marginPct": 41.77,
+     "roiPct": 77.92,
+     "bepPrice": 25.74,
+     "targetPrice": 36.27,
+     "maxBuyPrice": 23.14,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "tiktok",
+     "label": "TikTok Shop (US)",
+     "planLabel": "6% referral",
+     "rank": 4,
+     "fee": 3,
+     "feeComponents": [
+      {
+       "label": "Referral fee 6% × $50.00 — official most categories",
+       "amount": 3
+      }
+     ],
+     "netProceeds": 45.5,
+     "netProfit": 19.5,
+     "marginPct": 40.21,
+     "roiPct": 75,
+     "bepPrice": 25.93,
+     "targetPrice": 37,
+     "maxBuyPrice": 22.38,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "etsy",
+     "label": "Etsy (US seller)",
+     "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+     "rank": 5,
+     "fee": 5.2,
+     "feeComponents": [
+      {
+       "label": "Transaction fee 6.5% × $50.00 (price + shipping)",
+       "amount": 3.25
+      },
+      {
+       "label": "Payment processing 3% × $50.00 + $0.25",
+       "amount": 1.75
+      },
+      {
+       "label": "Listing / auto-renew $0.20 per unit",
+       "amount": 0.2
+      }
+     ],
+     "netProceeds": 43.3,
+     "netProfit": 17.3,
+     "marginPct": 35.67,
+     "roiPct": 66.54,
+     "bepPrice": 27.68,
+     "targetPrice": 40.29,
+     "maxBuyPrice": 20.18,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "ebay",
+     "label": "eBay (US, managed payments)",
+     "planLabel": "Most categories",
+     "rank": 6,
+     "fee": 7.2,
+     "feeComponents": [
+      {
+       "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 6.8
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ],
+     "netProceeds": 41.3,
+     "netProfit": 15.3,
+     "marginPct": 31.55,
+     "roiPct": 58.85,
+     "bepPrice": 29.15,
+     "targetPrice": 43.54,
+     "maxBuyPrice": 18.18,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    },
+    {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Professional $39.99/mo ÷ 100 · Home & Kitchen",
+     "rank": 7,
+     "fee": 7.9,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 7.5
+      },
+      {
+       "label": "Professional plan $39.99/month ÷ 100 unit(s)/month",
+       "amount": 0.4
+      }
+     ],
+     "netProceeds": 40.6,
+     "netProfit": 14.6,
+     "marginPct": 30.1,
+     "roiPct": 56.15,
+     "bepPrice": 29.72,
+     "targetPrice": 44.81,
+     "maxBuyPrice": 17.48,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 48.5
+    }
+   ]
+  },
+  "amazon_40": {
+   "individual": {
+    "inputs": {
+     "price": 40,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "individual",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 1.46,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 1.46
+       }
+      ],
+      "netProceeds": 38.54,
+      "netProfit": 38.54,
+      "marginPct": 96.35,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 28.54,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 1.46,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 1.46
+       }
+      ],
+      "netProceeds": 38.54,
+      "netProfit": 38.54,
+      "marginPct": 96.35,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 28.54,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 1.89,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 1.89
+       }
+      ],
+      "netProceeds": 38.11,
+      "netProfit": 38.11,
+      "marginPct": 95.28,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 28.11,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 2.4,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $40.00 — official most categories",
+        "amount": 2.4
+       }
+      ],
+      "netProceeds": 37.6,
+      "netProfit": 37.6,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 27.6,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 4.25,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $40.00 (price + shipping)",
+        "amount": 2.6
+       },
+       {
+        "label": "Payment processing 3% × $40.00 + $0.25",
+        "amount": 1.45
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 35.75,
+      "netProfit": 35.75,
+      "marginPct": 89.38,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 25.75,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 5.84,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 5.44
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 34.16,
+      "netProfit": 34.16,
+      "marginPct": 85.4,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 24.16,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Individual $0.99/item · Home & Kitchen",
+      "rank": 7,
+      "fee": 6.99,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 6
+       },
+       {
+        "label": "Individual plan $0.99 per item sold",
+        "amount": 0.99
+       }
+      ],
+      "netProceeds": 33.01,
+      "netProfit": 33.01,
+      "marginPct": 82.53,
+      "roiPct": null,
+      "bepPrice": 1.29,
+      "targetPrice": 1.72,
+      "maxBuyPrice": 23.01,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     }
+    ]
+   },
+   "professional_100": {
+    "inputs": {
+     "price": 40,
+     "cogs": 0,
+     "shipCost": 0,
+     "custShip": 0,
+     "taxRatePct": 0,
+     "targetMarginPct": 25,
+     "adMode": "pct",
+     "adValue": 0,
+     "returnRatePct": 0,
+     "monthlyUnits": 100,
+     "plans": {
+      "shopify": "basic",
+      "shopifyMode": "shopify_payments",
+      "amazon": "professional",
+      "amazonCategory": "home_kitchen",
+      "ebayCategory": "most",
+      "tiktok": "standard_6",
+      "stripe": "domestic",
+      "paypal": "checkout"
+     },
+     "overrides": {}
+    },
+    "channels": [
+     {
+      "id": "shopify",
+      "label": "Shopify Payments (US)",
+      "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+      "rank": 1,
+      "fee": 1.46,
+      "feeComponents": [
+       {
+        "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+        "amount": 1.46
+       }
+      ],
+      "netProceeds": 38.54,
+      "netProfit": 38.54,
+      "marginPct": 96.35,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 28.54,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "stripe",
+      "label": "Stripe (US)",
+      "planLabel": "Domestic card — 2.9% + $0.30",
+      "rank": 2,
+      "fee": 1.46,
+      "feeComponents": [
+       {
+        "label": "Stripe 2.9% + $0.30 — Domestic card",
+        "amount": 1.46
+       }
+      ],
+      "netProceeds": 38.54,
+      "netProfit": 38.54,
+      "marginPct": 96.35,
+      "roiPct": null,
+      "bepPrice": 0.31,
+      "targetPrice": 0.41,
+      "maxBuyPrice": 28.54,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "paypal",
+      "label": "PayPal (US merchant)",
+      "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+      "rank": 3,
+      "fee": 1.89,
+      "feeComponents": [
+       {
+        "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+        "amount": 1.89
+       }
+      ],
+      "netProceeds": 38.11,
+      "netProfit": 38.11,
+      "marginPct": 95.28,
+      "roiPct": null,
+      "bepPrice": 0.51,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 28.11,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "tiktok",
+      "label": "TikTok Shop (US)",
+      "planLabel": "6% referral",
+      "rank": 4,
+      "fee": 2.4,
+      "feeComponents": [
+       {
+        "label": "Referral fee 6% × $40.00 — official most categories",
+        "amount": 2.4
+       }
+      ],
+      "netProceeds": 37.6,
+      "netProfit": 37.6,
+      "marginPct": 94,
+      "roiPct": null,
+      "bepPrice": 0,
+      "targetPrice": 0,
+      "maxBuyPrice": 27.6,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "etsy",
+      "label": "Etsy (US seller)",
+      "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+      "rank": 5,
+      "fee": 4.25,
+      "feeComponents": [
+       {
+        "label": "Transaction fee 6.5% × $40.00 (price + shipping)",
+        "amount": 2.6
+       },
+       {
+        "label": "Payment processing 3% × $40.00 + $0.25",
+        "amount": 1.45
+       },
+       {
+        "label": "Listing / auto-renew $0.20 per unit",
+        "amount": 0.2
+       }
+      ],
+      "netProceeds": 35.75,
+      "netProfit": 35.75,
+      "marginPct": 89.38,
+      "roiPct": null,
+      "bepPrice": 0.5,
+      "targetPrice": 0.68,
+      "maxBuyPrice": 25.75,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "ebay",
+      "label": "eBay (US, managed payments)",
+      "planLabel": "Most categories",
+      "rank": 6,
+      "fee": 5.84,
+      "feeComponents": [
+       {
+        "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+        "amount": 5.44
+       },
+       {
+        "label": "Per-order fee (order over $10)",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 34.16,
+      "netProfit": 34.16,
+      "marginPct": 85.4,
+      "roiPct": null,
+      "bepPrice": 0.35,
+      "targetPrice": 0.49,
+      "maxBuyPrice": 24.16,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     },
+     {
+      "id": "amazon",
+      "label": "Amazon (US marketplace)",
+      "planLabel": "Professional $39.99/mo ÷ 100 · Home & Kitchen",
+      "rank": 7,
+      "fee": 6.4,
+      "feeComponents": [
+       {
+        "label": "Referral fee — Home & Kitchen 15%",
+        "amount": 6
+       },
+       {
+        "label": "Professional plan $39.99/month ÷ 100 unit(s)/month",
+        "amount": 0.4
+       }
+      ],
+      "netProceeds": 33.6,
+      "netProfit": 33.6,
+      "marginPct": 84,
+      "roiPct": null,
+      "bepPrice": 0.7,
+      "targetPrice": 0.93,
+      "maxBuyPrice": 23.6,
+      "salesTax": 0,
+      "totalCharge": 40,
+      "expectedRevenue": 40
+     }
+    ]
+   }
+  },
+  "amazon_plan_volume": {
+   "10": {
+    "individual": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Individual $0.99/item · Home & Kitchen",
+     "rank": 7,
+     "fee": 5.49,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Individual plan $0.99 per item sold",
+       "amount": 0.99
+      }
+     ],
+     "netProceeds": 24.51,
+     "netProfit": 24.51,
+     "marginPct": 81.7,
+     "roiPct": null,
+     "bepPrice": 1.29,
+     "targetPrice": 1.72,
+     "maxBuyPrice": 17.01,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    },
+    "professional": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Professional $39.99/mo ÷ 10 · Home & Kitchen",
+     "rank": 7,
+     "fee": 8.5,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Professional plan $39.99/month ÷ 10 unit(s)/month",
+       "amount": 4
+      }
+     ],
+     "netProceeds": 21.5,
+     "netProfit": 21.5,
+     "marginPct": 71.67,
+     "roiPct": null,
+     "bepPrice": 4.7,
+     "targetPrice": 6.67,
+     "maxBuyPrice": 14,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    }
+   },
+   "25": {
+    "individual": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Individual $0.99/item · Home & Kitchen",
+     "rank": 7,
+     "fee": 5.49,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Individual plan $0.99 per item sold",
+       "amount": 0.99
+      }
+     ],
+     "netProceeds": 24.51,
+     "netProfit": 24.51,
+     "marginPct": 81.7,
+     "roiPct": null,
+     "bepPrice": 1.29,
+     "targetPrice": 1.72,
+     "maxBuyPrice": 17.01,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    },
+    "professional": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Professional $39.99/mo ÷ 25 · Home & Kitchen",
+     "rank": 7,
+     "fee": 6.1,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Professional plan $39.99/month ÷ 25 unit(s)/month",
+       "amount": 1.6
+      }
+     ],
+     "netProceeds": 23.9,
+     "netProfit": 23.9,
+     "marginPct": 79.67,
+     "roiPct": null,
+     "bepPrice": 1.9,
+     "targetPrice": 2.67,
+     "maxBuyPrice": 16.4,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    }
+   },
+   "40": {
+    "individual": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Individual $0.99/item · Home & Kitchen",
+     "rank": 7,
+     "fee": 5.49,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Individual plan $0.99 per item sold",
+       "amount": 0.99
+      }
+     ],
+     "netProceeds": 24.51,
+     "netProfit": 24.51,
+     "marginPct": 81.7,
+     "roiPct": null,
+     "bepPrice": 1.29,
+     "targetPrice": 1.72,
+     "maxBuyPrice": 17.01,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    },
+    "professional": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Professional $39.99/mo ÷ 40 · Home & Kitchen",
+     "rank": 7,
+     "fee": 5.5,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Professional plan $39.99/month ÷ 40 unit(s)/month",
+       "amount": 1
+      }
+     ],
+     "netProceeds": 24.5,
+     "netProfit": 24.5,
+     "marginPct": 81.67,
+     "roiPct": null,
+     "bepPrice": 1.3,
+     "targetPrice": 1.73,
+     "maxBuyPrice": 17,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    }
+   },
+   "41": {
+    "individual": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Individual $0.99/item · Home & Kitchen",
+     "rank": 7,
+     "fee": 5.49,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Individual plan $0.99 per item sold",
+       "amount": 0.99
+      }
+     ],
+     "netProceeds": 24.51,
+     "netProfit": 24.51,
+     "marginPct": 81.7,
+     "roiPct": null,
+     "bepPrice": 1.29,
+     "targetPrice": 1.72,
+     "maxBuyPrice": 17.01,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    },
+    "professional": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Professional $39.99/mo ÷ 41 · Home & Kitchen",
+     "rank": 7,
+     "fee": 5.48,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Professional plan $39.99/month ÷ 41 unit(s)/month",
+       "amount": 0.98
+      }
+     ],
+     "netProceeds": 24.52,
+     "netProfit": 24.52,
+     "marginPct": 81.73,
+     "roiPct": null,
+     "bepPrice": 1.28,
+     "targetPrice": 1.71,
+     "maxBuyPrice": 17.02,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    }
+   },
+   "100": {
+    "individual": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Individual $0.99/item · Home & Kitchen",
+     "rank": 7,
+     "fee": 5.49,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Individual plan $0.99 per item sold",
+       "amount": 0.99
+      }
+     ],
+     "netProceeds": 24.51,
+     "netProfit": 24.51,
+     "marginPct": 81.7,
+     "roiPct": null,
+     "bepPrice": 1.29,
+     "targetPrice": 1.72,
+     "maxBuyPrice": 17.01,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    },
+    "professional": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Professional $39.99/mo ÷ 100 · Home & Kitchen",
+     "rank": 7,
+     "fee": 4.9,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Professional plan $39.99/month ÷ 100 unit(s)/month",
+       "amount": 0.4
+      }
+     ],
+     "netProceeds": 25.1,
+     "netProfit": 25.1,
+     "marginPct": 83.67,
+     "roiPct": null,
+     "bepPrice": 0.7,
+     "targetPrice": 0.93,
+     "maxBuyPrice": 17.6,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    }
+   },
+   "500": {
+    "individual": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Individual $0.99/item · Home & Kitchen",
+     "rank": 7,
+     "fee": 5.49,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Individual plan $0.99 per item sold",
+       "amount": 0.99
+      }
+     ],
+     "netProceeds": 24.51,
+     "netProfit": 24.51,
+     "marginPct": 81.7,
+     "roiPct": null,
+     "bepPrice": 1.29,
+     "targetPrice": 1.72,
+     "maxBuyPrice": 17.01,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    },
+    "professional": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Professional $39.99/mo ÷ 500 · Home & Kitchen",
+     "rank": 7,
+     "fee": 4.58,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Professional plan $39.99/month ÷ 500 unit(s)/month",
+       "amount": 0.08
+      }
+     ],
+     "netProceeds": 25.42,
+     "netProfit": 25.42,
+     "marginPct": 84.73,
+     "roiPct": null,
+     "bepPrice": 0.38,
+     "targetPrice": 0.51,
+     "maxBuyPrice": 17.92,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    }
+   },
+   "1000": {
+    "individual": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Individual $0.99/item · Home & Kitchen",
+     "rank": 7,
+     "fee": 5.49,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Individual plan $0.99 per item sold",
+       "amount": 0.99
+      }
+     ],
+     "netProceeds": 24.51,
+     "netProfit": 24.51,
+     "marginPct": 81.7,
+     "roiPct": null,
+     "bepPrice": 1.29,
+     "targetPrice": 1.72,
+     "maxBuyPrice": 17.01,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    },
+    "professional": {
+     "id": "amazon",
+     "label": "Amazon (US marketplace)",
+     "planLabel": "Professional $39.99/mo ÷ 1000 · Home & Kitchen",
+     "rank": 7,
+     "fee": 4.54,
+     "feeComponents": [
+      {
+       "label": "Referral fee — Home & Kitchen 15%",
+       "amount": 4.5
+      },
+      {
+       "label": "Professional plan $39.99/month ÷ 1000 unit(s)/month",
+       "amount": 0.04
+      }
+     ],
+     "netProceeds": 25.46,
+     "netProfit": 25.46,
+     "marginPct": 84.87,
+     "roiPct": null,
+     "bepPrice": 0.34,
+     "targetPrice": 0.45,
+     "maxBuyPrice": 17.96,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    }
+   }
+  },
+  "amazon_brackets": {
+   "clothing@14": {
+    "fee": 1.69,
+    "components": [
+     {
+      "label": "Referral fee — Clothing & Accessories (5% up to $15.00 / 10% $15.00–$20.00 / 17% over $20.00 on the whole price)",
+      "amount": 0.7
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Clothing & Accessories"
+   },
+   "clothing@15": {
+    "fee": 1.74,
+    "components": [
+     {
+      "label": "Referral fee — Clothing & Accessories (5% up to $15.00 / 10% $15.00–$20.00 / 17% over $20.00 on the whole price)",
+      "amount": 0.75
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Clothing & Accessories"
+   },
+   "clothing@18": {
+    "fee": 2.79,
+    "components": [
+     {
+      "label": "Referral fee — Clothing & Accessories (5% up to $15.00 / 10% $15.00–$20.00 / 17% over $20.00 on the whole price)",
+      "amount": 1.8
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Clothing & Accessories"
+   },
+   "clothing@20": {
+    "fee": 2.99,
+    "components": [
+     {
+      "label": "Referral fee — Clothing & Accessories (5% up to $15.00 / 10% $15.00–$20.00 / 17% over $20.00 on the whole price)",
+      "amount": 2
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Clothing & Accessories"
+   },
+   "clothing@21": {
+    "fee": 4.56,
+    "components": [
+     {
+      "label": "Referral fee — Clothing & Accessories (5% up to $15.00 / 10% $15.00–$20.00 / 17% over $20.00 on the whole price)",
+      "amount": 3.57
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Clothing & Accessories"
+   },
+   "clothing@25": {
+    "fee": 5.24,
+    "components": [
+     {
+      "label": "Referral fee — Clothing & Accessories (5% up to $15.00 / 10% $15.00–$20.00 / 17% over $20.00 on the whole price)",
+      "amount": 4.25
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Clothing & Accessories"
+   },
+   "beauty_health@9": {
+    "fee": 1.71,
+    "components": [
+     {
+      "label": "Referral fee — Beauty, Health & Personal Care (8% up to $10.00 / 15% over $10.00 on the whole price)",
+      "amount": 0.72
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Beauty, Health & Personal Care"
+   },
+   "beauty_health@10": {
+    "fee": 1.79,
+    "components": [
+     {
+      "label": "Referral fee — Beauty, Health & Personal Care (8% up to $10.00 / 15% over $10.00 on the whole price)",
+      "amount": 0.8
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Beauty, Health & Personal Care"
+   },
+   "beauty_health@11": {
+    "fee": 2.64,
+    "components": [
+     {
+      "label": "Referral fee — Beauty, Health & Personal Care (8% up to $10.00 / 15% over $10.00 on the whole price)",
+      "amount": 1.65
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Beauty, Health & Personal Care"
+   },
+   "electronics_accessories@150": {
+    "fee": 19.99,
+    "components": [
+     {
+      "label": "Referral fee — Electronics Accessories 15% up to $100.00 / 8% over $100.00",
+      "amount": 19
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Electronics Accessories"
+   },
+   "furniture@250": {
+    "fee": 35.99,
+    "components": [
+     {
+      "label": "Referral fee — Furniture 15% up to $200.00 / 10% over $200.00",
+      "amount": 35
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Furniture"
+   },
+   "jewelry@300": {
+    "fee": 53.49,
+    "components": [
+     {
+      "label": "Referral fee — Jewelry 20% up to $250.00 / 5% over $250.00",
+      "amount": 52.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Jewelry"
+   },
+   "watches@2000": {
+    "fee": 255.99,
+    "components": [
+     {
+      "label": "Referral fee — Watches 16% up to $1,500.00 / 3% over $1,500.00",
+      "amount": 255
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Watches"
+   },
+   "grocery@12": {
+    "fee": 1.95,
+    "components": [
+     {
+      "label": "Referral fee — Grocery & Gourmet (8% up to $15.00 / 15% over $15.00 on the whole price)",
+      "amount": 0.96
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Grocery & Gourmet"
+   },
+   "books_media@20": {
+    "fee": 5.79,
+    "components": [
+     {
+      "label": "Referral fee — Books, DVD, Music, Software, Video 15%",
+      "amount": 3
+     },
+     {
+      "label": "Closing fee (media) $1.80 per item",
+      "amount": 1.8
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Books, DVD, Music, Software, Video"
+   },
+   "home_kitchen@8": {
+    "fee": 2.19,
+    "components": [
+     {
+      "label": "Referral fee — Home & Kitchen 15%",
+      "amount": 1.2
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Home & Kitchen"
+   }
+  },
+  "shopify_vs_stripe": {
+   "25": {
+    "basic__shopify_payments": {
+     "fee": 1.03,
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 1.03
+      }
+     ]
+    },
+    "basic__with_third_party": {
+     "fee": 0.5,
+     "planLabel": "Basic · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 2% (Basic)",
+       "amount": 0.5
+      }
+     ]
+    },
+    "basic__with_third_party_premium": {
+     "fee": 1.34,
+     "planLabel": "Basic — 2.9% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 4.15% + $0.30 (Basic + 1.25% premium)",
+       "amount": 1.34
+      }
+     ]
+    },
+    "grow__shopify_payments": {
+     "fee": 0.98,
+     "planLabel": "Grow — 2.7% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.7% + $0.30 (Grow)",
+       "amount": 0.98
+      }
+     ]
+    },
+    "grow__with_third_party": {
+     "fee": 0.25,
+     "planLabel": "Grow · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 1% (Grow)",
+       "amount": 0.25
+      }
+     ]
+    },
+    "grow__with_third_party_premium": {
+     "fee": 1.29,
+     "planLabel": "Grow — 2.7% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.95% + $0.30 (Grow + 1.25% premium)",
+       "amount": 1.29
+      }
+     ]
+    },
+    "advanced__shopify_payments": {
+     "fee": 0.93,
+     "planLabel": "Advanced — 2.5% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.5% + $0.30 (Advanced)",
+       "amount": 0.93
+      }
+     ]
+    },
+    "advanced__with_third_party": {
+     "fee": 0.15,
+     "planLabel": "Advanced · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.6% (Advanced)",
+       "amount": 0.15
+      }
+     ]
+    },
+    "advanced__with_third_party_premium": {
+     "fee": 1.24,
+     "planLabel": "Advanced — 2.5% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.75% + $0.30 (Advanced + 1.25% premium)",
+       "amount": 1.24
+      }
+     ]
+    },
+    "plus__shopify_payments": {
+     "fee": 0.86,
+     "planLabel": "Plus — 2.25% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.25% + $0.30 (Plus)",
+       "amount": 0.86
+      }
+     ]
+    },
+    "plus__with_third_party": {
+     "fee": 0.05,
+     "planLabel": "Plus · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.2% (Plus)",
+       "amount": 0.05
+      }
+     ]
+    },
+    "plus__with_third_party_premium": {
+     "fee": 1.18,
+     "planLabel": "Plus — 2.25% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.5% + $0.30 (Plus + 1.25% premium)",
+       "amount": 1.18
+      }
+     ]
+    },
+    "stripe_domestic": {
+     "fee": 1.03,
+     "planLabel": "Domestic card — 2.9% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 2.9% + $0.30 — Domestic card",
+       "amount": 1.03
+      }
+     ]
+    },
+    "stripe_international": {
+     "fee": 1.4,
+     "planLabel": "International card — 4.4% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 4.4% + $0.30 — International card",
+       "amount": 1.4
+      }
+     ]
+    }
+   },
+   "50": {
+    "basic__shopify_payments": {
+     "fee": 1.75,
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 1.75
+      }
+     ]
+    },
+    "basic__with_third_party": {
+     "fee": 1,
+     "planLabel": "Basic · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 2% (Basic)",
+       "amount": 1
+      }
+     ]
+    },
+    "basic__with_third_party_premium": {
+     "fee": 2.38,
+     "planLabel": "Basic — 2.9% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 4.15% + $0.30 (Basic + 1.25% premium)",
+       "amount": 2.38
+      }
+     ]
+    },
+    "grow__shopify_payments": {
+     "fee": 1.65,
+     "planLabel": "Grow — 2.7% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.7% + $0.30 (Grow)",
+       "amount": 1.65
+      }
+     ]
+    },
+    "grow__with_third_party": {
+     "fee": 0.5,
+     "planLabel": "Grow · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 1% (Grow)",
+       "amount": 0.5
+      }
+     ]
+    },
+    "grow__with_third_party_premium": {
+     "fee": 2.28,
+     "planLabel": "Grow — 2.7% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.95% + $0.30 (Grow + 1.25% premium)",
+       "amount": 2.28
+      }
+     ]
+    },
+    "advanced__shopify_payments": {
+     "fee": 1.55,
+     "planLabel": "Advanced — 2.5% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.5% + $0.30 (Advanced)",
+       "amount": 1.55
+      }
+     ]
+    },
+    "advanced__with_third_party": {
+     "fee": 0.3,
+     "planLabel": "Advanced · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.6% (Advanced)",
+       "amount": 0.3
+      }
+     ]
+    },
+    "advanced__with_third_party_premium": {
+     "fee": 2.18,
+     "planLabel": "Advanced — 2.5% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.75% + $0.30 (Advanced + 1.25% premium)",
+       "amount": 2.18
+      }
+     ]
+    },
+    "plus__shopify_payments": {
+     "fee": 1.43,
+     "planLabel": "Plus — 2.25% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.25% + $0.30 (Plus)",
+       "amount": 1.43
+      }
+     ]
+    },
+    "plus__with_third_party": {
+     "fee": 0.1,
+     "planLabel": "Plus · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.2% (Plus)",
+       "amount": 0.1
+      }
+     ]
+    },
+    "plus__with_third_party_premium": {
+     "fee": 2.05,
+     "planLabel": "Plus — 2.25% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.5% + $0.30 (Plus + 1.25% premium)",
+       "amount": 2.05
+      }
+     ]
+    },
+    "stripe_domestic": {
+     "fee": 1.75,
+     "planLabel": "Domestic card — 2.9% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 2.9% + $0.30 — Domestic card",
+       "amount": 1.75
+      }
+     ]
+    },
+    "stripe_international": {
+     "fee": 2.5,
+     "planLabel": "International card — 4.4% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 4.4% + $0.30 — International card",
+       "amount": 2.5
+      }
+     ]
+    }
+   },
+   "100": {
+    "basic__shopify_payments": {
+     "fee": 3.2,
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 3.2
+      }
+     ]
+    },
+    "basic__with_third_party": {
+     "fee": 2,
+     "planLabel": "Basic · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 2% (Basic)",
+       "amount": 2
+      }
+     ]
+    },
+    "basic__with_third_party_premium": {
+     "fee": 4.45,
+     "planLabel": "Basic — 2.9% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 4.15% + $0.30 (Basic + 1.25% premium)",
+       "amount": 4.45
+      }
+     ]
+    },
+    "grow__shopify_payments": {
+     "fee": 3,
+     "planLabel": "Grow — 2.7% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.7% + $0.30 (Grow)",
+       "amount": 3
+      }
+     ]
+    },
+    "grow__with_third_party": {
+     "fee": 1,
+     "planLabel": "Grow · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 1% (Grow)",
+       "amount": 1
+      }
+     ]
+    },
+    "grow__with_third_party_premium": {
+     "fee": 4.25,
+     "planLabel": "Grow — 2.7% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.95% + $0.30 (Grow + 1.25% premium)",
+       "amount": 4.25
+      }
+     ]
+    },
+    "advanced__shopify_payments": {
+     "fee": 2.8,
+     "planLabel": "Advanced — 2.5% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.5% + $0.30 (Advanced)",
+       "amount": 2.8
+      }
+     ]
+    },
+    "advanced__with_third_party": {
+     "fee": 0.6,
+     "planLabel": "Advanced · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.6% (Advanced)",
+       "amount": 0.6
+      }
+     ]
+    },
+    "advanced__with_third_party_premium": {
+     "fee": 4.05,
+     "planLabel": "Advanced — 2.5% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.75% + $0.30 (Advanced + 1.25% premium)",
+       "amount": 4.05
+      }
+     ]
+    },
+    "plus__shopify_payments": {
+     "fee": 2.55,
+     "planLabel": "Plus — 2.25% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.25% + $0.30 (Plus)",
+       "amount": 2.55
+      }
+     ]
+    },
+    "plus__with_third_party": {
+     "fee": 0.2,
+     "planLabel": "Plus · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.2% (Plus)",
+       "amount": 0.2
+      }
+     ]
+    },
+    "plus__with_third_party_premium": {
+     "fee": 3.8,
+     "planLabel": "Plus — 2.25% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.5% + $0.30 (Plus + 1.25% premium)",
+       "amount": 3.8
+      }
+     ]
+    },
+    "stripe_domestic": {
+     "fee": 3.2,
+     "planLabel": "Domestic card — 2.9% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 2.9% + $0.30 — Domestic card",
+       "amount": 3.2
+      }
+     ]
+    },
+    "stripe_international": {
+     "fee": 4.7,
+     "planLabel": "International card — 4.4% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 4.4% + $0.30 — International card",
+       "amount": 4.7
+      }
+     ]
+    }
+   },
+   "250": {
+    "basic__shopify_payments": {
+     "fee": 7.55,
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 7.55
+      }
+     ]
+    },
+    "basic__with_third_party": {
+     "fee": 5,
+     "planLabel": "Basic · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 2% (Basic)",
+       "amount": 5
+      }
+     ]
+    },
+    "basic__with_third_party_premium": {
+     "fee": 10.68,
+     "planLabel": "Basic — 2.9% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 4.15% + $0.30 (Basic + 1.25% premium)",
+       "amount": 10.68
+      }
+     ]
+    },
+    "grow__shopify_payments": {
+     "fee": 7.05,
+     "planLabel": "Grow — 2.7% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.7% + $0.30 (Grow)",
+       "amount": 7.05
+      }
+     ]
+    },
+    "grow__with_third_party": {
+     "fee": 2.5,
+     "planLabel": "Grow · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 1% (Grow)",
+       "amount": 2.5
+      }
+     ]
+    },
+    "grow__with_third_party_premium": {
+     "fee": 10.18,
+     "planLabel": "Grow — 2.7% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.95% + $0.30 (Grow + 1.25% premium)",
+       "amount": 10.18
+      }
+     ]
+    },
+    "advanced__shopify_payments": {
+     "fee": 6.55,
+     "planLabel": "Advanced — 2.5% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.5% + $0.30 (Advanced)",
+       "amount": 6.55
+      }
+     ]
+    },
+    "advanced__with_third_party": {
+     "fee": 1.5,
+     "planLabel": "Advanced · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.6% (Advanced)",
+       "amount": 1.5
+      }
+     ]
+    },
+    "advanced__with_third_party_premium": {
+     "fee": 9.68,
+     "planLabel": "Advanced — 2.5% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.75% + $0.30 (Advanced + 1.25% premium)",
+       "amount": 9.68
+      }
+     ]
+    },
+    "plus__shopify_payments": {
+     "fee": 5.93,
+     "planLabel": "Plus — 2.25% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.25% + $0.30 (Plus)",
+       "amount": 5.93
+      }
+     ]
+    },
+    "plus__with_third_party": {
+     "fee": 0.5,
+     "planLabel": "Plus · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.2% (Plus)",
+       "amount": 0.5
+      }
+     ]
+    },
+    "plus__with_third_party_premium": {
+     "fee": 9.05,
+     "planLabel": "Plus — 2.25% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.5% + $0.30 (Plus + 1.25% premium)",
+       "amount": 9.05
+      }
+     ]
+    },
+    "stripe_domestic": {
+     "fee": 7.55,
+     "planLabel": "Domestic card — 2.9% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 2.9% + $0.30 — Domestic card",
+       "amount": 7.55
+      }
+     ]
+    },
+    "stripe_international": {
+     "fee": 11.3,
+     "planLabel": "International card — 4.4% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 4.4% + $0.30 — International card",
+       "amount": 11.3
+      }
+     ]
+    }
+   }
+  },
+  "etsy_vs_shopify": {
+   "25": {
+    "etsy": {
+     "id": "etsy",
+     "label": "Etsy (US seller)",
+     "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+     "rank": 5,
+     "fee": 2.83,
+     "feeComponents": [
+      {
+       "label": "Transaction fee 6.5% × $25.00 (price + shipping)",
+       "amount": 1.63
+      },
+      {
+       "label": "Payment processing 3% × $25.00 + $0.25",
+       "amount": 1
+      },
+      {
+       "label": "Listing / auto-renew $0.20 per unit",
+       "amount": 0.2
+      }
+     ],
+     "netProceeds": 22.17,
+     "netProfit": 22.17,
+     "marginPct": 88.68,
+     "roiPct": null,
+     "bepPrice": 0.5,
+     "targetPrice": 0.68,
+     "maxBuyPrice": 15.92,
+     "salesTax": 0,
+     "totalCharge": 25,
+     "expectedRevenue": 25
+    },
+    "shopify": {
+     "id": "shopify",
+     "label": "Shopify Payments (US)",
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "rank": 1,
+     "fee": 1.03,
+     "feeComponents": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 1.03
+      }
+     ],
+     "netProceeds": 23.97,
+     "netProfit": 23.97,
+     "marginPct": 95.88,
+     "roiPct": null,
+     "bepPrice": 0.31,
+     "targetPrice": 0.41,
+     "maxBuyPrice": 17.72,
+     "salesTax": 0,
+     "totalCharge": 25,
+     "expectedRevenue": 25
+    }
+   },
+   "30": {
+    "etsy": {
+     "id": "etsy",
+     "label": "Etsy (US seller)",
+     "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+     "rank": 5,
+     "fee": 3.3,
+     "feeComponents": [
+      {
+       "label": "Transaction fee 6.5% × $30.00 (price + shipping)",
+       "amount": 1.95
+      },
+      {
+       "label": "Payment processing 3% × $30.00 + $0.25",
+       "amount": 1.15
+      },
+      {
+       "label": "Listing / auto-renew $0.20 per unit",
+       "amount": 0.2
+      }
+     ],
+     "netProceeds": 26.7,
+     "netProfit": 26.7,
+     "marginPct": 89,
+     "roiPct": null,
+     "bepPrice": 0.5,
+     "targetPrice": 0.68,
+     "maxBuyPrice": 19.2,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    },
+    "shopify": {
+     "id": "shopify",
+     "label": "Shopify Payments (US)",
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "rank": 1,
+     "fee": 1.17,
+     "feeComponents": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 1.17
+      }
+     ],
+     "netProceeds": 28.83,
+     "netProfit": 28.83,
+     "marginPct": 96.1,
+     "roiPct": null,
+     "bepPrice": 0.31,
+     "targetPrice": 0.41,
+     "maxBuyPrice": 21.33,
+     "salesTax": 0,
+     "totalCharge": 30,
+     "expectedRevenue": 30
+    }
+   },
+   "40": {
+    "etsy": {
+     "id": "etsy",
+     "label": "Etsy (US seller)",
+     "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+     "rank": 5,
+     "fee": 4.25,
+     "feeComponents": [
+      {
+       "label": "Transaction fee 6.5% × $40.00 (price + shipping)",
+       "amount": 2.6
+      },
+      {
+       "label": "Payment processing 3% × $40.00 + $0.25",
+       "amount": 1.45
+      },
+      {
+       "label": "Listing / auto-renew $0.20 per unit",
+       "amount": 0.2
+      }
+     ],
+     "netProceeds": 35.75,
+     "netProfit": 35.75,
+     "marginPct": 89.38,
+     "roiPct": null,
+     "bepPrice": 0.5,
+     "targetPrice": 0.68,
+     "maxBuyPrice": 25.75,
+     "salesTax": 0,
+     "totalCharge": 40,
+     "expectedRevenue": 40
+    },
+    "shopify": {
+     "id": "shopify",
+     "label": "Shopify Payments (US)",
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "rank": 1,
+     "fee": 1.46,
+     "feeComponents": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 1.46
+      }
+     ],
+     "netProceeds": 38.54,
+     "netProfit": 38.54,
+     "marginPct": 96.35,
+     "roiPct": null,
+     "bepPrice": 0.31,
+     "targetPrice": 0.41,
+     "maxBuyPrice": 28.54,
+     "salesTax": 0,
+     "totalCharge": 40,
+     "expectedRevenue": 40
+    }
+   },
+   "50": {
+    "etsy": {
+     "id": "etsy",
+     "label": "Etsy (US seller)",
+     "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+     "rank": 5,
+     "fee": 5.2,
+     "feeComponents": [
+      {
+       "label": "Transaction fee 6.5% × $50.00 (price + shipping)",
+       "amount": 3.25
+      },
+      {
+       "label": "Payment processing 3% × $50.00 + $0.25",
+       "amount": 1.75
+      },
+      {
+       "label": "Listing / auto-renew $0.20 per unit",
+       "amount": 0.2
+      }
+     ],
+     "netProceeds": 44.8,
+     "netProfit": 44.8,
+     "marginPct": 89.6,
+     "roiPct": null,
+     "bepPrice": 0.5,
+     "targetPrice": 0.68,
+     "maxBuyPrice": 32.3,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 50
+    },
+    "shopify": {
+     "id": "shopify",
+     "label": "Shopify Payments (US)",
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "rank": 1,
+     "fee": 1.75,
+     "feeComponents": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 1.75
+      }
+     ],
+     "netProceeds": 48.25,
+     "netProfit": 48.25,
+     "marginPct": 96.5,
+     "roiPct": null,
+     "bepPrice": 0.31,
+     "targetPrice": 0.41,
+     "maxBuyPrice": 35.75,
+     "salesTax": 0,
+     "totalCharge": 50,
+     "expectedRevenue": 50
+    }
+   }
+  },
+  "amazon_plan_categories": {
+   "home_kitchen": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Home & Kitchen 15%",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Home & Kitchen"
+   },
+   "everything_else": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Everything Else 15%",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Everything Else"
+   },
+   "clothing": {
+    "fee": 6.09,
+    "components": [
+     {
+      "label": "Referral fee — Clothing & Accessories (5% up to $15.00 / 10% $15.00–$20.00 / 17% over $20.00 on the whole price)",
+      "amount": 5.1
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Clothing & Accessories"
+   },
+   "beauty_health": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Beauty, Health & Personal Care (8% up to $10.00 / 15% over $10.00 on the whole price)",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Beauty, Health & Personal Care"
+   },
+   "baby": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Baby Products (8% up to $10.00 / 15% over $10.00 on the whole price)",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Baby Products"
+   },
+   "grocery": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Grocery & Gourmet (8% up to $15.00 / 15% over $15.00 on the whole price)",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Grocery & Gourmet"
+   },
+   "consumer_electronics": {
+    "fee": 3.39,
+    "components": [
+     {
+      "label": "Referral fee — Consumer Electronics 8%",
+      "amount": 2.4
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Consumer Electronics"
+   },
+   "electronics_accessories": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Electronics Accessories 15% up to $100.00 / 8% over $100.00",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Electronics Accessories"
+   },
+   "computers": {
+    "fee": 3.39,
+    "components": [
+     {
+      "label": "Referral fee — Computers 8%",
+      "amount": 2.4
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Computers"
+   },
+   "toys_games": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Toys & Games 15%",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Toys & Games"
+   },
+   "books_media": {
+    "fee": 7.29,
+    "components": [
+     {
+      "label": "Referral fee — Books, DVD, Music, Software, Video 15%",
+      "amount": 4.5
+     },
+     {
+      "label": "Closing fee (media) $1.80 per item",
+      "amount": 1.8
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Books, DVD, Music, Software, Video"
+   },
+   "furniture": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Furniture 15% up to $200.00 / 10% over $200.00",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Furniture"
+   },
+   "jewelry": {
+    "fee": 6.99,
+    "components": [
+     {
+      "label": "Referral fee — Jewelry 20% up to $250.00 / 5% over $250.00",
+      "amount": 6
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Jewelry"
+   },
+   "watches": {
+    "fee": 5.79,
+    "components": [
+     {
+      "label": "Referral fee — Watches 16% up to $1,500.00 / 3% over $1,500.00",
+      "amount": 4.8
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Watches"
+   },
+   "automotive": {
+    "fee": 4.59,
+    "components": [
+     {
+      "label": "Referral fee — Automotive & Powersports 12%",
+      "amount": 3.6
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Automotive & Powersports"
+   },
+   "tools_home": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Tools & Home Improvement 15%",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Tools & Home Improvement"
+   },
+   "office": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Office Products 15%",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Office Products"
+   },
+   "sports_outdoors": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Sports & Outdoors 15%",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Sports & Outdoors"
+   },
+   "pet_supplies": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Pet Supplies 15%",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Pet Supplies"
+   },
+   "footwear": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Footwear 15%",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Footwear"
+   },
+   "luggage_bags": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Backpacks, Handbags & Luggage 15%",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Backpacks, Handbags & Luggage"
+   },
+   "appliances_full": {
+    "fee": 3.39,
+    "components": [
+     {
+      "label": "Referral fee — Appliances — Full-size 8%",
+      "amount": 2.4
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Appliances — Full-size"
+   },
+   "appliances_compact": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Appliances — Compact 15% up to $300.00 / 8% over $300.00",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Appliances — Compact"
+   },
+   "instruments": {
+    "fee": 5.49,
+    "components": [
+     {
+      "label": "Referral fee — Musical Instruments 15%",
+      "amount": 4.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Musical Instruments"
+   }
+  },
+  "tiktok_plans": {
+   "30": {
+    "standard_6": {
+     "fee": 1.8,
+     "planLabel": "6% referral",
+     "components": [
+      {
+       "label": "Referral fee 6% × $30.00 — official most categories",
+       "amount": 1.8
+      }
+     ]
+    },
+    "reduced_5": {
+     "fee": 1.5,
+     "planLabel": "5% referral",
+     "components": [
+      {
+       "label": "Referral fee 5% × $30.00 — Pre-Owned / fine jewelry",
+       "amount": 1.5
+      }
+     ]
+    },
+    "reported_8": {
+     "fee": 2.4,
+     "planLabel": "8% referral (unverified report)",
+     "components": [
+      {
+       "label": "Referral fee 8% × $30.00 — reported rate, NOT on TikTok's official table",
+       "amount": 2.4
+      }
+     ]
+    }
+   },
+   "50": {
+    "standard_6": {
+     "fee": 3,
+     "planLabel": "6% referral",
+     "components": [
+      {
+       "label": "Referral fee 6% × $50.00 — official most categories",
+       "amount": 3
+      }
+     ]
+    },
+    "reduced_5": {
+     "fee": 2.5,
+     "planLabel": "5% referral",
+     "components": [
+      {
+       "label": "Referral fee 5% × $50.00 — Pre-Owned / fine jewelry",
+       "amount": 2.5
+      }
+     ]
+    },
+    "reported_8": {
+     "fee": 4,
+     "planLabel": "8% referral (unverified report)",
+     "components": [
+      {
+       "label": "Referral fee 8% × $50.00 — reported rate, NOT on TikTok's official table",
+       "amount": 4
+      }
+     ]
+    }
+   },
+   "100": {
+    "standard_6": {
+     "fee": 6,
+     "planLabel": "6% referral",
+     "components": [
+      {
+       "label": "Referral fee 6% × $100.00 — official most categories",
+       "amount": 6
+      }
+     ]
+    },
+    "reduced_5": {
+     "fee": 5,
+     "planLabel": "5% referral",
+     "components": [
+      {
+       "label": "Referral fee 5% × $100.00 — Pre-Owned / fine jewelry",
+       "amount": 5
+      }
+     ]
+    },
+    "reported_8": {
+     "fee": 8,
+     "planLabel": "8% referral (unverified report)",
+     "components": [
+      {
+       "label": "Referral fee 8% × $100.00 — reported rate, NOT on TikTok's official table",
+       "amount": 8
+      }
+     ]
+    }
+   }
+  },
+  "ebay_categories": {
+   "50": {
+    "most": {
+     "fee": 7.2,
+     "planLabel": "Most categories",
+     "components": [
+      {
+       "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 6.8
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "books_movies_music": {
+     "fee": 8.05,
+     "planLabel": "Books, Movies, Music",
+     "components": [
+      {
+       "label": "Final value fee — Books, Movies, Music 15.3% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 7.65
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "coins": {
+     "fee": 7.03,
+     "planLabel": "Coins & Paper Money",
+     "components": [
+      {
+       "label": "Final value fee — Coins & Paper Money 13.25% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 6.63
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "collectibles": {
+     "fee": 7.03,
+     "planLabel": "Select Collectibles",
+     "components": [
+      {
+       "label": "Final value fee — Select Collectibles 13.25% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 6.63
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "jewelry_watches": {
+     "fee": 7.9,
+     "planLabel": "Jewelry & Watches",
+     "components": [
+      {
+       "label": "Final value fee — Jewelry & Watches (15% up to $5,000.00 / 9% over $5,000.00 on the whole price)",
+       "amount": 7.5
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "watches_parts": {
+     "fee": 7.9,
+     "planLabel": "Watches, Parts & Accessories",
+     "components": [
+      {
+       "label": "Final value fee — Watches, Parts & Accessories 15% up to $1,000.00 / 6.5% up to $7,500.00 / 3% over $7,500.00",
+       "amount": 7.5
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "womens_bags": {
+     "fee": 7.9,
+     "planLabel": "Women's Bags & Handbags",
+     "components": [
+      {
+       "label": "Final value fee — Women's Bags & Handbags (15% up to $2,000.00 / 9% over $2,000.00 on the whole price)",
+       "amount": 7.5
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "guitars": {
+     "fee": 3.75,
+     "planLabel": "Guitars & Basses",
+     "components": [
+      {
+       "label": "Final value fee — Guitars & Basses 6.7% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 3.35
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "athletic_shoes": {
+     "fee": 7.2,
+     "planLabel": "Athletic Shoes",
+     "components": [
+      {
+       "label": "Final value fee — Athletic Shoes (13.6% up to $150.00 / 8% over $150.00 on the whole price)",
+       "amount": 6.8
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    }
+   },
+   "200": {
+    "most": {
+     "fee": 27.6,
+     "planLabel": "Most categories",
+     "components": [
+      {
+       "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 27.2
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "books_movies_music": {
+     "fee": 31,
+     "planLabel": "Books, Movies, Music",
+     "components": [
+      {
+       "label": "Final value fee — Books, Movies, Music 15.3% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 30.6
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "coins": {
+     "fee": 26.9,
+     "planLabel": "Coins & Paper Money",
+     "components": [
+      {
+       "label": "Final value fee — Coins & Paper Money 13.25% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 26.5
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "collectibles": {
+     "fee": 26.9,
+     "planLabel": "Select Collectibles",
+     "components": [
+      {
+       "label": "Final value fee — Select Collectibles 13.25% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 26.5
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "jewelry_watches": {
+     "fee": 30.4,
+     "planLabel": "Jewelry & Watches",
+     "components": [
+      {
+       "label": "Final value fee — Jewelry & Watches (15% up to $5,000.00 / 9% over $5,000.00 on the whole price)",
+       "amount": 30
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "watches_parts": {
+     "fee": 30.4,
+     "planLabel": "Watches, Parts & Accessories",
+     "components": [
+      {
+       "label": "Final value fee — Watches, Parts & Accessories 15% up to $1,000.00 / 6.5% up to $7,500.00 / 3% over $7,500.00",
+       "amount": 30
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "womens_bags": {
+     "fee": 30.4,
+     "planLabel": "Women's Bags & Handbags",
+     "components": [
+      {
+       "label": "Final value fee — Women's Bags & Handbags (15% up to $2,000.00 / 9% over $2,000.00 on the whole price)",
+       "amount": 30
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "guitars": {
+     "fee": 13.8,
+     "planLabel": "Guitars & Basses",
+     "components": [
+      {
+       "label": "Final value fee — Guitars & Basses 6.7% up to $7,500.00 / 2.35% over $7,500.00",
+       "amount": 13.4
+      },
+      {
+       "label": "Per-order fee (order over $10)",
+       "amount": 0.4
+      }
+     ]
+    },
+    "athletic_shoes": {
+     "fee": 16,
+     "planLabel": "Athletic Shoes",
+     "components": [
+      {
+       "label": "Final value fee — Athletic Shoes (13.6% up to $150.00 / 8% over $150.00 on the whole price)",
+       "amount": 16
+      },
+      {
+       "label": "Per-order fee — not charged at $150+ (athletic shoes)",
+       "amount": 0
+      }
+     ]
+    }
+   }
+  },
+  "paypal_plans": {
+   "25": {
+    "checkout": {
+     "fee": 1.36,
+     "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+       "amount": 1.36
+      }
+     ]
+    },
+    "card": {
+     "fee": 1.24,
+     "planLabel": "Credit / debit card — 2.99% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 2.99% + $0.49 — Credit / debit card",
+       "amount": 1.24
+      }
+     ]
+    },
+    "paylater": {
+     "fee": 1.74,
+     "planLabel": "Pay Later — 4.99% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 4.99% + $0.49 — Pay Later",
+       "amount": 1.74
+      }
+     ]
+    }
+   },
+   "50": {
+    "checkout": {
+     "fee": 2.24,
+     "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+       "amount": 2.24
+      }
+     ]
+    },
+    "card": {
+     "fee": 1.99,
+     "planLabel": "Credit / debit card — 2.99% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 2.99% + $0.49 — Credit / debit card",
+       "amount": 1.99
+      }
+     ]
+    },
+    "paylater": {
+     "fee": 2.99,
+     "planLabel": "Pay Later — 4.99% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 4.99% + $0.49 — Pay Later",
+       "amount": 2.99
+      }
+     ]
+    }
+   },
+   "100": {
+    "checkout": {
+     "fee": 3.98,
+     "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+       "amount": 3.98
+      }
+     ]
+    },
+    "card": {
+     "fee": 3.48,
+     "planLabel": "Credit / debit card — 2.99% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 2.99% + $0.49 — Credit / debit card",
+       "amount": 3.48
+      }
+     ]
+    },
+    "paylater": {
+     "fee": 5.48,
+     "planLabel": "Pay Later — 4.99% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 4.99% + $0.49 — Pay Later",
+       "amount": 5.48
+      }
+     ]
+    }
+   },
+   "250": {
+    "checkout": {
+     "fee": 9.22,
+     "planLabel": "PayPal Checkout / Guest / Venmo — 3.49% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 3.49% + $0.49 — PayPal Checkout / Guest / Venmo",
+       "amount": 9.22
+      }
+     ]
+    },
+    "card": {
+     "fee": 7.97,
+     "planLabel": "Credit / debit card — 2.99% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 2.99% + $0.49 — Credit / debit card",
+       "amount": 7.97
+      }
+     ]
+    },
+    "paylater": {
+     "fee": 12.97,
+     "planLabel": "Pay Later — 4.99% + $0.49",
+     "components": [
+      {
+       "label": "PayPal 4.99% + $0.49 — Pay Later",
+       "amount": 12.97
+      }
+     ]
+    }
+   }
+  },
+  "stripe_plans": {
+   "25": {
+    "domestic": {
+     "fee": 1.03,
+     "planLabel": "Domestic card — 2.9% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 2.9% + $0.30 — Domestic card",
+       "amount": 1.03
+      }
+     ]
+    },
+    "international": {
+     "fee": 1.4,
+     "planLabel": "International card — 4.4% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 4.4% + $0.30 — International card",
+       "amount": 1.4
+      }
+     ]
+    }
+   },
+   "50": {
+    "domestic": {
+     "fee": 1.75,
+     "planLabel": "Domestic card — 2.9% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 2.9% + $0.30 — Domestic card",
+       "amount": 1.75
+      }
+     ]
+    },
+    "international": {
+     "fee": 2.5,
+     "planLabel": "International card — 4.4% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 4.4% + $0.30 — International card",
+       "amount": 2.5
+      }
+     ]
+    }
+   },
+   "100": {
+    "domestic": {
+     "fee": 3.2,
+     "planLabel": "Domestic card — 2.9% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 2.9% + $0.30 — Domestic card",
+       "amount": 3.2
+      }
+     ]
+    },
+    "international": {
+     "fee": 4.7,
+     "planLabel": "International card — 4.4% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 4.4% + $0.30 — International card",
+       "amount": 4.7
+      }
+     ]
+    }
+   },
+   "250": {
+    "domestic": {
+     "fee": 7.55,
+     "planLabel": "Domestic card — 2.9% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 2.9% + $0.30 — Domestic card",
+       "amount": 7.55
+      }
+     ]
+    },
+    "international": {
+     "fee": 11.3,
+     "planLabel": "International card — 4.4% + $0.30",
+     "components": [
+      {
+       "label": "Stripe 4.4% + $0.30 — International card",
+       "amount": 11.3
+      }
+     ]
+    }
+   }
+  },
+  "shopify_plans": {
+   "25": {
+    "basic__shopify_payments": {
+     "fee": 1.03,
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 1.03
+      }
+     ]
+    },
+    "basic__with_third_party": {
+     "fee": 0.5,
+     "planLabel": "Basic · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 2% (Basic)",
+       "amount": 0.5
+      }
+     ]
+    },
+    "basic__with_third_party_premium": {
+     "fee": 1.34,
+     "planLabel": "Basic — 2.9% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 4.15% + $0.30 (Basic + 1.25% premium)",
+       "amount": 1.34
+      }
+     ]
+    },
+    "grow__shopify_payments": {
+     "fee": 0.98,
+     "planLabel": "Grow — 2.7% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.7% + $0.30 (Grow)",
+       "amount": 0.98
+      }
+     ]
+    },
+    "grow__with_third_party": {
+     "fee": 0.25,
+     "planLabel": "Grow · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 1% (Grow)",
+       "amount": 0.25
+      }
+     ]
+    },
+    "grow__with_third_party_premium": {
+     "fee": 1.29,
+     "planLabel": "Grow — 2.7% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.95% + $0.30 (Grow + 1.25% premium)",
+       "amount": 1.29
+      }
+     ]
+    },
+    "advanced__shopify_payments": {
+     "fee": 0.93,
+     "planLabel": "Advanced — 2.5% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.5% + $0.30 (Advanced)",
+       "amount": 0.93
+      }
+     ]
+    },
+    "advanced__with_third_party": {
+     "fee": 0.15,
+     "planLabel": "Advanced · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.6% (Advanced)",
+       "amount": 0.15
+      }
+     ]
+    },
+    "advanced__with_third_party_premium": {
+     "fee": 1.24,
+     "planLabel": "Advanced — 2.5% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.75% + $0.30 (Advanced + 1.25% premium)",
+       "amount": 1.24
+      }
+     ]
+    },
+    "plus__shopify_payments": {
+     "fee": 0.86,
+     "planLabel": "Plus — 2.25% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.25% + $0.30 (Plus)",
+       "amount": 0.86
+      }
+     ]
+    },
+    "plus__with_third_party": {
+     "fee": 0.05,
+     "planLabel": "Plus · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.2% (Plus)",
+       "amount": 0.05
+      }
+     ]
+    },
+    "plus__with_third_party_premium": {
+     "fee": 1.18,
+     "planLabel": "Plus — 2.25% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.5% + $0.30 (Plus + 1.25% premium)",
+       "amount": 1.18
+      }
+     ]
+    }
+   },
+   "50": {
+    "basic__shopify_payments": {
+     "fee": 1.75,
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 1.75
+      }
+     ]
+    },
+    "basic__with_third_party": {
+     "fee": 1,
+     "planLabel": "Basic · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 2% (Basic)",
+       "amount": 1
+      }
+     ]
+    },
+    "basic__with_third_party_premium": {
+     "fee": 2.38,
+     "planLabel": "Basic — 2.9% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 4.15% + $0.30 (Basic + 1.25% premium)",
+       "amount": 2.38
+      }
+     ]
+    },
+    "grow__shopify_payments": {
+     "fee": 1.65,
+     "planLabel": "Grow — 2.7% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.7% + $0.30 (Grow)",
+       "amount": 1.65
+      }
+     ]
+    },
+    "grow__with_third_party": {
+     "fee": 0.5,
+     "planLabel": "Grow · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 1% (Grow)",
+       "amount": 0.5
+      }
+     ]
+    },
+    "grow__with_third_party_premium": {
+     "fee": 2.28,
+     "planLabel": "Grow — 2.7% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.95% + $0.30 (Grow + 1.25% premium)",
+       "amount": 2.28
+      }
+     ]
+    },
+    "advanced__shopify_payments": {
+     "fee": 1.55,
+     "planLabel": "Advanced — 2.5% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.5% + $0.30 (Advanced)",
+       "amount": 1.55
+      }
+     ]
+    },
+    "advanced__with_third_party": {
+     "fee": 0.3,
+     "planLabel": "Advanced · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.6% (Advanced)",
+       "amount": 0.3
+      }
+     ]
+    },
+    "advanced__with_third_party_premium": {
+     "fee": 2.18,
+     "planLabel": "Advanced — 2.5% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.75% + $0.30 (Advanced + 1.25% premium)",
+       "amount": 2.18
+      }
+     ]
+    },
+    "plus__shopify_payments": {
+     "fee": 1.43,
+     "planLabel": "Plus — 2.25% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.25% + $0.30 (Plus)",
+       "amount": 1.43
+      }
+     ]
+    },
+    "plus__with_third_party": {
+     "fee": 0.1,
+     "planLabel": "Plus · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.2% (Plus)",
+       "amount": 0.1
+      }
+     ]
+    },
+    "plus__with_third_party_premium": {
+     "fee": 2.05,
+     "planLabel": "Plus — 2.25% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.5% + $0.30 (Plus + 1.25% premium)",
+       "amount": 2.05
+      }
+     ]
+    }
+   },
+   "100": {
+    "basic__shopify_payments": {
+     "fee": 3.2,
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 3.2
+      }
+     ]
+    },
+    "basic__with_third_party": {
+     "fee": 2,
+     "planLabel": "Basic · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 2% (Basic)",
+       "amount": 2
+      }
+     ]
+    },
+    "basic__with_third_party_premium": {
+     "fee": 4.45,
+     "planLabel": "Basic — 2.9% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 4.15% + $0.30 (Basic + 1.25% premium)",
+       "amount": 4.45
+      }
+     ]
+    },
+    "grow__shopify_payments": {
+     "fee": 3,
+     "planLabel": "Grow — 2.7% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.7% + $0.30 (Grow)",
+       "amount": 3
+      }
+     ]
+    },
+    "grow__with_third_party": {
+     "fee": 1,
+     "planLabel": "Grow · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 1% (Grow)",
+       "amount": 1
+      }
+     ]
+    },
+    "grow__with_third_party_premium": {
+     "fee": 4.25,
+     "planLabel": "Grow — 2.7% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.95% + $0.30 (Grow + 1.25% premium)",
+       "amount": 4.25
+      }
+     ]
+    },
+    "advanced__shopify_payments": {
+     "fee": 2.8,
+     "planLabel": "Advanced — 2.5% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.5% + $0.30 (Advanced)",
+       "amount": 2.8
+      }
+     ]
+    },
+    "advanced__with_third_party": {
+     "fee": 0.6,
+     "planLabel": "Advanced · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.6% (Advanced)",
+       "amount": 0.6
+      }
+     ]
+    },
+    "advanced__with_third_party_premium": {
+     "fee": 4.05,
+     "planLabel": "Advanced — 2.5% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.75% + $0.30 (Advanced + 1.25% premium)",
+       "amount": 4.05
+      }
+     ]
+    },
+    "plus__shopify_payments": {
+     "fee": 2.55,
+     "planLabel": "Plus — 2.25% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.25% + $0.30 (Plus)",
+       "amount": 2.55
+      }
+     ]
+    },
+    "plus__with_third_party": {
+     "fee": 0.2,
+     "planLabel": "Plus · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.2% (Plus)",
+       "amount": 0.2
+      }
+     ]
+    },
+    "plus__with_third_party_premium": {
+     "fee": 3.8,
+     "planLabel": "Plus — 2.25% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.5% + $0.30 (Plus + 1.25% premium)",
+       "amount": 3.8
+      }
+     ]
+    }
+   },
+   "250": {
+    "basic__shopify_payments": {
+     "fee": 7.55,
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 7.55
+      }
+     ]
+    },
+    "basic__with_third_party": {
+     "fee": 5,
+     "planLabel": "Basic · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 2% (Basic)",
+       "amount": 5
+      }
+     ]
+    },
+    "basic__with_third_party_premium": {
+     "fee": 10.68,
+     "planLabel": "Basic — 2.9% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 4.15% + $0.30 (Basic + 1.25% premium)",
+       "amount": 10.68
+      }
+     ]
+    },
+    "grow__shopify_payments": {
+     "fee": 7.05,
+     "planLabel": "Grow — 2.7% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.7% + $0.30 (Grow)",
+       "amount": 7.05
+      }
+     ]
+    },
+    "grow__with_third_party": {
+     "fee": 2.5,
+     "planLabel": "Grow · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 1% (Grow)",
+       "amount": 2.5
+      }
+     ]
+    },
+    "grow__with_third_party_premium": {
+     "fee": 10.18,
+     "planLabel": "Grow — 2.7% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.95% + $0.30 (Grow + 1.25% premium)",
+       "amount": 10.18
+      }
+     ]
+    },
+    "advanced__shopify_payments": {
+     "fee": 6.55,
+     "planLabel": "Advanced — 2.5% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.5% + $0.30 (Advanced)",
+       "amount": 6.55
+      }
+     ]
+    },
+    "advanced__with_third_party": {
+     "fee": 1.5,
+     "planLabel": "Advanced · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.6% (Advanced)",
+       "amount": 1.5
+      }
+     ]
+    },
+    "advanced__with_third_party_premium": {
+     "fee": 9.68,
+     "planLabel": "Advanced — 2.5% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.75% + $0.30 (Advanced + 1.25% premium)",
+       "amount": 9.68
+      }
+     ]
+    },
+    "plus__shopify_payments": {
+     "fee": 5.93,
+     "planLabel": "Plus — 2.25% + $0.30 · Shopify Payments only",
+     "components": [
+      {
+       "label": "Shopify Payments 2.25% + $0.30 (Plus)",
+       "amount": 5.93
+      }
+     ]
+    },
+    "plus__with_third_party": {
+     "fee": 0.5,
+     "planLabel": "Plus · third-party PG",
+     "components": [
+      {
+       "label": "Shopify third-party transaction fee 0.2% (Plus)",
+       "amount": 0.5
+      }
+     ]
+    },
+    "plus__with_third_party_premium": {
+     "fee": 9.05,
+     "planLabel": "Plus — 2.25% + $0.30 · alongside third-party PG (+1.25%)",
+     "components": [
+      {
+       "label": "Shopify Payments 3.5% + $0.30 (Plus + 1.25% premium)",
+       "amount": 9.05
+      }
+     ]
+    }
+   }
+  },
+  "amazon_high_ticket": {
+   "jewelry@200": {
+    "fee": 40.99,
+    "components": [
+     {
+      "label": "Referral fee — Jewelry 20% up to $250.00 / 5% over $250.00",
+      "amount": 40
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Jewelry"
+   },
+   "jewelry@250": {
+    "fee": 50.99,
+    "components": [
+     {
+      "label": "Referral fee — Jewelry 20% up to $250.00 / 5% over $250.00",
+      "amount": 50
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Jewelry"
+   },
+   "jewelry@300": {
+    "fee": 53.49,
+    "components": [
+     {
+      "label": "Referral fee — Jewelry 20% up to $250.00 / 5% over $250.00",
+      "amount": 52.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Jewelry"
+   },
+   "furniture@200": {
+    "fee": 30.99,
+    "components": [
+     {
+      "label": "Referral fee — Furniture 15% up to $200.00 / 10% over $200.00",
+      "amount": 30
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Furniture"
+   },
+   "furniture@250": {
+    "fee": 35.99,
+    "components": [
+     {
+      "label": "Referral fee — Furniture 15% up to $200.00 / 10% over $200.00",
+      "amount": 35
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Furniture"
+   },
+   "watches@1500": {
+    "fee": 240.99,
+    "components": [
+     {
+      "label": "Referral fee — Watches 16% up to $1,500.00 / 3% over $1,500.00",
+      "amount": 240
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Watches"
+   },
+   "watches@1501": {
+    "fee": 241.02,
+    "components": [
+     {
+      "label": "Referral fee — Watches 16% up to $1,500.00 / 3% over $1,500.00",
+      "amount": 240.03
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Watches"
+   },
+   "electronics_accessories@100": {
+    "fee": 15.99,
+    "components": [
+     {
+      "label": "Referral fee — Electronics Accessories 15% up to $100.00 / 8% over $100.00",
+      "amount": 15
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Electronics Accessories"
+   },
+   "electronics_accessories@250": {
+    "fee": 27.99,
+    "components": [
+     {
+      "label": "Referral fee — Electronics Accessories 15% up to $100.00 / 8% over $100.00",
+      "amount": 27
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Electronics Accessories"
+   },
+   "consumer_electronics@250": {
+    "fee": 20.99,
+    "components": [
+     {
+      "label": "Referral fee — Consumer Electronics 8%",
+      "amount": 20
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Consumer Electronics"
+   },
+   "home_kitchen@250": {
+    "fee": 38.49,
+    "components": [
+     {
+      "label": "Referral fee — Home & Kitchen 15%",
+      "amount": 37.5
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Home & Kitchen"
+   },
+   "clothing@25": {
+    "fee": 5.24,
+    "components": [
+     {
+      "label": "Referral fee — Clothing & Accessories (5% up to $15.00 / 10% $15.00–$20.00 / 17% over $20.00 on the whole price)",
+      "amount": 4.25
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Clothing & Accessories"
+   },
+   "grocery@12": {
+    "fee": 1.95,
+    "components": [
+     {
+      "label": "Referral fee — Grocery & Gourmet (8% up to $15.00 / 15% over $15.00 on the whole price)",
+      "amount": 0.96
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Grocery & Gourmet"
+   },
+   "books_media@20": {
+    "fee": 5.79,
+    "components": [
+     {
+      "label": "Referral fee — Books, DVD, Music, Software, Video 15%",
+      "amount": 3
+     },
+     {
+      "label": "Closing fee (media) $1.80 per item",
+      "amount": 1.8
+     },
+     {
+      "label": "Individual plan $0.99 per item sold",
+      "amount": 0.99
+     }
+    ],
+    "planLabel": "Individual $0.99/item · Books, DVD, Music, Software, Video"
+   }
+  },
+  "tiktok_examples": {
+   "30_plus_5_ship": {
+    "tiktok": {
+     "id": "tiktok",
+     "label": "TikTok Shop (US)",
+     "planLabel": "6% referral",
+     "rank": 4,
+     "fee": 2.1,
+     "feeComponents": [
+      {
+       "label": "Referral fee 6% × $35.00 — official most categories",
+       "amount": 2.1
+      }
+     ],
+     "netProceeds": 32.9,
+     "netProfit": 32.9,
+     "marginPct": 94,
+     "roiPct": null,
+     "bepPrice": 0,
+     "targetPrice": 0,
+     "maxBuyPrice": 24.15,
+     "salesTax": 0,
+     "totalCharge": 35,
+     "expectedRevenue": 35
+    },
+    "shopify": {
+     "id": "shopify",
+     "label": "Shopify Payments (US)",
+     "planLabel": "Basic — 2.9% + $0.30 · Shopify Payments only",
+     "rank": 1,
+     "fee": 1.32,
+     "feeComponents": [
+      {
+       "label": "Shopify Payments 2.9% + $0.30 (Basic)",
+       "amount": 1.32
+      }
+     ],
+     "netProceeds": 33.68,
+     "netProfit": 33.68,
+     "marginPct": 96.23,
+     "roiPct": null,
+     "bepPrice": 0,
+     "targetPrice": 0,
+     "maxBuyPrice": 24.93,
+     "salesTax": 0,
+     "totalCharge": 35,
+     "expectedRevenue": 35
+    },
+    "etsy": {
+     "id": "etsy",
+     "label": "Etsy (US seller)",
+     "planLabel": "US seller — 6.5% + 3% + $0.25 + $0.20",
+     "rank": 5,
+     "fee": 3.78,
+     "feeComponents": [
+      {
+       "label": "Transaction fee 6.5% × $35.00 (price + shipping)",
+       "amount": 2.28
+      },
+      {
+       "label": "Payment processing 3% × $35.00 + $0.25",
+       "amount": 1.3
+      },
+      {
+       "label": "Listing / auto-renew $0.20 per unit",
+       "amount": 0.2
+      }
+     ],
+     "netProceeds": 31.22,
+     "netProfit": 31.22,
+     "marginPct": 89.2,
+     "roiPct": null,
+     "bepPrice": 0,
+     "targetPrice": 0,
+     "maxBuyPrice": 22.47,
+     "salesTax": 0,
+     "totalCharge": 35,
+     "expectedRevenue": 35
+    }
+   }
+  },
+  "ebay_tier": {
+   "5000": {
+    "fee": 680.4,
+    "planLabel": "Most categories",
+    "components": [
+     {
+      "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+      "amount": 680
+     },
+     {
+      "label": "Per-order fee (order over $10)",
+      "amount": 0.4
+     }
+    ]
+   },
+   "7500": {
+    "fee": 1020.4,
+    "planLabel": "Most categories",
+    "components": [
+     {
+      "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+      "amount": 1020
+     },
+     {
+      "label": "Per-order fee (order over $10)",
+      "amount": 0.4
+     }
+    ]
+   },
+   "8000": {
+    "fee": 1032.15,
+    "planLabel": "Most categories",
+    "components": [
+     {
+      "label": "Final value fee — Most categories 13.6% up to $7,500.00 / 2.35% over $7,500.00",
+      "amount": 1031.75
+     },
+     {
+      "label": "Per-order fee (order over $10)",
+      "amount": 0.4
+     }
+    ]
+   }
+  }
+ },
+ "square_margin_50": {
+  "fee": 1.95,
+  "netProceeds": 46.55,
+  "netProfit": 20.55,
+  "expectedRevenue": 48.5,
+  "marginPct": 42.37,
+  "roiPct": 79.04,
+  "bepPrice": 25.45,
+  "targetPrice": 35.83,
+  "maxBuyPrice": 23.42,
+  "adCost": 5.0
+ },
+ "breakeven_roas": {
+  "shopify": {
+   "fee": 1.75,
+   "contribution": 25.75,
+   "breakeven_cac": 25.75,
+   "breakeven_roas": 1.88,
+   "ad_for_20_margin": 16.05,
+   "roas_for_20_margin": 3.02
+  },
+  "etsy": {
+   "fee": 5.2,
+   "contribution": 22.3,
+   "breakeven_cac": 22.3,
+   "breakeven_roas": 2.17,
+   "ad_for_20_margin": 12.6,
+   "roas_for_20_margin": 3.85
+  },
+  "amazon": {
+   "fee": 8.49,
+   "contribution": 19.01,
+   "breakeven_cac": 19.01,
+   "breakeven_roas": 2.55,
+   "ad_for_20_margin": 9.31,
+   "roas_for_20_margin": 5.21
+  },
+  "ebay": {
+   "fee": 7.2,
+   "contribution": 20.3,
+   "breakeven_cac": 20.3,
+   "breakeven_roas": 2.39,
+   "ad_for_20_margin": 10.6,
+   "roas_for_20_margin": 4.58
+  },
+  "tiktok": {
+   "fee": 3,
+   "contribution": 24.5,
+   "breakeven_cac": 24.5,
+   "breakeven_roas": 1.98,
+   "ad_for_20_margin": 14.8,
+   "roas_for_20_margin": 3.28
+  },
+  "stripe": {
+   "fee": 1.75,
+   "contribution": 25.75,
+   "breakeven_cac": 25.75,
+   "breakeven_roas": 1.88,
+   "ad_for_20_margin": 16.05,
+   "roas_for_20_margin": 3.02
+  },
+  "paypal": {
+   "fee": 2.24,
+   "contribution": 25.26,
+   "breakeven_cac": 25.26,
+   "breakeven_roas": 1.92,
+   "ad_for_20_margin": 15.56,
+   "roas_for_20_margin": 3.12
+  }
+ },
+ "shopify_plan_breakeven": [
+  {
+   "from": "basic",
+   "to": "grow",
+   "basis": "card",
+   "delta_pct": 0.2,
+   "price_diff_monthly": 66.0,
+   "price_diff_annual": 60.0,
+   "breakeven_monthly_volume": 33000.0,
+   "breakeven_annual_volume": 30000.0
+  },
+  {
+   "from": "grow",
+   "to": "advanced",
+   "basis": "card",
+   "delta_pct": 0.2,
+   "price_diff_monthly": 294.0,
+   "price_diff_annual": 270.0,
+   "breakeven_monthly_volume": 147000.0,
+   "breakeven_annual_volume": 135000.0
+  },
+  {
+   "from": "basic",
+   "to": "advanced",
+   "basis": "card",
+   "delta_pct": 0.4,
+   "price_diff_monthly": 360.0,
+   "price_diff_annual": 330.0,
+   "breakeven_monthly_volume": 90000.0,
+   "breakeven_annual_volume": 82500.0
+  },
+  {
+   "from": "basic",
+   "to": "grow",
+   "basis": "third_party",
+   "delta_pct": 1.0,
+   "price_diff_monthly": 66.0,
+   "price_diff_annual": 60.0,
+   "breakeven_monthly_volume": 6600.0,
+   "breakeven_annual_volume": 6000.0
+  },
+  {
+   "from": "grow",
+   "to": "advanced",
+   "basis": "third_party",
+   "delta_pct": 0.4,
+   "price_diff_monthly": 294.0,
+   "price_diff_annual": 270.0,
+   "breakeven_monthly_volume": 73500.0,
+   "breakeven_annual_volume": 67500.0
+  }
+ ],
+ "fx_rows": {
+  "shopify": {
+   "base": 3.2,
+   "intl": 1.0,
+   "fx": 1.5,
+   "total": 5.7,
+   "effective_pct": 5.7
+  },
+  "stripe": {
+   "base": 3.2,
+   "intl": 1.5,
+   "fx": 1.0,
+   "total": 5.7,
+   "effective_pct": 5.7
+  },
+  "paypal": {
+   "base": 3.98,
+   "intl": 1.5,
+   "fx": 4.0,
+   "total": 9.48,
+   "effective_pct": 9.48
+  },
+  "etsy": {
+   "base": 9.95,
+   "intl": 0.0,
+   "fx": 2.5,
+   "total": 12.45,
+   "effective_pct": 12.45
+  },
+  "amazon": {
+   "base": 15.99,
+   "intl": 0.0,
+   "fx": 1.5,
+   "total": 17.49,
+   "effective_pct": 17.49
+  },
+  "ebay": {
+   "base": 14.0,
+   "intl": 1.65,
+   "fx": 0.0,
+   "total": 15.65,
+   "effective_pct": 15.65
+  },
+  "tiktok": {
+   "base": 6.0,
+   "intl": 0.0,
+   "fx": 0.0,
+   "total": 6.0,
+   "effective_pct": 6.0
+  }
+ },
+ "refund_rows": {
+  "shopify": {
+   "fee": 1.75,
+   "kept": 1.75,
+   "returned": 0.0
+  },
+  "stripe": {
+   "fee": 1.75,
+   "kept": 1.75,
+   "returned": 0.0
+  },
+  "paypal": {
+   "fee": 2.24,
+   "kept": 2.24,
+   "returned": 0.0
+  },
+  "tiktok": {
+   "fee": 3,
+   "kept": 0.6,
+   "returned": 2.4
+  },
+  "etsy": {
+   "fee": 5.2,
+   "kept": 0.0,
+   "returned": 5.2
+  },
+  "ebay_buyer_full": {
+   "fee": 7.2,
+   "kept": 0.0,
+   "returned": 7.2
+  },
+  "ebay_seller_fault": {
+   "fee": 7.2,
+   "kept": 0.4,
+   "returned": 6.8
+  },
+  "ebay_outside": {
+   "fee": 7.2,
+   "kept": 7.2,
+   "returned": 0.0
+  },
+  "amazon": {
+   "fee": 8.49,
+   "kept": 2.49,
+   "returned": 6.0,
+   "admin": 1.5,
+   "item_fee": 0.99,
+   "referral": 7.5
+  },
+  "square": {
+   "fee": 1.95,
+   "kept": 1.95,
+   "returned": 0.0
+  }
+ },
+ "pod_rows": {
+  "shopify": {
+   "fee": 1.11,
+   "net": 9.89,
+   "margin_pct": 35.3
+  },
+  "etsy": {
+   "fee": 3.11,
+   "net": 7.89,
+   "margin_pct": 28.2
+  },
+  "amazon": {
+   "fee": 5.19,
+   "net": 5.81,
+   "margin_pct": 20.8
+  },
+  "ebay": {
+   "fee": 4.21,
+   "net": 6.79,
+   "margin_pct": 24.2
+  },
+  "tiktok": {
+   "fee": 1.68,
+   "net": 9.32,
+   "margin_pct": 33.3
+  },
+  "stripe": {
+   "fee": 1.11,
+   "net": 9.89,
+   "margin_pct": 35.3
+  },
+  "paypal": {
+   "fee": 1.47,
+   "net": 9.53,
+   "margin_pct": 34.0
+  }
+ },
+ "high_ticket": {
+  "10": {
+   "shopify": {
+    "fee": 0.59,
+    "effective_pct": 5.9
+   },
+   "etsy": {
+    "fee": 1.4,
+    "effective_pct": 14.0
+   },
+   "amazon": {
+    "fee": 2.49,
+    "effective_pct": 24.9
+   },
+   "ebay": {
+    "fee": 1.66,
+    "effective_pct": 16.6
+   },
+   "tiktok": {
+    "fee": 0.6,
+    "effective_pct": 6.0
+   },
+   "stripe": {
+    "fee": 0.59,
+    "effective_pct": 5.9
+   },
+   "paypal": {
+    "fee": 0.84,
+    "effective_pct": 8.4
+   }
+  },
+  "50": {
+   "shopify": {
+    "fee": 1.75,
+    "effective_pct": 3.5
+   },
+   "etsy": {
+    "fee": 5.2,
+    "effective_pct": 10.4
+   },
+   "amazon": {
+    "fee": 8.49,
+    "effective_pct": 16.98
+   },
+   "ebay": {
+    "fee": 7.2,
+    "effective_pct": 14.4
+   },
+   "tiktok": {
+    "fee": 3,
+    "effective_pct": 6.0
+   },
+   "stripe": {
+    "fee": 1.75,
+    "effective_pct": 3.5
+   },
+   "paypal": {
+    "fee": 2.24,
+    "effective_pct": 4.48
+   }
+  },
+  "150": {
+   "shopify": {
+    "fee": 4.65,
+    "effective_pct": 3.1
+   },
+   "etsy": {
+    "fee": 14.7,
+    "effective_pct": 9.8
+   },
+   "amazon": {
+    "fee": 23.49,
+    "effective_pct": 15.66
+   },
+   "ebay": {
+    "fee": 20.8,
+    "effective_pct": 13.87
+   },
+   "tiktok": {
+    "fee": 9,
+    "effective_pct": 6.0
+   },
+   "stripe": {
+    "fee": 4.65,
+    "effective_pct": 3.1
+   },
+   "paypal": {
+    "fee": 5.73,
+    "effective_pct": 3.82
+   }
+  },
+  "250": {
+   "shopify": {
+    "fee": 7.55,
+    "effective_pct": 3.02
+   },
+   "etsy": {
+    "fee": 24.2,
+    "effective_pct": 9.68
+   },
+   "amazon": {
+    "fee": 38.49,
+    "effective_pct": 15.4
+   },
+   "ebay": {
+    "fee": 34.4,
+    "effective_pct": 13.76
+   },
+   "tiktok": {
+    "fee": 15,
+    "effective_pct": 6.0
+   },
+   "stripe": {
+    "fee": 7.55,
+    "effective_pct": 3.02
+   },
+   "paypal": {
+    "fee": 9.22,
+    "effective_pct": 3.69
+   }
+  },
+  "500": {
+   "shopify": {
+    "fee": 14.8,
+    "effective_pct": 2.96
+   },
+   "etsy": {
+    "fee": 47.95,
+    "effective_pct": 9.59
+   },
+   "amazon": {
+    "fee": 75.99,
+    "effective_pct": 15.2
+   },
+   "ebay": {
+    "fee": 68.4,
+    "effective_pct": 13.68
+   },
+   "tiktok": {
+    "fee": 30,
+    "effective_pct": 6.0
+   },
+   "stripe": {
+    "fee": 14.8,
+    "effective_pct": 2.96
+   },
+   "paypal": {
+    "fee": 17.94,
+    "effective_pct": 3.59
+   }
+  }
+ }
+}

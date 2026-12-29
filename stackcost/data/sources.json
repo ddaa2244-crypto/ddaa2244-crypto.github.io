@@ -1,0 +1,3075 @@
+{
+ "meta": {
+  "name": "StackCost SEO guides — sources and verification (batch 1 + batch 2 + batch 3)",
+  "project": "M4 StackCost — 30 English SEO cost guides (10 batch 1 + 10 batch 2 + 10 batch 3)",
+  "checked_at": "2026-12-23",
+  "batch1_checked_at": "2026-12-22",
+  "batch2_checked_at": "2026-12-23",
+  "currency": "USD",
+  "base_url": "https://ddaa2244-crypto.github.io/stackcost",
+  "source_database": "data/apps.json (StackCost v2, 60 apps, 12 categories, checked 2026-12-22; batch 2 and batch 3 re-verified 2026-12-23)",
+  "batch2_verification_method_legend": {
+   "official_page_fetch": "Vendor's official pricing page fetched on 2026-12-23 and the cited plan/rate text read directly from the page.",
+   "official_page_fetch_with_selector_audit": "Official pricing page fetched on 2026-12-23; tier prices are rendered client-side by the page's own slider/selector and were recorded from that selector during the 2026-12-22 StackCost v2 audit.",
+   "official_page_fetch_with_official_doc": "Official pricing page fetched on 2026-12-23 plus an official vendor document (pricing docs or help-center pricing article).",
+   "official_page_fetch_with_official_help_center": "Official pricing page fetched on 2026-12-23 plus the vendor's official help-center document for plan limits.",
+   "official_page_fetch_quote_only": "Official pricing page fetched on 2026-12-23; the page publishes plans but no dollar prices, so every tier is Custom quote."
+  },
+  "batch3_verification_method_legend": {
+   "official_page_fetch": "Vendor's official pricing page fetched on 2026-12-23 and the cited plan/rate text read directly from the page.",
+   "official_page_fetch_with_selector_audit": "Official pricing page fetched on 2026-12-23; tier prices are rendered client-side by the page's own slider/selector and were recorded from that selector during the 2026-12-22 StackCost v2 audit.",
+   "official_page_fetch_with_official_doc": "Official pricing page fetched on 2026-12-23 plus an official vendor document (pricing docs, plan guide or help-center pricing article).",
+   "official_page_fetch_with_official_help_center": "Official pricing page fetched on 2026-12-23 plus the vendor's official help-center document for plan limits.",
+   "official_page_fetch_quote_only": "Official pricing page fetched on 2026-12-23; the vendor publishes no dollar prices, so every tier is Custom quote."
+  },
+  "totals": {
+   "guides": 30,
+   "batch1_guides": 10,
+   "batch2_guides": 10,
+   "batch3_guides": 10,
+   "apps_in_database": 60,
+   "apps_cited_in_batch1": 37,
+   "apps_cited_in_batch2": 30,
+   "apps_cited_in_batch3": 43,
+   "apps_cited_in_guides": 60,
+   "official_urls_listed_batch1": 105,
+   "official_urls_listed_batch2": 44,
+   "official_urls_listed_batch3": 97,
+   "batch2_tco_cells_rendered": 175,
+   "batch2_tco_cells_marked_custom_quote": 18,
+   "batch3_tco_cells_rendered": 237,
+   "batch3_tco_cells_marked_custom_quote": 19,
+   "batch2_verification_method_counts": {
+    "official_page_fetch_with_selector_audit": 7,
+    "official_page_fetch_with_official_doc": 3,
+    "official_page_fetch": 17,
+    "official_page_fetch_quote_only": 2,
+    "official_page_fetch_with_official_help_center": 1
+   },
+   "batch3_verification_method_counts": {
+    "official_page_fetch_with_selector_audit": 17,
+    "official_page_fetch": 19,
+    "official_page_fetch_with_official_doc": 2,
+    "official_page_fetch_quote_only": 3,
+    "official_page_fetch_with_official_help_center": 2
+   }
+  },
+  "notes": [
+   "Batch 1 prices were checked on 2026-12-22 and are preserved unchanged; batch 2 and batch 3 prices were checked on 2026-12-23.",
+   "All prices are public list prices in USD on monthly billing unless the guide says otherwise; annual discounts and promotions are excluded from TCO.",
+   "Custom quote means the vendor publishes no price for that tier; no estimate is substituted."
+  ]
+ },
+ "guides": [
+  {
+   "slug": "mailerlite-vs-brevo-pricing-2027",
+   "batch": "batch2",
+   "checked_at": "2026-12-23",
+   "title": "MailerLite vs Brevo Pricing (2027): Cheaper Email at 500–10,000 Orders?",
+   "target_keyword": "mailerlite vs brevo pricing 2027",
+   "apps": [
+    "mailerlite",
+    "brevo",
+    "omnisend",
+    "mailchimp"
+   ],
+   "official_urls": [
+    "https://www.mailerlite.com/pricing",
+    "https://www.brevo.com/pricing/",
+    "https://www.brevo.com/pricing.md",
+    "https://www.omnisend.com/pricing/",
+    "https://mailchimp.com/pricing/marketing/"
+   ]
+  },
+  {
+   "slug": "omnisend-vs-mailchimp-pricing-2027",
+   "batch": "batch2",
+   "checked_at": "2026-12-23",
+   "title": "Omnisend vs Mailchimp Pricing (2027): Cheaper at 500–10,000 Orders?",
+   "target_keyword": "omnisend vs mailchimp pricing 2027",
+   "apps": [
+    "omnisend",
+    "mailchimp",
+    "mailerlite",
+    "brevo"
+   ],
+   "official_urls": [
+    "https://www.omnisend.com/pricing/",
+    "https://mailchimp.com/pricing/marketing/",
+    "https://www.mailerlite.com/pricing",
+    "https://www.brevo.com/pricing/",
+    "https://www.brevo.com/pricing.md"
+   ]
+  },
+  {
+   "slug": "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027",
+   "batch": "batch2",
+   "checked_at": "2026-12-23",
+   "title": "Lifetimely vs TrueProfit vs BeProfit Pricing (2027): Shopify Profit App Costs",
+   "target_keyword": "lifetimely vs trueprofit pricing 2027",
+   "apps": [
+    "lifetimely",
+    "trueprofit",
+    "beprofit",
+    "triple-whale",
+    "polar-analytics"
+   ],
+   "official_urls": [
+    "https://useamp.com/pricing/",
+    "https://apps.shopify.com/lifetimely-lifetime-value-and-profit-analytics",
+    "https://trueprofit.io/pricing/",
+    "https://beprofit.co/pricing/",
+    "https://www.triplewhale.com/pricing",
+    "https://www.polaranalytics.com/pricing"
+   ]
+  },
+  {
+   "slug": "aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027",
+   "batch": "batch2",
+   "checked_at": "2026-12-23",
+   "title": "AfterSell vs Upsell.com vs Zipify OCU vs Rebuy Pricing (2027)",
+   "target_keyword": "aftersell vs upsell.com pricing 2027",
+   "apps": [
+    "aftersell",
+    "upsell-com",
+    "zipify-ocu",
+    "rebuy"
+   ],
+   "official_urls": [
+    "https://www.aftersell.com/pricing",
+    "https://docs.aftersell.com/aftersell/aftersell_billing_pricing",
+    "https://upsell.com/pricing",
+    "https://help.upsell.com/en/article/how-much-does-upsellcom-cost-is-there-a-free-trial-transparent-pricing-no-hidden-fees-full-access-14-day-free-trial-shopify-rousx9/",
+    "https://zipify.com/pricing/",
+    "https://help.zipify.com/en/articles/4571658-plan-billing-for-your-subscription-ocu",
+    "https://rebuyengine.com/pricing/"
+   ]
+  },
+  {
+   "slug": "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027",
+   "batch": "batch2",
+   "checked_at": "2026-12-23",
+   "title": "PageFly vs GemPages vs Shogun vs Replo Pricing (2027): Shopify Page Builders",
+   "target_keyword": "pagefly vs gempages pricing 2027",
+   "apps": [
+    "pagefly",
+    "gempages",
+    "shogun",
+    "replo"
+   ],
+   "official_urls": [
+    "https://pagefly.io/pages/pricing",
+    "https://www.gempages.net/pricing",
+    "https://www.getshogun.com/pricing",
+    "https://www.replo.app/pricing"
+   ]
+  },
+  {
+   "slug": "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027",
+   "batch": "batch2",
+   "checked_at": "2026-12-23",
+   "title": "A2X vs Synder vs TaxJar vs QuickBooks Online Pricing for Shopify (2027)",
+   "target_keyword": "a2x vs synder pricing 2027",
+   "apps": [
+    "a2x",
+    "synder",
+    "taxjar",
+    "quickbooks-online"
+   ],
+   "official_urls": [
+    "https://www.a2xaccounting.com/pricing",
+    "https://www.a2xaccounting.com/shopify/pricing",
+    "https://synderapp.com/pricing/",
+    "https://www.taxjar.com/pricing",
+    "https://support.taxjar.com/article/139-how-much-does-taxjar-cost",
+    "https://quickbooks.intuit.com/pricing/"
+   ]
+  },
+  {
+   "slug": "vendoo-vs-list-perfectly-vs-crosslist-pricing-2027",
+   "batch": "batch2",
+   "checked_at": "2026-12-23",
+   "title": "Vendoo vs List Perfectly vs Crosslist Pricing (2027): Reseller App Costs",
+   "target_keyword": "vendoo vs list perfectly pricing 2027",
+   "apps": [
+    "vendoo",
+    "list-perfectly",
+    "crosslist"
+   ],
+   "official_urls": [
+    "https://vendoo.co/pricing",
+    "https://listperfectly.com/pricing/",
+    "https://crosslist.com/pricing"
+   ]
+  },
+  {
+   "slug": "semrush-vs-ahrefs-vs-surfer-seo-pricing-2027",
+   "batch": "batch2",
+   "checked_at": "2026-12-23",
+   "title": "Semrush vs Ahrefs vs Surfer SEO Pricing (2027): Which SEO Tool Is Worth It?",
+   "target_keyword": "semrush vs ahrefs pricing 2027",
+   "apps": [
+    "semrush",
+    "ahrefs",
+    "surfer-seo"
+   ],
+   "official_urls": [
+    "https://www.semrush.com/pricing/",
+    "https://ahrefs.com/pricing",
+    "https://surferseo.com/pricing/"
+   ]
+  },
+  {
+   "slug": "shopify-pricing-plans-2027",
+   "batch": "batch2",
+   "checked_at": "2026-12-23",
+   "title": "Shopify Pricing Plans (2027): Basic vs Grow vs Advanced True Cost",
+   "target_keyword": "shopify pricing plans 2027",
+   "apps": [
+    "shopify"
+   ],
+   "official_urls": [
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/your-account/users/users-plan-requirements"
+   ]
+  },
+  {
+   "slug": "loop-returns-vs-aftership-returns-pricing-2027",
+   "batch": "batch2",
+   "checked_at": "2026-12-23",
+   "title": "Loop Returns vs AfterShip Returns Pricing (2027): Shopify Returns App Costs",
+   "target_keyword": "loop returns vs aftership pricing 2027",
+   "apps": [
+    "loop-returns",
+    "aftership"
+   ],
+   "official_urls": [
+    "https://www.loopreturns.com/pricing/",
+    "https://www.aftership.com/pricing",
+    "https://www.aftership.com/returns"
+   ]
+  },
+  {
+   "slug": "postscript-vs-klaviyo-sms-pricing-2027",
+   "batch": "batch3",
+   "checked_at": "2026-12-23",
+   "title": "Postscript vs Klaviyo SMS Pricing (2027): Text Marketing Cost at 500–10,000 Orders",
+   "target_keyword": "postscript vs klaviyo sms pricing 2027",
+   "apps": [
+    "postscript",
+    "klaviyo",
+    "omnisend",
+    "mailchimp"
+   ],
+   "official_urls": [
+    "https://postscript.io/pricing",
+    "https://www.klaviyo.com/pricing",
+    "https://www.omnisend.com/pricing/",
+    "https://mailchimp.com/pricing/marketing/"
+   ]
+  },
+  {
+   "slug": "klaviyo-vs-omnisend-pricing-2027",
+   "batch": "batch3",
+   "checked_at": "2026-12-23",
+   "title": "Klaviyo vs Omnisend Pricing (2027): Email Cost at 500–10,000 Orders",
+   "target_keyword": "klaviyo vs omnisend pricing 2027",
+   "apps": [
+    "klaviyo",
+    "omnisend",
+    "mailchimp",
+    "mailerlite",
+    "brevo"
+   ],
+   "official_urls": [
+    "https://www.klaviyo.com/pricing",
+    "https://www.omnisend.com/pricing/",
+    "https://mailchimp.com/pricing/marketing/",
+    "https://www.mailerlite.com/pricing",
+    "https://www.brevo.com/pricing/",
+    "https://www.brevo.com/pricing.md"
+   ]
+  },
+  {
+   "slug": "smile-io-vs-yotpo-loyalty-pricing-2027",
+   "batch": "batch3",
+   "checked_at": "2026-12-23",
+   "title": "Smile.io vs Yotpo Loyalty Pricing (2027): Rewards Program Costs for Shopify",
+   "target_keyword": "smile.io vs yotpo loyalty pricing 2027",
+   "apps": [
+    "smile-io",
+    "yotpo",
+    "stamped",
+    "okendo"
+   ],
+   "official_urls": [
+    "https://smile.io/pricing",
+    "https://www.yotpo.com/pricing/",
+    "https://www.yotpo.com/pricing/loyalty/",
+    "https://stamped.io/pricing",
+    "https://apps.shopify.com/product-reviews-addon",
+    "https://okendo.io/pricing/",
+    "https://apps.shopify.com/okendo-reviews"
+   ]
+  },
+  {
+   "slug": "tidio-vs-gorgias-pricing-2027",
+   "batch": "batch3",
+   "checked_at": "2026-12-23",
+   "title": "Tidio vs Gorgias Pricing (2027): Live Chat Helpdesk Cost at 500–10,000 Orders",
+   "target_keyword": "tidio vs gorgias pricing 2027",
+   "apps": [
+    "tidio",
+    "gorgias",
+    "richpanel",
+    "freshdesk",
+    "intercom"
+   ],
+   "official_urls": [
+    "https://www.tidio.com/pricing/",
+    "https://help.tidio.com/articles/pricing/",
+    "https://www.gorgias.com/pricing",
+    "https://www.gorgias.com/blog/gorgias-plan",
+    "https://www.richpanel.com/pricing",
+    "https://www.freshworks.com/freshdesk/pricing/",
+    "https://www.intercom.com/pricing"
+   ]
+  },
+  {
+   "slug": "cin7-vs-quickbooks-online-pricing-2027",
+   "batch": "batch3",
+   "checked_at": "2026-12-23",
+   "title": "Cin7 vs QuickBooks Online Pricing (2027): Inventory and Accounting Cost for Shopify",
+   "target_keyword": "cin7 vs quickbooks online pricing 2027",
+   "apps": [
+    "cin7",
+    "quickbooks-online",
+    "a2x",
+    "taxjar"
+   ],
+   "official_urls": [
+    "https://www.cin7.com/pricing/",
+    "https://quickbooks.intuit.com/pricing/",
+    "https://www.a2xaccounting.com/pricing",
+    "https://www.a2xaccounting.com/shopify/pricing",
+    "https://www.taxjar.com/pricing",
+    "https://support.taxjar.com/article/139-how-much-does-taxjar-cost"
+   ]
+  },
+  {
+   "slug": "printify-pricing-2027",
+   "batch": "batch3",
+   "checked_at": "2026-12-23",
+   "title": "Printify Pricing (2027): Free vs Premium and Print-on-Demand Cost per Order",
+   "target_keyword": "printify pricing 2027",
+   "apps": [
+    "printify"
+   ],
+   "official_urls": [
+    "https://printify.com/pricing/",
+    "https://help.printify.com/hc/en-us/articles/4483625875601"
+   ]
+  },
+  {
+   "slug": "shipbob-pricing-2027",
+   "batch": "batch3",
+   "checked_at": "2026-12-23",
+   "title": "ShipBob Pricing (2027): Fulfillment, Storage and Per-Order Cost vs Shipping Software",
+   "target_keyword": "shipbob pricing 2027",
+   "apps": [
+    "shipbob",
+    "shipstation",
+    "shippo",
+    "easyship"
+   ],
+   "official_urls": [
+    "https://www.shipbob.com/pricing/",
+    "https://www.shipstation.com/pricing/",
+    "https://goshippo.com/pricing/",
+    "https://support.goshippo.com/hc/en-us/articles/360003855652-Shippo-Subscription-Plan-Overview",
+    "https://www.easyship.com/plans",
+    "https://apps.shopify.com/easyship"
+   ]
+  },
+  {
+   "slug": "triple-whale-vs-polar-analytics-pricing-2027",
+   "batch": "batch3",
+   "checked_at": "2026-12-23",
+   "title": "Triple Whale vs Polar Analytics Pricing (2027): Quote-Only Analytics Compared",
+   "target_keyword": "triple whale vs polar analytics pricing 2027",
+   "apps": [
+    "triple-whale",
+    "polar-analytics",
+    "lifetimely",
+    "trueprofit",
+    "beprofit"
+   ],
+   "official_urls": [
+    "https://www.triplewhale.com/pricing",
+    "https://www.polaranalytics.com/pricing",
+    "https://useamp.com/pricing/",
+    "https://apps.shopify.com/lifetimely-lifetime-value-and-profit-analytics",
+    "https://trueprofit.io/pricing/",
+    "https://beprofit.co/pricing/"
+   ]
+  },
+  {
+   "slug": "cheapest-shopify-app-stack-2027",
+   "batch": "batch3",
+   "checked_at": "2026-12-23",
+   "title": "Cheapest Shopify App Stack (2027): $72 to $1,033 a Month at 100–10,000 Orders",
+   "target_keyword": "cheapest shopify app stack 2027",
+   "apps": [
+    "brevo",
+    "mailerlite",
+    "klaviyo",
+    "loox",
+    "judge-me",
+    "junip",
+    "yotpo",
+    "gorgias",
+    "freshdesk",
+    "intercom",
+    "appstle",
+    "recharge",
+    "skio",
+    "shippo",
+    "easyship",
+    "shipstation",
+    "make",
+    "pabbly-connect",
+    "zapier",
+    "pagefly",
+    "gempages",
+    "replo"
+   ],
+   "official_urls": [
+    "https://www.brevo.com/pricing/",
+    "https://www.brevo.com/pricing.md",
+    "https://www.mailerlite.com/pricing",
+    "https://www.klaviyo.com/pricing",
+    "https://loox.app/pricing",
+    "https://apps.shopify.com/loox",
+    "https://judge.me/pricing",
+    "https://junip.co/pricing",
+    "https://apps.shopify.com/junip",
+    "https://www.yotpo.com/pricing/",
+    "https://www.yotpo.com/pricing/loyalty/",
+    "https://www.gorgias.com/pricing",
+    "https://www.gorgias.com/blog/gorgias-plan",
+    "https://www.freshworks.com/freshdesk/pricing/",
+    "https://www.intercom.com/pricing",
+    "https://appstle.com/products/appstle-subscriptions-pricing/",
+    "https://help.appstle.com/en/articles/5276474-choose-the-right-appstle-subscriptions-plan",
+    "https://rechargepayments.com/pricing/",
+    "https://skio.com/pricing/",
+    "https://apps.shopify.com/skio",
+    "https://goshippo.com/pricing/",
+    "https://support.goshippo.com/hc/en-us/articles/360003855652-Shippo-Subscription-Plan-Overview",
+    "https://www.easyship.com/plans",
+    "https://apps.shopify.com/easyship",
+    "https://www.shipstation.com/pricing/",
+    "https://www.make.com/en/pricing",
+    "https://www.pabbly.com/connect/",
+    "https://buy.pabbly.com/content/connect-pricing.md",
+    "https://zapier.com/pricing",
+    "https://pagefly.io/pages/pricing",
+    "https://www.gempages.net/pricing",
+    "https://www.replo.app/pricing"
+   ]
+  },
+  {
+   "slug": "shopify-app-annual-billing-discounts-2027",
+   "batch": "batch3",
+   "checked_at": "2026-12-23",
+   "title": "Shopify App Annual Billing Discounts (2027): What Yearly Plans Save on 12 Apps",
+   "target_keyword": "shopify app annual billing discounts 2027",
+   "apps": [
+    "shopify",
+    "mailerlite",
+    "brevo",
+    "mailchimp",
+    "gorgias",
+    "shippo",
+    "easyship",
+    "aftership",
+    "appstle",
+    "richpanel",
+    "tidio",
+    "okendo"
+   ],
+   "official_urls": [
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/your-account/users/users-plan-requirements",
+    "https://www.mailerlite.com/pricing",
+    "https://www.brevo.com/pricing/",
+    "https://www.brevo.com/pricing.md",
+    "https://mailchimp.com/pricing/marketing/",
+    "https://www.gorgias.com/pricing",
+    "https://www.gorgias.com/blog/gorgias-plan",
+    "https://goshippo.com/pricing/",
+    "https://support.goshippo.com/hc/en-us/articles/360003855652-Shippo-Subscription-Plan-Overview",
+    "https://www.easyship.com/plans",
+    "https://apps.shopify.com/easyship",
+    "https://www.aftership.com/pricing",
+    "https://www.aftership.com/returns",
+    "https://appstle.com/products/appstle-subscriptions-pricing/",
+    "https://help.appstle.com/en/articles/5276474-choose-the-right-appstle-subscriptions-plan",
+    "https://www.richpanel.com/pricing",
+    "https://www.tidio.com/pricing/",
+    "https://help.tidio.com/articles/pricing/",
+    "https://okendo.io/pricing/",
+    "https://apps.shopify.com/okendo-reviews"
+   ]
+  }
+ ],
+ "apps": {
+  "a2x": {
+   "name": "A2X",
+   "category": "accounting-tax",
+   "pricing_status": "published",
+   "official_url": "https://www.a2xaccounting.com/pricing",
+   "secondary_url": "https://www.a2xaccounting.com/shopify/pricing",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027",
+    "cin7-vs-quickbooks-online-pricing-2027"
+   ],
+   "hidden_fee_count": 5,
+   "tco": {
+    "100": 29,
+    "500": 49,
+    "1000": 85,
+    "5000": 125,
+    "10000": 169
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://www.a2xaccounting.com/pricing"
+   ],
+   "observed_2026_12_22": "Most sales channels start at $29/mo for up to 200 orders; Shopify plans from $29 (Mini) to $619 (Premium 50k); one subscription per sales channel; prices rose November 14, 2026.",
+   "verification_note": "Shopify tiers (Basic $49 to 500; Professional $85 to 2,000; Premium 5k $125; Premium 10k $169) were recorded in the 2026-12-22 audit.",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.a2xaccounting.com/pricing",
+     "https://www.a2xaccounting.com/shopify/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: most channels start at $29/month for up to 200 orders; Shopify ladder Mini $29 (200), Basic $49 (500), Professional $85 (2,000), Premium 5k $125, Premium 10k $169, Premium 15k $249, Premium 50k $619; free trial posts the first 3 entries; A2X Multi from $95/month.",
+    "note": "Full Shopify order ladder was recorded on the Shopify pricing page in the 2026-12-22 v2 audit; the main page re-confirmed the $29 starting point and free-trial terms 2026-12-23.",
+    "cited_in_batch2_guides": [
+     "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.a2xaccounting.com/pricing",
+     "https://www.a2xaccounting.com/shopify/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: most channels start at $29/month for up to 200 orders; Shopify ladder Mini $29 (200), Basic $49 (500), Professional $85 (2,000), Premium 5k $125, Premium 10k $169, Premium 15k $249, Premium 50k $619; free trial posts the first 3 entries; A2X Multi from $95/month.",
+    "note": "Full Shopify order ladder was recorded on the Shopify pricing page in the 2026-12-22 v2 audit; the main page re-confirmed the $29 starting point and free-trial terms 2026-12-23.",
+    "cited_in_batch3_guides": [
+     "cin7-vs-quickbooks-online-pricing-2027"
+    ]
+   }
+  },
+  "aftersell": {
+   "name": "AfterSell",
+   "category": "subscriptions-upsell",
+   "pricing_status": "published",
+   "official_url": "https://www.aftersell.com/pricing",
+   "secondary_url": "https://docs.aftersell.com/aftersell/aftersell_billing_pricing",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 34.99,
+    "500": 34.99,
+    "1000": 59.99,
+    "5000": 259.99,
+    "10000": 509.99
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_official_doc",
+    "fetched": [
+     "https://www.aftersell.com/pricing",
+     "https://docs.aftersell.com/aftersell/aftersell_billing_pricing"
+    ],
+    "observed": "Pricing page and official billing docs fetched 2026-12-23: Pre-Purchase $59.99/mo + $0.03 per order above 500 (cap $599.99); Post-Purchase $34.99/mo + $0.05 per order above 500 (cap $999.99); Complete $79.99/mo + $0.07 per order above 500 (cap $1,359.99); first 500 orders included each month; 30-day free trial; Aftersell Max custom for 50,000+ orders.",
+    "note": "The pricing page's order slider changes the displayed copy; the official docs state the first 500 orders are not charged a per-order fee.",
+    "cited_in_batch2_guides": [
+     "aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027"
+    ]
+   }
+  },
+  "aftership": {
+   "name": "AfterShip",
+   "category": "shipping-returns",
+   "pricing_status": "partial",
+   "official_url": "https://www.aftership.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "shipstation-vs-shippo-vs-easyship-pricing",
+    "loop-returns-vs-aftership-returns-pricing-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 11,
+    "500": 35,
+    "1000": 59,
+    "5000": 239,
+    "10000": null
+   },
+   "tco_nulls": [
+    "10000"
+   ],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://www.aftership.com/pricing"
+   ],
+   "observed_2026_12_22": "Tracking Essentials $49/month (annual view; monthly $59) up to 1,000 shipments; Tracking Premium $99 (annual) up to 1,000; above 5,000 shipments is priced with the team; Returns and Shipping are separate products.",
+   "verification_note": "Monthly tier prices (100 $11; 300 $23; 500 $35; 1,000 $59; 2,000 $109; 3,000 $159; 5,000 $239; overage 1.3x unit price) were recorded in the 2026-12-22 audit.",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.aftership.com/pricing",
+     "https://www.aftership.com/returns"
+    ],
+    "observed": "Pricing page fetched 2026-12-23 (annual view shown by default): Returns Essentials $59 (100 returns), $245 (500), $479 (1,000), $2,399 (5,000) monthly; annual billing saves 18%; overage 1.3x the unit price; Returns Premium adds AI RMA review, AI exchanges, warranty management, analytics and API; Tracking and Shipping are separate products.",
+    "note": "Monthly tier values were recorded in the 2026-12-22 v2 audit; the 2026-12-23 page shows the annual view by default, which matches the 18% annual discount.",
+    "cited_in_batch2_guides": [
+     "loop-returns-vs-aftership-returns-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.aftership.com/pricing",
+     "https://www.aftership.com/returns"
+    ],
+    "observed": "Pricing page fetched 2026-12-23 (annual view shown by default): Returns Essentials $59 (100 returns), $245 (500), $479 (1,000), $2,399 (5,000) monthly; annual billing saves 18%; overage 1.3x the unit price; Returns Premium adds AI RMA review, AI exchanges, warranty management, analytics and API; Tracking and Shipping are separate products.",
+    "note": "Monthly tier values were recorded in the 2026-12-22 v2 audit; the 2026-12-23 page shows the annual view by default, which matches the 18% annual discount.",
+    "cited_in_batch3_guides": [
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "ahrefs": {
+   "name": "Ahrefs",
+   "category": "seo-content",
+   "pricing_status": "published",
+   "official_url": "https://ahrefs.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "semrush-vs-ahrefs-vs-surfer-seo-pricing-2027"
+   ],
+   "hidden_fee_count": 5,
+   "tco": {
+    "100": 129,
+    "500": 129,
+    "1000": 129,
+    "5000": 129,
+    "10000": 129
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://ahrefs.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Lite $129/mo (750 tracked keywords, 100,000 crawl credits, 6 months history, 1 user); Standard $249 (2,000 keywords, 500,000 crawl credits, 20 projects); Advanced $449 (5,000 keywords, 1.5M crawl credits, 50 projects); annual billing saves up to 17%; extra users $40/$60/$80 per month.",
+    "note": "Prices shown are the monthly rates; the page notes annual billing saves up to 17%.",
+    "cited_in_batch2_guides": [
+     "semrush-vs-ahrefs-vs-surfer-seo-pricing-2027"
+    ]
+   }
+  },
+  "appstle": {
+   "name": "Appstle Subscriptions",
+   "category": "subscriptions-upsell",
+   "pricing_status": "published",
+   "official_url": "https://appstle.com/products/appstle-subscriptions-pricing/",
+   "secondary_url": "https://help.appstle.com/en/articles/5276474-choose-the-right-appstle-subscriptions-plan",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "recharge-vs-skio-vs-appstle-pricing",
+    "cheapest-shopify-app-stack-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 10,
+    "500": 30,
+    "1000": 30,
+    "5000": 100,
+    "10000": 300
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://appstle.com/products/appstle-subscriptions-pricing/"
+   ],
+   "observed_2026_12_22": "Free up to $500/mo subscription revenue; Starter $10 up to $5,000; Business $30 up to $15,000; Business Premium $100 up to $100,000; Enterprise $300 up to $500,000; 0% transaction fees; yearly saves 20%.",
+   "verification_note": "Shopify listing and help-center plan guide were cross-checked in the 2026-12-22 audit.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://appstle.com/products/appstle-subscriptions-pricing/",
+     "https://help.appstle.com/en/articles/5276474-choose-the-right-appstle-subscriptions-plan"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free $0 up to $500/mo subscription revenue; Starter $10 up to $5,000; Business $30 up to $15,000; Business Premium $100 up to $100,000; Enterprise $300 up to $500,000; Enterprise Plus custom; 0% transaction fee on every plan; yearly billing saves 20%.",
+    "note": "Bands are set by monthly subscription revenue, not order count; the pricing page includes a revenue slider.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027",
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "beprofit": {
+   "name": "BeProfit",
+   "category": "profit-analytics",
+   "pricing_status": "partial",
+   "official_url": "https://beprofit.co/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027",
+    "triple-whale-vs-polar-analytics-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 0,
+    "500": 44,
+    "1000": 129,
+    "5000": null,
+    "10000": null
+   },
+   "tco_nulls": [
+    "5000",
+    "10000"
+   ],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://beprofit.co/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free $0 up to 150 new orders/month; Basic $29/450 orders; Pro $99/900; Scale $149/1,700; Enterprise from $249 up to 3,000 orders; monthly plans $0.30 per extra order up to $500 per cycle; annual plans pay no overage; band prices above 3,000 orders are not published; MCP included on every plan.",
+    "note": "At 5,000 and 10,000 orders the page requires Enterprise and does not publish the band price, so those cells are Custom quote.",
+    "cited_in_batch2_guides": [
+     "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://beprofit.co/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free $0 up to 150 new orders/month; Basic $29/450 orders; Pro $99/900; Scale $149/1,700; Enterprise from $249 up to 3,000 orders; monthly plans $0.30 per extra order up to $500 per cycle; annual plans pay no overage; band prices above 3,000 orders are not published; MCP included on every plan.",
+    "note": "At 5,000 and 10,000 orders the page requires Enterprise and does not publish the band price, so those cells are Custom quote.",
+    "cited_in_batch3_guides": [
+     "triple-whale-vs-polar-analytics-pricing-2027"
+    ]
+   }
+  },
+  "brevo": {
+   "name": "Brevo",
+   "category": "email-sms",
+   "pricing_status": "published",
+   "official_url": "https://www.brevo.com/pricing/",
+   "secondary_url": "https://www.brevo.com/pricing.md",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "klaviyo-vs-mailchimp-pricing-2027",
+    "cheaper-alternatives-to-klaviyo",
+    "mailerlite-vs-brevo-pricing-2027",
+    "omnisend-vs-mailchimp-pricing-2027",
+    "klaviyo-vs-omnisend-pricing-2027",
+    "cheapest-shopify-app-stack-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 5,
+   "tco": {
+    "100": 9,
+    "500": 25,
+    "1000": 32,
+    "5000": 82,
+    "10000": 249
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_official_doc",
+   "verified_urls_2026_12_22": [
+    "https://www.brevo.com/pricing/"
+   ],
+   "observed_2026_12_22": "Starter $9/mo or $97/yr; Standard $18/mo or $194/yr; Professional $499/mo (10 seats); Free forever; email-volume tiers 5,000-250,000 emails.",
+   "verification_note": "Email-volume tier prices ($9 to $249 Starter/Standard) cross-checked against Brevo's official pricing.md price table in the 2026-12-22 v2 audit.",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_official_doc",
+    "fetched": [
+     "https://www.brevo.com/pricing/",
+     "https://www.brevo.com/pricing.md"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Starter $9/month or $97/year; Standard $18/month or $194/year; Professional $499/month (10 seats included); Free forever (300 emails/day); monthly email-volume tiers from 5,000 to 250,000 emails; SMS credits sold separately.",
+    "note": "Email-volume ladder ($9 to $249 Starter/Standard) cross-checked with Brevo's official pricing.md price table in the 2026-12-22 v2 audit; headline prices re-confirmed 2026-12-23.",
+    "cited_in_batch2_guides": [
+     "mailerlite-vs-brevo-pricing-2027",
+     "omnisend-vs-mailchimp-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_official_doc",
+    "fetched": [
+     "https://www.brevo.com/pricing/",
+     "https://www.brevo.com/pricing.md"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Starter $9/month or $97/year; Standard $18/month or $194/year; Professional $499/month (10 seats included); Free forever (300 emails/day); monthly email-volume tiers from 5,000 to 250,000 emails; SMS credits sold separately.",
+    "note": "Email-volume ladder ($9 to $249 Starter/Standard) cross-checked with Brevo's official pricing.md price table in the 2026-12-22 v2 audit; headline prices re-confirmed 2026-12-23.",
+    "cited_in_batch3_guides": [
+     "klaviyo-vs-omnisend-pricing-2027",
+     "cheapest-shopify-app-stack-2027",
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "cin7": {
+   "name": "Cin7",
+   "category": "reseller-sourcing",
+   "pricing_status": "published",
+   "official_url": "https://www.cin7.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "cin7-vs-quickbooks-online-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 349,
+    "500": 349,
+    "1000": 599,
+    "5000": 1199,
+    "10000": 1199
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.cin7.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Standard $349/month (5 users, 6,000 sale orders/year, 2 e-commerce/app integrations); Pro $599 (10 users, 24,000 orders/year, 4 integrations, MRP); Advanced $1,199 (15 users, 120,000 orders/year, 6 integrations); Omni custom; prices USD excluding taxes, for new customers; QuickBooks Online and Xero accounting integrations included; add-ons include extra volume/users/integrations, B2B portal, POS, API, ForesightAI, Advanced WMS on lower plans.",
+    "note": "Annual sale-order caps in monthly equivalents: 500 on Standard, 2,000 on Pro, 10,000 on Advanced.",
+    "cited_in_batch3_guides": [
+     "cin7-vs-quickbooks-online-pricing-2027"
+    ]
+   }
+  },
+  "crosslist": {
+   "name": "Crosslist",
+   "category": "reseller-sourcing",
+   "pricing_status": "published",
+   "official_url": "https://crosslist.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "vendoo-vs-list-perfectly-vs-crosslist-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 29.99,
+    "500": 29.99,
+    "1000": 29.99,
+    "5000": 29.99,
+    "10000": 29.99
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://crosslist.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Bronze $29.99 (200 new listings/mo), Silver $34.99 (500), Gold $39.99 (1,000; CSV import/export, auto-delisting, sales analytics), Diamond $44.99 (unlimited); quarterly billing -10%, yearly gives two months free; +$4.99/mo option beside AI credits; 3-day or 30-post money-back trial.",
+    "note": "Flat per-seller pricing with monthly new-listing caps.",
+    "cited_in_batch2_guides": [
+     "vendoo-vs-list-perfectly-vs-crosslist-pricing-2027"
+    ]
+   }
+  },
+  "easyship": {
+   "name": "Easyship",
+   "category": "shipping-returns",
+   "pricing_status": "published",
+   "official_url": "https://www.easyship.com/plans",
+   "secondary_url": "https://apps.shopify.com/easyship",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "shipstation-vs-shippo-vs-easyship-pricing",
+    "shipbob-pricing-2027",
+    "cheapest-shopify-app-stack-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 5,
+   "tco": {
+    "100": 29,
+    "500": 29,
+    "1000": 69,
+    "5000": 99,
+    "10000": 199
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://www.easyship.com/plans",
+    "https://apps.shopify.com/easyship"
+   ],
+   "observed_2026_12_22": "Free up to 50 shipments/mo; Plus $29/mo up to 500 shipments; Premier $69/mo up to 2,500; Scale from $99/mo for 5,000-10,000 shipments ($99-$199 range); Enterprise custom; annual saves 20%.",
+   "verification_note": "Plan prices were confirmed against the official Shopify listing during the 2026-12-22 audit.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.easyship.com/plans",
+     "https://apps.shopify.com/easyship"
+    ],
+    "observed": "Plans page fetched 2026-12-23: Free forever up to 50 shipments/month; Plus, Premier, Scale and Enterprise tiers with an annual billing toggle showing 20% off; API overage rates listed; 14-day trial on paid plans. Plan dollar amounts are rendered client-side and were not visible in the fetched text.",
+    "note": "Tier values (Plus $29 up to 500 shipments; Premier $69 up to 2,500; Scale $99–$199 for 5,000–10,000; annual saves about 20%: Plus $276/yr, Premier $660/yr, Scale $948/yr) were recorded from the selector during the 2026-12-22 v2 audit.",
+    "cited_in_batch3_guides": [
+     "shipbob-pricing-2027",
+     "cheapest-shopify-app-stack-2027",
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "freshdesk": {
+   "name": "Freshdesk",
+   "category": "helpdesk",
+   "pricing_status": "published",
+   "official_url": "https://www.freshworks.com/freshdesk/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing",
+    "tidio-vs-gorgias-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 23,
+    "500": 23,
+    "1000": 23,
+    "5000": 115,
+    "10000": 230
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://www.freshworks.com/freshdesk/pricing/"
+   ],
+   "observed_2026_12_22": "Growth $19/agent/mo billed annually (monthly $23); Pro $55 annual ($66 monthly); Enterprise $89 annual ($107 monthly); Freddy AI Agent first 500 sessions included; add-ons: AI sessions $49/100, Copilot $29/agent/mo, connector app tasks $80/5,000, MCP actions $15/1,000.",
+   "verification_note": "Monthly Growth price of $23 is the 20%-higher monthly-billing rate recorded in the 2026-12-22 audit.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.freshworks.com/freshdesk/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23 (annual billing shown by default): Growth $19/agent/month billed annually (monthly $23); Pro $55 annual ($66 monthly); Enterprise $89 annual ($107 monthly); Freddy AI Agent first 500 sessions included; add-ons: additional AI Agent sessions $49/100, Copilot $29/agent/month, connector app tasks $80/5,000, MCP actions $15/1,000; 14-day free trial of Enterprise.",
+    "note": "Monthly Growth price of $23 is the 20%-higher monthly-billing rate recorded in the 2026-12-22 v2 audit.",
+    "cited_in_batch3_guides": [
+     "tidio-vs-gorgias-pricing-2027",
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "gempages": {
+   "name": "GemPages",
+   "category": "storefront",
+   "pricing_status": "published",
+   "official_url": "https://www.gempages.net/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 3,
+   "tco": {
+    "100": 29,
+    "500": 29,
+    "1000": 29,
+    "5000": 29,
+    "10000": 29
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.gempages.net/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free 1 page and post-purchase upsell funnel to $100 upsell revenue/month; Build $29/month (unlimited pages, 20 theme sections); Optimize $59 (100 theme sections, unlimited post-purchase upsell revenue with $10 per extra $1,000 above $1,000/month); Enterprise $199 (no commission); 30-day money-back guarantee.",
+    "note": "All prices billed monthly through Shopify.",
+    "cited_in_batch2_guides": [
+     "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.gempages.net/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free 1 page and post-purchase upsell funnel to $100 upsell revenue/month; Build $29/month (unlimited pages, 20 theme sections); Optimize $59 (100 theme sections, unlimited post-purchase upsell revenue with $10 per extra $1,000 above $1,000/month); Enterprise $199 (no commission); 30-day money-back guarantee.",
+    "note": "All prices billed monthly through Shopify.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "gorgias": {
+   "name": "Gorgias",
+   "category": "helpdesk",
+   "pricing_status": "published",
+   "official_url": "https://www.gorgias.com/pricing",
+   "secondary_url": "https://apps.shopify.com/helpdesk",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing",
+    "tidio-vs-gorgias-pricing-2027",
+    "cheapest-shopify-app-stack-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 10,
+    "500": 20,
+    "1000": 50,
+    "5000": 240,
+    "10000": 360
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_official_plan_page",
+   "verified_urls_2026_12_22": [
+    "https://www.gorgias.com/pricing",
+    "https://www.gorgias.com/blog/gorgias-plan"
+   ],
+   "observed_2026_12_22": "Starter $10/mo (50 tickets), Basic $60/mo (300), Pro $360/mo (2,000), Advanced $900/mo (5,000), Enterprise custom; extra tickets $0.40 (Starter/Basic) or $36 per extra 100 on Pro/Advanced; annual saves 17% on Basic and above; 7-day free trial.",
+   "verification_note": "The pricing page's plan cards render client-side; the plan prices were confirmed on Gorgias's official plan page (updated May 14, 2026) and its Shopify listing (from $10/month).",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_official_doc",
+    "fetched": [
+     "https://www.gorgias.com/pricing",
+     "https://www.gorgias.com/blog/gorgias-plan"
+    ],
+    "observed": "Official plan guide fetched 2026-12-23 (updated May 14, 2026): Starter $10/mo (50 tickets, 3 agents), Basic $60/mo (300 tickets), Pro $360/mo (2,000 tickets, unlimited agents), Advanced $900/mo (5,000 tickets), Enterprise custom; a billable ticket is a customer-initiated conversation your team views or responds to; AI-resolved conversations do not count; annual billing discounts and a 7-day free trial are available.",
+    "note": "The pricing page renders plan cards client-side; per-plan prices were read from Gorgias's official plan guide and its Shopify listing in the 2026-12-22 v2 audit and re-confirmed on the plan guide 2026-12-23. Overage: Starter/Basic $0.40 per extra ticket, Pro/Advanced $36 per extra 100.",
+    "cited_in_batch3_guides": [
+     "tidio-vs-gorgias-pricing-2027",
+     "cheapest-shopify-app-stack-2027",
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "intercom": {
+   "name": "Intercom",
+   "category": "helpdesk",
+   "pricing_status": "published",
+   "official_url": "https://www.intercom.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing",
+    "tidio-vs-gorgias-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 5,
+   "tco": {
+    "100": 29,
+    "500": 29,
+    "1000": 29,
+    "5000": 145,
+    "10000": 290
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://www.intercom.com/pricing"
+   ],
+   "observed_2026_12_22": "Essential $29/seat/mo monthly ($19 annual); Fin AI Agent $0.99 per outcome; Advanced / Expert quote only; Pro analytics from $100/workspace/mo; Copilot $29/teammate/mo; Proactive Support Plus from $99/workspace/mo; Fin Voice $1.99 per voice outcome.",
+   "verification_note": "Annual prices are shown by default on the page with a monthly toggle; Essential is $29 monthly.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.intercom.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Essential $29 per seat/month monthly ($19 annual); Fin AI Agent $0.99 per outcome on all plans; Advanced and Expert quote only; Pro add-on from $100/workspace/month; Copilot $29/teammate/month; Proactive Support Plus from $99/workspace/month; annual billing saves up to 35%.",
+    "note": "Annual prices are shown by default on the page with a monthly toggle; Essential is $29 on monthly billing (recorded 2026-12-22).",
+    "cited_in_batch3_guides": [
+     "tidio-vs-gorgias-pricing-2027",
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "judge-me": {
+   "name": "Judge.me",
+   "category": "reviews-loyalty",
+   "pricing_status": "published",
+   "official_url": "https://judge.me/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "judge-me-vs-loox-vs-okendo-vs-yotpo-pricing",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 1,
+   "tco": {
+    "100": 15,
+    "500": 15,
+    "1000": 15,
+    "5000": 15,
+    "10000": 15
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://judge.me/pricing"
+   ],
+   "observed_2026_12_22": "Free plan: unlimited product/store reviews, unlimited photo and video reviews, Google rich snippets, displays; Awesome: $15/month flat ('$15 per month is the most you can ever pay us') with AI snippets/summary/responses, social media and Google Shopping, full customization.",
+   "verification_note": "No overage or add-on fee listed on the pricing page.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://judge.me/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free forever plan with unlimited reviews, photo and video reviews, Google rich snippets, displays and 24/7 chat and email support; Awesome plan $15/month flat ('$15 per month is the most you can ever pay us'); no hidden fees or scaling costs; cancel any time and keep reviews on the Free plan.",
+    "note": "No overage or add-on fee listed on the pricing page.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "junip": {
+   "name": "Junip",
+   "category": "reviews-loyalty",
+   "pricing_status": "published",
+   "official_url": "https://junip.co/pricing",
+   "secondary_url": "https://apps.shopify.com/junip",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "judge-me-vs-loox-vs-okendo-vs-yotpo-pricing",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 3,
+   "tco": {
+    "100": 29,
+    "500": 29,
+    "1000": 29,
+    "5000": 29,
+    "10000": 29
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://junip.co/pricing"
+   ],
+   "observed_2026_12_22": "Free $0 (unlimited orders and review requests, on-site displays, 2 users); Core $29/mo; Growth $79/mo; Premium $299/mo; unlimited orders on all plans; 7-day free trial.",
+   "verification_note": "Prices verified directly on the fetched pricing page.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://junip.co/pricing",
+     "https://apps.shopify.com/junip"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free $0, Core $29, Growth $79, Premium $299 per month; unlimited orders and unlimited review requests on all plans; Growth and Premium include 3 storefronts then $99/month per additional store; 7-day free trial on paid plans.",
+    "note": "Junip 2.0 uses flat monthly plans; the price does not change with order volume.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "klaviyo": {
+   "name": "Klaviyo",
+   "category": "email-sms",
+   "pricing_status": "published",
+   "official_url": "https://www.klaviyo.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "klaviyo-vs-mailchimp-pricing-2027",
+    "cheaper-alternatives-to-klaviyo",
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "postscript-vs-klaviyo-sms-pricing-2027",
+    "klaviyo-vs-omnisend-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 20,
+    "500": 60,
+    "1000": 100,
+    "5000": 400,
+    "10000": 720
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://www.klaviyo.com/pricing"
+   ],
+   "observed_2026_12_22": "Free: 250 active profiles / 500 emails per month. Email plan: $20/mo at 500 profiles; 500 profiles = 5,000 email sends/mo; 10x profile count in sends; Custom at 150,000+ profiles.",
+   "verification_note": "Tier prices for 2,500 / 5,000 / 25,000 / 50,000 profiles were read from the active-profile selector during the 2026-12-22 StackCost v2 audit.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.klaviyo.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free up to 250 active profiles and 500 emails/month; Email plan $20/month at 500 profiles (up to 5,000 email sends, 10x the profile tier); Marketing plan $25/month (limited-time $1 first month for up to 5,000 profiles); Custom above 150,000 active profiles; SMS and MMS are paid add-ons; Reviews, customer hub, helpdesk and AI agents sold separately.",
+    "note": "Profile-tier prices (500 profiles $20; 2,500 $60; 5,000 $100; 25,000 $400; 50,000 $720) were recorded from the active-profile selector in the 2026-12-22 v2 audit. The build-your-own-plan view showed 1,000 US SMS at $10.88/month ($0.011/message) on 2026-12-22.",
+    "cited_in_batch3_guides": [
+     "postscript-vs-klaviyo-sms-pricing-2027",
+     "klaviyo-vs-omnisend-pricing-2027",
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "lemon-squeezy": {
+   "name": "Lemon Squeezy",
+   "category": "payments-checkout",
+   "pricing_status": "published",
+   "official_url": "https://www.lemonsqueezy.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "stripe-vs-paddle-vs-lemon-squeezy-fees"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 350,
+    "500": 1750,
+    "1000": 3500,
+    "5000": 17500,
+    "10000": 35000
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://www.lemonsqueezy.com/pricing"
+   ],
+   "observed_2026_12_22": "5% + 50c per transaction, $0/mo; ecommerce features included; email add-on free up to 500 subscribers; some payments may be subject to additional fees.",
+   "verification_note": "Additional payment-method fees are documented separately in Lemon Squeezy's fees help page, referenced from the pricing page."
+  },
+  "lifetimely": {
+   "name": "Lifetimely",
+   "category": "profit-analytics",
+   "pricing_status": "published",
+   "official_url": "https://useamp.com/pricing/",
+   "secondary_url": "https://apps.shopify.com/lifetimely-lifetime-value-and-profit-analytics",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027",
+    "triple-whale-vs-polar-analytics-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 49,
+    "500": 49,
+    "1000": 149,
+    "5000": 299,
+    "10000": 499
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://useamp.com/pricing/"
+   ],
+   "observed_2026_12_22": "M up to 3,000 orders/month $149/mo; Daily P&L, LTV, CAC, attribution on every paid plan; Profit Agent included.",
+   "verification_note": "Plan ladder (Free to 50 orders; S $49 to 500; M $149 to 3,000; L $299 to 7,000; XL $499 to 15,000; XXL $749; Unlimited $999) recorded from the pricing page selector in the 2026-12-22 audit.",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://useamp.com/pricing/",
+     "https://apps.shopify.com/lifetimely-lifetime-value-and-profit-analytics"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: M plan $149/month up to 3,000 orders; all features included on every paid plan; 14-day free trial on S–XXL; Free up to 50 orders/month (no Profit Agent); Amazon add-on +$75/month; Profit Agent included on paid plans; Unlimited requires a demo.",
+    "note": "Tier prices (S $49/500, M $149/3,000, L $299/7,000, XL $499/15,000, XXL $749/25,000, Unlimited $999) were recorded from the order-volume selector in the 2026-12-22 v2 audit.",
+    "cited_in_batch2_guides": [
+     "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://useamp.com/pricing/",
+     "https://apps.shopify.com/lifetimely-lifetime-value-and-profit-analytics"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: M plan $149/month up to 3,000 orders; all features included on every paid plan; 14-day free trial on S–XXL; Free up to 50 orders/month (no Profit Agent); Amazon add-on +$75/month; Profit Agent included on paid plans; Unlimited requires a demo.",
+    "note": "Tier prices (S $49/500, M $149/3,000, L $299/7,000, XL $499/15,000, XXL $749/25,000, Unlimited $999) were recorded from the order-volume selector in the 2026-12-22 v2 audit.",
+    "cited_in_batch3_guides": [
+     "triple-whale-vs-polar-analytics-pricing-2027"
+    ]
+   }
+  },
+  "list-perfectly": {
+   "name": "List Perfectly",
+   "category": "reseller-sourcing",
+   "pricing_status": "published",
+   "official_url": "https://listperfectly.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "vendoo-vs-list-perfectly-vs-crosslist-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 29,
+    "500": 29,
+    "1000": 29,
+    "5000": 29,
+    "10000": 29
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://listperfectly.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Simple $29; Business $49; Pro $69; Pro Plus $99+; unlimited crosslisting and listings on every plan; background removals 25/50/1,500/3,000+; AI listings 25/50/200/1,000+; auto-delist only on Pro Plus.",
+    "note": "Flat per-seller pricing; Pro Plus final price depends on usage.",
+    "cited_in_batch2_guides": [
+     "vendoo-vs-list-perfectly-vs-crosslist-pricing-2027"
+    ]
+   }
+  },
+  "loop-returns": {
+   "name": "Loop Returns",
+   "category": "shipping-returns",
+   "pricing_status": "partial",
+   "official_url": "https://www.loopreturns.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "loop-returns-vs-aftership-returns-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": null,
+    "500": null,
+    "1000": null,
+    "5000": null,
+    "10000": null
+   },
+   "tco_nulls": [
+    "100",
+    "500",
+    "1000",
+    "5000",
+    "10000"
+   ],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.loopreturns.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Checkout+ free software + return shipping (eligibility based on order and return volume; US and Canada domestic labels; Return Bars); Returns from $340/month up to 1,000 returns annually; Order Tracking custom (volume-based, from 2,000 shipments/month); Enterprise custom; most plans annual contract.",
+    "note": "No per-order-volume table is published above 1,000 annual returns, so TCO cells are Custom quote.",
+    "cited_in_batch2_guides": [
+     "loop-returns-vs-aftership-returns-pricing-2027"
+    ]
+   }
+  },
+  "loox": {
+   "name": "Loox",
+   "category": "reviews-loyalty",
+   "pricing_status": "published",
+   "official_url": "https://loox.app/pricing",
+   "secondary_url": "https://apps.shopify.com/loox",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "judge-me-vs-loox-vs-okendo-vs-yotpo-pricing",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 3,
+   "tco": {
+    "100": 0,
+    "500": 0,
+    "1000": 199.99,
+    "5000": 299.99,
+    "10000": 299.99
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://loox.app/pricing",
+    "https://apps.shopify.com/loox"
+   ],
+   "observed_2026_12_22": "Beginner free up to 500 orders; Convert starting at $49.99/mo; Unlimited $299.99/mo; Convert adds video reviews, Google Shopping, referrals, AI features.",
+   "verification_note": "Convert's per-300-order add-on ($50) and the resulting $199.99 at 1,000 orders were recorded in the 2026-12-22 audit and cross-checked against the official Shopify listing.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://loox.app/pricing",
+     "https://apps.shopify.com/loox"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Beginner free up to 500 orders (review requests, photo reviews, rich snippets, 17+ widgets); Convert from $49.99/month (300 orders included, +$50 per additional 300 orders; video reviews, Google Shopping, referrals, AI features); Unlimited from $299.99/month (unlimited orders, review requests, referrals); 14-day free trial on paid plans; billed through Shopify's 30-day subscription billing with no annual commitment.",
+    "note": "Convert block math and the Unlimited cap were recorded in the 2026-12-22 v2 audit: at 1,000 orders $49.99 + 3 x $50 = $199.99; above that Unlimited at $299.99 is cheaper once Convert would pass it.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "mailchimp": {
+   "name": "Mailchimp",
+   "category": "email-sms",
+   "pricing_status": "published",
+   "official_url": "https://mailchimp.com/pricing/marketing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "klaviyo-vs-mailchimp-pricing-2027",
+    "cheaper-alternatives-to-klaviyo",
+    "ecommerce-saas-hidden-fees",
+    "mailerlite-vs-brevo-pricing-2027",
+    "omnisend-vs-mailchimp-pricing-2027",
+    "postscript-vs-klaviyo-sms-pricing-2027",
+    "klaviyo-vs-omnisend-pricing-2027",
+    "cheapest-shopify-app-stack-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 20,
+    "500": 60,
+    "1000": 100,
+    "5000": 310,
+    "10000": 450
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://mailchimp.com/pricing/marketing/"
+   ],
+   "observed_2026_12_22": "Standard starts at $20/mo (0-500 contacts); 14-day trial; 15% off Standard for 10,000+ contacts for the first 12 months; Premium $350/mo; Essentials $13/mo entry.",
+   "verification_note": "Contact-tier prices for 1,501-2,500 through 40,001-50,000 contacts were read from Mailchimp's contacts selector during the 2026-12-22 audit.",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://mailchimp.com/pricing/marketing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Standard starts at $20/month for 0–500 contacts; Premium $350/month; 15% off Standard for 10,000+ contacts for the first 12 months; 14-day trial; Standard includes up to 200 automation flows and 5 seats.",
+    "note": "Contact-tier prices through 50,000 contacts were recorded from Mailchimp's contacts selector in the 2026-12-22 v2 audit.",
+    "cited_in_batch2_guides": [
+     "mailerlite-vs-brevo-pricing-2027",
+     "omnisend-vs-mailchimp-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://mailchimp.com/pricing/marketing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Standard starts at $20/month for 0–500 contacts; Premium $350/month; Essentials $13/month; 15% off Standard/Essentials/Premium for businesses with 10,000+ contacts for the first 12 months; 14-day trial; Standard includes up to 200 automation flows and 5 seats.",
+    "note": "Contact-tier prices through 50,000 contacts were recorded from Mailchimp's contacts selector in the 2026-12-22 v2 audit.",
+    "cited_in_batch3_guides": [
+     "postscript-vs-klaviyo-sms-pricing-2027",
+     "klaviyo-vs-omnisend-pricing-2027",
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "mailerlite": {
+   "name": "MailerLite",
+   "category": "email-sms",
+   "pricing_status": "published",
+   "official_url": "https://www.mailerlite.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "klaviyo-vs-mailchimp-pricing-2027",
+    "cheaper-alternatives-to-klaviyo",
+    "mailerlite-vs-brevo-pricing-2027",
+    "omnisend-vs-mailchimp-pricing-2027",
+    "klaviyo-vs-omnisend-pricing-2027",
+    "cheapest-shopify-app-stack-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 5,
+   "tco": {
+    "100": 12,
+    "500": 33,
+    "1000": 49,
+    "5000": 179,
+    "10000": 319
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://www.mailerlite.com/pricing"
+   ],
+   "observed_2026_12_22": "Free: 250 subscribers / 2,500 emails. Comfort and Power billed monthly or yearly (Save 10%); Comfort 3 user seats, 50 automations; Power unlimited emails fair-use; Enterprise Custom at 200K+ subscribers.",
+   "verification_note": "Subscriber-tier prices ($12/$33/$49/$179/$319 Comfort; $25/$49/$69/$239/$389 Power) were read from the subscriber slider during the 2026-12-22 audit.",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.mailerlite.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free 250 subscribers / 2,500 monthly emails; Comfort and Power priced by subscriber tier with a yearly toggle saving 10%; Comfort includes 10x subscriber tier in monthly sends, 50 automations, 3 seats; Power includes unlimited monthly emails (fair use) and unlimited automations/forms/sites/seats; Enterprise custom at 200,000+ subscribers.",
+    "note": "Tier dollar values (Comfort $12/$33/$49/$179/$319; Power $25/$49/$69/$239/$389) are rendered by the subscriber slider and were recorded in the 2026-12-22 v2 audit; page structure re-confirmed 2026-12-23.",
+    "cited_in_batch2_guides": [
+     "mailerlite-vs-brevo-pricing-2027",
+     "omnisend-vs-mailchimp-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.mailerlite.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free 250 subscribers / 2,500 monthly emails; Comfort and Power priced by subscriber tier with a yearly toggle saving 10%; Comfort includes 10x subscriber tier in monthly sends, 50 automations, 3 seats; Power includes unlimited monthly emails (fair use) and unlimited automations/forms/sites/seats; Enterprise custom at 200,000+ subscribers.",
+    "note": "Tier dollar values (Comfort $12/$33/$49/$179/$319; Power $25/$49/$69/$239/$389) are rendered by the subscriber slider and were recorded in the 2026-12-22 v2 audit; page structure re-confirmed 2026-12-23.",
+    "cited_in_batch3_guides": [
+     "klaviyo-vs-omnisend-pricing-2027",
+     "cheapest-shopify-app-stack-2027",
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "make": {
+   "name": "Make",
+   "category": "automation-connectors",
+   "pricing_status": "published",
+   "official_url": "https://www.make.com/en/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "zapier-vs-make-vs-pabbly-connect-pricing",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 0,
+    "500": 0,
+    "1000": 0,
+    "5000": 16,
+    "10000": 16
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://www.make.com/en/pricing"
+   ],
+   "observed_2026_12_22": "Free: 1,000 credits/mo, 2 active scenarios, 15-minute interval; Core $12/mo billed annually (monthly $16) for 10,000 credits ($1.20 per 1,000 annual); Pro $21 annual ($28 monthly); Teams $38 annual ($51 monthly); Enterprise Custom.",
+   "verification_note": "The page defaults to annual billing (Save 25%); monthly prices are from the monthly toggle recorded in the 2026-12-22 audit.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.make.com/en/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23 (annual billing shown by default with Save 25%): Free 1,000 credits/month and 2 active scenarios; Core $12/mo annual ($16 monthly) for 10,000 credits; Pro $21 annual ($28 monthly); Teams $38 annual ($51 monthly); Enterprise custom; 3,500+ apps.",
+    "note": "Monthly prices come from the monthly toggle recorded in the 2026-12-22 v2 audit.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "okendo": {
+   "name": "Okendo",
+   "category": "reviews-loyalty",
+   "pricing_status": "published",
+   "official_url": "https://okendo.io/pricing/",
+   "secondary_url": "https://apps.shopify.com/okendo-reviews",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "judge-me-vs-loox-vs-okendo-vs-yotpo-pricing",
+    "smile-io-vs-yotpo-loyalty-pricing-2027",
+    "cheapest-shopify-app-stack-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 19,
+    "500": 119,
+    "1000": 119,
+    "5000": 499,
+    "10000": 499
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://okendo.io/pricing/",
+    "https://apps.shopify.com/okendo-reviews"
+   ],
+   "observed_2026_12_22": "Order-volume selector bands: 0-200, 201-1,500, 1,501-3,500, 3,501-10,000, 10,001+ (Platform Scale, custom pricing); products: Reviews, Loyalty, Referrals, Surveys, Quizzes.",
+   "verification_note": "Reviews tier prices (Free to 50 orders; Essential $19 to 200; Growth $119 to 1,500; Power $299 to 3,500; Advanced $499 to 10,000; Platform $1,497 annual) were read from the selector during the 2026-12-22 audit and cross-checked against the official Shopify listing.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://okendo.io/pricing/",
+     "https://apps.shopify.com/okendo-reviews"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: order-volume selector bands (0–200, 201–1,500, 1,501–3,500, 3,501–10,000, 10,001+); Okendo Platform, Platform Scale (custom), bundles, and individual products (Reviews, Loyalty, Quizzes, Referrals, Surveys); Platform and bundle subscriptions normally require annual terms; individual products can be monthly or annual.",
+    "note": "Reviews tier prices (Free to 50 orders; Essential $19 to 200; Growth $119 to 1,500; Power $299 to 3,500; Advanced $499 to 10,000; Platform $1,497/mo annual vs $2,495 monthly) and the Loyalty product's $999/month figure at the 3,501–10,000 band were recorded from the selector in the 2026-12-22 v2 audit.",
+    "cited_in_batch3_guides": [
+     "smile-io-vs-yotpo-loyalty-pricing-2027",
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "omnisend": {
+   "name": "Omnisend",
+   "category": "email-sms",
+   "pricing_status": "published",
+   "official_url": "https://www.omnisend.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "klaviyo-vs-mailchimp-pricing-2027",
+    "cheaper-alternatives-to-klaviyo",
+    "ecommerce-saas-hidden-fees",
+    "mailerlite-vs-brevo-pricing-2027",
+    "omnisend-vs-mailchimp-pricing-2027",
+    "postscript-vs-klaviyo-sms-pricing-2027",
+    "klaviyo-vs-omnisend-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 16,
+    "500": 44,
+    "1000": 81,
+    "5000": 282,
+    "10000": 413
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://www.omnisend.com/pricing/"
+   ],
+   "observed_2026_12_22": "Standard and Pro plans; list-size slider; 'Pay 3 months upfront (save 30%)' is the default view; SMS from $0.007/SMS; Custom at 150,001+ contacts.",
+   "verification_note": "Regular monthly tier prices ($16/$44/$81/$282/$413 Standard; Pro from $59 to $715) were read from the list-size slider during the 2026-12-22 audit, excluding the 30% 3-month prepay discount.",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.omnisend.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Standard and Pro plans priced by list size; 'Pay 3 months upfront (save 30%)' is the default view; SMS from $0.007/SMS; Free 250 contacts / 500 emails; Custom at 150,001+ contacts; billable contacts include non-subscribers who received automated messages.",
+    "note": "Regular monthly tier prices ($16/$44/$81/$282/$413 Standard; Pro from $59 to $715) were recorded from the list-size slider in the 2026-12-22 v2 audit and re-checked against the page structure 2026-12-23.",
+    "cited_in_batch2_guides": [
+     "mailerlite-vs-brevo-pricing-2027",
+     "omnisend-vs-mailchimp-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.omnisend.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Standard and Pro plans priced by list size; 'Pay 3 months upfront (save 30%)' is the default view; SMS from $0.007/SMS; Free 250 contacts / 500 emails; Custom at 150,001+ contacts; billable contacts include non-subscribers who received automated messages.",
+    "note": "Regular monthly tier prices ($16/$44/$81/$282/$413 Standard; Pro from $59 to $715) were recorded from the list-size slider in the 2026-12-22 v2 audit and re-checked against the page structure 2026-12-23.",
+    "cited_in_batch3_guides": [
+     "postscript-vs-klaviyo-sms-pricing-2027",
+     "klaviyo-vs-omnisend-pricing-2027"
+    ]
+   }
+  },
+  "pabbly-connect": {
+   "name": "Pabbly Connect",
+   "category": "automation-connectors",
+   "pricing_status": "published",
+   "official_url": "https://www.pabbly.com/connect/",
+   "secondary_url": "https://buy.pabbly.com/content/connect-pricing.md",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "zapier-vs-make-vs-pabbly-connect-pricing",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 0,
+    "500": 19,
+    "1000": 19,
+    "5000": 19,
+    "10000": 19
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_official_doc",
+   "verified_urls_2026_12_22": [
+    "https://buy.pabbly.com/content/connect-pricing.md"
+   ],
+   "observed_2026_12_22": "Free: 100 tasks/mo; Standard $19/mo monthly ($16 yearly) for 10,000 tasks; Unlimited $79/mo ($69 yearly); Lifetime Ultimate $799 one-time for 10,000 tasks/mo; triggers and internal steps do not count as tasks.",
+   "verification_note": "Prices taken from Pabbly's official pricing document (linked from pabbly.com/connect).",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.pabbly.com/connect/",
+     "https://buy.pabbly.com/content/connect-pricing.md"
+    ],
+    "observed": "Connect pricing page fetched 2026-12-23: the public page describes 2,000+ integrations and the workflow builder; plan prices are rendered on the purchase page. Triggers and internal steps (filters, routers, formatters) are free; only action steps sending data to an external app count as tasks.",
+    "note": "Plan prices recorded in the 2026-12-22 v2 audit: Free $0 (100 tasks/month), Standard $19/month (10,000 tasks; $16 yearly), Unlimited $79/month (unlimited fair use; $69 yearly), Lifetime plans $349/$799/$1,298 one-time. TCO assumes 1 task per order: Free covers 100 orders, Standard covers 500 to 10,000.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "paddle": {
+   "name": "Paddle",
+   "category": "payments-checkout",
+   "pricing_status": "published",
+   "official_url": "https://www.paddle.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "stripe-vs-paddle-vs-lemon-squeezy-fees"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 350,
+    "500": 1750,
+    "1000": 3500,
+    "5000": 17500,
+    "10000": 35000
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://www.paddle.com/pricing"
+   ],
+   "observed_2026_12_22": "Pay-as-you-go 5% + 50c per checkout transaction; no monthly fee; custom pricing for high-volume or low-value (<$10) transactions; includes tax compliance, fraud protection, buyer support, subscriptions.",
+   "verification_note": "No fixed monthly price is listed; the pay-as-you-go rate is the published standard plan."
+  },
+  "pagefly": {
+   "name": "PageFly",
+   "category": "storefront",
+   "pricing_status": "published",
+   "official_url": "https://pagefly.io/pages/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 24,
+    "500": 24,
+    "1000": 24,
+    "5000": 24,
+    "10000": 24
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://pagefly.io/pages/pricing"
+   ],
+   "observed_2026_12_22": "Free: 1 published page, 10 AI credits/mo; Builder from $24/mo (5 pages or sections, 80 AI credits); Optimize from $39; Accelerate $99; Power $199; Enterprise custom.",
+   "verification_note": "Prices read directly from the fetched pricing page.",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://pagefly.io/pages/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free 1 page / 10 AI credits; Builder from $24/month (5–15 published pages, 80 AI credits); Optimize from $39/month (20–75 pages, 140 AI credits, A/B testing, heatmaps on 10 pages); Accelerate $99; Power $199; extra AI credit packs from $5; 30-day money-back guarantee on the first payment.",
+    "note": "Builder and Optimize prices depend on the published-page option chosen.",
+    "cited_in_batch2_guides": [
+     "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://pagefly.io/pages/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free 1 page / 10 AI credits; Builder from $24/month (5–15 published pages, 80 AI credits); Optimize from $39/month (20–75 pages, 140 AI credits, A/B testing, heatmaps on 10 pages); Accelerate $99; Power $199; extra AI credit packs from $5; 30-day money-back guarantee on the first payment.",
+    "note": "Builder and Optimize prices depend on the published-page option chosen.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "polar-analytics": {
+   "name": "Polar Analytics",
+   "category": "profit-analytics",
+   "pricing_status": "custom",
+   "official_url": "https://www.polaranalytics.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027",
+    "triple-whale-vs-polar-analytics-pricing-2027"
+   ],
+   "hidden_fee_count": 3,
+   "tco": {
+    "100": null,
+    "500": null,
+    "1000": null,
+    "5000": null,
+    "10000": null
+   },
+   "tco_nulls": [
+    "100",
+    "500",
+    "1000",
+    "5000",
+    "10000"
+   ],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_quote_only",
+    "fetched": [
+     "https://www.polaranalytics.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Core Plan and Custom Plan plus product modules (BI, incrementality testing, Klaviyo audiences, ad signals, MCP); no dollar prices published; every plan includes a dedicated Snowflake database, unlimited users and unlimited historical data.",
+    "note": "No published price at any tier; shown as Custom quote.",
+    "cited_in_batch2_guides": [
+     "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_quote_only",
+    "fetched": [
+     "https://www.polaranalytics.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Core Plan and Custom Plan plus product modules (BI, incrementality testing, Klaviyo audiences, ad signals, MCP); no dollar prices published; every plan includes a dedicated Snowflake database, unlimited users and unlimited historical data.",
+    "note": "No published price at any tier; shown as Custom quote.",
+    "cited_in_batch3_guides": [
+     "triple-whale-vs-polar-analytics-pricing-2027"
+    ]
+   }
+  },
+  "postscript": {
+   "name": "Postscript",
+   "category": "email-sms",
+   "pricing_status": "published",
+   "official_url": "https://postscript.io/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "postscript-vs-klaviyo-sms-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 49,
+    "500": 66.75,
+    "1000": 133.5,
+    "5000": 667.5,
+    "10000": 1335
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://postscript.io/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Starter $0/mo with a $49 monthly minimum spend at $0.009/SMS and $0.045/MMS plus carrier fees; Growth $100/mo at $0.008/SMS; Professional $500/mo at $0.007/SMS; Postscript AI $699/mo; Enterprise contact us; average US carrier fees SMS $0.00435, MMS $0.00832, text RCS $0.0047, media RCS $0.0087; free dedicated toll-free number, designated short code $750/month through carriers; 30-day free trial with a $100 credit; no contract required.",
+    "note": "Carrier fees pass through at cost. SMS splits into 160-character segments (70 with emoji), each billed; MMS allows up to 1,600 characters per message.",
+    "cited_in_batch3_guides": [
+     "postscript-vs-klaviyo-sms-pricing-2027"
+    ]
+   }
+  },
+  "printify": {
+   "name": "Printify",
+   "category": "reseller-sourcing",
+   "pricing_status": "published",
+   "official_url": "https://printify.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "printify-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 0,
+    "500": 0,
+    "1000": 0,
+    "5000": 0,
+    "10000": 0
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_official_help_center",
+    "fetched": [
+     "https://printify.com/pricing/",
+     "https://help.printify.com/hc/en-us/articles/4483625875601"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free $0 (5 stores, unlimited designs, 25 AI credits/month); Premium $39/month monthly or $24.99/month billed yearly ($299/year; up to 20% off most Catalog products, up to 33% off select new products and neck labels, 10 stores, Printify Connect, 1,000 AI credits); Enterprise custom; production and shipping paid per order; Premium break-even about $195 in monthly product costs on monthly billing or about $125 on yearly billing; Premium is non-refundable. Printify Help Center article fetched 2026-12-23: USD monthly from 39, yearly 299 (saving up to 36%); non-refundable; uninstalling the Shopify app cancels Premium automatically.",
+    "note": "Example on the page: an $8.77 fulfillment-cost tee sold at $35 earns $26.23 before shipping and taxes. Packaging inserts and gift messages are $0.15 each (regularly $0.25) on Premium.",
+    "cited_in_batch3_guides": [
+     "printify-pricing-2027"
+    ]
+   }
+  },
+  "quickbooks-online": {
+   "name": "QuickBooks Online",
+   "category": "accounting-tax",
+   "pricing_status": "published",
+   "official_url": "https://quickbooks.intuit.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027",
+    "cin7-vs-quickbooks-online-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 38,
+    "500": 38,
+    "1000": 38,
+    "5000": 38,
+    "10000": 38
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://quickbooks.intuit.com/pricing/"
+   ],
+   "observed_2026_12_22": "Free $0 (1 user); Simple Start $38/mo ($19/month for first 3 months); Essentials $85; Plus $140 (inventory tracking); Advanced $340; 50% off is a 3-month promotion.",
+   "verification_note": "Prices read from the fetched pricing page; promotion prices are not used in TCO.",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://quickbooks.intuit.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free $0 (1 user); Simple Start $38/mo; Essentials $85; Plus $140; Advanced $340; Simple Start includes 1 user plus 2 accountants; inventory tracking on Plus and above; 50% off for 3 months promotion shown.",
+    "note": "The 50%-off promotion is temporary and not used in TCO.",
+    "cited_in_batch2_guides": [
+     "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://quickbooks.intuit.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free $0 (1 user); Simple Start $38/mo; Essentials $85; Plus $140; Advanced $340; Simple Start includes 1 user plus 2 accountants; inventory tracking on Plus and above; 50% off for 3 months promotion shown.",
+    "note": "The 50%-off promotion is temporary and not used in TCO. Inventory tracking requires Plus at $140/month.",
+    "cited_in_batch3_guides": [
+     "cin7-vs-quickbooks-online-pricing-2027"
+    ]
+   }
+  },
+  "rebuy": {
+   "name": "Rebuy",
+   "category": "subscriptions-upsell",
+   "pricing_status": "published",
+   "official_url": "https://rebuyengine.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 45,
+    "500": 45,
+    "1000": 89,
+    "5000": 425,
+    "10000": null
+   },
+   "tco_nulls": [
+    "10000"
+   ],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://rebuyengine.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: four packages (Cart & Merchandising, Checkout & Post-Purchase, Search & Collections, Flows & A/B Testing) priced separately by average monthly Shopify orders; bundle savings 10/20/30%; annual billing saves 10%; Rebuy Monetize is a free opt-in; 10,000+ orders sales-quoted.",
+    "note": "Package prices by order tier (Cart & Merchandising $45/$89/$425; Checkout & Post-Purchase $25/$49/$225; Search & Collections and Flows $35/$69/$325) were recorded from the order selector in the 2026-12-22 v2 audit.",
+    "cited_in_batch2_guides": [
+     "aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027"
+    ]
+   }
+  },
+  "recharge": {
+   "name": "Recharge",
+   "category": "subscriptions-upsell",
+   "pricing_status": "published",
+   "official_url": "https://rechargepayments.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "recharge-vs-skio-vs-appstle-pricing",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 3,
+   "tco": {
+    "100": 176.5,
+    "500": 286.5,
+    "1000": 424,
+    "5000": 1524,
+    "10000": 2874
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://rechargepayments.com/pricing/"
+   ],
+   "observed_2026_12_22": "Starter $149/mo + 1.50% + 20c per transaction; Scale $499/mo + 1.25% + 20c per transaction; Custom volume-based plan.",
+   "verification_note": "TCO uses the cheaper of Starter and Scale at each volume: Scale becomes cheaper at 10,000 orders ($2,874 vs $2,899).",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://rechargepayments.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Starter $149/mo with processing fees of 1.50% + 20c per transaction; Scale $499/mo with 1.25% + 20c per transaction and scalable rates; Custom volume-based rates for high-volume brands; Concierge SMS is an add-on at $0.03 US and Canada / $0.06 international per message segment.",
+    "note": "TCO: Starter $149 + 1.5% of subscription GMV + $0.20 per subscription order; Scale $499 + 1.25% + $0.20; cheaper plan at each volume. Assumes 25% of orders are subscription orders at $60 AOV.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "replo": {
+   "name": "Replo",
+   "category": "storefront",
+   "pricing_status": "published",
+   "official_url": "https://www.replo.app/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 99,
+    "500": 99,
+    "1000": 99,
+    "5000": 99,
+    "10000": 99
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.replo.app/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free (unlimited sites on replosites.com, one-time usage); Starter $99/mo billed annually (was $119) one custom domain, 100,000 sessions/month; Pro $499/mo billed annually (was $599) 500,000 sessions/month; Custom; 14-day money-back guarantee.",
+    "note": "Displayed prices are the annual-billing rates; regular monthly rates are $119 and $599.",
+    "cited_in_batch2_guides": [
+     "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.replo.app/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free (unlimited sites on replosites.com, one-time usage); Starter $99/mo billed annually (was $119) one custom domain, 100,000 sessions/month; Pro $499/mo billed annually (was $599) 500,000 sessions/month; Custom; 14-day money-back guarantee.",
+    "note": "Displayed prices are the annual-billing rates; regular monthly rates are $119 and $599.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "richpanel": {
+   "name": "Richpanel",
+   "category": "helpdesk",
+   "pricing_status": "published",
+   "official_url": "https://www.richpanel.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing",
+    "tidio-vs-gorgias-pricing-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 319,
+    "500": 319,
+    "1000": 319,
+    "5000": 795,
+    "10000": 1390
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://www.richpanel.com/pricing"
+   ],
+   "observed_2026_12_22": "Helpdesk $99/seat/mo (annual view; monthly $119); AI agents ~$0.20 per AI-handled conversation; QA AI and Social Media Agent share the AI meter.",
+   "verification_note": "The mandatory $200/month AI minimum on monthly billing was recorded in the 2026-12-22 audit; one seat starts at $319/month monthly.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.richpanel.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Helpdesk $99 per seat per month on annual billing ($119 monthly); AI agents about $0.20 per AI-handled conversation; AI credit $0.50 on annual ($0.60 monthly); mandatory $200/month AI minimum; one seat plus the AI minimum starts at $299/month on annual commitment; Returns & Exchanges add-on from $99/mo; QA AI and Social Media Agent share the AI meter; annual saves 17%.",
+    "note": "Monthly billing seat price $119 and the $200 AI minimum were recorded in the 2026-12-22 v2 audit; the monthly one-seat total is $319.",
+    "cited_in_batch3_guides": [
+     "tidio-vs-gorgias-pricing-2027",
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "semrush": {
+   "name": "Semrush",
+   "category": "seo-content",
+   "pricing_status": "published",
+   "official_url": "https://www.semrush.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "semrush-vs-ahrefs-vs-surfer-seo-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 139,
+    "500": 139,
+    "1000": 139,
+    "5000": 139,
+    "10000": 139
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.semrush.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: SEO $139/mo ($117.33 annual; 5 websites, 500 keywords); Starter $199 ($165.17); Pro+ $299 ($248.17; 15 websites, 1,500 keywords); Advanced $549 ($455.67; 40 websites, 5,000 keywords); Free plan; annual billing saves up to 17%.",
+    "note": "Flat subscription independent of Shopify order volume.",
+    "cited_in_batch2_guides": [
+     "semrush-vs-ahrefs-vs-surfer-seo-pricing-2027"
+    ]
+   }
+  },
+  "shipbob": {
+   "name": "ShipBob",
+   "category": "shipping-returns",
+   "pricing_status": "custom",
+   "official_url": "https://www.shipbob.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "shipbob-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": null,
+    "500": null,
+    "1000": null,
+    "5000": null,
+    "10000": null
+   },
+   "tco_nulls": [
+    "100",
+    "500",
+    "1000",
+    "5000",
+    "10000"
+   ],
+   "verification_method": "not_cited_in_guides",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_quote_only",
+    "fetched": [
+     "https://www.shipbob.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: no price list; pricing is a total fulfillment cost quoted per customer, covering implementation, receiving, warehousing, picking, packing and shipping; software and turnkey integrations are free; kitting, B2B/wholesale/EDI and custom packaging cost extra; returns are a flat fee per return charged when the item arrives; shipping cost depends on weight, dimensions, destination and service; WMS pricing requested separately.",
+    "note": "No published dollar price at any tier; shown as Custom quote.",
+    "cited_in_batch3_guides": [
+     "shipbob-pricing-2027"
+    ]
+   }
+  },
+  "shippo": {
+   "name": "Shippo",
+   "category": "shipping-returns",
+   "pricing_status": "published",
+   "official_url": "https://goshippo.com/pricing/",
+   "secondary_url": "https://support.goshippo.com/hc/en-us/articles/360003855652-Shippo-Subscription-Plan-Overview",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "shipstation-vs-shippo-vs-easyship-pricing",
+    "shipbob-pricing-2027",
+    "cheapest-shopify-app-stack-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 5,
+   "tco": {
+    "100": 19,
+    "500": 29,
+    "1000": 54,
+    "5000": 139,
+    "10000": 199
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://goshippo.com/pricing/"
+   ],
+   "observed_2026_12_22": "Starter free up to 30 labels/month (1 user; own carrier account 5c/label); Pro $17/mo annual (10% savings; $19 monthly) for 1-200 labels; Premier contact for pricing; postage excluded.",
+   "verification_note": "Label-tier prices (201-500 $29; 501-1,000 $54; 1,001-2,500 $79; 2,501-5,000 $139; 5,001-10,000 $199) were recorded from the tier selector during the 2026-12-22 audit and cross-checked with Shippo's official support plan article in that audit.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://goshippo.com/pricing/",
+     "https://support.goshippo.com/hc/en-us/articles/360003855652-Shippo-Subscription-Plan-Overview"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Starter free up to 30 labels/month (1 user; connect your own carrier at 5c/label); Pro $17/mo billed annually ($205/year) for 1–200 labels, monthly $19; up to 5 user logins on Pro; Premier contact for pricing; postage excluded; API calls not tied to Shippo labels billed separately.",
+    "note": "Label-tier prices (201–500 $29; 501–1,000 $54; 1,001–2,500 $79; 2,501–5,000 $139; 5,001–10,000 $199) were recorded from the tier selector in the 2026-12-22 v2 audit.",
+    "cited_in_batch3_guides": [
+     "shipbob-pricing-2027",
+     "cheapest-shopify-app-stack-2027",
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "shipstation": {
+   "name": "ShipStation",
+   "category": "shipping-returns",
+   "pricing_status": "published",
+   "official_url": "https://www.shipstation.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "shipstation-vs-shippo-vs-easyship-pricing",
+    "shipbob-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 59.99,
+    "500": 89.99,
+    "1000": 149.99,
+    "5000": 249.99,
+    "10000": 449.99
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://www.shipstation.com/pricing/"
+   ],
+   "observed_2026_12_22": "Starter $14.99-$174.99 (50-5,000 shipments; 3 users); Standard $29.99-$449.99 (50-100,000 shipments; 10 users); Premium $349.99-$1,099.99; 30-day free trial; postage excluded.",
+   "verification_note": "Full shipment-tier tables for Starter and Standard were read from the fetched page.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.shipstation.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Starter $14.99–$174.99/mo (50–5,000 shipments; 3 users); Standard $29.99–$449.99/mo (50–100,000 shipments; 10 users); Premium $349.99–$7,499.99/mo (15 users); 30-day free trial; postage excluded; add-on fees for 3PL, dropship and fulfillment managers.",
+    "note": "Standard tiers used for TCO: 100 shipments $59.99; 500 $89.99; 1,000 $149.99; 5,000 $249.99; 10,000 $449.99.",
+    "cited_in_batch3_guides": [
+     "shipbob-pricing-2027",
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "shogun": {
+   "name": "Shogun",
+   "category": "storefront",
+   "pricing_status": "published",
+   "official_url": "https://www.getshogun.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 39,
+    "500": 39,
+    "1000": 39,
+    "5000": 39,
+    "10000": 39
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.getshogun.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Draft Mode $0 (no publishing); Build $39/mo ($31 yearly) 25 published pages, 2,000 MTUs; Grow $199/mo ($159 yearly) unlimited pages, 10,000 MTUs; Advanced $499/mo ($399 yearly) 50,000 MTUs; prices are flat per store.",
+    "note": "Monthly tracked users (MTUs) apply to A/B testing and personalization.",
+    "cited_in_batch2_guides": [
+     "pagefly-vs-gempages-vs-shogun-vs-replo-pricing-2027"
+    ]
+   }
+  },
+  "shopify": {
+   "name": "Shopify",
+   "category": "storefront",
+   "pricing_status": "published",
+   "official_url": "https://www.shopify.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "shopify-pricing-plans-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 39,
+    "500": 39,
+    "1000": 39,
+    "5000": 39,
+    "10000": 39
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_official_help_center",
+   "verified_urls_2026_12_22": [
+    "https://www.shopify.com/pricing",
+    "https://help.shopify.com/en/manual/your-account/users/users-plan-requirements"
+   ],
+   "observed_2026_12_22": "Basic $39/mo ($29 yearly; card rate 2.9% + 30c; 0 staff accounts); Grow $105/mo ($89 yearly; 5 staff accounts; 2.7% + 30c); Advanced $399/mo ($359 yearly; 15 staff accounts; 2.5% + 30c); Plus from $2,300/mo; POS Pro +$89/mo per location.",
+   "verification_note": "The Basic plan includes 0 staff accounts (store owner only) per Shopify's Help Center; Grow includes 5 and Advanced 15, Plus unlimited.",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_official_help_center",
+    "fetched": [
+     "https://www.shopify.com/pricing",
+     "https://help.shopify.com/en/manual/your-account/users/users-plan-requirements"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Basic $39/mo ($29 yearly), Grow $105 ($89), Advanced $399 ($359), Plus custom; card rates 2.9% + 30c / 2.7% + 30c / 2.5% + 30c; Grow 5 staff accounts, Advanced 15, Plus unlimited; 3-day free trial then $1/month for 3 months. Help Center confirms user limits: Basic 0, Grow 5, Advanced 15, Plus unlimited.",
+    "note": "Third-party transaction fees: 2% on Basic, 1% on Grow. POS Pro +$89/month per location.",
+    "cited_in_batch2_guides": [
+     "shopify-pricing-plans-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_official_help_center",
+    "fetched": [
+     "https://www.shopify.com/pricing",
+     "https://help.shopify.com/en/manual/your-account/users/users-plan-requirements"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Basic $39/mo ($29 yearly), Grow $105 ($89), Advanced $399 ($359), Plus custom; card rates 2.9% + 30c / 2.7% + 30c / 2.5% + 30c; Grow 5 staff accounts, Advanced 15, Plus unlimited; 3-day free trial then $1/month for 3 months. Help Center confirms user limits: Basic 0, Grow 5, Advanced 15, Plus unlimited.",
+    "note": "Third-party transaction fees: 2% on Basic, 1% on Grow. POS Pro +$89/month per location.",
+    "cited_in_batch3_guides": [
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "skio": {
+   "name": "Skio",
+   "category": "subscriptions-upsell",
+   "pricing_status": "published",
+   "official_url": "https://skio.com/pricing/",
+   "secondary_url": "https://apps.shopify.com/skio",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "recharge-vs-skio-vs-appstle-pricing",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 622.75,
+    "500": 717.75,
+    "1000": 836.5,
+    "5000": 1786.5,
+    "10000": 2974
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://skio.com/pricing/",
+    "https://apps.shopify.com/skio"
+   ],
+   "observed_2026_12_22": "Scale $599/month on monthly billing ($499/month annually) + 1.25% + 20c per subscription order; Enterprise custom; Loyalty add-on $549/mo; every feature included.",
+   "verification_note": "Shopify listing shows $599/month; annual price $499/month confirmed on the pricing page.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://skio.com/pricing/",
+     "https://apps.shopify.com/skio"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: one Scale plan with 1.25% + 20c transaction fee on orders involving a subscription; Enterprise custom on annual terms; Loyalty add-on $549/month sold separately (not included in Scale or Enterprise); the Scale dollar amount is rendered client-side and was not visible in the fetched text.",
+    "note": "Scale is $599/month on monthly billing ($499/month billed annually, about 17% saving), recorded in the 2026-12-22 v2 audit. TCO: Scale $599 + 1.25% of subscription GMV + $0.20 per subscription order.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "smile-io": {
+   "name": "Smile.io",
+   "category": "reviews-loyalty",
+   "pricing_status": "published",
+   "official_url": "https://smile.io/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "judge-me-vs-loox-vs-okendo-vs-yotpo-pricing",
+    "smile-io-vs-yotpo-loyalty-pricing-2027"
+   ],
+   "hidden_fee_count": 3,
+   "tco": {
+    "100": 0,
+    "500": 15,
+    "1000": 79,
+    "5000": 699,
+    "10000": 1124
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://smile.io/pricing"
+   ],
+   "observed_2026_12_22": "Free up to 200 orders; Essential $15 (500 orders); Standard $79 (1,000 orders); Growth $199 (2,500 orders); Smile Plus and Enterprise custom/annual.",
+   "verification_note": "Growth overage of $20 per 100 extra orders was recorded in the 2026-12-22 audit.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://smile.io/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23 (prices reviewed as of September 25, 2026): Free 200 monthly orders; Essential $15/mo (500 orders, 1 integration); Standard $79/mo (1,000 orders, 2 integrations); Growth $199/mo (2,500 orders, unlimited integrations, $20 per 100 extra orders); Smile Plus $999/mo billed annually (7,500 orders, $5 per 100 extra orders); Smile Enterprise custom (annual, retailers over $40M annual revenue).",
+    "note": "Overage rates confirm the 5,000-order Growth price ($199 + 25 x $20 = $699) and the 10,000-order Smile Plus price ($999 + 25 x $5 = $1,124).",
+    "cited_in_batch3_guides": [
+     "smile-io-vs-yotpo-loyalty-pricing-2027"
+    ]
+   }
+  },
+  "stamped": {
+   "name": "Stamped",
+   "category": "reviews-loyalty",
+   "pricing_status": "published",
+   "official_url": "https://stamped.io/pricing",
+   "secondary_url": "https://apps.shopify.com/product-reviews-addon",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "judge-me-vs-loox-vs-okendo-vs-yotpo-pricing",
+    "smile-io-vs-yotpo-loyalty-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 23,
+    "500": 99,
+    "1000": 99,
+    "5000": 199,
+    "10000": 399
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://stamped.io/pricing"
+   ],
+   "observed_2026_12_22": "Monthly order volume selector; Reviews $199/mo in the default band; Repeat $299/mo; photo/video UGC and Google/Klaviyo integrations.",
+   "verification_note": "Self-serve Reviews tiers ($23 to 200; $99 to 1,000; $199 to 5,000; $399 to 20,000) and direct sales-led plans (from $199 single / $798 multi) were recorded in the 2026-12-22 audit.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://stamped.io/pricing",
+     "https://apps.shopify.com/product-reviews-addon"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Repeat $299/mo and Reviews $199/mo in the default order-volume band; FAQ says plans start at $199/month for a single product and $798/month for multi-product access; Loyalty plans include unlimited orders; monthly plans need no contract; self-serve Shopify plans are offered separately through the app listings.",
+    "note": "Self-serve Reviews tiers ($23 to 200 orders; $99 to 1,000; $199 to 5,000; $399 to 20,000) were recorded from the monthly order-volume selector in the 2026-12-22 v2 audit. A third-party listing summary put Stamped Loyalty (5,000 orders) at $299/month in October 2026; that figure is not published on Stamped's own pricing page and is treated as unconfirmed.",
+    "cited_in_batch3_guides": [
+     "smile-io-vs-yotpo-loyalty-pricing-2027"
+    ]
+   }
+  },
+  "stripe": {
+   "name": "Stripe",
+   "category": "payments-checkout",
+   "pricing_status": "published",
+   "official_url": "https://stripe.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "stripe-vs-paddle-vs-lemon-squeezy-fees"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 204,
+    "500": 1020,
+    "1000": 2040,
+    "5000": 10200,
+    "10000": 20400
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://stripe.com/pricing"
+   ],
+   "observed_2026_12_22": "Payments 2.9% + $0.30 per successful domestic card transaction; Billing 0.7% of subscription volume; Invoicing 0.4% per one-time paid invoice; Managed Payments 3.5% per successful transaction with payments pricing applied separately; Connect $2.00 per monthly active account + 0.25% payout volume + $0.25 per payout sent (when you handle pricing).",
+   "verification_note": "Managed Payments total of 6.4% + $0.30 ($4.14 on a $60 order) is a calculation from these published rates, labelled as such in the guide."
+  },
+  "surfer-seo": {
+   "name": "Surfer SEO",
+   "category": "seo-content",
+   "pricing_status": "published",
+   "official_url": "https://surferseo.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "semrush-vs-ahrefs-vs-surfer-seo-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 119,
+    "500": 119,
+    "1000": 119,
+    "5000": 119,
+    "10000": 119
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://surferseo.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: AI Search Analytics $95, Standard $119, Pro $219, Peace of Mind $359 regular monthly (billed yearly); Discovery $49; Cyber Week first-year promotion shown (Standard $83.16/month); prompt and document limits by plan; 3–10 seats by plan.",
+    "note": "The Cyber Week promotion is a first-year price and is excluded from TCO.",
+    "cited_in_batch2_guides": [
+     "semrush-vs-ahrefs-vs-surfer-seo-pricing-2027"
+    ]
+   }
+  },
+  "synder": {
+   "name": "Synder",
+   "category": "accounting-tax",
+   "pricing_status": "partial",
+   "official_url": "https://synderapp.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": null,
+    "500": null,
+    "1000": null,
+    "5000": null,
+    "10000": null
+   },
+   "tco_nulls": [
+    "100",
+    "500",
+    "1000",
+    "5000",
+    "10000"
+   ],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://synderapp.com/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Basic $65/mo ($52 yearly) up to 500 sales transactions a month; Essential from $129 ($103 yearly); Pro from $299 ($240 yearly); Pro Max from $599 ($480 yearly); the page states the final price is tailored to monthly transaction syncing volume; 15-day free trial; yearly billing saves 20%.",
+    "note": "Higher-plan transaction limits are not published, so TCO cells are Custom quote.",
+    "cited_in_batch2_guides": [
+     "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027"
+    ]
+   }
+  },
+  "taxjar": {
+   "name": "TaxJar",
+   "category": "accounting-tax",
+   "pricing_status": "published",
+   "official_url": "https://www.taxjar.com/pricing",
+   "secondary_url": "https://support.taxjar.com/article/139-how-much-does-taxjar-cost",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027",
+    "cin7-vs-quickbooks-online-pricing-2027"
+   ],
+   "hidden_fee_count": 5,
+   "tco": {
+    "100": 39,
+    "500": 59,
+    "1000": 99,
+    "5000": 319,
+    "10000": 429
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://www.taxjar.com/pricing"
+   ],
+   "observed_2026_12_22": "Starter $39/mo at 200 orders; Professional $99/mo at 200 orders; Starter includes 2 AutoFile credits a year (extra $50); Professional 4 credits (extra $55); annual pricing saves 10%+.",
+   "verification_note": "Upper order tiers (500 $59; 1,000 $99; 5,000 $319; 10,000 $429 Starter) and the $299 per-state registration fee were recorded in the 2026-12-22 audit.",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.taxjar.com/pricing",
+     "https://support.taxjar.com/article/139-how-much-does-taxjar-cost"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Starter $39/mo (200 orders), Professional $99/mo (200 orders); Starter 3 import integrations, 2 AutoFile credits a year, extra credits $50; Professional 10 integrations, API, phone support, 4 credits a year, extra credits $55; 30-day free trial.",
+    "note": "Order-tier ladder (Starter $39 to $429; Professional $99 to $1,999) recorded in the 2026-12-22 v2 audit.",
+    "cited_in_batch2_guides": [
+     "a2x-vs-synder-vs-taxjar-vs-quickbooks-online-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.taxjar.com/pricing",
+     "https://support.taxjar.com/article/139-how-much-does-taxjar-cost"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Starter $39/mo (200 orders), Professional $99/mo (200 orders); Starter 3 import integrations, 2 AutoFile credits a year, extra credits $50; Professional 10 integrations, API, phone support, 4 credits a year, extra credits $55; 30-day free trial.",
+    "note": "Order-tier ladder (Starter $39 to $429; Professional $99 to $1,999) recorded in the 2026-12-22 v2 audit.",
+    "cited_in_batch3_guides": [
+     "cin7-vs-quickbooks-online-pricing-2027"
+    ]
+   }
+  },
+  "tidio": {
+   "name": "Tidio",
+   "category": "helpdesk",
+   "pricing_status": "published",
+   "official_url": "https://www.tidio.com/pricing/",
+   "secondary_url": "https://help.tidio.com/articles/pricing/",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing",
+    "tidio-vs-gorgias-pricing-2027",
+    "cheapest-shopify-app-stack-2027",
+    "shopify-app-annual-billing-discounts-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 39,
+    "500": 75,
+    "1000": 140,
+    "5000": 525,
+    "10000": null
+   },
+   "tco_nulls": [
+    "10000"
+   ],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://www.tidio.com/pricing/"
+   ],
+   "observed_2026_12_22": "With Lyro AI: Starter $33/mo billed annually ($390/yr; monthly $39) for 50 AI + human conversations; Growth starts at $63/mo billed annually (monthly $75); AI and human conversations share one plan limit; Plus for teams.",
+   "verification_note": "Conversation-tier prices (100/200/300/500/750/1,000 conversations: $75/$140/$210/$350/$525/$700 monthly) were recorded in the 2026-12-22 audit; above 1,000 conversations is Plus from $300/mo + usage.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://www.tidio.com/pricing/",
+     "https://help.tidio.com/articles/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23 (annual billing shown by default): Starter $33/mo billed annually ($390/yr) for 50 AI + human conversations, monthly $39; Growth starts at $63/mo billed annually ($750/yr) for 100 conversations, monthly $75; Plus from $300/mo plus monthly usage; Premium contact for pricing; add-ons: Flows $24/mo, Inbox AI from $8/mo, Help Center $10/mo, Voice $16/mo, No Tidio branding $20/mo; annual = 2 months free.",
+    "note": "Growth conversation tiers (100/200/300/500/750/1,000 conversations: $75/$140/$210/$350/$525/$700 monthly) were recorded in the 2026-12-22 v2 audit; above 1,000 conversations is Plus from $300/mo plus usage.",
+    "cited_in_batch3_guides": [
+     "tidio-vs-gorgias-pricing-2027",
+     "shopify-app-annual-billing-discounts-2027"
+    ]
+   }
+  },
+  "triple-whale": {
+   "name": "Triple Whale",
+   "category": "profit-analytics",
+   "pricing_status": "custom",
+   "official_url": "https://www.triplewhale.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027",
+    "triple-whale-vs-polar-analytics-pricing-2027"
+   ],
+   "hidden_fee_count": 2,
+   "tco": {
+    "100": null,
+    "500": null,
+    "1000": null,
+    "5000": null,
+    "10000": null
+   },
+   "tco_nulls": [
+    "100",
+    "500",
+    "1000",
+    "5000",
+    "10000"
+   ],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_quote_only",
+    "fetched": [
+     "https://www.triplewhale.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free, Foundation, Automate and Enterprise packages listed with features; no dollar amounts published; the pricing FAQ says prices depend on a combination of annual GMV and package.",
+    "note": "No published price at any tier; shown as Custom quote.",
+    "cited_in_batch2_guides": [
+     "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_quote_only",
+    "fetched": [
+     "https://www.triplewhale.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Free, Foundation, Automate and Enterprise packages listed with features; no dollar amounts published; the pricing FAQ says prices depend on a combination of annual GMV and package.",
+    "note": "No published price at any tier; shown as Custom quote.",
+    "cited_in_batch3_guides": [
+     "triple-whale-vs-polar-analytics-pricing-2027"
+    ]
+   }
+  },
+  "trueprofit": {
+   "name": "TrueProfit",
+   "category": "profit-analytics",
+   "pricing_status": "published",
+   "official_url": "https://trueprofit.io/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027",
+    "triple-whale-vs-polar-analytics-pricing-2027"
+   ],
+   "hidden_fee_count": 3,
+   "tco": {
+    "100": 35,
+    "500": 60,
+    "1000": 100,
+    "5000": 305,
+    "10000": 655
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://trueprofit.io/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Basic $35/month for 300 orders + $0.30 per extra order (max surcharge $300); Advanced $60/600 + $0.20 (cap $500); Ultimate $100/1,500 + $0.10 (cap $700); Enterprise $200/3,500 + $0.07 (cap $1,000); 14-day free trial on every plan.",
+    "note": "Per-order overage caps and plan features read directly from the plan cards.",
+    "cited_in_batch2_guides": [
+     "lifetimely-vs-trueprofit-vs-beprofit-pricing-2027"
+    ]
+   },
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://trueprofit.io/pricing/"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Basic $35/month for 300 orders + $0.30 per extra order (max surcharge $300); Advanced $60/600 + $0.20 (cap $500); Ultimate $100/1,500 + $0.10 (cap $700); Enterprise $200/3,500 + $0.07 (cap $1,000); 14-day free trial on every plan.",
+    "note": "Per-order overage caps and plan features read directly from the plan cards.",
+    "cited_in_batch3_guides": [
+     "triple-whale-vs-polar-analytics-pricing-2027"
+    ]
+   }
+  },
+  "upsell-com": {
+   "name": "Upsell.com (ex ReConvert)",
+   "category": "subscriptions-upsell",
+   "pricing_status": "published",
+   "official_url": "https://upsell.com/pricing",
+   "secondary_url": "https://help.upsell.com/en/article/how-much-does-upsellcom-cost-is-there-a-free-trial-transparent-pricing-no-hidden-fees-full-access-14-day-free-trial-shopify-rousx9/",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 9.99,
+    "500": 39.99,
+    "1000": 79.99,
+    "5000": 299,
+    "10000": 299
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_official_doc",
+    "fetched": [
+     "https://upsell.com/pricing",
+     "https://help.upsell.com/en/article/how-much-does-upsellcom-cost-is-there-a-free-trial-transparent-pricing-no-hidden-fees-full-access-14-day-free-trial-shopify-rousx9/"
+    ],
+    "observed": "Pricing page and official help-center pricing article fetched 2026-12-23: Growth monthly bands Free to 50, $9.99 to 100, $19.99 to 200, $39.99 to 500, $79.99 to 1,000, $149.99 to 2,000; Scale from $299/mo up to 10,000 ($249 annual); Elite from $899/mo up to 20,000 ($749 annual); Enterprise custom; the band follows the higher of monthly store orders or monthly upsell revenue.",
+    "note": "The help-center article publishes the full Growth band list; the pricing page shows the Scale and Elite starting prices.",
+    "cited_in_batch2_guides": [
+     "aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027"
+    ]
+   }
+  },
+  "vendoo": {
+   "name": "Vendoo",
+   "category": "reseller-sourcing",
+   "pricing_status": "published",
+   "official_url": "https://vendoo.co/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "vendoo-vs-list-perfectly-vs-crosslist-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 14.99,
+    "500": 14.99,
+    "1000": 14.99,
+    "5000": 14.99,
+    "10000": 14.99
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://vendoo.co/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: Starter $14.99/mo ($12.49 yearly) unlimited items, all marketplaces, sale detection and auto-delisting; Growth $29.99 ($24.99) AI listing enhancement, bulk actions to 240 listings, 300 PhotoRoom removals; Pro $59.99 ($49.99) auto-send offers, marketplace sharing, listing videos, 1,500 removals; Enterprise custom for over 1,000 new listings/mo; 14-day free trial.",
+    "note": "Flat per-seller pricing; unchanged by monthly order volume.",
+    "cited_in_batch2_guides": [
+     "vendoo-vs-list-perfectly-vs-crosslist-pricing-2027"
+    ]
+   }
+  },
+  "yotpo": {
+   "name": "Yotpo",
+   "category": "reviews-loyalty",
+   "pricing_status": "partial",
+   "official_url": "https://www.yotpo.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "judge-me-vs-loox-vs-okendo-vs-yotpo-pricing",
+    "smile-io-vs-yotpo-loyalty-pricing-2027",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 3,
+   "tco": {
+    "100": 89,
+    "500": 89,
+    "1000": 129,
+    "5000": 379,
+    "10000": null
+   },
+   "tco_nulls": [
+    "10000"
+   ],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://www.yotpo.com/pricing/"
+   ],
+   "observed_2026_12_22": "Starter $89/mo up to 500 orders; Pro $169/mo up to 500 orders; Premium and Enterprise custom quote; Pro adds seller ratings, AI display features, photo/video reviews.",
+   "verification_note": "Order-volume tier prices ($129 Starter to 1,000; $269 Pro to 1,000; $379 Pro to 5,000; $429 Pro to 7,000; 10,000 = Premium quote) were recorded from the monthly order volume selector in the 2026-12-22 audit.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://www.yotpo.com/pricing/",
+     "https://www.yotpo.com/pricing/loyalty/"
+    ],
+    "observed": "Reviews pricing page fetched 2026-12-23: Starter $89/mo up to 500 orders, Pro $169/mo up to 500 orders; Premium and Enterprise custom quote; order-volume selector. Loyalty & Referrals page fetched 2026-12-23: Free $0; Pro from $199/month; Premium and Enterprise custom quote; payment breakdown lists a $199 subscription with 0–500 orders free and per-order rates of $0.20 (501–1,000), $0.10 (1,001–3,000) and $0.05 (3,001–10,000).",
+    "note": "Order-volume tier prices ($129 Starter to 1,000; $269 Pro to 1,000; $379 Pro to 5,000; $429 Pro to 7,000; 10,000 = Premium quote) were recorded from the order-volume selector in the 2026-12-22 v2 audit. Loyalty totals above 500 orders depend on the per-order rates and should be confirmed in a quote.",
+    "cited_in_batch3_guides": [
+     "smile-io-vs-yotpo-loyalty-pricing-2027",
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "zapier": {
+   "name": "Zapier",
+   "category": "automation-connectors",
+   "pricing_status": "published",
+   "official_url": "https://zapier.com/pricing",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-hidden-fees",
+    "zapier-vs-make-vs-pabbly-connect-pricing",
+    "cheapest-shopify-app-stack-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 0,
+    "500": 29.99,
+    "1000": 58.5,
+    "5000": 133.5,
+    "10000": 193.5
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch_with_selector_audit",
+   "verified_urls_2026_12_22": [
+    "https://zapier.com/pricing"
+   ],
+   "observed_2026_12_22": "Free: 100 tasks/mo, two-step Zaps; Professional from $19.99/mo billed annually (750 tasks); Team from $69/mo billed annually (2,000 tasks); Enterprise contact; page defaults to yearly billing (Save 33%).",
+   "verification_note": "Monthly-billing tier prices (750 tasks $29.99; 1,500 $58.50; 5,000 $133.50; 10,000 $193.50) and yearly equivalents ($39/$89/$129) were recorded from the billing toggle in the 2026-12-22 audit.",
+   "batch3_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch_with_selector_audit",
+    "fetched": [
+     "https://zapier.com/pricing"
+    ],
+    "observed": "Pricing page fetched 2026-12-23 (annual billing shown by default with Save 33%): Free $0 (100 tasks); Professional from $19.99/month billed annually (750 tasks); Team from $69/month billed annually (2,000 tasks); Enterprise contact for pricing; Zaps, AI steps, code, MCP and SDK draw from one shared task pool.",
+    "note": "Monthly-billing Professional tiers were recorded in the 2026-12-22 v2 audit: 750 tasks $29.99, 1,500 $58.50, 2,000 $73.50, 5,000 $133.50, 10,000 $193.50. TCO assumes 1 task per order.",
+    "cited_in_batch3_guides": [
+     "cheapest-shopify-app-stack-2027"
+    ]
+   }
+  },
+  "zendesk": {
+   "name": "Zendesk",
+   "category": "helpdesk",
+   "pricing_status": "published",
+   "official_url": "https://www.zendesk.com/pricing/",
+   "secondary_url": "",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "ecommerce-saas-stack-cost-breakdown-5-vs-25-seat",
+    "gorgias-vs-zendesk-vs-freshdesk-vs-intercom-pricing"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 55,
+    "500": 55,
+    "1000": 55,
+    "5000": 275,
+    "10000": 550
+   },
+   "tco_nulls": [],
+   "verification_method": "official_page_fetch",
+   "verified_urls_2026_12_22": [
+    "https://www.zendesk.com/pricing/"
+   ],
+   "observed_2026_12_22": "Support Team $19/agent/mo paid yearly; Suite Team $55/agent/mo paid yearly; Suite Professional $115/agent/mo paid yearly; Suite Enterprise + Copilot custom; 20% off annual.",
+   "verification_note": "Displayed prices are paid yearly; monthly billing costs more."
+  },
+  "zipify-ocu": {
+   "name": "Zipify OneClickUpsell",
+   "category": "subscriptions-upsell",
+   "pricing_status": "published",
+   "official_url": "https://zipify.com/pricing/",
+   "secondary_url": "https://help.zipify.com/en/articles/4571658-plan-billing-for-your-subscription-ocu",
+   "checked_at": "2026-12-22",
+   "cited_in_guides": [
+    "aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027"
+   ],
+   "hidden_fee_count": 4,
+   "tco": {
+    "100": 25,
+    "500": 99,
+    "1000": 149,
+    "5000": 399,
+    "10000": 699
+   },
+   "tco_nulls": [],
+   "verification_method": "not_cited_in_guides",
+   "batch2_verification": {
+    "checked_at": "2026-12-23",
+    "method": "official_page_fetch",
+    "fetched": [
+     "https://zipify.com/pricing/",
+     "https://help.zipify.com/en/articles/4571658-plan-billing-for-your-subscription-ocu"
+    ],
+    "observed": "Pricing page fetched 2026-12-23: one Unlimited plan with every placement included; price follows monthly upsell revenue generated by OCU, from $9.95 up to a $999/mo cap; tiers shown in groups ($9.95 up to $500; $49 for $500–$2,500; $269 for $7,500–$10,000; $399 for $10,000+); example $9,100 upsell revenue → $269.",
+    "note": "The 14-tier detail ladder ($9.95/$25/$49/$99/$149/$199/$269/$399.../$999) was recorded during the 2026-12-22 v2 audit; the page's grouped view is consistent with it.",
+    "cited_in_batch2_guides": [
+     "aftersell-vs-upsell-com-vs-zipify-ocu-vs-rebuy-pricing-2027"
+    ]
+   }
+  }
+ }
+}

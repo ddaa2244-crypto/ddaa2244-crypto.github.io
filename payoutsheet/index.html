@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayoutSheet: payout reconciliation &amp; 7-channel fee simulator</title>
+<meta name="description" content="Reconcile Shopify Payments, Amazon and eBay CSV exports in your browser. Net profit per SKU after COGS, plus a 7-channel fee simulator. Free and offline.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/payoutsheet/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PayoutSheet">
+<meta property="og:title" content="PayoutSheet — your payout doesn't match your sales. See where the money went.">
+<meta property="og:description" content="Drop in Shopify Payments, Amazon settlement or eBay transaction CSVs. See expected payout vs actual paid, why they differ, and net profit per SKU.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/payoutsheet/">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PayoutSheet — payout reconciliation &amp; 7-channel fee simulator">
+<meta name="twitter:description" content="Free offline payout reconciliation plus a 7-channel fee and margin simulator. No account, no upload, no tracking.">
+
+<!-- Theme colour and inline SVG favicon (no external file required) -->
+<meta name="theme-color" content="#101828">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101828'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
+
+<!-- Structured data: SoftwareApplication and FAQPage (see assets/*.json) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PayoutSheet",
+  "alternateName": "PayoutSheet v2",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Payout reconciliation and fee calculator",
+  "operatingSystem": "Any modern web browser; Google Sheets (Apps Script)",
+  "softwareVersion": "2.0.0",
+  "datePublished": "2026-12-22",
+  "url": "https://ddaa2244-crypto.github.io/payoutsheet/",
+  "downloadUrl": "https://ddaa2244-crypto.github.io/payoutsheet/app/index.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://ddaa2244-crypto.github.io/payoutsheet/"
+  },
+  "isAccessibleForFree": true,
+  "description": "Offline browser tool that reconciles Shopify Payments, Amazon settlement and eBay transaction CSV exports against payouts, shows net profit per SKU after COGS, and compares fees across seven sales channels.",
+  "featureList": [
+    "CSV payout reconciliation with labelled causes",
+    "SKU net profit after COGS",
+    "Issue filter for missing COGS, negative margin, refund spikes and settlement gaps",
+    "Fee and margin simulator across Shopify Payments, Etsy, Amazon, eBay, TikTok Shop US, Stripe and PayPal",
+    "Break-even price, target-margin price and maximum buy price",
+    "Fee schedules checked 2026-12-22 with sources and exclusions shown in the app"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "PayoutSheet",
+    "email": "ddaa2244@gmail.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Are my files uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. app/index.html is one HTML file you open from your own disk. It makes no network requests. The only thing stored is your COGS table and simulator inputs, in this browser's localStorage; Clear workspace deletes them."}},
+    {"@type":"Question","name":"Which exports do I need?","acceptedAnswer":{"@type":"Answer","text":"One export per channel you want to check: Shopify Payments transactions or payouts export, Amazon Settlement report Flat File V2, and eBay Transaction report. Optionally a COGS CSV with sku and unit_cost."}},
+    {"@type":"Question","name":"What does Unexplained gap mean?","acceptedAnswer":{"@type":"Answer","text":"The rows in the file do not add up to the payout amount the file itself reports. PayoutSheet shows the gap in red and tells you which check to do instead of rounding it away."}},
+    {"@type":"Question","name":"How is Actual paid defined?","acceptedAnswer":{"@type":"Answer","text":"Shopify and eBay: the rows the platform marks as in a settled payout, or the Total of a payout export added next to the transactions. Amazon: the settlement summary total-amount."}},
+    {"@type":"Question","name":"Do you convert currencies?","acceptedAnswer":{"@type":"Answer","text":"No. Amounts are used as recorded in each file. A channel that mixes currencies is flagged MIXED and totals are not added across it."}},
+    {"@type":"Question","name":"How does the Fee & Margin Simulator pick its fee rates?","acceptedAnswer":{"@type":"Answer","text":"Each channel's own published fee page is the only source, opened on 2026-12-22. Rates reported by sellers but not published by the channel, such as TikTok 8%, are marked unverified and are never the default."}},
+    {"@type":"Question","name":"Is this accounting software?","acceptedAnswer":{"@type":"Answer","text":"No. PayoutSheet is a reconciliation helper and margin calculator. It is not a bookkeeping system and not tax or accounting advice."}},
+    {"@type":"Question","name":"Why are there no reviews or customer logos?","acceptedAnswer":{"@type":"Answer","text":"Because PayoutSheet is new and has no customers to quote yet. When there are real users, their words will be theirs, with a name and a link."}}
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #101828; --ink2: #344054; --muted: #667085; --line: #e4e7ec; --line2: #d0d5dd;
+    --bg: #f6f7f9; --paper: #ffffff; --navy: #0b3b4f; --teal: #0d6e6e; --teal-ink: #0b5454;
+    --ok: #067647; --ok-bg: #ecfdf3; --warn: #b54708; --warn-bg: #fffaeb; --bad: #b42318; --bad-bg: #fef3f2;
+    --info: #175cd3; --info-bg: #eff8ff;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--teal-ink); }
+  code { font-family: var(--mono); font-size: .9em; background: #f2f4f7; border: 1px solid #eaecf0; border-radius: 4px; padding: 0 4px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 760; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+  .nav-links a { color: var(--ink2); text-decoration: none; font-weight: 550; }
+  .nav-links a:hover { color: var(--teal-ink); }
+  .btn { display: inline-block; border: 1px solid var(--line2); background: #fff; color: var(--ink2); font-weight: 650; font-size: 14px; padding: 9px 16px; border-radius: 9px; text-decoration: none; white-space: nowrap; }
+  .btn:hover { background: #f9fafb; }
+  .btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .btn.primary:hover { background: #0a3242; }
+  .btn.big { padding: 12px 20px; font-size: 15px; }
+
+  /* hero */
+  .hero { padding: 64px 0 34px; }
+  .eyebrow { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-ink); background: #e6f4f3; border: 1px solid #b9e0de; border-radius: 999px; padding: 3px 11px; margin-bottom: 16px; }
+  .hero h1 { margin: 0 0 16px; font-size: clamp(32px, 5vw, 56px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 780; color: #0c1c2c; max-width: 900px; }
+  .hero .lead { max-width: 760px; font-size: 18px; line-height: 1.55; color: #475467; margin: 0 0 24px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .hero .fine { font-size: 13px; color: var(--muted); }
+
+  .honest { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 10px; padding: 14px 18px; font-size: 14px; color: var(--ink2); margin: 26px 0 0; max-width: 880px; }
+  .honest strong { color: var(--ink); }
+
+  section { padding: 30px 0; }
+  h2.sec { font-size: clamp(23px, 3vw, 32px); letter-spacing: -0.025em; line-height: 1.15; margin: 0 0 8px; color: #0c1c2c; }
+  p.sec-sub { margin: 0 0 22px; color: #475467; max-width: 760px; font-size: 16px; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .feat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 18px; }
+  .feat .k { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--teal-ink); }
+  .feat h3 { font-size: 18.5px; letter-spacing: -0.015em; margin: 6px 0 8px; }
+  .feat p { margin: 0; color: #475467; font-size: 14.5px; line-height: 1.55; }
+  .feat ul { margin: 10px 0 0; padding-left: 18px; color: #475467; font-size: 14px; line-height: 1.6; }
+
+  /* sample panel */
+  .sample-wrap { background: #0c1c2c; border-radius: 16px; padding: 18px 18px 14px; color: #e6edf3; }
+  .sample-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .sample-bar .t { font-size: 13px; color: #a7b6c6; }
+  .sample-bar .dots { display: flex; gap: 5px; }
+  .sample-bar .dots i { width: 9px; height: 9px; border-radius: 999px; background: #35506b; display: block; }
+  .sample-paper { background: #fff; color: var(--ink); border-radius: 10px; padding: 16px 16px 12px; overflow-x: auto; }
+  .sample-paper h4 { margin: 0 0 2px; font-size: 15px; }
+  .sample-paper p.note { margin: 0 0 12px; font-size: 12px; color: var(--muted); }
+  table.mock { width: 100%; border-collapse: collapse; min-width: 820px; }
+  table.mock th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: #475467; padding: 6px 8px; border-bottom: 1px solid var(--line2); white-space: nowrap; }
+  table.mock th.num { text-align: right; }
+  table.mock td { padding: 7px 8px; border-bottom: 1px solid #eef0f4; font-size: 13px; white-space: nowrap; }
+  table.mock tr.total td { font-weight: 750; background: #f9fafb; border-top: 2px solid var(--line2); }
+  .neg { color: var(--bad); } .pos { color: var(--ok); }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 650; }
+  .b-ok { background: var(--ok-bg); color: var(--ok); } .b-warn { background: var(--warn-bg); color: var(--warn); }
+  .b-bad { background: var(--bad-bg); color: var(--bad); } .b-neutral { background: #f2f4f7; color: var(--ink2); }
+  .sample-caption { font-size: 12.5px; color: #a7b6c6; margin: 10px 2px 0; line-height: 1.5; }
+  .mock + .mock { margin-top: 16px; }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: step; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; position: relative; }
+  .step .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 750; font-size: 13px; margin-bottom: 8px; }
+  .step h3 { font-size: 16px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .step p { margin: 0; font-size: 13.5px; color: #475467; line-height: 1.55; }
+  .step code { font-size: 12px; }
+
+  /* causes */
+  .causes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 18px; }
+  .cause { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .cause b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+  .cause span { font-size: 13px; color: #475467; line-height: 1.5; display: block; }
+
+  /* formats */
+  .formats { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
+  .formats th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; color: #475467; background: #f9fafb; padding: 9px 12px; border-bottom: 1px solid var(--line2); }
+  .formats td { padding: 11px 12px; border-bottom: 1px solid #eef0f4; vertical-align: top; line-height: 1.5; }
+  .formats tr:last-child td { border-bottom: none; }
+  .table-scroll { overflow-x: auto; }
+
+  /* pricing */
+  .price-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 12px; }
+  .tier { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .tier.free { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal) inset; }
+  .tier .name { font-weight: 700; font-size: 15px; }
+  .tier .price { font-size: 28px; font-weight: 780; letter-spacing: -0.03em; margin: 4px 0 2px; }
+  .tier .price small { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .tier p { font-size: 13px; color: #475467; margin: 6px 0 0; line-height: 1.5; }
+  .tier .tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--warn); background: var(--warn-bg); border: 1px solid #fedf89; border-radius: 999px; padding: 1px 8px; margin-bottom: 6px; }
+  .tier .tag.live { color: var(--ok); background: var(--ok-bg); border-color: #abefc6; }
+  .pricing-note { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+
+  /* faq */
+  details.faq { background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 0 16px; margin-bottom: 8px; }
+  details.faq summary { cursor: pointer; font-weight: 650; font-size: 15px; padding: 13px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "+"; color: var(--teal-ink); font-weight: 700; font-size: 18px; line-height: 1; }
+  details.faq[open] summary::after { content: "–"; }
+  details.faq .a { padding: 0 0 14px; color: #475467; font-size: 14.5px; line-height: 1.6; }
+  details.faq .a p { margin: 0 0 8px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .not-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .not-box h3 { margin: 0 0 8px; font-size: 16.5px; }
+  .not-box ul { margin: 0; padding-left: 18px; color: #475467; font-size: 14px; line-height: 1.65; }
+  .is-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .is-box h3 { margin: 0 0 8px; font-size: 16.5px; }
+  .is-box ul { margin: 0; padding-left: 18px; color: #475467; font-size: 14px; line-height: 1.65; }
+
+  footer.foot { border-top: 1px solid var(--line); margin-top: 30px; padding: 22px 0 44px; color: var(--muted); font-size: 12.5px; line-height: 1.65; background: #fff; }
+  footer.foot .wrap { display: grid; gap: 6px; }
+  footer.foot a { color: #175cd3; }
+
+  @media (max-width: 900px) {
+    .grid3, .steps { grid-template-columns: 1fr 1fr; }
+    .price-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links a.hide-m { display: none; }
+  }
+  @media (max-width: 620px) {
+    .grid3, .steps, .causes, .price-grid, .two-col { grid-template-columns: 1fr; }
+    .nav-links { gap: 10px; }
+    .hero { padding-top: 40px; }
+    body { font-size: 15.5px; }
+  }
+
+  #legal { padding: 30px 0 8px; border-top: 1px solid var(--line); margin-top: 20px; }
+  #legal h2 { font-size: 20px; letter-spacing: -0.01em; margin: 20px 0 6px; color: #0c1c2c; }
+  #legal p, #legal li { color: #475467; font-size: 14px; line-height: 1.65; }
+  #legal ul { padding-left: 18px; margin: 8px 0; }
+  #legal .fineprint { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">P</span> PayoutSheet</a>
+    <div class="nav-links">
+      <a class="hide-m" href="#what">What it does</a>
+      <a class="hide-m" href="#sample">Sample output</a>
+      <a class="hide-m" href="#simulator">Fee simulator</a>
+      <a class="hide-m" href="#formats">CSV formats</a>
+      <a class="hide-m" href="#pricing">Pricing</a>
+      <a class="hide-m" href="#faq">FAQ</a>
+      <a class="hide-m" href="guides/index.html">Guides</a>
+      <a class="hide-m" href="#legal">Legal</a>
+      <a class="btn primary" href="./app/index.html">Open the app</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Offline CSV tool · v2: 7-channel fee &amp; margin simulator</span>
+    <h1>Your payout doesn't match your sales. See exactly where the money went.</h1>
+    <p class="lead">PayoutSheet reads the CSV exports you already download from Shopify Payments, Amazon Seller Central and eBay Seller Hub. It adds up gross sales, fees, refunds, chargebacks, ad fees and shipping labels, compares that with what the platform paid — down to the cent, with the rows behind the difference — then shows what's left per SKU after COGS.</p>
+    <div class="cta-row">
+      <a class="btn primary big" href="./app/index.html">Open PayoutSheet — no signup</a>
+      <a class="btn big" href="#sample">See sample output</a>
+    </div>
+    <div class="fine">One HTML file that runs in your browser. No accounts, no servers, no uploads, no tracking. Built 2026-12-22. v2 adds a Fee &amp; Margin Simulator across Shopify Payments, Etsy, Amazon, eBay, TikTok Shop US, Stripe and PayPal (fees checked 2026-12-22).</div>
+    <div class="honest">
+      <strong>Straight talk first:</strong> PayoutSheet is brand new. There are no customer logos, no quotes from customers and no user-count badges on this page, because there aren't any yet. Everything below is either a description of what the tool does or output from the <em>fictional</em> sample files that ship with it (IDs start with <code>DEMO-</code>).
+    </div>
+  </div>
+</header>
+
+<section id="what">
+  <div class="wrap">
+    <h2 class="sec">Three tables that answer the month-end question</h2>
+    <p class="sec-sub">No dashboards to learn, no data to hand over. Drop the file in, read the numbers, export a clean CSV if you want it in your books.</p>
+    <div class="grid3">
+      <div class="feat">
+        <div class="k">1 · Reconciliation</div>
+        <h3>Expected net payout vs Actual paid</h3>
+        <p>Every row in the file, net of fees, against what the platform reports as paid or sent. The difference and its cause are on the same line.</p>
+        <ul>
+          <li>Gross sales · Fees · Refunds &amp; adjustments · Shipping &amp; ad · Other</li>
+          <li>Badges: <span class="badge b-warn">Pending $74.16</span> <span class="badge b-warn">On hold $60.42</span> <span class="badge b-bad">Unexplained gap $8.40</span> <span class="badge b-ok">Matched</span></li>
+          <li>An Amazon settlement's <code>total-amount</code> is checked against its detail rows</li>
+        </ul>
+      </div>
+      <div class="feat">
+        <div class="k">2 · Unit economics</div>
+        <h3>Net profit per SKU</h3>
+        <p>Units (net of refunds), revenue, fees, refunds, shipping &amp; ad, COGS, net profit, margin and a status you can act on.</p>
+        <ul>
+          <li>SKU from Amazon <code>sku</code>, eBay <code>Custom label</code>, or a SKU column in a Shopify export</li>
+          <li>COGS table saved in this browser (localStorage) — no account</li>
+          <li><span class="badge b-ok">Profit</span> <span class="badge b-warn">Watch</span> <span class="badge b-bad">Loss</span> with the reason: missing COGS, margin under 10%, refund rate 20%+</li>
+        </ul>
+      </div>
+      <div class="feat">
+        <div class="k">3 · Issue filter</div>
+        <h3>The rows that cost you money</h3>
+        <p>Filter the whole file down to the problems: missing COGS, negative margin, refund spikes, money not paid yet, rows with no order or SKU, reserves and settlement gaps.</p>
+        <ul>
+          <li>Each issue shows the channel, date, order/SKU, amount and what it is</li>
+          <li>Account-level costs are never spread across SKUs by guesswork</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sample">
+  <div class="wrap">
+    <h2 class="sec">Sample output</h2>
+    <p class="sec-sub">This is the real output of the app when you press <em>Load sample data</em> — from the fictional <code>DEMO-</code> CSVs in the download. Not real seller data.</p>
+    <div class="sample-wrap">
+      <div class="sample-bar">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="t">PayoutSheet · sample dataset · USD</div>
+      </div>
+      <div class="sample-paper">
+        <h4>1 · Payout reconciliation</h4>
+        <p class="note">Sample files: 20 Shopify transactions (2 pending), 22 Amazon settlement rows (summary total-amount $343.33 vs $334.93 detail total), 11 eBay transactions (1 order on hold).</p>
+        <table class="mock">
+          <thead>
+            <tr>
+              <th>Channel</th><th class="num">Gross sales</th><th class="num">Fees</th><th class="num">Refunds &amp; adj.</th><th class="num">Shipping &amp; ad</th><th class="num">Other</th><th class="num">Expected net</th><th class="num">Actual paid</th><th class="num">Difference</th><th>Cause</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Shopify</b></td><td class="num">$845.72</td><td class="num">$44.03</td><td class="num">-$127.75</td><td class="num">$0.00</td><td class="num">$0.00</td><td class="num"><b>$673.94</b></td><td class="num"><b>$599.78</b></td><td class="num neg"><b>-$74.16</b></td><td><span class="badge b-warn">Pending $74.16</span></td></tr>
+            <tr><td><b>Amazon</b></td><td class="num">$570.87</td><td class="num">$81.90</td><td class="num">-$24.99</td><td class="num">$105.80</td><td class="num">-$23.25</td><td class="num"><b>$334.93</b></td><td class="num"><b>$343.33</b></td><td class="num pos"><b>+$8.40</b></td><td><span class="badge b-bad">Unexplained gap $8.40</span></td></tr>
+            <tr><td><b>eBay</b></td><td class="num">$357.82</td><td class="num">$49.52</td><td class="num">-$29.00</td><td class="num">$12.43</td><td class="num">$0.00</td><td class="num"><b>$266.87</b></td><td class="num"><b>$206.45</b></td><td class="num neg"><b>-$60.42</b></td><td><span class="badge b-warn">On hold $60.42</span></td></tr>
+            <tr class="total"><td>All channels</td><td class="num">$1,774.41</td><td class="num">$175.45</td><td class="num">-$181.74</td><td class="num">$118.23</td><td class="num">-$23.25</td><td class="num">$1,275.74</td><td class="num">$1,149.56</td><td class="num neg">-$126.18</td><td>see each channel</td></tr>
+          </tbody>
+        </table>
+
+        <table class="mock" style="margin-top:18px">
+          <thead>
+            <tr><th>SKU (excerpt)</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Fees</th><th class="num">Refunds &amp; adj.</th><th class="num">COGS</th><th class="num">Net profit</th><th class="num">Margin</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>DEMO-HOODIE-GRY-L</b></td><td class="num">7</td><td class="num">$614.50</td><td class="num">$59.51</td><td class="num">$0.00</td><td class="num">$129.50</td><td class="num pos"><b>$407.19</b></td><td class="num">66.3%</td><td><span class="badge b-ok">Profit</span></td></tr>
+            <tr><td><b>DEMO-CANDLE-8OZ</b></td><td class="num">3</td><td class="num">$151.95</td><td class="num">$27.03</td><td class="num neg">-$87.00</td><td class="num">$20.25</td><td class="num pos"><b>$17.67</b></td><td class="num">27.2%</td><td><span class="badge b-warn">Watch</span> <span style="font-size:11.5px;color:#667085">refund rate 57.3%</span></td></tr>
+            <tr><td><b>DEMO-MINI-NOTE</b></td><td class="num">6</td><td class="num">$64.89</td><td class="num">$8.69</td><td class="num">$0.00</td><td class="num">$71.40</td><td class="num neg"><b>-$28.70</b></td><td class="num neg">-44.2%</td><td><span class="badge b-bad">Loss</span></td></tr>
+            <tr><td><b>DEMO-STICKER-PACK</b></td><td class="num">5</td><td class="num">$60.00</td><td class="num">$6.79</td><td class="num">$0.00</td><td class="num"><span class="badge b-warn">missing</span></td><td class="num"><b>$45.91</b> <span style="font-size:11.5px;color:#667085">before COGS</span></td><td class="num">—</td><td><span class="badge b-warn">Watch</span> <span style="font-size:11.5px;color:#667085">COGS missing</span></td></tr>
+          </tbody>
+        </table>
+
+        <p class="note" style="margin-top:12px;margin-bottom:0">
+          Other sample issues the filter catches: 2 more refund spikes, 3 rows not in a payout yet, 4 rows with no order or SKU (Shopify adjustment, Amazon advertising and storage, eBay ad fee), 1 unclassified Amazon fee, and 2 reserve movements (not a loss). Unassigned account-level rows total <b>-$75.13</b> and are not spread across SKUs.
+        </p>
+      </div>
+      <div class="sample-caption">Fictional data generated for this MVP. Your files stay on your computer — the app never sends them anywhere.</div>
+    </div>
+  </div>
+</section>
+
+<section id="simulator">
+  <div class="wrap">
+    <h2 class="sec">v2 · Fee &amp; Margin Simulator — 7 channels side by side</h2>
+    <p class="sec-sub">Enter one product's selling price, COGS, shipping, sales tax, target margin, ad cost and return rate. PayoutSheet applies each channel's own published fee schedule (checked 2026-12-22) and ranks them by net profit per order. Fee sources and everything that is <em>not</em> in the formula (FBA, ads, international fees, store subscriptions, promotions) are listed in the app, in <code>docs/fee-sources-v2.md</code> and on the <code>Fee_Simulator</code> sheet.</p>
+    <div class="sample-wrap">
+      <div class="sample-bar">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="t">Fee &amp; Margin Simulator · default inputs · USD</div>
+      </div>
+      <div class="sample-paper">
+        <h4>Default inputs: price $49.99 · COGS $18.50 · shipping &amp; packaging $6.50 · customer shipping $4.95 · sales tax 8.25% · target margin 25% · ad cost 10% · return rate 3%</h4>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>#</th><th>Channel / plan</th><th class="num">Fees</th><th class="num">Net proceeds</th><th class="num">Net profit</th><th class="num">Net margin</th><th class="num">BEP price</th><th class="num">Price for 25%</th><th class="num">Max buy price</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td>Shopify Payments (Basic 2.9% + $0.30, Shopify Payments only)</td><td class="num">$2.02</td><td class="num">$51.27</td><td class="num"><strong>$21.27</strong></td><td class="num">39.9%</td><td class="num">$24.63</td><td class="num">$36.67</td><td class="num">$26.45</td></tr>
+              <tr><td>2</td><td>Stripe (domestic card 2.9% + $0.30)</td><td class="num">$2.02</td><td class="num">$51.27</td><td class="num"><strong>$21.27</strong></td><td class="num">39.9%</td><td class="num">$24.63</td><td class="num">$36.67</td><td class="num">$26.45</td></tr>
+              <tr><td>3</td><td>PayPal (Checkout 3.49% + $0.49)</td><td class="num">$2.57</td><td class="num">$50.72</td><td class="num"><strong>$20.72</strong></td><td class="num">38.9%</td><td class="num">$25.08</td><td class="num">$37.43</td><td class="num">$25.90</td></tr>
+              <tr><td>4</td><td>TikTok Shop US (6% referral, official 2026-12-01 table)</td><td class="num">$3.30</td><td class="num">$49.99</td><td class="num"><strong>$19.99</strong></td><td class="num">37.5%</td><td class="num">$25.31</td><td class="num">$38.23</td><td class="num">$25.17</td></tr>
+              <tr><td>5</td><td>Etsy (US: 6.5% + 3% + $0.25 + $0.20 listing)</td><td class="num">$5.81</td><td class="num">$47.48</td><td class="num"><strong>$17.48</strong></td><td class="num">32.8%</td><td class="num">$27.35</td><td class="num">$42.13</td><td class="num">$22.66</td></tr>
+              <tr><td>6</td><td>eBay (most categories 13.6% + $0.40)</td><td class="num">$8.49</td><td class="num">$44.80</td><td class="num"><strong>$14.80</strong></td><td class="num">27.8%</td><td class="num">$29.50</td><td class="num">$46.90</td><td class="num">$19.98</td></tr>
+              <tr><td>7</td><td>Amazon (Individual $0.99 + Home &amp; Kitchen 15%)</td><td class="num">$9.23</td><td class="num">$44.06</td><td class="num"><strong>$14.06</strong></td><td class="num">26.4%</td><td class="num">$30.46</td><td class="num">$48.44</td><td class="num">$19.24</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Output of the app with default inputs and default plans — not a projection for any real store. Returns are modelled conservatively (refunded in full, fee and COGS kept). The web app solves BEP / target-margin prices numerically including tier changes; the Google Sheets <code>Fee_Simulator</code> tab uses live formulas at the marginal rate.</p>
+        <h4>TikTok Shop US: the 8% question</h4>
+        <p class="note">TikTok's official US referral fee table (updated 2026-12-01) lists <strong>6%</strong> for 25 categories and <strong>5%</strong> for Pre-Owned and five fine-jewelry sub-categories. An 8% rate has been reported by sellers since 2026-08-04, but it is not on TikTok's published table. The simulator defaults to 6% and offers 8% only as a labelled, unverified option with a warning. Confirm on your own Seller Center settlement.</p>
+        <h4>Official fee sources (checked 2026-12-22)</h4>
+        <p class="note"><a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">Shopify pricing</a> · <a href="https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments" target="_blank" rel="noopener">Shopify Payments fees</a> · <a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" target="_blank" rel="noopener">Etsy fees &amp; taxes</a> · <a href="https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy" target="_blank" rel="noopener">Etsy payment processing</a> · <a href="https://sell.amazon.com/pricing" target="_blank" rel="noopener">Amazon standard selling fees</a> · <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364" target="_blank" rel="noopener">eBay selling fees</a> · <a href="https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&amp;lang=en" target="_blank" rel="noopener">TikTok Shop referral fees by category</a> · <a href="https://stripe.com/payments/pricing" target="_blank" rel="noopener">Stripe pricing</a> · <a href="https://www.paypal.com/us/business/paypal-business-fees" target="_blank" rel="noopener">PayPal merchant fees</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="sec">How it works</h2>
+    <p class="sec-sub">Four steps, about two minutes if your exports are already downloaded.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Download your export</h3>
+        <p><b>Shopify:</b> Finance → Payouts → Export (payouts) or View transactions → Export.<br><b>Amazon:</b> Reports → Payments → All Statements → Download Flat File V2.<br><b>eBay:</b> Seller Hub → Payments → Reports → Transaction report.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Drop the files in</h3>
+        <p>Open <code>app/index.html</code> in any modern browser. Drag in one file per channel (plus a COGS CSV if you have one). Headers are matched on meaning — tabs or commas, preamble lines and <code>--</code> blanks are handled.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Enter unit costs</h3>
+        <p>Type a unit cost per SKU in the COGS table. It is saved in this browser only. Missing costs are flagged, not silently treated as zero.</p>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <h3>Read it, export it</h3>
+        <p>Reconciliation, SKU P&amp;L and the issue list are on one page. Export <code>payoutsheet-sku-pnl.csv</code> and <code>payoutsheet-reconciliation.csv</code> to drop into your books.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="causes">
+  <div class="wrap">
+    <h2 class="sec">Why the payout never matches the sales total</h2>
+    <p class="sec-sub">PayoutSheet's whole job is putting a dollar figure next to each of these and showing the rows that prove it.</p>
+    <div class="causes">
+      <div class="cause"><b>Processing &amp; platform fees</b><span>Shopify payment fees, Amazon referral and FBA fees, eBay final value fees. Read from the fee columns — no rate tables are hard-coded.</span></div>
+      <div class="cause"><b>Refunds &amp; chargebacks</b><span>Refunds, chargebacks, their fees and adjustments — with the SKU where the file gives one.</span></div>
+      <div class="cause"><b>Ad fees &amp; shipping labels</b><span>eBay promoted-listing “Other fee” rows and shipping labels, Amazon advertising and storage — separated from selling fees.</span></div>
+      <div class="cause"><b>Reserves</b><span>Current / previous reserve lines in an Amazon settlement move money between periods. Shown as a timing hold, not a loss.</span></div>
+      <div class="cause"><b>Pending &amp; on hold</b><span>Shopify pending transactions (no Payout ID yet) and eBay funds on hold are why Actual paid is lower than the rows.</span></div>
+      <div class="cause"><b>Unexplained gaps</b><span>When rows don't add up to the settlement total, or the payout report disagrees with the transactions, it is shown in red with the check to do next — never rounded away.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <h2 class="sec">The CSV formats it reads</h2>
+    <p class="sec-sub">Official column names were checked on the public documentation pages on 2026-12-22. Header matching ignores case, spaces, dashes and quotes; any column can be re-mapped by hand in the app.</p>
+    <div class="table-scroll">
+      <table class="formats">
+        <thead><tr><th style="width:18%">Channel</th><th style="width:44%">What it reads</th><th>Official source (checked 2026-12-22)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Shopify Payments</b></td>
+            <td>Transactions CSV: <code>Transaction Date</code>, <code>Type</code>, <code>Order</code>, <code>Payout Status</code>, <code>Payout Date</code>, <code>Payout ID</code>, <code>Amount</code>, <code>Fee</code>, <code>Net</code>, <code>Currency</code> (+ optional SKU / Quantity columns if your file has them). Also reads the Payouts export (<code>Charges</code>, <code>Refunds</code>, … <code>Total</code>) for the Actual paid figure.</td>
+            <td><a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details" target="_blank" rel="noopener">Shopify Help Center — Viewing and exporting Shopify Payments payout details</a></td>
+          </tr>
+          <tr>
+            <td><b>Amazon Seller Central</b></td>
+            <td>Settlement report <b>Flat File V2</b> (tab- or comma-delimited): 24 fields from <code>settlement-id</code> to <code>promotion-id</code>, including <code>total-amount</code>, <code>transaction-type</code>, <code>order-id</code>, <code>amount-type</code>, <code>amount-description</code>, <code>amount</code>, <code>sku</code>, <code>quantity-purchased</code>. The summary row's <code>total-amount</code> is compared with the sum of detail rows. <code>Transfer</code> rows are ignored.</td>
+            <td><a href="https://developer-docs.amazon/sp-api/docs/report-type-values-settlement" target="_blank" rel="noopener">Amazon SP-API docs — Settlement Reports</a></td>
+          </tr>
+          <tr>
+            <td><b>eBay</b></td>
+            <td>Transaction report: <code>Transaction creation date</code>, <code>Type</code>, <code>Order number</code>, <code>Net amount</code>, <code>Payout ID</code>, <code>Payout status</code>, <code>Custom label</code> (your SKU), <code>Quantity</code>, <code>Item subtotal</code>, <code>Shipping and handling</code>, <code>eBay collected tax</code>, <code>Final Value Fee - fixed / - variable</code>, <code>Gross transaction amount</code>, <code>Description</code>. Multi-item orders are allocated by item subtotal + shipping. A Payout report can supply Actual paid.</td>
+            <td><a href="https://www.ebay.com/help/selling/fees-credits-invoices/reconciling-ebay-sales-transactions?id=4847" target="_blank" rel="noopener">eBay Help — Reconciling your eBay sales transactions</a> · <a href="https://community.ebay.co.uk/forum/announcements-28/topic/reconciling-your-ebay-sales-transactions-370/" target="_blank" rel="noopener">eBay field-name tables</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pricing-note">A full list of what was verified and what is a field observation (not officially documented) is in <code>docs/csv-format-sources.md</code> inside the download.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2 class="sec">Pricing</h2>
+    <p class="sec-sub">PayoutSheet is free right now and there is no checkout. The paid tiers below are a <b>plan, not an offer</b> — written down so the plan is honest and can be argued with.</p>
+    <div class="price-grid">
+      <div class="tier free">
+        <span class="tag live">Available now</span>
+        <div class="name">Free (MVP)</div>
+        <div class="price">$0</div>
+        <p>Everything in the app: all three channels, COGS table, issue filter, SKU P&amp;L and reconciliation CSV export. Unlimited files. Runs on your computer; no account.</p>
+      </div>
+      <div class="tier">
+        <span class="tag">Planned — not on sale</span>
+        <div class="name">Starter</div>
+        <div class="price">$39<small>/mo</small></div>
+        <p>Up to 1,000 orders a month. For a single store doing its own books in a spreadsheet.</p>
+      </div>
+      <div class="tier">
+        <span class="tag">Planned — not on sale</span>
+        <div class="name">Growth</div>
+        <div class="price">$99<small>/mo</small></div>
+        <p>Up to 5,000 orders a month. For a multi-channel seller or an agency running several stores.</p>
+      </div>
+      <div class="tier">
+        <span class="tag">Planned — not on sale</span>
+        <div class="name">Scale</div>
+        <div class="price">$199<small>/mo</small></div>
+        <p>Multi-store, unlimited orders, priority support — if this ever becomes a paid product.</p>
+      </div>
+    </div>
+    <p class="pricing-note">The numbers are a hypothesis based on public pricing of neighbouring tools (TrueProfit $35–$200/mo, BeProfit $49–$249/mo, Superjoin $24–$120/editor/mo, Data Fetcher $15–$112/mo — checked 2026-12-22). No card is asked for today, no plan exists to buy, and whether a paid version happens at all is still an open decision.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec">FAQ</h2>
+    <p class="sec-sub">The questions a seller asks before trusting a number.</p>
+
+    <details class="faq" open>
+      <summary>Are my files uploaded anywhere?</summary>
+      <div class="a"><p>No. <code>app/index.html</code> is one HTML file you open from your own disk. It makes no network requests — open your browser's DevTools Network tab while it runs and you'll see none. The only thing it stores is your COGS table, in this browser's localStorage, and you can clear it with <em>Clear workspace</em>.</p></div>
+    </details>
+    <details class="faq">
+      <summary>Which exports do I need?</summary>
+      <div class="a"><p>One export per channel you want to check: <b>Shopify Payments</b> transactions (Finance → Payouts → View transactions → Export) or the payouts export; <b>Amazon</b> Settlement report Flat File V2 (Reports → Payments → All Statements → Download Flat File V2); <b>eBay</b> Transaction report (Seller Hub → Payments → Reports). Optionally a COGS CSV with <code>sku, unit_cost</code>. You can also press <em>Load sample data</em> to see how it behaves first.</p></div>
+    </details>
+    <details class="faq">
+      <summary>Shopify's payments export has no SKU column. Can I still get profit per SKU?</summary>
+      <div class="a"><p>Not from the payments export alone. PayoutSheet reads a <code>SKU</code> (and optional <code>Quantity</code>) column if your file has one, and shows a <em>Column mapping</em> panel for any column you want to point at SKU. Without it, Shopify rows still reconcile correctly but are counted in “not attributed to a SKU” instead of being guessed across products. The sample Shopify CSV adds those two columns as clearly-labelled custom columns to show how it works.</p></div>
+    </details>
+    <details class="faq">
+      <summary>What does “Unexplained gap” mean?</summary>
+      <div class="a"><p>The rows in the file don't add up to the payout amount the file itself reports — for example, the Amazon settlement summary says <code>total-amount</code> $343.33 while the detail rows add up to $334.93 (a $8.40 gap in the sample). Usual causes: the export was truncated or filtered, a row type wasn't recognised, or a <code>Transfer</code> row was handled wrongly. PayoutSheet puts the gap in red and tells you which check to do; it does not round it away.</p></div>
+    </details>
+    <details class="faq">
+      <summary>How is “Actual paid” defined?</summary>
+      <div class="a"><p>Shopify/eBay: the rows the platform marks as in a settled payout (Payout ID present, status not pending / on hold / failed), or the Total of a payout export/report you added next to the transactions. Amazon: the settlement's <code>total-amount</code>. It is what the platform says it paid — check it against your bank statement, where a wire fee or FX spread may take a few more dollars.</p></div>
+    </details>
+    <details class="faq">
+      <summary>What happens with multi-item eBay orders?</summary>
+      <div class="a"><p>eBay puts the order-level totals on the first row and item details (SKU, quantity, item subtotal, variable fee) on the following rows. PayoutSheet counts the order total once and allocates it across the item rows by item subtotal + shipping, so nothing is counted twice.</p></div>
+    </details>
+    <details class="faq">
+      <summary>Do you convert currencies?</summary>
+      <div class="a"><p>No. Amounts are used exactly as recorded in each file. If a channel mixes currencies, it is flagged <code>MIXED</code> and totals are not added across it. Check the <code>Currency</code> column your platform exports.</p></div>
+    </details>
+    <details class="faq">
+      <summary>How are Amazon reserves and account-level fees handled?</summary>
+      <div class="a"><p>Reserve lines (<code>Previous Reserve Amount Balance</code>, <code>Current Reserve Amount</code>) stay in the totals as “Other” and appear as Reserve issues — a timing hold, not a loss. Advertising, storage and any row with no order or SKU are kept out of SKU profit and listed under “unmatched”/“reserve”, because spreading them across SKUs would be an invented number.</p></div>
+    </details>
+    <details class="faq">
+      <summary>Is this accounting software?</summary>
+      <div class="a"><p>No. PayoutSheet is a reconciliation helper for one moment of truth: does the payout match the rows, and what is left per SKU? It is not a bookkeeping system and not tax advice. Check anything that matters against your statements and your accountant.</p></div>
+    </details>
+    <details class="faq">
+      <summary>Why are there no reviews or customer logos?</summary>
+      <div class="a"><p>Because PayoutSheet is new and has no customers to quote yet. When there are real users, their words will be theirs, with a name and a link — not stock quotes.</p></div>
+    </details>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap two-col">
+    <div class="is-box">
+      <h3>PayoutSheet is for you if…</h3>
+      <ul>
+        <li>You already export CSVs from Shopify, Amazon or eBay and close the month in a spreadsheet.</li>
+        <li>Your first question is “why is the payout lower than my sales?” and you want the answer with row-level evidence.</li>
+        <li>You want your own files, your own COGS, and a clean CSV out — not another dashboard that holds your data.</li>
+        <li>You'd rather see a red “Unexplained gap” than a number that quietly doesn't add up.</li>
+      </ul>
+    </div>
+    <div class="not-box">
+      <h3>It is not for you if…</h3>
+      <ul>
+        <li>You want a live connection to your store or bank. PayoutSheet reads exports you download; it connects to nothing.</li>
+        <li>You need automatic SKU attribution from Shopify Payments exports alone, or FX conversion.</li>
+        <li>You need a full ledger, tax filing or inventory management.</li>
+        <li>You want an app that needs an account, a server and your credentials. This one is one HTML file and a spreadsheet script.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="legal" class="wrap">
+  <h2>Privacy notice</h2>
+  <p><strong>Last updated: December 22, 2026</strong></p>
+  <p>PayoutSheet runs entirely in your browser. There is no account, no server, no upload and no tracking.</p>
+  <ul>
+    <li><strong>Your CSV files</strong> are read on your device with your browser's FileReader and are never sent anywhere.</li>
+    <li><strong>What is stored</strong> is only what you type in: your COGS table and your simulator inputs, kept in this browser's localStorage under the keys <code>payoutsheet.cogs.v1</code> and <code>payoutsheet.sim.v2</code>. Use <em>Clear workspace</em> (or clear site data in your browser) to delete them.</li>
+    <li><strong>What is not collected</strong>: names, email addresses, account data, payment data, browsing history, cookies, analytics, advertising identifiers or IP-based tracking. The pages make no network requests and load no third-party code, fonts or images.</li>
+    <li><strong>Links</strong> to official platform help pages open only when you click them; those sites have their own privacy policies.</li>
+    <li><strong>Contact</strong>: <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></li>
+  </ul>
+
+<!-- ============================== B · TERMS OF USE ============================== -->
+  <h2>Terms of use</h2>
+  <p><strong>Last updated: December 22, 2026</strong></p>
+  <p>PayoutSheet is a free, browser-based reconciliation and margin calculator provided "as is" and "as available", without warranties of any kind, express or implied, including fitness for a particular purpose and accuracy.</p>
+  <ul>
+    <li><strong>Reference tool only.</strong> Fee schedules, CSV column names and calculations are compiled from publicly published platform documentation checked on the dates shown in the app and in <code>docs/</code>. Platform fees and exports change; the platform's own agreement and your account statements control. Re-check rates before relying on a number.</li>
+    <li><strong>Not professional advice.</strong> PayoutSheet is not accounting, tax, legal or financial advice. Check anything that matters with your statements and your accountant.</li>
+    <li><strong>No guarantee.</strong> Results are arithmetic on the numbers you enter; no profit, saving or outcome is guaranteed.</li>
+    <li><strong>Limitation of liability.</strong> To the maximum extent permitted by law, the publisher is not liable for any indirect, incidental or consequential loss arising from use of these files.</li>
+    <li><strong>Your data stays yours.</strong> See the Privacy notice above.</li>
+    <li><strong>Paid tiers.</strong> No paid plan, subscription or checkout exists today. Any tier shown on the landing page is a plan, not an offer.</li>
+    <li><strong>Trademarks.</strong> Shopify, Amazon, eBay, Etsy, TikTok, Stripe and PayPal are trademarks of their respective owners. PayoutSheet is independent and is not affiliated with, endorsed by or sponsored by any of them.</li>
+    <li><strong>Contact</strong>: <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></li>
+  </ul>
+
+<!-- ============================== C · FEE & ACCURACY DISCLAIMER ============================== -->
+  <p class="fineprint">Fee rates were checked against publicly available platform pages on December 22, 2026 and are included for planning only; plans, categories, regions, add-on fees and rates can change at any time. The simulator shows one order = one unit in USD and excludes items listed on each channel's source card (for example FBA fees, ads, international surcharges and plan subscriptions). PayoutSheet is independent and not affiliated with, endorsed by or sponsored by any marketplace or payment provider.</p>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><b>PayoutSheet v2</b> · MVP build 2026-12-22 · Runs offline · No accounts, no tracking · 7-channel fee schedules checked 2026-12-22.</div>
+    <div>Sources checked 2026-12-22: Shopify Help Center (Shopify Payments payout details &amp; CSV columns) · Amazon SP-API documentation (Settlement Reports, Flat File V2 fields) · eBay Help &amp; eBay Seller Hub announcement (transaction report field names &amp; payout report fields). Links are in the CSV formats section above and in <code>docs/csv-format-sources.md</code>.</div>
+    <div>Sample data, orders, SKUs and payout IDs are fictional (<code>DEMO-</code>). PayoutSheet is a reconciliation helper, not accounting or tax advice.</div>
+    <div>Free fee &amp; payout guides: <a href="guides/index.html">PayoutSheet Guides</a> (20 in-depth guides) · Contact: <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> · <a href="#legal">Privacy, terms &amp; disclaimer</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

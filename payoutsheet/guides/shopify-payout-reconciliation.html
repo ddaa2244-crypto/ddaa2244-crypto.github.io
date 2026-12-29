@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Payout Reconciliation: Match Payouts, Fees and Refunds (2027)</title>
+<meta name="description" content="How to reconcile Shopify Payments payouts to orders, fees, refunds, chargebacks and reserves: the payout formula, a worked example, common causes of gaps and a CSV checklist.">
+<meta name="target-keyword" content="shopify payout reconciliation">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/payoutsheet/guides/shopify-payout-reconciliation.html">
+<meta property="og:title" content="Shopify Payout Reconciliation: Match Payouts, Fees and Refunds (2027)">
+<meta property="og:description" content="How to reconcile Shopify Payments payouts to orders, fees, refunds, chargebacks and reserves: the payout formula, a worked example, common causes of gaps and a CSV checklist.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/payoutsheet/guides/shopify-payout-reconciliation.html">
+<meta property="og:site_name" content="PayoutSheet">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/seo-guides.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify Payout Reconciliation: Match Payouts, Fees and Refunds (2027)", "description": "How to reconcile Shopify Payments payouts to orders, fees, refunds, chargebacks and reserves: the payout formula, a worked example, common causes of gaps and a CSV checklist.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Organization", "name": "PayoutSheet", "url": "https://ddaa2244-crypto.github.io/payoutsheet/index.html"}, "publisher": {"@type": "Organization", "name": "PayoutSheet", "url": "https://ddaa2244-crypto.github.io/payoutsheet/index.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ddaa2244-crypto.github.io/payoutsheet/guides/shopify-payout-reconciliation.html"}, "articleSection": "Payout reconciliation", "keywords": "shopify payout reconciliation, payout reconciliation, payout reconciliation, ecommerce fees", "about": [{"@type": "Thing", "name": "Shopify Payments"}, {"@type": "Thing", "name": "Shopify"}, {"@type": "Thing", "name": "Etsy"}, {"@type": "Thing", "name": "Amazon"}, {"@type": "Thing", "name": "eBay"}], "citation": ["https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details", "https://help.shopify.com/en/manual/payments/shopify-payments/payouts", "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing", "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/reserves", "https://help.shopify.com/en/manual/payments/chargebacks", "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process", "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds", "https://www.shopify.com/pricing", "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments", "https://help.shopify.com/en/manual/payments/shopify-payments/using-shopify-payments-with-a-third-party-provider"], "isAccessibleForFree": true, "wordCount": 1999}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my Shopify payout lower than my sales?", "acceptedAnswer": {"@type": "Answer", "text": "Because a payout is net of card fees, refunds, chargebacks, chargeback fees, adjustments and any reserve held, and because some sales are still pending. It also includes only transactions that settled before the payout cutoff. Compare the payout with the sum of those lines, not with gross sales."}}, {"@type": "Question", "name": "What does Pending mean on the Shopify Payouts page?", "acceptedAnswer": {"@type": "Answer", "text": "Pending is money that has been captured but not yet added to a scheduled payout, and it does not include reserved funds. It can still change before the payout is sent because of refunds, chargebacks, reserves, adjustments or processing updates."}}, {"@type": "Question", "name": "How do refunds affect Shopify Payments fees?", "acceptedAnswer": {"@type": "Answer", "text": "Shopify says no additional transaction fee is charged when you process a refund, but the original credit card transaction fee is not refunded to you. The refunded amount is deducted from your next available payout."}}, {"@type": "Question", "name": "Where is the chargeback fee in the transactions CSV?", "acceptedAnswer": {"@type": "Answer", "text": "CSV files can label a chargeback fee as adjustment even though the Payouts page shows a separate Chargeback Fee line. Match the date and amount to the Payouts page to identify it."}}, {"@type": "Question", "name": "Does the Shopify Payments transactions export include SKU?", "acceptedAnswer": {"@type": "Answer", "text": "Not by default. Add a SKU (and optionally Quantity) column to your export, or map a column by hand in a tool that supports mapping. Without a SKU, rows can still reconcile, but they cannot be attributed to products."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PayoutSheet", "item": "https://ddaa2244-crypto.github.io/payoutsheet/index.html"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ddaa2244-crypto.github.io/payoutsheet/guides/index.html"}, {"@type": "ListItem", "position": 3, "name": "Shopify Payout Reconciliation: Match Payouts, Fees and Refunds (2027)", "item": "https://ddaa2244-crypto.github.io/payoutsheet/guides/shopify-payout-reconciliation.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="../index.html">PayoutSheet<span class="dot">.</span></a><nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="index.html">All guides</a><a href="../data/sources.json">Source data</a><a href="../data/calc.json">Calculations</a></nav></div></header>
+<main id="main" class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">PayoutSheet</a> › <a href="index.html">Guides</a> › <span aria-current="page">Shopify Payout Reconciliation: How to Match Payouts to Orders, Fees and Refunds</span></nav>
+<article class="guide" data-target-keyword="shopify payout reconciliation">
+<header class="guide-head">
+  <div class="meta-line">
+    <span class="pill green">Fees and policies checked 2026-12-23</span>
+    <span class="pill">Target keyword: shopify payout reconciliation</span>
+    <span class="pill">how-to</span>
+  </div>
+  <h1>Shopify Payout Reconciliation: How to Match Payouts to Orders, Fees and Refunds</h1>
+  <p class="lede">A payout is not your sales. It is charges minus fees, refunds, chargebacks and adjustments, plus or minus reserves. Here is how to reconcile a Shopify Payments payout to the cent, and what to do when it does not tie.</p>
+  <p class="small byline">PayoutSheet · Published 2026-12-23 · Updated 2026-12-23 · USD · <a href="shopify-payout-reconciliation.md">Read this guide as Markdown</a></p>
+</header>
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol>
+<li><a href="#why-payout-does-not-match-sales">Why the payout never equals your sales</a></li>
+<li><a href="#the-reconciliation-formula">The payout reconciliation formula</a></li>
+<li><a href="#a-worked-example">A worked example with fictional numbers</a></li>
+<li><a href="#common-reasons-for-a-gap">Common reasons a Shopify payout does not match</a></li>
+<li><a href="#how-to-reconcile-step-by-step">How to reconcile step by step</a></li>
+<li><a href="#what-this-method-excludes">What this reconciliation does not cover</a></li>
+<li><a href="#where-payoutsheet-fits">Where PayoutSheet fits</a></li>
+<li><a href="#month-end-reconciliation-checklist">Month-end reconciliation checklist</a></li>
+<li><a href="#what-to-do">What to do with these numbers</a></li>
+<li><a href="#faq">Frequently asked questions</a></li>
+<li><a href="#sources">Official sources</a></li>
+<li><a href="#related">Related guides and data</a></li>
+</ol></nav>
+<h2 id="why-payout-does-not-match-sales">Why the payout never equals your sales</h2>
+<p>A Shopify Payments payout is a settlement of many transactions, not a report of sales. Shopify&#x27;s payout details page breaks a payout into charges, refunds, adjustments, fees, reserves and retried payouts, and the Payouts page lists Pending and Reserve amounts separately. A $49.99 charge on Monday lands in one payout with its fee; a refund issued on Wednesday can land in the next payout, and a chargeback can arrive a week later with a fee attached. That is why the bank number differs from the Orders page.</p>
+<p>Reconciliation proves every cent between those two numbers: classify each transaction row by type, sum the types, and compare the expected net with the payout amount the platform reports. A gap should have a cause — pending, reserve, timing — or be flagged as unexplained.</p>
+<div class="table-wrap">
+<table>
+<caption>What a Shopify Payments payout can contain</caption>
+<thead><tr>
+<th scope="col">Payout line</th>
+<th scope="col">CSV type</th>
+<th scope="col">What it does to the payout</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row" class="rowhead">Charge</th>
+<td>`charge`</td>
+<td>Adds a payment made by a customer.</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Refund</th>
+<td>`refund`</td>
+<td>Subtracts a refund you issued.</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Refund failure</th>
+<td>`refund_failure`</td>
+<td>Adds back a refund that could not be completed.</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Chargeback</th>
+<td>`chargeback`</td>
+<td>Subtracts the disputed amount.</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Chargeback won</th>
+<td>`chargeback won`</td>
+<td>Adds back a disputed amount resolved in your favour.</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Chargeback fee</th>
+<td>`adjustment`</td>
+<td>Subtracts the bank&#x27;s chargeback fee; CSV files label it adjustment.</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Reserved funds</th>
+<td>`reserved_funds`</td>
+<td>Moves money into or out of a reserve.</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Adjustment</th>
+<td>`adjustment`</td>
+<td>Adds or removes credits, fees and corrections.</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Marketplace sales tax</th>
+<td>`marketplace sales tax`</td>
+<td>Deducts or returns tax collected on a marketplace channel.</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Bill payment</th>
+<td>`bill payment`</td>
+<td>Deducts a Shopify bill paid from your balance.</td>
+</tr>
+</tbody></table></div>
+<p class="small table-note">Source: Shopify Help Center — payout details (checked 2026-12-23). CSV types can be less specific than the Payouts page; a chargeback fee is exported as adjustment, so match it by date and amount.</p>
+<h2 id="the-reconciliation-formula">The payout reconciliation formula</h2>
+<p>Expected net for one payout is the sum of the lines above, bounded by payout ID or payout date, because a payout includes only transactions that settled before its cutoff.</p>
+<ul class="clean"><li>Add charges, refund failures, chargeback-won amounts and any credit adjustments.</li><li>Subtract refunds, chargebacks, chargeback fees, fees, bill payments, marketplace tax and any debit adjustments.</li><li>Add or subtract reserve movements for the period. A reserve hold or release is a transfer, not revenue and not an expense.</li><li>Compare the result with the payout amount on the Payouts page — the amount Shopify sends to your bank.</li><li>Compare the payout date with the bank line: a payout typically takes 1 to 3 business days to arrive after it is sent, so a late bank line is timing, not a gap.</li></ul>
+<h3>The four buckets to check first</h3>
+<ul class="clean"><li>Fees: the card rate applied to the charge, plus the fixed fee and any third-party transaction fee.</li><li>Refunds: use the refund date, not the order date. A refund posts to the next available payout.</li><li>Chargebacks: the disputed amount and the fee are withdrawn together; if you win, both are returned.</li><li>Reserves and Pending: money that has not been sent yet is not missing.</li></ul>
+<h2 id="a-worked-example">A worked example with fictional numbers</h2>
+<p>A fictional month; these figures are illustrative and do not come from a real store.</p>
+<div class="table-wrap">
+<table>
+<caption>Fictional Shopify payout reconciliation — one month, USD</caption>
+<thead><tr>
+<th scope="col">Payout line</th>
+<th scope="col">Amount</th>
+<th scope="col">Running total</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row" class="rowhead">Charges</th>
+<td>$6,240.00</td>
+<td>$6,240.00</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Fees</th>
+<td>−$181.00</td>
+<td>$6,059.00</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Refunds</th>
+<td>−$420.00</td>
+<td>$5,639.00</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Chargeback</th>
+<td>−$79.00</td>
+<td>$5,560.00</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Chargeback fee</th>
+<td>−$15.00</td>
+<td>$5,545.00</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Reserve held</th>
+<td>−$600.00</td>
+<td>$4,945.00</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Expected payout</th>
+<td>—</td>
+<td>$4,945.00</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Actual payout reported</th>
+<td>—</td>
+<td>$4,930.00</td>
+</tr>
+<tr>
+<th scope="row" class="rowhead">Gap</th>
+<td>—</td>
+<td>−$15.00</td>
+</tr>
+</tbody></table></div>
+<p class="small table-note">Illustrative figures only. A $15 gap equals one US chargeback fee. Check the adjustments list for a second chargeback fee before treating it as an unexplained gap.</p>
+<p>A gap that matches a known fee is the most common case: check the adjustments list first. If it remains after every adjustment is matched, export the transactions for that payout and find the row with no counterpart. Do not round it away — a $15 difference that repeats every month is a real cost.</p>
+<h2 id="common-reasons-for-a-gap">Common reasons a Shopify payout does not match</h2>
+<ul class="clean"><li>Pending funds: a charge captured after the payout cutoff belongs to the next payout. The Payouts page shows it as Pending.</li><li>Reserve: a fixed amount or a percentage held for a set period. It lowers the payout now and is returned at the end of the term, less any disputes or refunds covered by it.</li><li>Refund timing: refunds are deducted from your next available payout and can post later than the original charge; a refund that fails returns as refund_failure.</li><li>Chargeback and chargeback-fee timing: both are withdrawn when the bank opens the chargeback; if you win, both are returned.</li><li>Adjustments: promotional credits, anomaly debits, marketplace tax reversals and other items with the adjustment type.</li><li>Multi-currency or multiple business entities: payouts can be separated by currency and entity, so do not add across them.</li><li>Third-party gateways: payments processed by another provider are not part of your Shopify Payments payout and may carry Shopify&#x27;s third-party transaction fee.</li><li>Bank timing: the payout date is when Shopify sends the money; the bank can take 1 to 3 business days to show it.</li></ul>
+<h2 id="how-to-reconcile-step-by-step">How to reconcile step by step</h2>
+<ol class="clean"><li>In Shopify admin, open Finance &gt; Payouts &gt; View payouts and note the payout date, ID and amount.</li><li>Open View transactions, export the CSV for that payout or date range, and add the Payouts export for the reported paid total.</li><li>Group rows by payout ID or date, then sum charges, fees, refunds, chargebacks, adjustments and reserved funds.</li><li>Calculate expected net and compare it with the payout amount.</li><li>Classify each difference as Pending, Reserve, timing or Unexplained.</li><li>Match payouts to bank deposits 1 to 3 business days later so a bank delay is not booked as a loss.</li><li>Only then move to SKU profit: add a SKU column or a COGS table if you need unit economics, because the payout report does not attribute revenue to products.</li></ol>
+<section id="what-this-method-excludes" class="notice">
+<h2>What this reconciliation does not cover</h2>
+<p>The formula ties a payout to the transaction rows in the export. These items sit outside it.</p>
+<ul class="checklist">
+<li><strong>Excluded from the payout sum:</strong> sales tax collected and remitted, shipping label purchases, Shopify bills and apps charged separately, and third-party gateway payouts.</li>
+<li><strong>Not published:</strong> Shopify does not publish the formula used to set a reserve amount; the reserve examples are illustrations, not standard terms.</li>
+<li><strong>Multi-currency and multi-entity:</strong> payouts are separated by currency and legal entity, so totals are not added across them.</li>
+</ul>
+<p class="small">Shopify&#x27;s payout details and reserves help pages were read on 2026-12-23.</p>
+</section>
+<h2 id="where-payoutsheet-fits">Where PayoutSheet fits</h2>
+<p>PayoutSheet is an offline HTML tool that reads the CSV files you already export: for Shopify, the Shopify Payments transactions CSV and the Payouts export. It sums each transaction type, compares the expected net with the amount the file reports as paid, and labels the difference: Pending, On hold, Reserve or Unexplained gap. Rows with no order or SKU stay separate instead of being spread across products.</p>
+<p>The Shopify Payments export has no SKU column by default, so those rows stay unattributed unless your file has a SKU column or you map one in the Column mapping panel. COGS is stored in this browser only (localStorage key payoutsheet.cogs.v1) and is never uploaded. The app makes no network requests, has no account and no tracking, and exports payoutsheet-reconciliation.csv and payoutsheet-sku-pnl.csv. It is free today; paid tiers are plans, not offers.</p>
+<h2 id="month-end-reconciliation-checklist">Month-end reconciliation checklist</h2>
+<ul class="clean"><li>Every payout for the month has a matching bank deposit within 1 to 3 business days.</li><li>Every chargeback has a matching fee and a status: open, won or lost.</li><li>Reserve movements are recorded as transfers, not expenses; Pending amounts are carried into next month.</li><li>Refunds issued after the cutoff are matched to the payout that deducted them.</li><li>Adjustments are named; anything unnamed goes on the open list.</li><li>SKU profit uses only attributed rows; account-level costs are not guessed across products.</li></ul>
+<section id="what-to-do" class="verdict-section">
+<h2>What to do with these numbers</h2>
+<p>Pick the row that matches your situation; the arithmetic is the same in every case.</p>
+<div class="verdict-grid">
+<div class="panel"><h3>One store, quick check</h3><p>Export the month&#x27;s transactions, sum by type and compare with the payout. If the difference is Pending or Reserve, book it as timing rather than a loss.</p></div>
+<div class="panel"><h3>Multiple channels</h3><p>Keep each channel&#x27;s payout separate. Do not net one channel&#x27;s gap against another&#x27;s; each platform settles on its own schedule.</p></div>
+<div class="panel"><h3>High chargeback volume</h3><p>Track chargeback fees as their own line and watch for a reserve. A reserve reduces the cash you can plan with even when sales are steady.</p></div>
+<div class="panel"><h3>Bookkeeper or agency</h3><p>Ask for the payout export and the transactions export together. The payout total is the control number and the transaction rows are the evidence.</p></div>
+</div></section>
+<section id="faq" class="faq-section">
+<h2>Frequently asked questions</h2>
+<details class="faq"><summary>Why is my Shopify payout lower than my sales?</summary><p>Because a payout is net of card fees, refunds, chargebacks, chargeback fees, adjustments and any reserve held, and because some sales are still pending. It also includes only transactions that settled before the payout cutoff. Compare the payout with the sum of those lines, not with gross sales.</p></details>
+<details class="faq"><summary>What does Pending mean on the Shopify Payouts page?</summary><p>Pending is money that has been captured but not yet added to a scheduled payout, and it does not include reserved funds. It can still change before the payout is sent because of refunds, chargebacks, reserves, adjustments or processing updates.</p></details>
+<details class="faq"><summary>How do refunds affect Shopify Payments fees?</summary><p>Shopify says no additional transaction fee is charged when you process a refund, but the original credit card transaction fee is not refunded to you. The refunded amount is deducted from your next available payout.</p></details>
+<details class="faq"><summary>Where is the chargeback fee in the transactions CSV?</summary><p>CSV files can label a chargeback fee as adjustment even though the Payouts page shows a separate Chargeback Fee line. Match the date and amount to the Payouts page to identify it.</p></details>
+<details class="faq"><summary>Does the Shopify Payments transactions export include SKU?</summary><p>Not by default. Add a SKU (and optionally Quantity) column to your export, or map a column by hand in a tool that supports mapping. Without a SKU, rows can still reconcile, but they cannot be attributed to products.</p></details>
+</section>
+<section id="sources" class="sources-section">
+<h2>Official sources (checked 2026-12-23)</h2>
+<p class="small">Every rate, fee and policy in this guide was read from the platform's own page on 2026-12-23 (KST). Where a platform does not publish a value, the guide says so instead of estimating. Data: <a href="../data/sources.json">sources.json</a> · <a href="../data/calc.json">calc.json</a> · <a href="../data/guides.json">guides.json</a>.</p>
+<ul class="source-list">
+<li class="source-item"><strong>Shopify Help — Payout details</strong> — <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details</a> <span class="small">· 2026-12-23</span></li>
+<li class="source-item"><strong>Shopify Help — Payments payouts</strong> — <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/payouts</a> <span class="small">· 2026-12-23</span></li>
+<li class="source-item"><strong>Shopify Help — Payout timing</strong> — <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing</a> <span class="small">· 2026-12-23</span></li>
+<li class="source-item"><strong>Shopify Help — Reserves</strong> — <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/reserves" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/payouts/reserves</a> <span class="small">· 2026-12-23</span></li>
+<li class="source-item"><strong>Shopify Help — Chargebacks</strong> — <a href="https://help.shopify.com/en/manual/payments/chargebacks" rel="noopener">https://help.shopify.com/en/manual/payments/chargebacks</a> <span class="small">· 2026-12-23</span></li>
+<li class="source-item"><strong>Shopify Help — Responding to chargebacks</strong> — <a href="https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process" rel="noopener">https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process</a> <span class="small">· 2026-12-23</span></li>
+<li class="source-item"><strong>Shopify Help — Refunds</strong> — <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds</a> <span class="small">· 2026-12-23</span></li>
+<li class="source-item"><strong>Shopify — Pricing</strong> — <a href="https://www.shopify.com/pricing" rel="noopener">https://www.shopify.com/pricing</a> <span class="small">· 2026-12-23</span></li>
+<li class="source-item"><strong>Shopify Help — Payments fees</strong> — <a href="https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments</a> <span class="small">· 2026-12-23</span></li>
+<li class="source-item"><strong>Shopify Help — Third-party provider</strong> — <a href="https://help.shopify.com/en/manual/payments/shopify-payments/using-shopify-payments-with-a-third-party-provider" rel="noopener">https://help.shopify.com/en/manual/payments/shopify-payments/using-shopify-payments-with-a-third-party-provider</a> <span class="small">· 2026-12-23</span></li>
+</ul></section>
+<section id="related" class="related-section">
+<h2>Related guides and data</h2>
+<ul class="related-list">
+<li><a href="./ecommerce-seller-fee-breakdown.html">Ecommerce Seller Fee Breakdown 2027: Shopify, Etsy, Amazon, eBay, Stripe, Square, PayPal</a> — guide</li>
+<li><a href="./payment-settlement-timing.html">Settlement Timing and Payout Schedules 2027: Shopify, Stripe, Square, Etsy, Amazon, eBay</a> — guide</li>
+<li><a href="./chargeback-fees-and-reserve-holds.html">Chargeback Fees and Reserve Holds 2027: Shopify, Stripe, Square, PayPal, Etsy and Amazon</a> — guide</li>
+<li><a href="./index.html">All PayoutSheet guides</a></li>
+<li><a href="../index.html">PayoutSheet home</a> · <a href="../data/sources.json">sources.json</a> · <a href="../data/calc.json">calc.json</a> · <a href="../data/guides.json">guides.json</a></li>
+</ul></section>
+</article>
+</main>
+<footer class="footer"><div class="wrap"><div>PayoutSheet — an offline payout reconciliation and 7-channel fee simulator. Fee and policy figures were read from the official platform pages on 2026-12-23 (KST). Independent; not affiliated with or endorsed by Shopify, Etsy, Amazon, eBay, TikTok, Stripe, Square or PayPal. This site is decision-support information, not financial, legal or tax advice.</div><div><a href="../index.html">PayoutSheet home</a> · <a href="index.html">All guides</a> · <a href="../data/sources.json">sources.json</a> · <a href="../data/calc.json">calc.json</a></div></div></footer>
+</body>
+</html>
