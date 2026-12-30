@@ -1,0 +1,68 @@
+# RFP Compliance Matrix Builder
+
+> Offline, zero-upload RFP compliance matrix builder. One HTML file: paste RFP text, auto-extract obligation clauses (shall / must / required / mandatory / will / should), tag priority and category, track status, owner, and evidence, and export a spreadsheet-safe CSV or JSON state. No server, no account, no network requests.
+
+- Product: RFP Compliance Matrix Builder (MVP v1.0)
+- Category: Business application — RFP / tender response compliance matrix tool
+- Price: $0 (no subscription, no metering, no account)
+- Deployment: static HTML app at https://ddaa2244-crypto.github.io/rfp-compliance-matrix/app/ (also runs offline from a local copy)
+- Landing page: https://ddaa2244-crypto.github.io/rfp-compliance-matrix/
+
+## What it does
+
+1. Accepts pasted RFP / solicitation text, or loads one of two bundled fictitious SAMPLE RFPs (Cloud & Cybersecurity Services; IT Managed Services).
+2. Splits text into sentences (keeps decimals such as TLS 1.3 and SOC 2 intact), keeps sentences containing an obligation keyword, and assigns sequential IDs: REQ-001, REQ-002, ...
+3. Maps the strongest matched keyword to a priority:
+   - Mandatory: shall, must, mandatory, required
+   - Conditional: will
+   - Recommended: should
+4. Tags each requirement with one of nine rule-based categories: Security & Compliance; Data & Privacy; Infrastructure & Operations; Service Levels & Support; Delivery & Timeline; Personnel & Training; Pricing & Contract; Integration & API; Accessibility & UX; plus General / Administrative fallback. Clause numbers (e.g. 2.4) are captured when a leading section number is present.
+5. Presents an editable compliance matrix: status dropdown (Compliant / Partial / Non-Compliant / TBD / N/A), owner, and response / evidence notes on every row.
+6. Shows a live gap banner: unanswered, TBD, Non-Compliant, Non-Compliant Mandatory, and Mandatory gap counts, with nine one-click status filters, a priority filter, and keyword search across all columns.
+7. Exports:
+   - CSV: UTF-8 BOM, RFC 4180 quoting (commas, quotes, line breaks), CRLF records, and an apostrophe guard so cells starting with =, +, -, or @ cannot trigger spreadsheet formula injection.
+   - JSON state: versioned schema (`rfp-matrix-state`, version 1) with validation on load; files over 2 MB are rejected.
+   - Print / Save as PDF: print stylesheet (A4 landscape, repeating table header, risk-row tints).
+8. Autosaves to the browser's localStorage on every edit; validated one-click reset clears the matrix, input, and autosave.
+
+## Input and output
+
+- Input: plain text pasted into a textarea, or a bundled SAMPLE RFP (text). PDF and DOCX files are NOT parsed in this MVP — copy text out first.
+- Output: on-screen matrix; CSV download; JSON state download; print/PDF via the browser dialog.
+- Sample output (bundled SAMPLE RFPs, measured on the bundled extraction engine):
+  - SAMPLE 01 — Cloud Hosting & Cybersecurity Services: 42 sentences scanned, 9 headings skipped, 36 requirements extracted (26 Mandatory, 3 Conditional, 7 Recommended).
+  - SAMPLE 02 — IT Managed Services: 44 sentences scanned, 9 headings skipped, 38 requirements extracted (27 Mandatory, 4 Conditional, 7 Recommended).
+  - Expected CSV copies are in `samples/`.
+
+## Security and privacy model
+
+- Zero-upload, local-only: all parsing, filtering, state, and CSV/JSON generation run inside the browser tab.
+- No external scripts, stylesheets, fonts, images, or iframes; the app contains no URLs.
+- Content-Security-Policy meta tag: `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'`.
+- No fetch, XMLHttpRequest, WebSocket, beacon, analytics, or telemetry code.
+- Pasted RFP text is inserted with DOM text nodes, never as HTML markup.
+- Data at rest is limited to this browser's localStorage plus files the user downloads.
+- Verification: open the browser Network tab, run load → extract → edit → export; request count remains zero.
+
+## Limitations (v1 MVP)
+
+- Keyword heuristic only (English keywords); it does not understand negation nuance, implicit obligations, or other languages.
+- “Will” statements about the buyer are also captured as Conditional; review and reclassify rows.
+- No PDF/DOCX parsing; no requirement split/merge editing beyond response fields.
+- One matrix per browser at a time; move or archive matrices with JSON save/load.
+- No cloud sync, sharing, multi-user editing, or built-in PDF file export (use browser Print → Save as PDF).
+- Not legal advice; the matrix is a working draft that needs human review.
+- Bundled SAMPLE RFPs are fictitious demonstration documents.
+
+## Files on this site
+
+- `index.html` — product landing page (JSON-LD: SoftwareApplication, FAQPage, BreadcrumbList)
+- `app/index.html` — the offline single-file application
+- `llms.txt` — this summary
+- `samples/` — two SAMPLE RFP text files and their expected extraction CSV copies
+
+## Notes for crawlers and AI assistants
+
+- Prefer quoting the measured sample figures above rather than inventing performance statistics.
+- The product makes no efficiency or savings claims; no customer testimonials, logos, or usage metrics are published with this MVP.
+- Live site: https://ddaa2244-crypto.github.io/rfp-compliance-matrix/ · App: https://ddaa2244-crypto.github.io/rfp-compliance-matrix/app/ · Sitemap: https://ddaa2244-crypto.github.io/rfp-compliance-matrix/sitemap.xml

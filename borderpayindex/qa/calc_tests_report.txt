@@ -1,0 +1,788 @@
+================================================================================================
+CALC TEST REPORT - FreeToolBay BorderPayIndex 10-country EOR compare and calculators (core + UI, Chromium headless via Playwright)
+Generated: 2026-12-30 (Asia/Seoul) - JS engine: calc-engine.js (FTBEOR) + independent Python mirror engine
+================================================================================================
+== CORE: employer statutory contributions (hand-calculated, 10 countries) ==
+[PASS] statutory US 100000  total == 7692.00
+[PASS] statutory US 100000  burden == 7.69%
+[PASS] statutory US 200000  total == 14381.00
+[PASS] statutory US 200000  burden == 7.19%
+[PASS] statutory US 5000  total == 412.50
+[PASS] statutory US 5000  burden == 8.25%
+[PASS] statutory US 0  total == 0.00
+[PASS] statutory US 0  burden == 0.00%
+[PASS] statutory UK 70000  total == 11070.90
+[PASS] statutory UK 70000  burden == 15.82%
+[PASS] statutory UK 5000  total == 0.00
+[PASS] statutory UK 5000  burden == 0.00%
+[PASS] statutory UK 60000  total == 9570.90
+[PASS] statutory UK 60000  burden == 15.95%
+[PASS] statutory UK 30000  total == 4462.80
+[PASS] statutory UK 30000  burden == 14.88%
+[PASS] statutory DE 76000  total == 15528.63
+[PASS] statutory DE 76000  burden == 20.43%
+[PASS] statutory DE 150000  total == 18332.03
+[PASS] statutory DE 150000  burden == 12.22%
+[PASS] statutory DE 69750  total == 14856.75
+[PASS] statutory DE 69750  burden == 21.30%
+[PASS] statutory JP 7000000  total == 1099000.00
+[PASS] statutory JP 7000000  burden == 15.70%
+[PASS] statutory JP 7000000 {'careInsurance': True} total == 1155700.00
+[PASS] statutory JP 7000000 {'careInsurance': True} burden == 16.51%
+[PASS] statutory JP 12000000  total == 1484580.00
+[PASS] statutory JP 12000000  burden == 12.37%
+[PASS] statutory JP 3000000  total == 471000.00
+[PASS] statutory JP 3000000  burden == 15.70%
+[PASS] statutory CA 90000  total == 6218.75
+[PASS] statutory CA 90000  burden == 6.91%
+[PASS] statutory CA 50000  total == 3907.75
+[PASS] statutory CA 50000  burden == 7.82%
+[PASS] statutory CA 3000  total == 68.46
+[PASS] statutory CA 3000  burden == 2.28%
+[PASS] statutory CA 100000  total == 6218.75
+[PASS] statutory CA 100000  burden == 6.22%
+[PASS] statutory AU 120000  total == 15960.00
+[PASS] statutory AU 120000  burden == 13.30%
+[PASS] statutory AU 300000  total == 36399.60
+[PASS] statutory AU 300000  burden == 12.13%
+[PASS] statutory AU 0  total == 0.00
+[PASS] statutory AU 0  burden == 0.00%
+[PASS] statutory NL 70000  total == 12467.00
+[PASS] statutory NL 70000  burden == 17.81%
+[PASS] statutory NL 100000  total == 14142.74
+[PASS] statutory NL 100000  burden == 14.14%
+[PASS] statutory NL 79409  total == 14142.74
+[PASS] statutory NL 79409  burden == 17.81%
+[PASS] statutory SG 90000  total == 15435.00
+[PASS] statutory SG 90000  burden == 17.15%
+[PASS] statutory SG 120000  total == 16455.00
+[PASS] statutory SG 120000  burden == 13.71%
+[PASS] statutory SG 6000  total == 1044.00
+[PASS] statutory SG 6000  burden == 17.40%
+[PASS] statutory FR 70000  total == 28698.45
+[PASS] statutory FR 70000  burden == 41.00%
+[PASS] statutory FR 30000  total == 12244.80
+[PASS] statutory FR 30000  burden == 40.82%
+[PASS] statutory FR 200000  total == 81585.45
+[PASS] statutory FR 200000  burden == 40.79%
+[PASS] statutory KR 60000000  total == 7088823.00
+[PASS] statutory KR 60000000  burden == 11.81%
+[PASS] statutory KR 100000000  total == 10768705.00
+[PASS] statutory KR 100000000  burden == 10.77%
+[PASS] statutory KR 0  total == 0.00
+[PASS] statutory KR 0  burden == 0.00%
+[PASS] SG age band le55 total == 15435.00
+[PASS] SG age band b55_60 total == 14535.00
+[PASS] SG age band b60_65 total == 11385.00
+[PASS] SG age band b65_70 total == 8235.00
+[PASS] SG age band gt70 total == 6885.00
+[PASS] KR stability band lt150 total == 7088823.00
+[PASS] KR stability band b150_999 total == 7208823.00
+[PASS] KR stability band b1000 total == 7328823.00
+[PASS] KR stability band b1000gov total == 7448823.00
+[PASS] FR headcount 11 formation rate total == 29013.45
+[PASS] FR headcount 1 total == 28698.45
+[PASS] SG unknown age band falls back to le55 (15435)
+[PASS] KR unknown stability band falls back to lt150 (7088823)
+[PASS] AU 120000 super line == 14400
+[PASS] AU 120000 workersComp line == 1560
+[PASS] AU 300000 super capped base == 32499.60
+[PASS] NL 70000 aof line == 4389.00
+[PASS] NL 70000 awf line == 1918.00
+[PASS] NL 70000 wko line == 350.00
+[PASS] NL 70000 ufo line == 476.00
+[PASS] NL 70000 whk line == 1064.00
+[PASS] NL 70000 zvw line == 4270.00
+[PASS] NL 100000 zvw capped at 79409 base == 4843.95
+[PASS] SG 90000 cpf line == 15300
+[PASS] SG 90000 sdl line == 135
+[PASS] SG 120000 cpf capped at 96000 base == 16320
+[PASS] SG 6000 sdl minimum annual 24
+[PASS] FR 70000 maladie line == 9100
+[PASS] FR 70000 vieillesseCapped line == 4109.13
+[PASS] FR 70000 vieillesseUncapped line == 1477
+[PASS] FR 70000 af line == 3675
+[PASS] FR 70000 chomage line == 2800
+[PASS] FR 70000 ags line == 175
+[PASS] FR 70000 fnal line == 48.06
+[PASS] FR 70000 agircT1 line == 2888.41
+[PASS] FR 70000 agircT2 line == 3196.66
+[PASS] FR 70000 cet line == 147
+[PASS] FR 70000 formation line == 861
+[PASS] FR 200000 chomage capped at 4 PASS == 7689.60
+[PASS] FR 200000 agircT2 == 22137.66
+[PASS] KR 60000000 pension line == 3000000
+[PASS] KR 60000000 health line == 2157000
+[PASS] KR 60000000 ltc line == 299823
+[PASS] KR 60000000 unemployment line == 600000
+[PASS] KR 60000000 stability line == 150000
+[PASS] KR 60000000 wci line == 882000
+[PASS] KR 100000000 pension capped at 79080000 base == 3954000
+== CORE: scenario calculations (10 countries) ==
+[PASS] US default EOR total == 2297600.00
+[PASS] US default entity total == 2169340.00
+[PASS] US default difference == 128260.00
+[PASS] US default cheaper == entity
+[PASS] US default breakeven == 2
+[PASS] US default total statutory == 153840
+[PASS] US default EOR fees USD == 143760
+[PASS] US default EOR fees local == 143760
+[PASS] US default entity fixed == 15500
+[PASS] US default EOR per employee month == 9573.33
+[PASS] US default entity per employee month == 9038.92
+[PASS] US default savings pct of EOR == 5.58
+[PASS] US default payroll tax == 0
+[PASS] UK default statutory.total == 11070.9
+[PASS] UK default statutory.burdenPct == 15.82
+[PASS] UK default eorFeesLocal == 112472.07
+[PASS] UK default eorTotal == 1733890.07
+[PASS] UK default ukAllowanceApplied == 21000.0
+[PASS] UK default entityFixed == -13200.0
+[PASS] UK default entityTotal == 1608218.0
+[PASS] UK default difference == 125672.07
+[PASS] UK default cheaper == entity
+[PASS] UK default breakevenHeadcount == 1
+[PASS] UK default eorTotalUsd == 2216230.47
+[PASS] UK default entityTotalUsd == 2055598.45
+[PASS] DE default statutory.total == 15528.63
+[PASS] DE default statutory.burdenPct == 20.43
+[PASS] DE default eorFeesLocal == 134833.94
+[PASS] DE default eorTotal == 1965406.54
+[PASS] DE default entityFixed == 14500.0
+[PASS] DE default entityTotal == 1845072.6
+[PASS] DE default difference == 120333.94
+[PASS] DE default cheaper == entity
+[PASS] DE default breakevenHeadcount == 2
+[PASS] DE default eorTotalUsd == 2095517.2
+[PASS] DE default entityTotalUsd == 1967217.11
+[PASS] JP default statutory.total == 1099000.0
+[PASS] JP default statutory.burdenPct == 15.7
+[PASS] JP default eorFeesLocal == 23402690.4
+[PASS] JP default eorTotal == 185382690.4
+[PASS] JP default entityFixed == 2300000.0
+[PASS] JP default entityTotal == 164280000.0
+[PASS] JP default difference == 21102690.4
+[PASS] JP default cheaper == entity
+[PASS] JP default breakevenHeadcount == 1
+[PASS] JP default eorTotalUsd == 1138784.26
+[PASS] JP default entityTotalUsd == 1009152.9
+[PASS] CA default statutory.total == 6218.75
+[PASS] CA default statutory.burdenPct == 6.91
+[PASS] CA default eorFeesLocal == 206781.51
+[PASS] CA default eorTotal == 2131156.51
+[PASS] CA default entityFixed == 12000.0
+[PASS] CA default entityTotal == 1936375.0
+[PASS] CA default difference == 194781.51
+[PASS] CA default cheaper == entity
+[PASS] CA default breakevenHeadcount == 1
+[PASS] CA default eorTotalUsd == 1481636.64
+[PASS] CA default entityTotalUsd == 1346219.36
+[PASS] AU default statutory.total == 15960.0
+[PASS] AU default statutory.burdenPct == 13.3
+[PASS] AU default eorFeesLocal == 220926.06
+[PASS] AU default eorTotal == 2940126.06
+[PASS] AU default payrollTax == 0.0
+[PASS] AU default entityFixed == 9500.0
+[PASS] AU default entityTotal == 2728700.0
+[PASS] AU default difference == 211426.06
+[PASS] AU default cheaper == entity
+[PASS] AU default breakevenHeadcount == 1
+[PASS] AU default eorTotalUsd == 1913185.48
+[PASS] AU default entityTotalUsd == 1775607.28
+[PASS] AU default rateYear == 2026
+[PASS] NL default statutory.total == 12467.0
+[PASS] NL default statutory.burdenPct == 17.81
+[PASS] NL default eorFeesLocal == 134833.94
+[PASS] NL default eorTotal == 1784173.94
+[PASS] NL default entityFixed == 13000.0
+[PASS] NL default entityTotal == 1662340.0
+[PASS] NL default difference == 121833.94
+[PASS] NL default cheaper == entity
+[PASS] NL default breakevenHeadcount == 1
+[PASS] NL default eorTotalUsd == 1902286.94
+[PASS] NL default entityTotalUsd == 1772387.54
+[PASS] SG default statutory.total == 15435.0
+[PASS] SG default statutory.burdenPct == 17.15
+[PASS] SG default eorFeesLocal == 186934.0
+[PASS] SG default eorTotal == 2295634.0
+[PASS] SG default entityFixed == 8200.0
+[PASS] SG default entityTotal == 2116900.0
+[PASS] SG default difference == 178734.0
+[PASS] SG default cheaper == entity
+[PASS] SG default breakevenHeadcount == 1
+[PASS] SG default eorTotalUsd == 1765437.74
+[PASS] SG default entityTotalUsd == 1627983.88
+[PASS] FR default statutory.total == 28698.45
+[PASS] FR default statutory.burdenPct == 41.0
+[PASS] FR default eorFeesLocal == 134833.94
+[PASS] FR default eorTotal == 2108802.94
+[PASS] FR default entityFixed == 14500.0
+[PASS] FR default entityTotal == 1988469.0
+[PASS] FR default difference == 120333.94
+[PASS] FR default cheaper == entity
+[PASS] FR default breakevenHeadcount == 2
+[PASS] FR default eorTotalUsd == 2248406.5
+[PASS] FR default entityTotalUsd == 2120106.41
+[PASS] KR default statutory.total == 7088823.0
+[PASS] KR default statutory.burdenPct == 11.81
+[PASS] KR default eorFeesLocal == 191383375.2
+[PASS] KR default eorTotal == 1533159835.2
+[PASS] KR default entityFixed == 19000000.0
+[PASS] KR default entityTotal == 1360776460.0
+[PASS] KR default difference == 172383375.2
+[PASS] KR default cheaper == entity
+[PASS] KR default breakevenHeadcount == 1
+[PASS] KR default eorTotalUsd == 1151652.06
+[PASS] KR default entityTotalUsd == 1022164.14
+[PASS] KR default rateYear == 2027
+[PASS] UK allowance off: ukAllowanceApplied == 0
+[PASS] UK allowance off: entity total == 1629218
+[PASS] UK allowance off: difference == 104672.07
+[PASS] UK 50x80000x36: apprenticeship levy == 15000
+[PASS] UK 50x80000x36: entity total == 13880435
+[PASS] UK 50x80000x36: UK allowance == 31500
+[PASS] JP care on 3x5m x12: statutory == 825500
+[PASS] JP care on 3x5m x12: entity total == 18876500
+[PASS] JP care on 3x5m x12: breakeven == 2
+[PASS] US fee 0: cheaper == eor
+[PASS] US fee 0: difference == -15500
+[PASS] US fee 0: breakeven is null
+[PASS] US 1 emp 12mo fee 699: EOR total == 116080
+[PASS] US 1 emp 12mo fee 699: entity total == 116692
+[PASS] US 1 emp 12mo fee 699: EOR cheaper by 612
+[PASS] US 1 emp 12mo fee 699: breakeven == 2
+[PASS] DE 50x150000x36 fee 699: EOR total == 26429882.86
+[PASS] DE 50x150000x36 fee 699: entity total == 25270304.5
+[PASS] CA salary 0: statutory total == 0
+[PASS] CA salary 0: burden == 0
+[PASS] CA salary 0: eor total == 206781.51
+[PASS] US no fixed costs: breakeven == 1
+[PASS] US no fixed costs: difference == 143760
+[PASS] AU 20x150000x36: statutory == 19950 (burden 13.30)
+[PASS] AU 20x150000x36: payroll tax == 294300
+[PASS] AU 20x150000x36: EOR total == 11264725.61
+[PASS] AU 20x150000x36: entity total == 10504800
+[PASS] AU 20x150000x36: difference == 759925.61
+[PASS] AU 50x100000x24: payroll tax == 414200
+[PASS] AU 50x100000x24: EOR total == 12848830.28
+[PASS] AU 50x100000x24: entity total == 11753700
+[PASS] NL 3x100000x12: statutory == 14142.74 (14.14%)
+[PASS] NL 3x100000x12: EOR total == 366029.79
+[PASS] NL 3x100000x12: entity total == 349928.22
+[PASS] NL 3x100000x12: difference == 16101.57
+[PASS] SG 5x120000x18 band b60_65: statutory == 12135 (10.11%)
+[PASS] SG 5x120000x18 band b60_65: EOR total == 1061112.75
+[PASS] SG 5x120000x18 band b60_65: entity total == 997462.5
+[PASS] SG 2x6000x6: statutory == 1044 (17.40%)
+[PASS] SG 2x6000x6: EOR total == 16390.7
+[PASS] SG 2x6000x6: entity total == 9994
+[PASS] FR 11x70000x24: statutory == 29013.45 (41.45%)
+[PASS] FR 11x70000x24: EOR total == 2326613.24
+[PASS] FR 11x70000x24: entity total == 2192795.9
+[PASS] FR 1x200000x12 fee 699: statutory == 81585.45
+[PASS] FR 1x200000x12 fee 699: EOR total == 289452.64
+[PASS] FR 1x200000x12 fee 699: entity total == 290085.45
+[PASS] FR 1x200000x12 fee 699: EOR cheaper by 632.81
+[PASS] FR 1x200000x12 fee 699: breakeven == 2
+[PASS] FR 5x30000x12: statutory == 12244.8
+[PASS] FR 5x30000x12: EOR total == 244932.49
+[PASS] FR 5x30000x12: entity total == 219724
+[PASS] KR 5x100m x36 b1000gov: statutory == 11368705 (11.37%)
+[PASS] KR 5x100m x36 b1000gov: EOR total == 1838030966.4
+[PASS] KR 5x100m x36 b1000gov: entity total == 1697530575
+[PASS] KR 5x100m x36 b1000gov: difference == 140500391.4
+[PASS] KR 5x60m x12 b1000: statutory == 7328823 (12.21%)
+[PASS] KR 5x60m x12 b1000: EOR total == 384489958.8
+[PASS] KR 5x60m x12 b1000: entity total == 347644115
+[PASS] KR 5x60m x12 b1000: breakeven == 2
+== CORE: clamps and invalid input ==
+[PASS] headcount 0 clamps to 1
+[PASS] headcount 999 clamps to 50
+[PASS] headcount 12.6 rounds to 13
+[PASS] months 1 clamps to 6
+[PASS] months 100 clamps to 36
+[PASS] negative salary clamps to 0
+[PASS] negative fee clamps to 0
+[PASS] huge fee clamps to 10000
+[PASS] comma string salary parsed to 120000
+[PASS] unknown country falls back to US
+[PASS] edited JPY fx: salaryUsd == 70000
+[PASS] edited KRW fx: salaryUsd == 60000
+[PASS] normalizeFx: zero JPY -> default 162.79
+[PASS] normalizeFx: negative GBP -> default 0.78236
+[PASS] normalizeFx: EUR capped at 100000
+[PASS] normalizeFx: USD fixed at 1
+[PASS] FX_DEFAULT AUD == 1.53677
+[PASS] FX_DEFAULT SGD == 1.30032
+[PASS] FX_DEFAULT KRW == 1331.27
+[PASS] COUNTRY_ORDER has 10 codes
+== CORE: JS engine vs Python mirror (deep compare, 10 countries) ==
+[PASS] mirror US hc=10 salary=100000 months=24 
+[PASS] mirror US hc=1 salary=250000 months=6 
+[PASS] mirror UK hc=7 salary=55000 months=18 
+[PASS] mirror UK hc=50 salary=80000 months=36 
+[PASS] mirror DE hc=12 salary=95000 months=12 
+[PASS] mirror JP hc=4 salary=9000000 months=30 
+[PASS] mirror CA hc=20 salary=120000 months=24 
+[PASS] mirror DE hc=50 salary=150000 months=36 
+[PASS] mirror US hc=3 salary=0 months=12 
+[PASS] mirror UK hc=2 salary=30000 months=9 
+[PASS] mirror AU hc=20 salary=150000 months=36 
+[PASS] mirror AU hc=50 salary=100000 months=24 
+[PASS] mirror NL hc=3 salary=100000 months=12 
+[PASS] mirror NL hc=10 salary=70000 months=24 
+[PASS] mirror SG hc=5 salary=120000 months=18 b60_65
+[PASS] mirror SG hc=2 salary=6000 months=6 
+[PASS] mirror FR hc=10 salary=70000 months=24 
+[PASS] mirror FR hc=11 salary=70000 months=24 
+[PASS] mirror FR hc=1 salary=200000 months=12 
+[PASS] mirror FR hc=5 salary=30000 months=12 
+[PASS] mirror KR hc=10 salary=60000000 months=24 
+[PASS] mirror KR hc=5 salary=100000000 months=36 b1000gov
+[PASS] mirror KR hc=5 salary=60000000 months=12 b1000
+[PASS] mirror KR hc=1 salary=0 months=6 
+== CORE: country comparison (10 countries) ==
+[PASS] compareCountries returns 10 rows in order
+[PASS] compare 100000 US totalUsd == 107692.0
+[PASS] compare 100000 US burden == 7.69
+[PASS] compare 100000 US segments sum == totalUsd
+[PASS] compare 100000 US salaryUsd == 100000
+[PASS] compare 100000 UK totalUsd == 115729.72
+[PASS] compare 100000 UK burden == 15.73
+[PASS] compare 100000 UK segments sum == totalUsd
+[PASS] compare 100000 UK salaryUsd == 100000
+[PASS] compare 100000 DE totalUsd == 118595.77
+[PASS] compare 100000 DE burden == 18.6
+[PASS] compare 100000 DE segments sum == totalUsd
+[PASS] compare 100000 DE salaryUsd == 100000
+[PASS] compare 100000 JP totalUsd == 110746.67
+[PASS] compare 100000 JP burden == 10.75
+[PASS] compare 100000 JP segments sum == totalUsd
+[PASS] compare 100000 JP salaryUsd == 100000
+[PASS] compare 100000 CA totalUsd == 104323.44
+[PASS] compare 100000 CA burden == 4.32
+[PASS] compare 100000 CA segments sum == totalUsd
+[PASS] compare 100000 CA salaryUsd == 100000
+[PASS] compare 100000 AU totalUsd == 113300.0
+[PASS] compare 100000 AU burden == 13.3
+[PASS] compare 100000 AU segments sum == totalUsd
+[PASS] compare 100000 AU salaryUsd == 100000
+[PASS] compare 100000 NL totalUsd == 115078.99
+[PASS] compare 100000 NL burden == 15.08
+[PASS] compare 100000 NL segments sum == totalUsd
+[PASS] compare 100000 NL salaryUsd == 100000
+[PASS] compare 100000 SG totalUsd == 112654.58
+[PASS] compare 100000 SG burden == 12.65
+[PASS] compare 100000 SG segments sum == totalUsd
+[PASS] compare 100000 SG salaryUsd == 100000
+[PASS] compare 100000 FR totalUsd == 140982.12
+[PASS] compare 100000 FR burden == 40.98
+[PASS] compare 100000 FR segments sum == totalUsd
+[PASS] compare 100000 FR salaryUsd == 100000
+[PASS] compare 100000 KR totalUsd == 109784.8
+[PASS] compare 100000 KR burden == 9.78
+[PASS] compare 100000 KR segments sum == totalUsd
+[PASS] compare 100000 KR salaryUsd == 100000
+[PASS] compareCountries JS == Python mirror (10 rows)
+[PASS] compareCountries honours edited AUD fx (AU salaryUsd 100000, salaryLocal 200000)
+== CORE: risk scoring (10 countries) ==
+[PASS] US max weight == 52 and all-unsure score == 50
+[PASS] US all no score == 0 Low
+[PASS] US all yes score == 100 High
+[PASS] UK max weight == 51 and all-unsure score == 50
+[PASS] UK all no score == 0 Low
+[PASS] UK all yes score == 100 High
+[PASS] DE max weight == 54 and all-unsure score == 50
+[PASS] DE all no score == 0 Low
+[PASS] DE all yes score == 100 High
+[PASS] JP max weight == 53 and all-unsure score == 50
+[PASS] JP all no score == 0 Low
+[PASS] JP all yes score == 100 High
+[PASS] CA max weight == 57 and all-unsure score == 50
+[PASS] CA all no score == 0 Low
+[PASS] CA all yes score == 100 High
+[PASS] AU max weight == 55 and all-unsure score == 50
+[PASS] AU all no score == 0 Low
+[PASS] AU all yes score == 100 High
+[PASS] NL max weight == 55 and all-unsure score == 50
+[PASS] NL all no score == 0 Low
+[PASS] NL all yes score == 100 High
+[PASS] SG max weight == 56 and all-unsure score == 50
+[PASS] SG all no score == 0 Low
+[PASS] SG all yes score == 100 High
+[PASS] FR max weight == 55 and all-unsure score == 50
+[PASS] FR all no score == 0 Low
+[PASS] FR all yes score == 100 High
+[PASS] KR max weight == 58 and all-unsure score == 50
+[PASS] KR all no score == 0 Low
+[PASS] KR all yes score == 100 High
+[PASS] US example score == 62
+[PASS] US example grade == Elevated
+[PASS] US example weighted == 32
+[PASS] US example yes/unsure/no == 8/1/5
+[PASS] US example top3 == q1,q2,q5
+[PASS] US example top q1 contributionPct == 9.62
+[PASS] US example Control category == 71.43
+[PASS] US example Exclusivity category == 100
+[PASS] US example Substitution category == 80
+[PASS] US example Equipment category == 0
+[PASS] risk mirror US example score/grade/top == 62
+[PASS] risk mirror US categories equal
+[PASS] risk mirror UK example score/grade/top == 69
+[PASS] risk mirror UK categories equal
+[PASS] risk mirror DE example score/grade/top == 62
+[PASS] risk mirror DE categories equal
+[PASS] risk mirror JP example score/grade/top == 63
+[PASS] risk mirror JP categories equal
+[PASS] risk mirror CA example score/grade/top == 59
+[PASS] risk mirror CA categories equal
+[PASS] risk mirror AU example score/grade/top == 63
+[PASS] risk mirror AU categories equal
+[PASS] risk mirror NL example score/grade/top == 65
+[PASS] risk mirror NL categories equal
+[PASS] risk mirror SG example score/grade/top == 63
+[PASS] risk mirror SG categories equal
+[PASS] risk mirror FR example score/grade/top == 63
+[PASS] risk mirror FR categories equal
+[PASS] risk mirror KR example score/grade/top == 62
+[PASS] risk mirror KR categories equal
+[PASS] partial answers: missing treated as unsure (score 55)
+[PASS] invalid answer treated as unsure (score 50)
+[PASS] risk unknown country falls back to US (maxWeight 52)
+[PASS] all no: topFactors empty
+[PASS] grade boundaries 0/24 Low, 25/49 Moderate, 50/74 Elevated, 75/100 High
+== CORE: formatting and CSV ==
+[PASS] formatMoney USD == 'USD 1,234,567.89'
+[PASS] formatMoney JPY == 'JPY 1,234,568'
+[PASS] formatMoney negative GBP == 'GBP -500.00'
+[PASS] formatPct 7.685 == '7.69%'
+[PASS] groupNumber 0.93791 5dp == '0.93791'
+[PASS] groupNumber 162.79 == '162.79'
+[PASS] formatMoneyUsd 1234.5 == 'USD 1,234.50'
+[PASS] csvCell quotes comma == '"a,b"'
+[PASS] csvCell doubles quotes == '"say ""hi"""'
+[PASS] r2(-1.005) == -1.01 (half away from zero)
+[PASS] rInt(2.5) == 3
+[PASS] rInt(-2.5) == -3
+[PASS] formatMoney 0 EUR == 'EUR 0.00'
+[PASS] formatPct 0 == '0.00%'
+[PASS] formatMoney KRW has no decimals == 'KRW 172,383,375'
+[PASS] formatMoney AUD == 'AUD 1,536.70'
+[PASS] formatMoney SGD == 'SGD 1,300.30'
+[PASS] calc CSV header == 'section,label,detail,amount,currency,pct'
+[PASS] calc CSV quotes a label containing a comma
+[PASS] calc CSV contains summary country row
+[PASS] calc CSV contains summary rate basis row
+[PASS] calc CSV contains EOR total row
+[PASS] calc CSV contains entity total row
+[PASS] calc CSV contains comparison rows (10)
+[PASS] calc CSV ends with disclaimer row
+[PASS] calc CSV has >= 30 rows
+[PASS] AU CSV includes Australian payroll tax rows (2)
+[PASS] AU CSV includes payroll tax 294300.00
+[PASS] KR CSV includes stability band summary row
+[PASS] KR CSV includes rate basis 2027
+[PASS] risk CSV header == 'section,item,country,weight,answer,weighted_points,notes'
+[PASS] risk CSV question rows == 14
+[PASS] risk CSV top_factor rows == 3
+[PASS] risk CSV documentation rows == 2
+[PASS] risk CSV summary score row
+[PASS] risk CSV ends with disclaimer
+== UI: calculator page (10 countries) ==
+[PASS] calc default hero == 'Local entity wins by USD 128,260.00'
+[PASS] calc default breakeven tile == '2 employees'
+[PASS] calc default burden tile == '7.69% of salary'
+[PASS] calc country selector has 10 options
+[PASS] calc country comparison has 10 rows
+[PASS] calc chart has 2 route bars
+[PASS] calc comparison chart has 10 bars
+[PASS] calc page has no vector-graphic elements
+[PASS] US: AU payroll tax line absent from entity list
+[PASS] US: stat note hidden
+[PASS] UK selected: salary unit label == GBP
+[PASS] UK selected: salary default 70000
+[PASS] UK selected: hero == 'Local entity wins by GBP 125,672.07'
+[PASS] UK selected: uk allowance checkbox visible
+[PASS] UK selected: care checkbox hidden
+[PASS] UK allowance unchecked: hero == 'Local entity wins by GBP 104,672.07'
+[PASS] JP selected: hero == 'Local entity wins by JPY 21,102,690'
+[PASS] JP selected: care checkbox visible
+[PASS] JP care checked: statutory card shows care line
+[PASS] AU selected: salary unit == AUD
+[PASS] AU selected: salary default 120000
+[PASS] AU selected: hero == 'Local entity wins by AUD 211,426.06'
+[PASS] AU selected: burden tile == '13.30% of salary'
+[PASS] AU selected: stat card shows workers comp ESTIMATE line
+[PASS] AU selected: EOR card shows Australian payroll tax line
+[PASS] AU selected: stat note visible and mentions NSW payroll tax
+[PASS] AU selected: SG/KR/UK/JP option controls hidden
+[PASS] NL selected: salary unit == EUR
+[PASS] NL selected: salary default 70000
+[PASS] NL selected: hero == 'Local entity wins by EUR 121,833.94'
+[PASS] NL selected: burden tile == '17.81% of salary'
+[PASS] NL selected: stat card lists Zvw and Whk lines
+[PASS] NL selected: stat note mentions low Aof/Awf
+[PASS] SG selected: salary unit == SGD
+[PASS] SG selected: salary default 90000
+[PASS] SG selected: hero == 'Local entity wins by SGD 178,734.00'
+[PASS] SG selected: burden tile == '17.15% of salary'
+[PASS] SG selected: age band select visible
+[PASS] SG selected: KR band select hidden
+[PASS] SG b60_65: burden tile == '12.65% of salary'
+[PASS] SG b60_65: EOR total tile == 'SGD 2,214,634.00'
+[PASS] SG b60_65: stat card shows CPF age band label
+[PASS] SG b60_65: stat note mentions CPF citizens and PRs
+[PASS] FR selected: salary default 70000
+[PASS] FR selected: hero == 'Local entity wins by EUR 120,333.94'
+[PASS] FR selected: burden tile == '41.00% of salary'
+[PASS] FR selected: breakeven tile == '2 employees'
+[PASS] FR selected: stat card lists AGIRC-ARRCO lines
+[PASS] FR selected: stat note mentions RGDU
+[PASS] KR selected: salary unit == KRW
+[PASS] KR selected: salary default 60000000
+[PASS] KR selected: hero == 'Local entity wins by KRW 172,383,375'
+[PASS] KR selected: burden tile == '11.81% of salary'
+[PASS] KR selected: stability band select visible
+[PASS] KR selected: SG band select hidden
+[PASS] KR b1000gov: burden tile == '12.41% of salary'
+[PASS] KR b1000gov: stat card shows band label
+[PASS] KR selected: stat note mentions 2027 rates and PENDING
+[PASS] KR selected: rate year shown in basis of results
+[PASS] back to US: hero restored
+[PASS] back to US: SG/KR selects hidden again
+[PASS] headcount 3 updates hero kicker
+[PASS] fee 699 changes EOR total (US 10 emp): hero differs from 599 baseline
+[PASS] chip sets fee to 699
+[PASS] Oyster chip sets fee to 599
+[PASS] editing FX keeps US salaryUsd at 100000 (US row)
+[PASS] example button restores US hero
+[PASS] localStorage key ftb_eor_vs_entity_v2 written
+[PASS] saved state country US headcount 10 months 24
+[PASS] saved SG state includes sgAgeBand b65_70
+[PASS] saved SG state restored after reload (burden 9.15%)
+[PASS] saved SG state restored after reload (age select value)
+[PASS] example restores US 599 baseline hero
+[PASS] calc CSV download suggested filename
+[PASS] calc CSV download content has header + summary
+[PASS] calc CSV download content has 10 comparison rows
+[PASS] calc reset removes localStorage key
+[PASS] calc reset restores example hero
+[PASS] calc print summary includes EOR total 2,297,600.00
+[PASS] calc print summary includes 10 comparison countries
+== UI: misclassification checklist page (10 countries) ==
+[PASS] risk page renders 14 question cards
+[PASS] risk country selector has 10 options
+[PASS] risk default score 50 / 100 Elevated
+[PASS] risk default (all not sure) top factors show 3 items
+[PASS] risk all No: score 0 / Low and top factors placeholder
+[PASS] risk weight note mentions max 52
+[PASS] risk page has no vector-graphic elements
+[PASS] risk page doc checklist has 8 items
+[PASS] risk example score 62 / 100 Elevated
+[PASS] risk example yes tile '8 of 14'
+[PASS] risk example doc progress '2 of 8 records in place.'
+[PASS] risk example top factor count == 3
+[PASS] risk example category bars == 7
+[PASS] risk example grade meaning text shown
+[PASS] changing q3 to yes raises score above 62
+[PASS] changing q3 back to no restores 62
+[PASS] risk country switch US: weight note mentions max 52
+[PASS] risk country switch US: hero score equals mirror
+[PASS] risk country switch UK: weight note mentions max 51
+[PASS] risk country switch UK: hero score equals mirror
+[PASS] risk country switch DE: weight note mentions max 54
+[PASS] risk country switch DE: hero score equals mirror
+[PASS] risk country switch JP: weight note mentions max 53
+[PASS] risk country switch JP: hero score equals mirror
+[PASS] risk country switch CA: weight note mentions max 57
+[PASS] risk country switch CA: hero score equals mirror
+[PASS] risk country switch AU: weight note mentions max 55
+[PASS] risk country switch AU: hero score equals mirror
+[PASS] risk country switch NL: weight note mentions max 55
+[PASS] risk country switch NL: hero score equals mirror
+[PASS] risk country switch SG: weight note mentions max 56
+[PASS] risk country switch SG: hero score equals mirror
+[PASS] risk country switch FR: weight note mentions max 55
+[PASS] risk country switch FR: hero score equals mirror
+[PASS] risk country switch KR: weight note mentions max 58
+[PASS] risk country switch KR: hero score equals mirror
+[PASS] AU risk kicker mentions Australia
+[PASS] NL risk kicker mentions Netherlands
+[PASS] KR risk kicker mentions South Korea
+[PASS] KR question weight label updated
+[PASS] ticking doc5 updates progress to 3 of 8
+[PASS] risk localStorage key ftb_contractor_risk_v2 written
+[PASS] risk saved answers contain q1 yes and checked doc5
+[PASS] risk state restored after reload (62 / 100)
+[PASS] risk doc restored after reload (3 of 8)
+[PASS] risk CSV download filename
+[PASS] risk CSV download content: 14 question rows + score
+[PASS] risk CSV download content: 8 documentation rows
+[PASS] risk reset removes localStorage key
+[PASS] risk reset returns to 50 / 100
+[PASS] risk print summary includes score and disclaimer
+== UI: hub, matrix and navigation ==
+[PASS] hub has 3 tool cards
+[PASS] hub tool links point to all three tools
+[PASS] hub compare section links to compare page
+[PASS] hub links llms.txt and summary md
+[PASS] hub does not load calc-engine.js
+[PASS] hub matrix table has 10 country rows
+[PASS] hub matrix rows carry the 10 country codes
+[PASS] hub matrix mentions South Korea and Singapore
+[PASS] hub matrix starts with US 7.69%
+[PASS] hub matrix FR row shows 140,982.12 USD
+[PASS] hub TOC has 6 links matching h2 ids
+[PASS] hub nav includes Compare link to compare page
+[PASS] hub card link navigates to the calculator
+[PASS] header nav cross-link goes to checklist
+== CORE: comparison UI engine parity (JS vs Python mirror) ==
+[PASS] compareAtSalary parity {'salaryUsd': 100000, 'headcount': 10, 'eorFeeMonthly': 599} (10 rows, all fields)
+[PASS] compareAtSalary parity {'salaryUsd': 60000, 'headcount': 1, 'eorFeeMonthly': 499} (10 rows, all fields)
+[PASS] compareAtSalary parity {'salaryUsd': 250000, 'headcount': 15, 'eorFeeMonthly': 699} (10 rows, all fields)
+[PASS] compareAtSalary parity {'salaryUsd': 150000, 'headcount': 7, 'eorFeeMonthly': 650} (10 rows, all fields)
+[PASS] compareAtSalary parity {'salaryUsd': 60000, 'headcount': 12, 'eorFeeMonthly': 0} (10 rows, all fields)
+[PASS] compareAtSalary parity {'salaryUsd': 250000, 'headcount': 15, 'eorFeeMonthly': 2000} (10 rows, all fields)
+[PASS] compareAtSalary clamps salary to 60000
+[PASS] compareAtSalary clamps headcount to 15
+[PASS] compareAtSalary clamps fee to 0
+[PASS] sortCompareRows parity key=burden -> ['CA', 'US', 'KR', 'JP', 'SG', 'AU', 'NL', 'UK', 'DE', 'FR']
+[PASS] sortCompareRows parity key=eorTotal -> ['CA', 'US', 'KR', 'JP', 'SG', 'AU', 'NL', 'UK', 'DE', 'FR']
+[PASS] sortCompareRows parity key=entityTotal -> ['CA', 'US', 'KR', 'JP', 'SG', 'AU', 'UK', 'NL', 'DE', 'FR']
+[PASS] sortCompareRows parity key=breakeven -> ['UK', 'JP', 'CA', 'AU', 'NL', 'SG', 'KR', 'US', 'DE', 'FR']
+[PASS] sortCompareRows parity key=riskWeight -> ['KR', 'CA', 'SG', 'AU', 'NL', 'FR', 'DE', 'JP', 'US', 'UK']
+[PASS] sortCompareRows parity key=change2027 -> ['US', 'JP', 'CA', 'NL', 'KR', 'UK', 'DE', 'AU', 'SG', 'FR']
+[PASS] regionCountries parity All -> ['US', 'UK', 'DE', 'JP', 'CA', 'AU', 'NL', 'SG', 'FR', 'KR']
+[PASS] regionCountries parity Americas -> ['US', 'CA']
+[PASS] regionCountries parity Europe -> ['UK', 'DE', 'NL', 'FR']
+[PASS] regionCountries parity APAC -> ['JP', 'AU', 'SG', 'KR']
+[PASS] compareHighlights parity at default (lowest/highest lists identical)
+[PASS] filterCompareRows parity (selected + Europe -> DE, FR)
+[PASS] compare CSV meta header row
+[PASS] compare CSV meta salary row
+[PASS] compare CSV meta headcount row
+[PASS] compare CSV meta fee row
+[PASS] compare CSV meta contract months row
+[PASS] compare CSV meta region row
+[PASS] compare CSV meta selected countries row
+[PASS] compare CSV has blank separator row
+[PASS] compare CSV compare header columns
+[PASS] compare CSV filtered to Europe has 2 compare rows (DE, FR)
+[PASS] compare CSV DE row burden 18.60 and eor total matches mirror
+[PASS] compare CSV ends with disclaimer row
+[PASS] compare JSON parses with count 2 and 2 rows
+[PASS] compare JSON carries params and disclaimer
+[PASS] compare JSON rows match mirror DE eorTotalUsd
+== UI: 10-country comparison page (compare/index.html) ==
+[PASS] compare page title starts with BorderPayIndex
+[PASS] compare page has 10 country chips, all selected
+[PASS] compare default table has 10 rows
+[PASS] compare default order sorted by burden: CA first, FR last
+[PASS] compare hero main equals USD 733,173.59
+[PASS] compare hero sub names lowest Canada and highest France
+[PASS] compare tile count == 10
+[PASS] compare tile lowest burden == Canada 4.32%
+[PASS] compare tile lowest EOR == Canada USD 2,230,228.81
+[PASS] compare tile lowest breakeven == 1 employee (7 countries tie)
+[PASS] compare default badges (17 badges, CA low x4, FR high x3, KR high risk)
+[PASS] US row shows 7.69%, EOR USD 2,297,600.00, entity USD 2,169,340.00
+[PASS] US row shows cheaper local entity and breakeven 2
+[PASS] FR row shows 40.98%, HIGHEST badge, NOT PUBLISHED
+[PASS] KR row shows 2027 rates and HIGHEST risk
+[PASS] compare sort select has 6 sort options
+[PASS] compare highlight cards == 8
+[PASS] compare highlight lowest burden card names Canada
+[PASS] compare bars == 10 with EOR and entity fills
+[PASS] compare detail cards == 10
+[PASS] compare US detail card shows ESTIMATE tags and primary source
+[PASS] compare print summary has 10 rows
+[PASS] compare print meta mentions salary and 10 countries
+[PASS] compare page has zero svg/img/iframe elements
+[PASS] compare page loads only ../calc-engine.js
+[PASS] sort riskWeight: KR first, UK last
+[PASS] sort riskWeight marks header is-active
+[PASS] sort change2027: changed first (US, JP, CA, NL, KR)
+[PASS] header click sorts by breakeven: UK, JP, CA, AU, NL, SG, KR, US, DE, FR
+[PASS] header click updates sort select to breakeven
+[PASS] region Europe -> 4 rows (UK, NL, DE, FR by breakeven sort)
+[PASS] region Europe updates t-count to 4
+[PASS] region Americas -> 2 rows (CA, US)
+[PASS] min 2 enforced: CA cannot be deselected when it leaves 1 country
+[PASS] min 2 message shown
+[PASS] region APAC -> 4 rows (KR, JP, SG, AU by breakeven tie + order)
+[PASS] region All -> 10 rows
+[PASS] deselect US chip leaves 9 rows and US hidden
+[PASS] reselect US chip restores 10 rows
+[PASS] preset APAC vs EU -> 8 rows sorted by EOR total
+[PASS] preset 2027 Rate Changes -> 5 rows CA, US, KR, JP, NL by burden
+[PASS] preset Lowest Breakeven -> 10 rows, UK first, sort breakeven
+[PASS] preset Lowest Burden -> 10 rows CA first, sort burden
+[PASS] salary slider 60000 -> salaryVal USD 60,000
+[PASS] salary 60000 rows match Python mirror (10 rows by country)
+[PASS] salary 60000 order sorted by burden: CA first
+[PASS] salary chip $250k -> salaryVal USD 250,000
+[PASS] salary 250000 CA row matches mirror
+[PASS] salary number input 120000 updates salaryVal
+[PASS] salary number below minimum clamps to 60000
+[PASS] headcount slider 3 -> headcountVal 3 employees
+[PASS] headcount 3 US eorTotalUsd matches mirror
+[PASS] headcount above 15 clamps to 15
+[PASS] fee chip 699 -> feeVal USD 699 / month
+[PASS] fee 699 US eorTotalUsd matches mirror
+[PASS] custom fee 650 -> feeVal USD 650 / month
+[PASS] fee 650 deselects fee chips
+[PASS] localStorage v3 written with salary 150000, headcount 15, fee 650, sort entityTotal
+[PASS] compare page leaves v2 localStorage keys unchanged
+[PASS] compare state restored after reload (salary USD 150,000, fee 650, sort entityTotal, 15 employees)
+[PASS] compare CSV download filename pattern
+[PASS] compare CSV download has meta salary 100000 and 10 compare rows
+[PASS] compare JSON download filename pattern
+[PASS] compare JSON download count 10, first row CA, params 100000/10/599
+[PASS] compare CSV download filtered to Europe has 4 compare rows (NL, UK, DE, FR)
+[PASS] compare reset removes localStorage key
+[PASS] compare reset restores defaults (10 rows, USD 100,000, sort burden)
+[PASS] compare reset restores all 10 chips
+[PASS] compare page nav links to hub, calc, checklist
+== UI: overflow, console errors, network ==
+[PASS] desktop 1440 no horizontal overflow: /index.html
+[PASS] mobile 390 no horizontal overflow: /index.html
+[PASS] desktop 1440 no horizontal overflow: /compare/index.html
+[PASS] desktop 1440 no overflow with APAC vs EU preset
+[PASS] desktop 1440 no overflow with 2027 preset
+[PASS] desktop 1440 compare table fits its container (no inner scroll)
+[PASS] mobile 390 no horizontal overflow: /compare/index.html
+[PASS] mobile 390 no overflow with APAC vs EU preset
+[PASS] mobile 390 no overflow with 2027 preset
+[PASS] desktop 1440 no horizontal overflow: /global-eor-vs-local-entity-calculator/index.html
+[PASS] desktop 1440 no overflow after selecting UK
+[PASS] desktop 1440 no overflow after selecting DE
+[PASS] desktop 1440 no overflow after selecting JP
+[PASS] desktop 1440 no overflow after selecting CA
+[PASS] desktop 1440 no overflow after selecting AU
+[PASS] desktop 1440 no overflow after selecting NL
+[PASS] desktop 1440 no overflow after selecting SG
+[PASS] desktop 1440 no overflow after selecting FR
+[PASS] desktop 1440 no overflow after selecting KR
+[PASS] desktop 1440 no overflow with SG age band
+[PASS] desktop 1440 no overflow with KR band
+[PASS] desktop 1440 no overflow with a 9-digit salary
+[PASS] mobile 390 no horizontal overflow: /global-eor-vs-local-entity-calculator/index.html
+[PASS] mobile 390 no overflow after selecting UK
+[PASS] mobile 390 no overflow after selecting DE
+[PASS] mobile 390 no overflow after selecting JP
+[PASS] mobile 390 no overflow after selecting CA
+[PASS] mobile 390 no overflow after selecting AU
+[PASS] mobile 390 no overflow after selecting NL
+[PASS] mobile 390 no overflow after selecting SG
+[PASS] mobile 390 no overflow after selecting FR
+[PASS] mobile 390 no overflow after selecting KR
+[PASS] desktop 1440 no horizontal overflow: /contractor-vs-eor-risk-checklist/index.html
+[PASS] desktop 1440 no overflow with example answers
+[PASS] mobile 390 no horizontal overflow: /contractor-vs-eor-risk-checklist/index.html
+[PASS] mobile 390 no overflow with example answers
+[PASS] no console or page errors during the whole run
+[PASS] no external network requests (analytics/CDN/fonts/images)
+
+------------------------------------------------------------------------------------------------
+TOTAL: 767 PASS / 0 FAIL (767 checks) - ALL PASS
+------------------------------------------------------------------------------------------------

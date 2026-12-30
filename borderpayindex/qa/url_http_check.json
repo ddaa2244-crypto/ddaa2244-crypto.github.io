@@ -1,0 +1,2159 @@
+{
+  "checked_at": "2026-12-30",
+  "method": "curl -L GET (Chrome UA) from a local shell, HTTP status + bytes + quoted text search; blocked hosts re-read with the web_fetch reader tool on the same date",
+  "total_sources": 80,
+  "direct_http_200": 60,
+  "blocked_direct": 20,
+  "verified_via_web_fetch": 20,
+  "quotes_all_found": 80,
+  "blocked_hosts": [
+    "travail-emploi.gouv.fr",
+    "www.ato.gov.au",
+    "www.canada.ca",
+    "www.fairwork.gov.au",
+    "www.gesetze-im-internet.de",
+    "www.npsonair.kr",
+    "www.safeworkaustralia.gov.au",
+    "www.ssa.gov",
+    "www.urssaf.fr"
+  ],
+  "note": "Some hosts block direct requests from this build host (see blocked_hosts: e.g. ssa.gov and canada.ca, ato.gov.au, fairwork.gov.au, urssaf.fr, safeworkaustralia.gov.au, npsonair.kr). Those pages were read with the web_fetch reader tool on 2026-12-30 and the quoted text was confirmed in the returned page text (marked web_fetch_verified with web_fetch_quotes). All other sources answered direct HTTP 200 with the quoted text found in the downloaded body.",
+  "sources": [
+    {
+      "id": "US_SSA_CBB",
+      "group": "US",
+      "title": "SSA - Contribution and Benefit Base (2026: USD 184,500; 2027: USD 192,300; OASDI 6.2% each)",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 403,
+      "direct_bytes": 395,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 403)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "184,500",
+          "found": true
+        },
+        {
+          "quote": "192,300",
+          "found": true
+        },
+        {
+          "quote": "6.2 percent",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "US_SSA_COLA",
+      "group": "US",
+      "title": "SSA - 2026 Social Security changes fact sheet (OASDI 6.2%, Medicare 1.45%, max taxable earnings USD 184,500)",
+      "url": "https://www.ssa.gov/news/en/cola/factsheets/2026.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 403,
+      "direct_bytes": 418,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 403)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "6.2 percent",
+          "found": true
+        },
+        {
+          "quote": "1.45 percent",
+          "found": true
+        },
+        {
+          "quote": "184,500",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "US_IRS_759",
+      "group": "US",
+      "title": "IRS - Topic no. 759, Form 940 and FUTA (6.0% on first USD 7,000; 5.4% credit; 0.6% net)",
+      "url": "https://www.irs.gov/taxtopics/tc759",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 109397,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "6.0%",
+          "found": true
+        },
+        {
+          "quote": "5.4%",
+          "found": true
+        },
+        {
+          "quote": "0.6%",
+          "found": true
+        },
+        {
+          "quote": "$7,000",
+          "found": true
+        }
+      ],
+      "quotes_found": 4,
+      "quotes_total": 4,
+      "ok": true
+    },
+    {
+      "id": "US_IRS_I940",
+      "group": "US",
+      "title": "IRS - Instructions for Form 940 (2026)",
+      "url": "https://www.irs.gov/instructions/i940",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 268438,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "6.0%",
+          "found": true
+        },
+        {
+          "quote": "5.4%",
+          "found": true
+        },
+        {
+          "quote": "$7,000",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "US_IRS_P15A",
+      "group": "US",
+      "title": "IRS - Publication 15-A (2027), Employer's Supplemental Tax Guide (common-law rules)",
+      "url": "https://www.irs.gov/publications/p15a",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 348899,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "behavioral control, financial control, and the type of relationship",
+          "found": true
+        },
+        {
+          "quote": "Common-Law Rules",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "US_IRS_IC",
+      "group": "US",
+      "title": "IRS - Independent contractor (self-employed) or employee?",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 122433,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "Behavioral",
+          "found": true
+        },
+        {
+          "quote": "Financial",
+          "found": true
+        },
+        {
+          "quote": "Type of relationship",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "US_IRS_BEH",
+      "group": "US",
+      "title": "IRS - Behavioral control",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/behavioral-control",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 106766,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "Behavioral control",
+          "found": true
+        }
+      ],
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "ok": true
+    },
+    {
+      "id": "US_IRS_FIN",
+      "group": "US",
+      "title": "IRS - Financial control",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/financial-control",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 106798,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "Financial control",
+          "found": true
+        }
+      ],
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "ok": true
+    },
+    {
+      "id": "US_IRS_REL",
+      "group": "US",
+      "title": "IRS - Type of relationship",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/type-of-relationship",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 105853,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "Type of relationship",
+          "found": true
+        }
+      ],
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "ok": true
+    },
+    {
+      "id": "UK_RATES_2026",
+      "group": "UK",
+      "title": "HMRC - Rates and thresholds for employers 2026 to 2027 (secondary threshold GBP 5,000; employer NIC 15%; Employment Allowance GBP 10,500)",
+      "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 163106,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "Secondary threshold",
+          "found": true
+        },
+        {
+          "quote": "\u00a35,000",
+          "found": true
+        },
+        {
+          "quote": "15%",
+          "found": true
+        },
+        {
+          "quote": "Employment Allowance for 2026 to 2027 is \u00a310,500",
+          "found": true
+        }
+      ],
+      "quotes_found": 4,
+      "quotes_total": 4,
+      "ok": true
+    },
+    {
+      "id": "UK_EA",
+      "group": "UK",
+      "title": "GOV.UK - Employment Allowance: what you'll get (up to GBP 10,500)",
+      "url": "https://www.gov.uk/claim-employment-allowance",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 89296,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "\u00a310,500",
+          "found": true
+        }
+      ],
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "ok": true
+    },
+    {
+      "id": "UK_LEVY",
+      "group": "UK",
+      "title": "GOV.UK - Pay Apprenticeship Levy (0.5% above GBP 3 million pay bill; GBP 15,000 allowance)",
+      "url": "https://www.gov.uk/guidance/pay-apprenticeship-levy",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 109656,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "0.5%",
+          "found": true
+        },
+        {
+          "quote": "\u00a33 million",
+          "found": true
+        },
+        {
+          "quote": "\u00a315,000",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "UK_TPR_PENSION",
+      "group": "UK",
+      "title": "The Pensions Regulator - Making contributions to your pension scheme (employer minimum 3%; qualifying earnings GBP 6,240 to GBP 50,270 for 2026/27)",
+      "url": "https://www.thepensionsregulator.gov.uk/en/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/choose-a-pension-scheme/understanding-your-costs/making-contributions-to-your-pension-scheme",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 45355,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "3%",
+          "found": true
+        },
+        {
+          "quote": "\u00a36,240",
+          "found": true
+        },
+        {
+          "quote": "\u00a350,270",
+          "found": true
+        },
+        {
+          "quote": "2026/27",
+          "found": true
+        }
+      ],
+      "quotes_found": 4,
+      "quotes_total": 4,
+      "ok": true
+    },
+    {
+      "id": "UK_AE_REVIEW",
+      "group": "UK",
+      "title": "GOV.UK - Review of the Automatic Enrolment Earnings Trigger and Qualifying Earnings Band for 2026/27",
+      "url": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 79526,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "\u00a36,240",
+          "found": true
+        },
+        {
+          "quote": "\u00a350,270",
+          "found": true
+        },
+        {
+          "quote": "\u00a310,000",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "UK_CEST",
+      "group": "UK",
+      "title": "HMRC - Check employment status for tax (CEST)",
+      "url": "https://www.gov.uk/guidance/check-employment-status-for-tax",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 87195,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "Check employment status for tax",
+          "found": true
+        },
+        {
+          "quote": "CEST",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "UK_IR35",
+      "group": "UK",
+      "title": "HMRC - Understanding off-payroll working (IR35)",
+      "url": "https://www.gov.uk/guidance/understanding-off-payroll-working-ir35",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 94538,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "off-payroll working",
+          "found": true
+        },
+        {
+          "quote": "IR35",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "DE_BMAS_RECHEN",
+      "group": "DE",
+      "title": "BMAS - Sozialversicherungsrechengr\u00f6\u00dfen-Verordnung 2026 (BBG 8,450 / 101,400 and 5,812.50 / 69,750 EUR)",
+      "url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 547875,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "8.450",
+          "found": true
+        },
+        {
+          "quote": "101.400",
+          "found": true
+        },
+        {
+          "quote": "5.812,50",
+          "found": true
+        },
+        {
+          "quote": "69.750",
+          "found": true
+        }
+      ],
+      "quotes_found": 4,
+      "quotes_total": 4,
+      "ok": true
+    },
+    {
+      "id": "DE_BMG_GKV",
+      "group": "DE",
+      "title": "BMG - Beitr\u00e4ge der gesetzlichen Krankenversicherung (14.6%, average additional contribution 2.9%, BBG EUR 5,812.50)",
+      "url": "https://www.bundesgesundheitsministerium.de/beitraege/seite",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 489156,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "14,6 Prozent",
+          "found": true
+        },
+        {
+          "quote": "2,9 Prozent",
+          "found": true
+        },
+        {
+          "quote": "5.812,50",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "DE_BMG_PFLEGE",
+      "group": "DE",
+      "title": "BMG - Finanzierung der sozialen Pflegeversicherung (3.6% total; employer share 1.8%)",
+      "url": "https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 497209,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "3,6 Prozent",
+          "found": true
+        },
+        {
+          "quote": "1,8 Prozent",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "DE_DRV_KBS",
+      "group": "DE",
+      "title": "Deutsche Rentenversicherung - Sozialversicherungsrechengr\u00f6\u00dfen 2026 (pension 18.6%, 9.3% each; unemployment 2.6%, 1.3% each)",
+      "url": "https://www.deutsche-rentenversicherung.de/KnappschaftBahnSee/DE/Aktuelles/Meldungen/2026/2026_01_02_Sozialversicherungsrechengroessen2026",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 55769,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "18,6 Prozent",
+          "found": true
+        },
+        {
+          "quote": "9,3 Prozent",
+          "found": true
+        },
+        {
+          "quote": "2,6 Prozent",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "DE_SGB3_341",
+      "group": "DE",
+      "title": "SGB III section 341 - unemployment insurance contribution rate 2.6%",
+      "url": "https://www.gesetze-im-internet.de/sgb_3/__341.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "2,6 Prozent",
+          "found": true
+        }
+      ],
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "ok": true
+    },
+    {
+      "id": "DE_SGB3_360",
+      "group": "DE",
+      "title": "SGB III section 360 - insolvency levy rate 0.15%",
+      "url": "https://www.gesetze-im-internet.de/sgb_3/__360.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "0,15 Prozent",
+          "found": true
+        }
+      ],
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "ok": true
+    },
+    {
+      "id": "DE_DRV_SCHEIN",
+      "group": "DE",
+      "title": "Deutsche Rentenversicherung - Selbstst\u00e4ndig oder abh\u00e4ngig besch\u00e4ftigt: Scheinselbstst\u00e4ndigkeit erkennen",
+      "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Arbeitnehmer-und-Selbststaendige/03_Selbststaendige/scheinselbststaendigkeit",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 155852,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "Scheinselbstst\u00e4ndigkeit",
+          "found": true
+        },
+        {
+          "quote": "Weisungsgebundenheit",
+          "found": true
+        },
+        {
+          "quote": "Unternehmerrisiko",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "DE_SGB4_7",
+      "group": "DE",
+      "title": "SGB IV section 7 - employment (Besch\u00e4ftigung) definition",
+      "url": "https://www.gesetze-im-internet.de/sgb_4/__7.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "Weisungen",
+          "found": true
+        },
+        {
+          "quote": "Eingliederung in die Arbeitsorganisation",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "DE_SGB4_7A",
+      "group": "DE",
+      "title": "SGB IV section 7a - status determination procedure (Feststellung des Erwerbsstatus)",
+      "url": "https://www.gesetze-im-internet.de/sgb_4/__7a.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "Feststellung des Erwerbsstatus",
+          "found": true
+        },
+        {
+          "quote": "Gesamtw\u00fcrdigung",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "JP_KYO_R08",
+      "group": "JP",
+      "title": "Kyokai Kenpo - FY2026 prefecture health insurance rates (Tokyo 9.85%; care insurance 1.62%)",
+      "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 61327,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "\uff19\uff0e\uff18\uff15\uff05",
+          "found": true
+        },
+        {
+          "quote": "\u6771\u4eac\u90fd",
+          "found": true
+        },
+        {
+          "quote": "\u4ee4\u548c8\u5e74\u5ea6",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "JP_KYO_SUPPORT",
+      "group": "JP",
+      "title": "Kyokai Kenpo - child-rearing support levy rate (0.23% from April 2026)",
+      "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/003/index.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 29582,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "0.23",
+          "found": true
+        },
+        {
+          "quote": "\u4ee4\u548c8\u5e744\u6708",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "JP_NENKIN",
+      "group": "JP",
+      "title": "Japan Pension Service - Employees' pension insurance contribution (18.3%; 9.15% each; standard monthly pay grades 88,000 to 650,000 JPY)",
+      "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 35240,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "18.3",
+          "found": true
+        },
+        {
+          "quote": "32\u7b49\u7d1a",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "JP_NENKIN_TABLE",
+      "group": "JP",
+      "title": "Japan Pension Service - FY2026 contribution table (childcare contribution 0.36%, employer pays all)",
+      "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/20200825.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 32734,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "0.36%",
+          "found": true
+        },
+        {
+          "quote": "650\u5343\u5186",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "JP_MHLW_EMPLOY",
+      "group": "JP",
+      "title": "MHLW - FY2026 employment insurance rates (general business 13.5/1,000 total; employer 8.5/1,000)",
+      "url": "https://www.mhlw.go.jp/content/001692566.pdf",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 360445,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "8.5/1,000",
+          "found": true
+        },
+        {
+          "quote": "13.5/1,000",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "JP_MHLW_ROUSAI",
+      "group": "JP",
+      "title": "MHLW - FY2026 workers' compensation rates (unchanged from FY2025)",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/rousaihoken06/rousai_hokenritsu_kaitei.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 51939,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "\u4ee4\u548c\uff18\u5e74\u5ea6\u306e\u52b4\u707d\u4fdd\u967a\u7387",
+          "found": true
+        }
+      ],
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "ok": true
+    },
+    {
+      "id": "JP_MHLW_ROUMU",
+      "group": "JP",
+      "title": "MHLW - FY2026 workers' compensation rate table (other businesses 3/1,000)",
+      "url": "https://www.mhlw.go.jp/content/roumuhiritu_r05.pdf",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 500293,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "3/1,000",
+          "found": true
+        },
+        {
+          "quote": "94",
+          "found": true
+        },
+        {
+          "quote": "\u305d\u306e\u4ed6\u306e\u5404\u7a2e\u4e8b\u696d",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "JP_MHLW_CAP",
+      "group": "JP",
+      "title": "MHLW - phased increase of the standard monthly remuneration cap (JPY 650,000 to 750,000; JPY 680,000 from September 2027)",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00024.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 54593,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "2027\u5e74\uff19\u6708\u306b68\u4e07\u5186",
+          "found": true
+        },
+        {
+          "quote": "2029\u5e74\uff19\u6708\u306b75\u4e07\u5186",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "JP_MHLW_WORKER",
+      "group": "JP",
+      "title": "MHLW - Who is a worker? (Labour Standards Act worker test)",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/index02.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 59135,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "\u52b4\u50cd\u8005\u6027",
+          "found": true
+        },
+        {
+          "quote": "\u4f7f\u7528\u5f93\u5c5e\u6027",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "JP_MHLW_REF",
+      "group": "JP",
+      "title": "MHLW - Reference materials on the worker test under the Labour Standards Act",
+      "url": "https://www.mhlw.go.jp/content/001319389.pdf",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 838300,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "\u52b4\u50cd\u8005\u6027\u5224\u65ad",
+          "found": true
+        },
+        {
+          "quote": "\u4f7f\u7528\u5f93\u5c5e\u6027",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "CA_CPP",
+      "group": "CA",
+      "title": "CRA - CPP contribution rates, maximums and exemptions (2026: YMPE CAD 74,600; exemption 3,500; 5.95% each; max CAD 4,230.45)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "74,600",
+          "found": true
+        },
+        {
+          "quote": "5.95",
+          "found": true
+        },
+        {
+          "quote": "4,230.45",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "CA_EI",
+      "group": "CA",
+      "title": "CRA - EI premium rates and maximums (2026: CAD 68,900; 1.63%; employer 1.4 times; max employer CAD 1,572.30)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "68,900",
+          "found": true
+        },
+        {
+          "quote": "1.63",
+          "found": true
+        },
+        {
+          "quote": "1,572.30",
+          "found": true
+        },
+        {
+          "quote": "1.4 times",
+          "found": true
+        }
+      ],
+      "quotes_found": 4,
+      "quotes_total": 4,
+      "ok": true
+    },
+    {
+      "id": "CA_CPP2",
+      "group": "CA",
+      "title": "CRA - Second additional CPP (CPP2) rates and maximums (2026: CAD 85,000; 4%; max CAD 416)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "85,000",
+          "found": true
+        },
+        {
+          "quote": "4%",
+          "found": true
+        },
+        {
+          "quote": "$416",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "CA_RC4110",
+      "group": "CA",
+      "title": "CRA - Employee or Self-employed (RC4110 Rev.23)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4110/employee-self-employed.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "Employee or Self-employed",
+          "found": true
+        },
+        {
+          "quote": "self-employed individual",
+          "found": true
+        },
+        {
+          "quote": "employment status",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "CA_DETERMINE",
+      "group": "CA",
+      "title": "CRA - Determine the employment status",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/canada-pension-plan-cpp-employment-insurance-ei-rulings/employee-self-employed/determine-employment-status.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "Determine the employment status",
+          "found": true
+        },
+        {
+          "quote": "common law",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "FX_ECB",
+      "group": "FX",
+      "title": "ECB - Euro foreign exchange reference rates, 29 December 2026 (USD 1.0662, JPY 173.57, GBP 0.83415, CAD 1.5336, AUD 1.6385, KRW 1419.40, SGD 1.3864 per EUR)",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 120644,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "1.0662",
+          "found": true
+        },
+        {
+          "quote": "173.57",
+          "found": true
+        },
+        {
+          "quote": "0.83415",
+          "found": true
+        },
+        {
+          "quote": "1.5336",
+          "found": true
+        },
+        {
+          "quote": "1.6385",
+          "found": true
+        },
+        {
+          "quote": "1419.40",
+          "found": true
+        },
+        {
+          "quote": "1.3864",
+          "found": true
+        }
+      ],
+      "quotes_found": 7,
+      "quotes_total": 7,
+      "ok": true
+    },
+    {
+      "id": "EOR_DEEL",
+      "group": "EOR",
+      "title": "Deel - Pricing (EOR starting at USD 599 per employee per month)",
+      "url": "https://www.deel.com/pricing/",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 884205,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "$599",
+          "found": true
+        },
+        {
+          "quote": "EOR",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "EOR_REMOTE",
+      "group": "EOR",
+      "title": "Remote - Pricing (EOR starting at USD 599 per employee per month, annual contracts)",
+      "url": "https://remote.com/pricing",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 419988,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "$599",
+          "found": true
+        },
+        {
+          "quote": "employee per month",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "EOR_REMOTE_HELP",
+      "group": "EOR",
+      "title": "Remote Help Center - How much is the management fee for employees? (standard PAYG USD 699)",
+      "url": "https://support.remote.com/pricing/client-pricing-and-billing/how-much-is-the-management-fee-for-employees",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 458381,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "699 USD",
+          "found": true
+        }
+      ],
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "ok": true
+    },
+    {
+      "id": "EOR_OYSTER",
+      "group": "EOR",
+      "title": "Oyster - Pricing (EOR USD 599 per employee per month, annual contracts)",
+      "url": "https://www.oysterhr.com/pricing",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 348484,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "599",
+          "found": true
+        },
+        {
+          "quote": "annual contracts",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "AU_ATO_SG",
+      "group": "AU",
+      "title": "ATO - Super guarantee (12.00% from 1 July 2025; maximum contribution base AUD 270,830 for 2026-27)",
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee/",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 403,
+      "direct_bytes": 492,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 403)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "12.00",
+          "found": true
+        },
+        {
+          "quote": "270,830",
+          "found": true
+        },
+        {
+          "quote": "Super guarantee",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "AU_FWO_IC",
+      "group": "AU",
+      "title": "Fair Work Ombudsman - Independent contractors (whole of relationship test from 26 August 2024)",
+      "url": "https://www.fairwork.gov.au/find-help-for/independent-contractors",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "whole of relationship test",
+          "found": true
+        },
+        {
+          "quote": "delegate or subcontract",
+          "found": true
+        },
+        {
+          "quote": "financial responsibility and risk",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "AU_FWO_SHAM",
+      "group": "AU",
+      "title": "Fair Work Ombudsman - Sham contracting (Fair Work Act 2009; penalties)",
+      "url": "https://www.fairwork.gov.au/find-help-for/independent-contractors/sham-contracting",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "sham contracting",
+          "found": true
+        },
+        {
+          "quote": "Fair Work Act 2009",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "AU_NSW_PT",
+      "group": "AU",
+      "title": "Revenue NSW - Payroll tax thresholds and rates (5.45% above AUD 1,200,000 for 2026-27)",
+      "url": "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/thresholds-and-rates",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 100990,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "5.45%",
+          "found": true
+        },
+        {
+          "quote": "1,200,000",
+          "found": true
+        },
+        {
+          "quote": "tax-free threshold",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "AU_SWA_WC",
+      "group": "AU",
+      "title": "Safe Work Australia - Table 8.8 selected industry premium rates (NSW average 1.30% of payroll; other states up to 2.27%)",
+      "url": "https://www.safeworkaustralia.gov.au/book/comparison-workers-compensation-arrangements-australia-and-new-zealand-2025-30th-edition/chapter-8-scheme-administrative-and-funding-arrangements/table-88-selected-industry-premium-rates-31-december-2025-payroll",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "Average levy/premium rate",
+          "found": true
+        },
+        {
+          "quote": "1.30",
+          "found": true
+        },
+        {
+          "quote": "1.80",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "NL_BD_T9",
+      "group": "NL",
+      "title": "Belastingdienst - Table 9 employed persons' insurance contributions 2026 (Aof 6.27%/7.63%, Awf 2.74%/7.74%, Wko 0.50%, Ufo 0.68%)",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-9-employed-persons-insurance-scheme-contributrions-2026",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 33641,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "2.74%",
+          "found": true
+        },
+        {
+          "quote": "7.74%",
+          "found": true
+        },
+        {
+          "quote": "6.27%",
+          "found": true
+        },
+        {
+          "quote": "7.63%",
+          "found": true
+        },
+        {
+          "quote": "0.50%",
+          "found": true
+        },
+        {
+          "quote": "0.68%",
+          "found": true
+        }
+      ],
+      "quotes_found": 6,
+      "quotes_total": 6,
+      "ok": true
+    },
+    {
+      "id": "NL_BD_T12",
+      "group": "NL",
+      "title": "Belastingdienst - Table 12 other amounts 2026 (employer's levy Zvw 6.10%)",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-12-other-amounts-2026",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 37392,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "6.10%",
+          "found": true
+        },
+        {
+          "quote": "4.85%",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "NL_BD_AWF",
+      "group": "NL",
+      "title": "Belastingdienst - low and high Awf premium (2.74% / 7.74% in 2026)",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/premiedifferentiatie-ww-lage-en-hoge-ww-premie",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 22369,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "2,74%",
+          "found": true
+        },
+        {
+          "quote": "7,74%",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "NL_BD_ZVW",
+      "group": "NL",
+      "title": "Belastingdienst - Werkgeversheffing Zvw table (6.10% in 2026; 6.27% in 2027)",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/tabel_werkgeversheffing_zvw_of_bijdrage_zvw/tabel_werkgeversheffing_zvw_of_bijdrage_zvw",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 26524,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "6,10%",
+          "found": true
+        },
+        {
+          "quote": "6,27%",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "NL_MAXLOON",
+      "group": "NL",
+      "title": "Government of the Netherlands - maximum premium wage and contribution wage 2026 (EUR 79,409; Whk average 1.52%)",
+      "url": "https://open.overheid.nl/documenten/916b30f3-eafd-4acf-bd5a-f58319dae544/file",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 190065,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "79.409",
+          "found": true
+        },
+        {
+          "quote": "1,52",
+          "found": true
+        },
+        {
+          "quote": "6,27",
+          "found": true
+        },
+        {
+          "quote": "0,68",
+          "found": true
+        }
+      ],
+      "quotes_found": 4,
+      "quotes_total": 4,
+      "ok": true
+    },
+    {
+      "id": "NL_BD_ZVW_2027",
+      "group": "NL",
+      "title": "Belastingdienst - Zvw percentages from 2027 (employer levy 6.27%, was 6.10% in 2026; employee contribution 5.02%)",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/veranderingen-bijdrage-zvw/percentages-zvw",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 19887,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "6,27%",
+          "found": true
+        },
+        {
+          "quote": "6,10%",
+          "found": true
+        },
+        {
+          "quote": "5,02%",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "NL_BD_HANDHAVING",
+      "group": "NL",
+      "title": "Belastingdienst - Arbeidsrelaties en handhaving (enforcement since 1 January 2025; penalties possible from 2026)",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/handhaving",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 19725,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "schijnzelfstandigheid",
+          "found": true
+        },
+        {
+          "quote": "1 januari 2025",
+          "found": true
+        },
+        {
+          "quote": "verzuimboetes",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "SG_CPF_RATES",
+      "group": "SG",
+      "title": "CPF Board - How much CPF contributions to pay (from 1 January 2026: employer 17% at 55 and below, 16%, 12.5%, 9%, 7.5%)",
+      "url": "https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 232756,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "55 and below",
+          "found": true
+        },
+        {
+          "quote": "17",
+          "found": true
+        },
+        {
+          "quote": "16",
+          "found": true
+        },
+        {
+          "quote": "12.5",
+          "found": true
+        },
+        {
+          "quote": "Above 70",
+          "found": true
+        }
+      ],
+      "quotes_found": 5,
+      "quotes_total": 5,
+      "ok": true
+    },
+    {
+      "id": "SG_CPF_2026",
+      "group": "SG",
+      "title": "CPF Board - CPF-related changes taking place in 2026 (Ordinary Wage ceiling SGD 8,000; annual ceiling SGD 102,000)",
+      "url": "https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-related-changes-taking-place-in-2026-what-you-need-to-know",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 273219,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "$8,000",
+          "found": true
+        },
+        {
+          "quote": "$102,000",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "SG_CPF_SDL",
+      "group": "SG",
+      "title": "CPF Board - Skills Development Levy (0.25% of first SGD 4,500 a month; min SGD 2; max SGD 11.25)",
+      "url": "https://www.cpf.gov.sg/employer/employer-obligations/skills-development-levy",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 218730,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "0.25%",
+          "found": true
+        },
+        {
+          "quote": "$11.25",
+          "found": true
+        },
+        {
+          "quote": "$4,500",
+          "found": true
+        },
+        {
+          "quote": "$2",
+          "found": true
+        }
+      ],
+      "quotes_found": 4,
+      "quotes_total": 4,
+      "ok": true
+    },
+    {
+      "id": "SG_MOM_FAQ",
+      "group": "SG",
+      "title": "MOM - How do I know if I am engaged under a contract of service or contract for service?",
+      "url": "https://www.mom.gov.sg/faq/contract-of-service/how-do-i-know-if-i-am-engaged-under-a-contract-of-service-or-contract-for-service",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 48956,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "contract of service",
+          "found": true
+        },
+        {
+          "quote": "self-employed person",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "SG_MOM_PRESS",
+      "group": "SG",
+      "title": "MOM - factors used to distinguish employees from self-employed persons (level of control; range of factors)",
+      "url": "https://www.mom.gov.sg/newsroom/press-replies/2019/0116-not-easy-to-have-single-test-on-what-constitutes-contract-of-service",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 55403,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "level of control",
+          "found": true
+        },
+        {
+          "quote": "range of factors",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "SG_MOM_EA",
+      "group": "SG",
+      "title": "MOM - Employment Act: who it covers (contract of service)",
+      "url": "https://www.mom.gov.sg/employment-practices/employment-act/who-is-covered",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 59109,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "contract of service",
+          "found": true
+        }
+      ],
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "ok": true
+    },
+    {
+      "id": "FR_URSSAF_RATES",
+      "group": "FR",
+      "title": "URSSAF - Taux de cotisations, secteur prive (2026: maladie 13%, vieillesse 8.55%/2.11%, AF 5.25%, chomage 4.00%, AGS 0.25%, Fnal 0.10%)",
+      "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "13 %",
+          "found": true
+        },
+        {
+          "quote": "8,55 %",
+          "found": true
+        },
+        {
+          "quote": "2,11 %",
+          "found": true
+        },
+        {
+          "quote": "5,25 %",
+          "found": true
+        },
+        {
+          "quote": "4,00 %",
+          "found": true
+        },
+        {
+          "quote": "0,25 %",
+          "found": true
+        },
+        {
+          "quote": "0,30 %",
+          "found": true
+        },
+        {
+          "quote": "0,10 %",
+          "found": true
+        }
+      ],
+      "quotes_found": 8,
+      "quotes_total": 8,
+      "ok": true
+    },
+    {
+      "id": "FR_URSSAF_PASS",
+      "group": "FR",
+      "title": "URSSAF - Plafonds de la Securite sociale 2026 (PASS EUR 48,060; monthly EUR 4,005)",
+      "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "48 060",
+          "found": true
+        },
+        {
+          "quote": "4 005",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "FR_URSSAF_SMIC",
+      "group": "FR",
+      "title": "URSSAF - Montant du Smic (EUR 12.51/hour, EUR 1,897.35/month from 1 December 2026)",
+      "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/montant-smic.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 0,
+      "direct_bytes": 0,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 0)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "12,51",
+          "found": true
+        },
+        {
+          "quote": "1 897,35",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "FR_AGIRC_2026",
+      "group": "FR",
+      "title": "AGIRC-ARRCO - cotisations au regime Agirc-Arrco en 2026 (T1 4.72% + CEG 1.29%; T2 12.95% + CEG 1.62%; CET 0.21%)",
+      "url": "https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes/cotisations-au-regime-agirc-arrco-en-2026.html",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 72336,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "4,72 %",
+          "found": true
+        },
+        {
+          "quote": "12,95 %",
+          "found": true
+        },
+        {
+          "quote": "1,29 %",
+          "found": true
+        },
+        {
+          "quote": "1,62 %",
+          "found": true
+        },
+        {
+          "quote": "0,21 %",
+          "found": true
+        },
+        {
+          "quote": "48 060",
+          "found": true
+        }
+      ],
+      "quotes_found": 6,
+      "quotes_total": 6,
+      "ok": true
+    },
+    {
+      "id": "FR_TRAVAIL_CT",
+      "group": "FR",
+      "title": "Ministere du Travail - Le contrat de travail: les principales caracteristiques (lien de subordination)",
+      "url": "https://travail-emploi.gouv.fr/le-contrat-de-travail-les-principales-caracteristiques",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 6723,
+      "verification": "direct HTTP 200 but page text is script-rendered; web_fetch_reader_tool verified",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "lien de subordination",
+          "found": true
+        },
+        {
+          "quote": "ordres et des directives",
+          "found": true
+        },
+        {
+          "quote": "service organis\u00e9",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "FR_CODE_TRAVAIL_L8221_6",
+      "group": "FR",
+      "title": "Code du travail L8221-6 (presumption of non-employment; permanent legal subordination)",
+      "url": "https://code.travail.gouv.fr/code-du-travail/l8221-6",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 56753,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "lien de subordination juridique permanente",
+          "found": true
+        },
+        {
+          "quote": "L8221-6",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "KR_NPSONAIR_2027",
+      "group": "KR",
+      "title": "National Pension Service - 2027 changes (pension rate 9.5% to 10%)",
+      "url": "https://www.npsonair.kr/advantages/4062",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 403,
+      "direct_bytes": 548,
+      "verification": "web_fetch_reader_tool (direct GET from this host blocked: HTTP 403)",
+      "direct_ok": false,
+      "web_fetch_verified": true,
+      "quotes": [
+        {
+          "quote": "9.5%",
+          "found": true
+        },
+        {
+          "quote": "10%",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "KR_NPS_4INS",
+      "group": "KR",
+      "title": "National Pension Service - four major insurance contributions (2026.01: pension 9.5%, health incl. care 8.1348%, employment 1.8%)",
+      "url": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do?menuId=24001131",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 795297,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "9.5%",
+          "found": true
+        },
+        {
+          "quote": "8.1348%",
+          "found": true
+        },
+        {
+          "quote": "1.8%",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "KR_NPS_BASE",
+      "group": "KR",
+      "title": "MOHW notice 2026-31 - standard monthly income limits (KRW 410,000 to 6,590,000, 2026-07 to 2027-06)",
+      "url": "https://www.law.go.kr/admRulLsInfoR.do?admRulSeq=2100000274228",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 13957,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "6,590\ucc9c\uc6d0",
+          "found": true
+        },
+        {
+          "quote": "410\ucc9c\uc6d0",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "KR_MOEL_EI",
+      "group": "KR",
+      "title": "MOEL - employment insurance decree 2027 (unemployment benefit 1.8% to 2.0%; stability levy 0.25% to 0.85%)",
+      "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 259613,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "2.0%",
+          "found": true
+        },
+        {
+          "quote": "1.8%",
+          "found": true
+        },
+        {
+          "quote": "2027",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "KR_KOREA_HIC",
+      "group": "KR",
+      "title": "Korea Policy Briefing - 15th Health Insurance Policy Review Committee (2027 rate 7.19% frozen)",
+      "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156780681",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 167200,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "7.19%",
+          "found": true
+        }
+      ],
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "ok": true
+    },
+    {
+      "id": "KR_NHIS_BANNER",
+      "group": "KR",
+      "title": "NHIS - 2026 contribution rate notice (health 7.19%, long-term care 0.9448%)",
+      "url": "https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 6783,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "7.19",
+          "found": true
+        },
+        {
+          "quote": "0.9448",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "KR_MOHW_LTC",
+      "group": "KR",
+      "title": "MOHW - 2027 long-term care rate (0.9994%; 13.90% of the health premium)",
+      "url": "https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380579&mid=a10607030000",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 176498,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "13.90",
+          "found": true
+        },
+        {
+          "quote": "0.9994",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "KR_MOEL_WCI",
+      "group": "KR",
+      "title": "MOEL - 2027 industrial accident insurance rate draft notice (administrative pre-announcement, 2026-12-18)",
+      "url": "https://moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200937",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 262831,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "\ud589\uc815\uc608\uace0",
+          "found": true
+        },
+        {
+          "quote": "2026-12-18",
+          "found": true
+        },
+        {
+          "quote": "2027\ub144\ub3c4 \uc0ac\uc5c5\uc885\ub958\ubcc4 \uc0b0\uc7ac\ubcf4\ud5d8\ub8cc\uc728",
+          "found": true
+        }
+      ],
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "ok": true
+    },
+    {
+      "id": "KR_MOEL_WCI_HWPX",
+      "group": "KR",
+      "title": "MOEL - 2027 industrial accident rate draft attachment (industry average 1.41% + commuting 0.06% = 1.47%)",
+      "url": "https://www.moel.go.kr/common/downloadFile.do?file_seq=20261202218&bbs_seq=20261200937&bbs_id=18&file_ext=hwpx",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 46674,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "1.41%",
+          "found": true
+        },
+        {
+          "quote": "0.06%",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "KR_MOEL_FASTCOUNSEL",
+      "group": "KR",
+      "title": "MOEL - worker status: use-and-subordination criteria (Supreme Court criteria restated)",
+      "url": "https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202404091639188141000",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 247033,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "\uc885\uc18d\uc801\uc778 \uad00\uacc4",
+          "found": true
+        },
+        {
+          "quote": "\ub300\ubc95\uc6d0",
+          "found": true
+        }
+      ],
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "ok": true
+    },
+    {
+      "id": "KR_LAW_LSA2",
+      "group": "KR",
+      "title": "Law.go.kr - Labour Standards Act article 2 (definition of worker)",
+      "url": "https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&joNo=000200&lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&mode=11",
+      "checked_at": "2026-12-30",
+      "direct_http_status": 200,
+      "direct_bytes": 6431,
+      "verification": "direct_http_200",
+      "direct_ok": true,
+      "quotes": [
+        {
+          "quote": "\uadfc\ub85c\uc790",
+          "found": true
+        }
+      ],
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "ok": true
+    }
+  ]
+}

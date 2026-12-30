@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EOR vs Local Entity Cost Calculator: 10 Countries | FreeToolBay</title>
+<meta name="description" content="Compare EOR and local entity cost in ten countries: US, UK, Germany, Japan, Canada, Australia, the Netherlands, Singapore, France and South Korea. Add employer statutory contributions to salary, then EOR fees or entity setup and upkeep; see the cheaper route, breakeven headcount and CSV or print output.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/borderpayindex/global-eor-vs-local-entity-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="Global EOR vs Local Entity Cost Calculator (10 Countries) | FreeToolBay">
+<meta property="og:description" content="Compare EOR and local entity cost in ten countries with official employer statutory rates, breakeven headcount and ten-country comparison. Free, browser-only.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/borderpayindex/global-eor-vs-local-entity-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Global EOR vs Local Entity Cost Calculator (10 Countries)">
+<meta name="twitter:description" content="EOR vs local entity cost in the US, UK, DE, JP, CA, AU, NL, SG, FR and KR with official statutory rates, breakeven headcount and CSV or print output.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Global EOR vs Local Entity Cost Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any web browser","url":"https://ddaa2244-crypto.github.io/borderpayindex/global-eor-vs-local-entity-calculator/","description":"Free browser calculator that compares the total cost of hiring through an employer of record with a local entity in ten countries using official employer statutory rates.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Employer statutory rates for US, UK, DE, JP, CA, AU, NL, SG, FR and KR with ceilings","EOR total vs local entity total in local currency and USD","Breakeven headcount","Employer statutory breakdown and ten-country comparison","CSV download, A4 print summary and localStorage auto-save"],"publisher":{"@type":"Organization","name":"FreeToolBay"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BorderPayIndex hub","item":"https://ddaa2244-crypto.github.io/borderpayindex/"},{"@type":"ListItem","position":2,"name":"Global EOR vs Local Entity Cost Calculator","item":"https://ddaa2244-crypto.github.io/borderpayindex/global-eor-vs-local-entity-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the calculator compare EOR and a local entity?","acceptedAnswer":{"@type":"Answer","text":"For the country, headcount, salary and contract length you enter, the calculator adds salary plus the employer statutory contributions due in that country. It then adds the EOR service fee (USD per employee per month) to one route, and the local entity setup cost plus annual accounting, legal and payroll maintenance to the other. For Australia it also adds the company-level NSW payroll tax estimate to both routes. The lower total wins and the difference is shown in local currency and USD."}},{"@type":"Question","name":"What is the breakeven headcount?","acceptedAnswer":{"@type":"Answer","text":"It is the smallest number of employees at which the local entity route costs the same or less than the EOR route over the same contract length. Setup and maintenance are largely fixed, while the EOR fee grows with every employee, so breakeven falls as headcount or contract length rises. The calculator tests every headcount from 1 to 1,000 and shows the first one where the entity route wins."}},{"@type":"Question","name":"Which employer costs are included for each country?","acceptedAnswer":{"@type":"Answer","text":"United States: Social Security 6.2% up to USD 184,500, Medicare 1.45% with no cap, and FUTA 0.6% net on the first USD 7,000. United Kingdom: employer National Insurance 15% above GBP 5,000 and the 3% minimum workplace pension on qualifying earnings of GBP 6,240 to GBP 50,270. Germany: pension 9.3% and unemployment 1.3% up to EUR 101,400, health 8.75% and care 1.8% up to EUR 69,750, and the 0.15% insolvency levy. Japan: health 4.925%, child-rearing support levy 0.115%, pension 9.15% up to JPY 7.8 million a year, childcare contribution 0.36%, employment insurance 0.85% and workers compensation 0.3%. Canada: CPP 5.95% on CAD 3,500 to 74,600, CPP2 4% on CAD 74,600 to 85,000 and EI 2.282% up to CAD 68,900. Australia: superannuation guarantee 12% up to AUD 270,830, workers compensation 1.30% (NSW average, ESTIMATE) and NSW payroll tax 5.45% above AUD 1.2 million (ESTIMATE, both routes). Netherlands: Aof 6.27% and Awf 2.74% (low rates), Wko 0.50%, Ufo 0.68%, Whk 1.52% (ESTIMATE) and employer health levy Zvw 6.10%, all capped at EUR 79,409. Singapore: CPF employer 17% at 55 and below (16%, 12.5%, 9%, 7.5% for older bands) capped at SGD 8,000 a month, and the Skills Development Levy. France: health 13%, CSA 0.30%, old-age 8.55% up to PASS EUR 48,060 plus 2.11%, family allowances 5.25%, social dialogue 0.016%, unemployment 4.00% and AGS 0.25% up to 4 PASS, Fnal 0.10%, AGIRC-ARRCO T1 6.01% and T2 14.57%, CET 0.21% above PASS, and the training/apprenticeship contribution. South Korea (2027 rates): National Pension 5.0% (cap KRW 6,590,000 a month), health 3.595%, long-term care 13.90% of the health premium (0.4997%), unemployment 1.0%, employment stability levy 0.25% to 0.85% by firm size, and the 1.47% draft average industrial accident rate (ESTIMATE/PENDING)."}},{"@type":"Question","name":"What is left out of the comparison?","acceptedAnswer":{"@type":"Answer","text":"Excluded from both routes: income taxes withheld from the employee (not an employer cost), employer-provided benefits beyond the statutory minimum, US state unemployment insurance, Canadian provincial payroll taxes, German U1 and U2 levies and accident insurance, Australian payroll tax outside NSW and industry-specific workers compensation rates, Dutch sector pension contributions and the 8% holiday allowance, Singapore foreign worker levies, French accident insurance (Carsat rate), versement mobilite, APEC and the RGDU reduction for salaries under 3 SMIC, Korean severance and employment adjustment subsidies, recruitment and visa costs, severance, office costs, and the cash tied up in German share capital. The EOR fee is the published list price and excludes any country-specific surcharge or benefits pass-through, which vendors quote separately."}},{"@type":"Question","name":"How are the state, provincial, sector and draft rates handled?","acceptedAnswer":{"@type":"Answer","text":"They are either estimated with a labelled default or excluded, and the page says which. Australia uses the NSW payroll tax rate and threshold (5.45% above AUD 1.2 million) and the NSW average workers compensation rate (1.30%), both tagged ESTIMATE. The Netherlands uses the 2026 sector average Whk rate (1.52%, ESTIMATE). South Korea uses the 2027 draft average industrial accident rate (1.47%, ESTIMATE/PENDING). US state unemployment tax, Canadian provincial payroll taxes and German U1/U2 are excluded because they depend on the state, industry and health fund."}},{"@type":"Question","name":"How do the country-specific options work?","acceptedAnswer":{"@type":"Answer","text":"Singapore shows a CPF age-band selector (17% at 55 and below, 16%, 12.5%, 9% and 7.5%), because the employer rate falls with the employee's age. South Korea shows an employment stability levy band selector (0.25% under 150 employees, 0.45%, 0.65% and 0.85%). Japan has a long-term care insurance checkbox for employees aged 40 to 64 (0.81%). The United Kingdom has an Employment Allowance checkbox (GBP 10,500 a year, applied to the local entity route only)."}},{"@type":"Question","name":"Where do the exchange rates come from?","acceptedAnswer":{"@type":"Answer","text":"The default rates are the European Central Bank euro reference rates of 29 December 2026, converted to local currency units per US dollar: EUR 0.93791, GBP 0.78236, JPY 162.79, CAD 1.43838, AUD 1.53677, SGD 1.30032 and KRW 1331.27. They are a dated snapshot, not a live feed, and you can edit the rate to match your own accounting rate."}},{"@type":"Question","name":"How accurate is the country comparison chart?","acceptedAnswer":{"@type":"Answer","text":"It takes the salary you entered, converts it to USD at the reference rates and then into each country's currency, and applies that country's employer statutory rates for one employee with the same simplifications as the main calculation (no UK Employment Allowance, no Japan care insurance, no company-level Australian payroll tax). It is a planning comparison across ten countries, not a quote: rates, caps, state or regional charges and benefit costs differ by employer."}}]}</script>
+<style>
+/* FreeToolBay tool pages - self-contained styles (matches the FreeToolBay hub look) */
+:root {
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --line: #dce1e8;
+  --line-soft: #eaeef2;
+  --text: #18202b;
+  --muted: #586473;
+  --faint: #5f6b7a;
+  --brand: #184b84;
+  --brand-dark: #123a68;
+  --brand-soft: #eaf1f9;
+  --ok: #0c6b4f;
+  --ok-soft: #e7f3ee;
+  --warn: #8a5100;
+  --warn-soft: #fcf1e1;
+  --bad: #a52c22;
+  --bad-soft: #faeceb;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 6px 20px rgba(16, 24, 40, .05);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid #9cc2ee; outline-offset: 2px;
+}
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+.wrap-narrow { max-width: 800px; margin: 0 auto; padding: 0 18px; }
+
+/* Header */
+.site-head { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-head .in {
+  max-width: 960px; margin: 0 auto; padding: 0 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 60px;
+}
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; flex: 0 0 auto; }
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--brand); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800;
+}
+.site-nav { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; white-space: nowrap;
+  font-size: 14px; font-weight: 600; color: var(--muted); border-radius: 8px;
+}
+.site-nav a:hover { background: var(--brand-soft); color: var(--brand-dark); text-decoration: none; }
+.site-nav a[aria-current="page"] { color: var(--brand-dark); }
+
+/* Tool head */
+.tool-head { padding: 26px 0 4px; }
+.crumbs { font-size: 13px; color: var(--muted); }
+.crumbs a { color: var(--muted); font-weight: 600; }
+.crumbs span { color: var(--faint); padding: 0 4px; }
+.tool-head h1 { margin-top: 8px; font-size: clamp(25px, 4.6vw, 33px); line-height: 1.27; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
+.tool-head .lead { margin-top: 8px; color: var(--muted); font-size: 15.5px; max-width: 720px; }
+.tool-head .basis-line { margin-top: 10px; font-size: 13px; color: var(--faint); }
+
+/* How to use box (directly above the input form, never collapsed) */
+.howto {
+  margin-top: 16px; background: var(--surface); border: 1px solid #bcd3ea; border-left: 5px solid var(--brand);
+  border-radius: var(--radius); padding: 16px 18px 14px; box-shadow: var(--shadow);
+}
+.howto-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--brand-dark); }
+.howto-steps {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; letter-spacing: .02em;
+  color: var(--brand-dark); background: var(--brand-soft); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+}
+.howto-lead { margin-top: 6px; font-size: 14.5px; font-weight: 600; line-height: 1.5; color: #2b3644; }
+.howto-lead b { color: var(--brand-dark); }
+.howto ol { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: howto; }
+.howto li { position: relative; padding-left: 36px; font-size: 14.5px; line-height: 1.55; color: #2b3644; }
+.howto li::before {
+  content: counter(howto) "."; counter-increment: howto;
+  position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--brand); color: #fff; font-size: 13px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.howto li b { color: var(--text); }
+.howto-foot { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cfdceb; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.howto-foot .hint { font-size: 13px; color: var(--muted); flex: 1 1 200px; }
+
+/* Panels and fields */
+.panel {
+  margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow);
+}
+.panel h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 12px; }
+.panel + .panel { margin-top: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field > label, .field > .label { font-size: 13.5px; font-weight: 700; color: #374151; }
+.field .hint { font-size: 12.5px; color: var(--faint); line-height: 1.45; }
+.input, .select {
+  width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; font-size: 16px; font-variant-numeric: tabular-nums;
+}
+.input:focus, .select:focus { border-color: var(--brand); }
+.input-wrap { position: relative; }
+.input-wrap .unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--faint); pointer-events: none; }
+.input-wrap .input { padding-right: 40px; }
+.input-wrap .unit.pre { right: auto; left: 12px; }
+.input-wrap .pre ~ .input { padding-left: 44px; padding-right: 40px; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.field-row + .field-row, .field + .field, .field-row + .field, .field + .field-row { margin-top: 12px; }
+.field-row .field + .field { margin-top: 0; }
+
+.quick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.qchip {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--brand-soft); font-weight: 700; font-size: 14px; color: var(--brand-dark); cursor: pointer;
+}
+.qchip:hover { border-color: var(--brand); background: #dfeaf6; }
+
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--brand); flex: 0 0 auto; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--brand);
+  background: var(--brand); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none;
+}
+.btn:hover { background: var(--brand-dark); text-decoration: none; }
+.btn.secondary { background: #fff; color: var(--brand-dark); border-color: var(--line); }
+.btn.secondary:hover { background: var(--brand-soft); }
+.btn.small { min-height: 44px; padding: 0 12px; font-size: 13.5px; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* Collapsible more options */
+.more-box { border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; margin-top: 16px; }
+.more-box > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 54px; padding: 12px 14px; font-weight: 800; font-size: 14.5px; cursor: pointer; list-style: none; color: var(--brand-dark);
+}
+.more-box > summary::-webkit-details-marker { display: none; }
+.more-box > summary::after { content: "+"; flex: none; font-size: 22px; font-weight: 600; color: var(--brand-dark); line-height: 1; }
+.more-box[open] > summary::after { content: "-"; }
+.more-box .more-body { padding: 2px 14px 16px; }
+.more-box h3 { font-size: 13.5px; font-weight: 800; margin: 14px 0 8px; color: var(--text); }
+.more-box h3:first-child { margin-top: 4px; }
+
+/* Result hero */
+.result-area { margin-top: 16px; }
+.result-hero {
+  background: #13273f; color: #fff; border-radius: var(--radius); padding: 20px 18px;
+}
+.result-hero .k { font-size: 13.5px; color: rgba(255,255,255,.82); font-weight: 600; }
+.result-hero .fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.result-hero .fig b { font-size: clamp(34px, 8vw, 46px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.result-hero .sub { margin-top: 6px; font-size: 13.5px; color: rgba(255,255,255,.86); line-height: 1.55; }
+.result-hero .sub b { color: #fff; }
+.result-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.result-tiles > div { background: rgba(255,255,255,.12); border-radius: 10px; padding: 10px 11px; min-width: 0; }
+.result-tiles span { display: block; font-size: 12px; color: rgba(255,255,255,.82); }
+.result-tiles b { display: block; margin-top: 2px; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Result cards */
+.result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.result-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.result-card.is-key { border-color: #bcd3ea; box-shadow: var(--shadow); }
+.result-card h3 { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; color: var(--brand-dark); }
+.kv-list { display: flex; flex-direction: column; gap: 5px; }
+.kv { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; line-height: 1.45; }
+.kv .k { color: var(--muted); flex: 1 1 auto; }
+.kv .k small { display: block; color: var(--faint); font-size: 11.5px; font-weight: 600; line-height: 1.4; margin-top: 1px; }
+.kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; flex: 0 0 auto; }
+.kv.total { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 2px; font-weight: 800; }
+.kv.total .k { color: var(--text); font-weight: 800; }
+.kv .v.pos { color: var(--ok); }
+.kv .v.neg { color: var(--bad); }
+
+/* Callouts */
+.callout { border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.55; margin-top: 10px; border: 1px solid var(--line-soft); background: #f7f9fb; color: var(--muted); }
+.callout strong { color: var(--text); }
+.callout.warn { background: var(--warn-soft); border-color: #f0dcbe; color: #6b4a16; }
+.callout.warn strong { color: #4d340c; }
+.callout.info { background: var(--brand-soft); border-color: #cddff1; color: #23415f; }
+.callout.info strong { color: var(--brand-dark); }
+.callout.ok { background: var(--ok-soft); border-color: #c6dfd2; color: #14523f; }
+.callout ul { margin: 4px 0 0; padding-left: 18px; }
+.callout li + li { margin-top: 3px; }
+
+/* Sections */
+.section { margin-top: 30px; }
+.section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+.section-lead { margin-top: 6px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+/* Tables */
+.tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.tbl th, table.tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+table.tbl th { font-size: 12.5px; color: var(--faint); font-weight: 700; background: #f8fafc; }
+table.tbl td.num, table.tbl th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.tbl tr:last-child td { border-bottom: 0; }
+table.tbl tr.total td { font-weight: 800; border-top: 2px solid var(--line); }
+table.tbl td strong { font-weight: 800; }
+table.tbl.ex { table-layout: fixed; }
+table.tbl.ex th:first-child, table.tbl.ex td:first-child { width: 26%; }
+table.tbl.ex th.num { white-space: normal; line-height: 1.3; }
+table.tbl.ex td, table.tbl.ex th { padding-left: 8px; padding-right: 8px; }
+table.tbl.ex td.num, table.tbl.ex th.num { font-size: 13px; }
+table.tbl.cmp { font-size: 13px; }
+table.tbl.cmp th:first-child, table.tbl.cmp td:first-child { width: 20%; }
+table.tbl.cmp td, table.tbl.cmp th { white-space: normal; padding: 8px 9px; }
+table.tbl.lim { table-layout: fixed; }
+table.tbl.lim th:first-child, table.tbl.lim td:first-child { width: 31%; }
+table.tbl.lim td, table.tbl.lim th { white-space: normal; }
+table.tbl.log { min-width: 760px; }
+.table-note { margin-top: 8px; font-size: 12.5px; color: var(--faint); line-height: 1.55; }
+
+/* FAQ */
+.faq { margin-top: 30px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+.faq details + details { margin-top: 8px; }
+.faq summary { min-height: 50px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q"; display: inline-flex; width: 22px; height: 22px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 6px; background: var(--brand-soft); color: var(--brand-dark); font-size: 12px; font-weight: 800; }
+.faq details[open] summary { border-bottom: 1px solid var(--line-soft); }
+.faq .a { padding: 12px 0 16px; font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+.faq .a b { color: var(--text); }
+
+/* Other tools and footer */
+.other-tools { margin-top: 30px; }
+.other-tools h2 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+.other-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.other-grid a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-decoration: none; }
+.other-grid a:hover { border-color: #b9d1ea; background: #fbfdff; }
+.other-grid b { display: block; font-size: 14.5px; color: var(--text); }
+.other-grid span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.site-foot { margin-top: 36px; padding: 22px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--faint); font-size: 12.5px; line-height: 1.7; }
+.site-foot .in { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+.site-foot a { color: var(--muted); }
+.site-foot h2 { font-size: 13.5px; font-weight: 800; color: var(--muted); margin: 14px 0 4px; }
+.site-foot ul { margin: 0; padding-left: 18px; }
+.site-foot li { margin-bottom: 3px; }
+.site-foot .disclaimer { margin-top: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.section-head h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+.err-box { margin-top: 12px; background: var(--bad-soft); border: 1px solid #efc7c2; color: var(--bad); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 600; }
+.foot-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+/* Mileage calculator additions */
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 4px 11px; background: #eef2f7; color: var(--muted); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.brand { background: var(--brand-soft); color: var(--brand-dark); }
+.bm { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.bm-row { display: grid; grid-template-columns: minmax(130px, 215px) minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.bm-row .nm { font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1.35; }
+.bm-row .val { font-size: 13.5px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bm-track { height: 14px; border-radius: 999px; background: #e8ecf1; overflow: hidden; }
+.bm-fill { display: block; height: 100%; border-radius: 999px; background: var(--brand); }
+.bm-fill.ok { background: var(--ok); }
+.bm-fill.warn { background: #c98a1e; }
+.bm-fill.gray { background: #9aa7b6; }
+.tp-title { font-size: 13px; font-weight: 800; color: var(--brand-dark); margin: 10px 0 4px; }
+.tp-title:first-child { margin-top: 0; }
+.tp-sep { border: 0; border-top: 1px dashed var(--line); margin: 10px 0 4px; }
+.src-list { margin: 0; padding-left: 18px; }
+.src-list li { margin-bottom: 5px; }
+.status-ok { color: var(--ok); font-weight: 700; }
+.status-bad { color: var(--bad); font-weight: 700; }
+.status-pending { color: var(--warn); font-weight: 700; }
+.ex-cond { color: var(--muted); font-size: 12px; line-height: 1.4; display: block; margin-top: 2px; }
+#print-summary { display: none; }
+#print-summary h1 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+#print-summary .ps-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+#print-summary h2 { font-size: 15px; font-weight: 800; margin: 16px 0 6px; }
+#print-summary .tbl { font-size: 13px; }
+@media (max-width: 700px) {
+  .tool-head { padding: 16px 0 2px; }
+  .crumbs { font-size: 12.5px; }
+  .tool-head h1 { margin-top: 6px; font-size: 22px; line-height: 1.24; }
+  .tool-head .lead { margin-top: 6px; font-size: 14px; line-height: 1.5; }
+  .tool-head .basis-line { margin-top: 8px; font-size: 12px; line-height: 1.45; }
+  .field-row, .field-row.three { grid-template-columns: 1fr 1fr; }
+  .field-row.three > :first-child { grid-column: 1 / -1; }
+  .result-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .result-tiles b { font-size: 13.5px; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+  .site-nav a { padding: 0 7px; font-size: 13px; }
+  .panel { padding: 15px; margin-top: 12px; }
+  .howto { margin-top: 12px; padding: 12px 12px 10px; }
+  .howto-title { font-size: 14.5px; gap: 6px; }
+  .howto-lead { margin-top: 4px; font-size: 13.5px; line-height: 1.45; }
+  .howto ol { margin-top: 8px; gap: 6px; }
+  .howto li { font-size: 13.5px; line-height: 1.48; padding-left: 32px; }
+  .howto li::before { width: 24px; height: 24px; font-size: 12px; top: 1px; }
+  .howto-foot { margin-top: 10px; padding-top: 8px; gap: 8px; }
+  .howto-foot .btn { width: 100%; }
+  .howto-foot .hint { flex-basis: 100%; font-size: 12px; line-height: 1.4; }
+  .result-grid { grid-template-columns: 1fr; }
+  .section { margin-top: 24px; }
+  .section-title { font-size: 18px; }
+  table.tbl { font-size: 13px; }
+  table.tbl th, table.tbl td { padding: 8px 7px; }
+  table.tbl.ex td, table.tbl.ex th { padding-left: 5px; padding-right: 5px; }
+  table.tbl.ex td.num, table.tbl.ex th.num { font-size: 12px; }
+  table.tbl.lim { font-size: 12px; }
+  table.tbl.lim th, table.tbl.lim td { padding: 7px 4px; }
+  table.tbl.cmp { min-width: 680px; }
+}
+@media (max-width: 620px) {
+  .site-nav a.opt { display: none; }
+  .brand { font-size: 17px; }
+}
+@media (max-width: 480px) {
+  .result-tiles { grid-template-columns: 1fr; }
+  .result-tiles > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .result-tiles span { display: inline; white-space: normal; }
+  .result-tiles b { display: inline; font-size: 16px; white-space: nowrap; overflow: visible; text-overflow: clip; }
+  .qchip { flex: 1 1 auto; }
+}
+@media (max-width: 420px) {
+  .field-row, .field-row.three { grid-template-columns: 1fr; }
+  .field-row.three > :first-child { grid-column: auto; }
+}
+@media (max-width: 520px) {
+  .bm-row { grid-template-columns: 1fr auto; }
+  .bm-track { grid-column: 1 / -1; grid-row: 2; }
+}
+@media print {
+  body { background: #fff; }
+  .no-print, .site-head, .site-foot, .other-tools, .faq, .howto, .result-area,
+  #input-panel, #favr-section, #log-section, .btn-row { display: none !important; }
+  #print-summary { display: block !important; }
+  .panel { border: 0; box-shadow: none; padding: 0; margin: 0; }
+  .tbl-scroll { overflow: visible; border: 0; }
+  .section { margin-top: 18px; }
+}
+
+/* ---- BorderPayIndex shared page additions ---- */
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pill { display: inline-flex; align-items: center; min-height: 30px; padding: 2px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: #eef2f6; color: var(--muted); line-height: 1.35; }
+.pill.brand { background: var(--brand-soft); color: var(--brand-dark); }
+.pill.ok { background: var(--ok-soft); color: #0c5a43; }
+.pill.warn { background: var(--warn-soft); color: #6b4a16; }
+
+/* In-page table of contents (English nav) */
+.toc { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: 8px; font-size: 13.5px; font-weight: 700; color: var(--brand-dark); }
+.toc a::before { content: counter(toc); display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 50%; background: var(--brand-soft); font-size: 11.5px; font-weight: 800; }
+.toc a:hover { background: var(--brand-soft); text-decoration: none; }
+
+/* Field grids */
+.field-row.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.field-row.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.field.span-2 { grid-column: span 2; }
+.field-note { margin-top: 8px; font-size: 12.5px; color: var(--faint); line-height: 1.5; }
+.section-sub { margin-top: 18px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.qchip { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--brand-soft); font-weight: 700; font-size: 13.5px; color: var(--brand-dark); cursor: pointer; }
+.qchip:hover { border-color: var(--brand); background: #dfeaf6; }
+.check-inline { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.check-inline input { width: 20px; height: 20px; accent-color: var(--brand); flex: 0 0 auto; }
+.est-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .03em; border-radius: 6px; padding: 1px 6px; background: var(--warn-soft); color: #6b4a16; border: 1px solid #f0dcbe; white-space: nowrap; }
+.src-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .03em; border-radius: 6px; padding: 1px 6px; background: var(--ok-soft); color: #0c5a43; border: 1px solid #c6dfd2; white-space: nowrap; }
+
+/* Result extras */
+.result-tiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kv .v small { display: block; color: var(--faint); font-size: 11.5px; font-weight: 600; line-height: 1.4; white-space: normal; margin-top: 1px; }
+.country-card .kv { flex-wrap: wrap; }
+.kv .v.long { white-space: normal; overflow-wrap: anywhere; text-align: left; flex: 1 1 100%; }
+.kv .k small { display: block; color: var(--faint); font-size: 11.5px; font-weight: 600; line-height: 1.4; margin-top: 1px; }
+.verdict { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 2px 12px; font-size: 13px; font-weight: 800; background: var(--ok-soft); color: #0c5a43; }
+.verdict.warn { background: var(--warn-soft); color: #6b4a16; }
+.verdict.neutral { background: var(--brand-soft); color: var(--brand-dark); }
+
+/* Pure HTML/CSS bar charts (no vector tags) */
+.chart-card { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.chart-card h3 { font-size: 14.5px; font-weight: 800; color: var(--brand-dark); margin-bottom: 10px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: 0 0 auto; }
+.sw-salary { background: #184b84; }
+.sw-stat { background: #d98b2b; }
+.sw-fee { background: #7b4fa8; }
+.sw-fixed { background: #2c7a5b; }
+.hbar-row + .hbar-row { margin-top: 14px; }
+.hbar-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font-size: 13.5px; line-height: 1.4; margin-bottom: 4px; }
+.hbar-name { font-weight: 800; color: var(--text); }
+.hbar-val { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hbar-val small { font-weight: 600; color: var(--faint); margin-left: 4px; }
+.hbar-track { display: flex; width: 100%; height: 22px; background: #edf1f5; border-radius: 6px; overflow: hidden; }
+.hbar-seg { display: block; height: 100%; min-width: 0; }
+.seg-salary { background: #184b84; }
+.seg-stat { background: #d98b2b; }
+.seg-fee { background: #7b4fa8; }
+.seg-fixed { background: #2c7a5b; }
+.hbar-note { font-size: 12px; color: var(--faint); margin-top: 3px; line-height: 1.45; }
+.is-selected-row td { background: #f3f8fd; font-weight: 800; }
+
+/* Risk tool */
+.q-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.q-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.q-card.is-yes { border-color: #e3b5b0; background: #fdf6f5; }
+.q-card.is-unsure { border-color: #e6d3b0; background: #fdfaf3; }
+.q-card.is-no { border-color: #b7d6c5; background: #f6fbf8; }
+.q-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.q-no { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 50%; background: var(--brand); color: #fff; font-size: 12px; font-weight: 800; flex: 0 0 auto; }
+.q-cat { font-size: 11.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--brand-dark); background: var(--brand-soft); border-radius: 6px; padding: 1px 7px; }
+.q-weight { font-size: 11.5px; font-weight: 700; color: var(--faint); }
+.q-text { font-size: 14.5px; font-weight: 600; line-height: 1.5; color: var(--text); }
+.seg-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.seg-opt { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; line-height: 1.25; }
+.seg-opt input { width: 16px; height: 16px; accent-color: var(--brand); flex: 0 0 auto; margin: 0; }
+.seg-opt:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
+.seg-opt.is-yes:has(input:checked) { border-color: #b23a2e; background: #faeceb; color: #8d241b; }
+.seg-opt.is-no:has(input:checked) { border-color: #2c7a5b; background: var(--ok-soft); color: #0c5a43; }
+
+.score-wrap { margin-top: 12px; }
+.score-meter { height: 26px; background: #edf1f5; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.score-fill { height: 100%; background: linear-gradient(90deg, #2c7a5b 0%, #d98b2b 55%, #a52c22 100%); }
+.score-scale { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--faint); margin-top: 3px; font-weight: 700; }
+.grade-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 14px; font-weight: 800; font-size: 15px; line-height: 1.4; white-space: nowrap; }
+.grade-low { background: #e7f3ee; color: #0c5a43; }
+.grade-moderate { background: #eaf1f9; color: #123a68; }
+.grade-elevated { background: #fcf1e1; color: #6b4a16; }
+.grade-high { background: #faeceb; color: #8d241b; }
+.top-factor { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.top-factor:last-child { border-bottom: 0; }
+.top-factor .tf-rank { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+.top-factor .tf-text { font-size: 13.5px; line-height: 1.5; color: var(--text); }
+.top-factor .tf-text small { display: block; color: var(--faint); font-size: 11.5px; font-weight: 700; margin-top: 2px; }
+.top-factor .tf-pts { font-size: 13px; font-weight: 800; color: var(--brand-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Documentation checklist */
+.checklist { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.check-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.check-item input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--brand); }
+.check-item .ct { display: block; font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.45; }
+.check-item .cd { display: block; font-size: 13px; color: var(--muted); line-height: 1.55; margin-top: 3px; }
+.check-item.is-done { border-color: #b7d6c5; background: #f4faf7; }
+
+/* Source list */
+.src-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.src-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+.src-list li b { display: block; color: var(--text); font-size: 13.5px; }
+.src-list li span { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.src-list li .badge-row { margin-bottom: 3px; }
+.src-list .est-tag, .src-list .src-tag { white-space: normal; }
+.country-card h3 { font-size: 15px; font-weight: 800; color: var(--brand-dark); }
+.country-card p, .country-card li { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.country-card ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* Print helpers */
+.print-only { display: none; }
+.print-kv { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 4px; }
+.print-kv td { padding: 3px 4px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
+.print-kv td:last-child { text-align: right; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.print-badge { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; font-size: 11.5px; font-weight: 700; }
+
+/* Hub */
+.hub-hero { padding: 28px 0 2px; }
+.hub-hero .kicker { font-size: 13px; font-weight: 800; letter-spacing: .02em; color: var(--brand-dark); text-transform: uppercase; }
+.hub-hero h1 { margin-top: 8px; font-size: clamp(26px, 4.8vw, 36px); line-height: 1.25; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
+.hub-hero .lead { margin-top: 10px; color: var(--muted); font-size: 16px; max-width: 780px; line-height: 1.6; }
+.hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.hub-card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid #bcd3ea; border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); min-width: 0; }
+.hub-card .hub-no { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--brand-dark); letter-spacing: .02em; text-transform: uppercase; }
+.hub-card .hub-no i { font-style: normal; display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff; align-items: center; justify-content: center; font-size: 12.5px; }
+.hub-card .hub-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; margin: 0; }
+.hub-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.hub-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.hub-card ul li + li { margin-top: 3px; }
+.hub-card .btn { margin-top: auto; align-self: flex-start; }
+.hub-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.hub-step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.hub-step b { display: block; font-size: 14px; color: var(--brand-dark); }
+.hub-step span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+@media (max-width: 700px) {
+  .site-nav a.opt { display: none; }
+  .result-grid { grid-template-columns: 1fr; }
+  .field-row.three { grid-template-columns: 1fr 1fr; }
+  .field-row.four, .field-row.five { grid-template-columns: 1fr 1fr; }
+  .field.span-2 { grid-column: 1 / -1; }
+  .result-tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hub-grid { grid-template-columns: 1fr; }
+  .hub-steps { grid-template-columns: 1fr; }
+  .check-item { padding: 10px 12px; }
+}
+@media (max-width: 480px) {
+  .result-tiles.four { grid-template-columns: 1fr; }
+  .site-head .in { padding: 0 12px; gap: 6px; }
+  .site-nav { gap: 0; }
+  .site-nav a { padding: 0 5px; font-size: 12.5px; }
+  .brand { font-size: 16px; gap: 6px; }
+  .brand-mark { width: 26px; height: 26px; font-size: 13px; }
+  .seg-options { gap: 4px; }
+  .seg-opt { font-size: 12.5px; padding: 4px 4px; }
+}
+@media (max-width: 420px) {
+  .field-row.three, .field-row.four, .field-row.five { grid-template-columns: 1fr; }
+}
+@page { margin: 12mm; }
+@media print {
+  .no-print { display: none !important; }
+  .site-head, .site-foot, .tool-head, .crumbs, .pill-row, .toc, .howto { display: none !important; }
+  main > section { display: none !important; }
+  main > section:has(#print-summary) { display: block !important; margin: 0 !important; }
+  main > section:has(#print-summary) > .section-title,
+  main > section:has(#print-summary) > .section-lead { display: none !important; }
+  #result-area { display: block !important; }
+  #result-area > * { display: none !important; }
+  #result-area > #print-summary { display: block !important; }
+  #print-summary { display: block !important; }
+  .wrap-narrow, .wrap { max-width: none; padding: 0; }
+  body { font-size: 11.5px; background: #fff; }
+  .print-only .print-h1 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .print-only .tbl { font-size: 10.5px; }
+  .print-only table.tbl th, .print-only table.tbl td { padding: 4px 5px; }
+  .result-area { margin-top: 0; }
+}
+
+/* Hub grid: three-card layout and mobile-safe navigation */
+.hub-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .hub-grid.three { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .site-head .in { min-width: 0; }
+  .site-nav { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { flex: 0 0 auto; }
+}
+
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">F</span>FreeToolBay</a>
+    <nav class="site-nav" aria-label="EOR research tools">
+      <a href="../index.html" class="opt">Hub</a>
+      <a href="index.html" aria-current="page">EOR vs entity</a>
+      <a href="../compare/index.html">Compare</a>
+      <a href="../contractor-vs-eor-risk-checklist/index.html" aria-label="Contractor vs EOR misclassification checklist">Checklist</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-narrow" id="main">
+  <section class="tool-head">
+    <p class="crumbs"><a href="../index.html">Hub</a><span>/</span>Global EOR vs Local Entity Cost Calculator</p>
+    <h1>Global EOR vs Local Entity Cost Calculator</h1>
+    <p class="lead">Compare the total cost of hiring employees through an employer of record (EOR) with opening your own local entity in ten countries: the United States, the United Kingdom, Germany, Japan, Canada, Australia, the Netherlands, Singapore, France and South Korea. The calculator adds employer statutory contributions to salary (2026 rates, and confirmed 2027 rates for South Korea), then adds either the EOR service fee or the local entity's setup and running costs, and shows the breakeven headcount.</p>
+    <p class="basis-line">Basis: 2026 employer statutory rates for US, UK, DE, JP, CA, AU, NL, SG, FR and 2027 rates for KR from official government sources (checked 2026-12-30) - FX snapshot: ECB reference rates, 29 Dec 2026 (editable) - Build date 2026-12-30</p>
+    <div class="pill-row">
+      <span class="pill ok">100% browser calculation - nothing uploaded</span>
+      <span class="pill brand">$0 - no signup</span>
+      <span class="pill">Countries: 10 (US, UK, DE, JP, CA, AU, NL, SG, FR, KR)</span>
+      <span class="pill warn">Not legal or tax advice</span>
+    </div>
+  </section>
+
+  <nav class="toc no-print" aria-label="On this page">
+    <ol>
+      <li><a href="#calculator">Calculator inputs</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#country-comparison">Country comparison</a></li>
+      <li><a href="#methodology">Method and formulas</a></li>
+      <li><a href="#country-rules">Country rules and rates</a></li>
+      <li><a href="#sources">Sources</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. CALCULATOR ------------------------------------------------------ -->
+  <section class="section" aria-labelledby="calculator">
+    <h2 class="section-title" id="calculator">Calculator inputs</h2>
+    <p class="section-lead">Set the country, people, salary and contract length. Defaults for the salary, setup cost and maintenance are editable sample values and are tagged ESTIMATE.</p>
+
+    <div class="howto">
+      <div class="howto-title">How to use this calculator <span class="howto-steps">3 STEPS</span></div>
+      <p class="howto-lead">Answer three questions: <b>where</b>, <b>how many and how much</b>, and <b>for how long plus the EOR fee</b>.</p>
+      <ol>
+        <li><b>Pick the country, headcount and annual gross salary.</b> The currency, salary default and cost fields switch to that country's currency. Singapore adds a CPF age-band selector, South Korea an employment-stability levy band selector, Japan a care-insurance checkbox and the UK an Employment Allowance checkbox.</li>
+        <li><b>Set the contract length and the EOR fee.</b> The chips fill published list prices: Deel, Remote and Oyster all start at USD 599 per employee per month; Remote's standard monthly pay-as-you-go price is USD 699.</li>
+        <li><b>Read the result.</b> The cheaper route, the difference, the breakeven headcount and the employer statutory breakdown update as you type. Download the CSV or print a one-page A4 summary.</li>
+      </ol>
+      <div class="howto-foot">
+        <span class="hint">All amounts are planning estimates, not a quote. Press Reset to clear the saved inputs in this browser.</span>
+      </div>
+    </div>
+
+    <div class="panel" id="calc-panel">
+      <h2>Your scenario</h2>
+      <div id="storage-warn" class="callout warn" hidden><strong>Local storage is not available in this browser.</strong> You can still calculate, but your inputs will not be saved between visits.</div>
+      <div id="err-box" class="err-box" role="alert" hidden></div>
+
+      <div class="field-row three">
+        <div class="field">
+          <label for="country">Country / hiring entity location</label>
+          <select class="select" id="country">
+            <option value="US">United States (USD)</option>
+            <option value="UK">United Kingdom (GBP)</option>
+            <option value="DE">Germany (EUR)</option>
+            <option value="JP">Japan (JPY)</option>
+            <option value="CA">Canada (CAD)</option>
+            <option value="AU">Australia (AUD)</option>
+            <option value="NL">Netherlands (EUR)</option>
+            <option value="SG">Singapore (SGD)</option>
+            <option value="FR">France (EUR)</option>
+            <option value="KR">South Korea (KRW)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="headcount">Number of employees (1-50)</label>
+          <input class="input" id="headcount" type="number" inputmode="numeric" min="1" max="50" step="1" value="10">
+        </div>
+        <div class="field">
+          <label for="months">Contract length in months (6-36)</label>
+          <input class="input" id="months" type="number" inputmode="numeric" min="6" max="36" step="1" value="24">
+        </div>
+      </div>
+
+      <div class="field-row three">
+        <div class="field">
+          <label for="salary">Annual gross salary per employee</label>
+          <div class="input-wrap"><span class="unit pre" id="salary-unit">USD</span><span class="unit" id="salary-cur">$</span><input class="input" id="salary" type="number" inputmode="decimal" min="0" step="1000" value="100000"></div>
+        </div>
+        <div class="field">
+          <label for="eorFee">EOR fee per employee per month (USD)</label>
+          <div class="input-wrap"><span class="unit pre">USD</span><span class="unit">/mo</span><input class="input" id="eorFee" type="number" inputmode="decimal" min="0" max="10000" step="10" value="599"></div>
+        </div>
+        <div class="field">
+          <label for="fxRate">FX rate: local units per 1 USD</label>
+          <div class="input-wrap"><span class="unit" id="fx-unit">USD per USD</span><input class="input" id="fxRate" type="number" inputmode="decimal" min="0.0001" step="0.01" value="1"></div>
+        </div>
+      </div>
+      <div class="quick-chips" role="group" aria-label="EOR fee quick fill">
+        <button type="button" class="qchip" data-fee="599">Deel: USD 599</button>
+        <button type="button" class="qchip" data-fee="599">Remote: USD 599 (annual)</button>
+        <button type="button" class="qchip" data-fee="699">Remote: USD 699 (monthly PAYG)</button>
+        <button type="button" class="qchip" data-fee="599">Oyster: USD 599 (annual)</button>
+      </div>
+
+      <div class="section-sub">Local entity costs and options <span class="est-tag">ESTIMATE defaults - edit to your own quote</span></div>
+      <div class="field-row three">
+        <div class="field">
+          <label for="setupCost">Entity setup cost (one-time)</label>
+          <div class="input-wrap"><span class="unit pre" id="setup-unit">USD</span><input class="input" id="setupCost" type="number" inputmode="decimal" min="0" step="100" value="2500"></div>
+        </div>
+        <div class="field">
+          <label for="maintenance">Annual entity maintenance (accounting, legal, payroll)</label>
+          <div class="input-wrap"><span class="unit pre" id="maint-unit">USD</span><input class="input" id="maintenance" type="number" inputmode="decimal" min="0" step="100" value="6500"></div>
+        </div>
+        <div class="field" style="justify-content:flex-end">
+          <label for="sgAgeBand" id="sg-label" hidden>CPF employee age band (Singapore)</label>
+          <select class="select" id="sgAgeBand" hidden>
+            <option value="le55">55 and below - 17% employer</option>
+            <option value="b55_60">Above 55 to 60 - 16%</option>
+            <option value="b60_65">Above 60 to 65 - 12.5%</option>
+            <option value="b65_70">Above 65 to 70 - 9%</option>
+            <option value="gt70">Above 70 - 7.5%</option>
+          </select>
+          <label for="krStabilityBand" id="kr-label" hidden>Employment stability levy band (South Korea)</label>
+          <select class="select" id="krStabilityBand" hidden>
+            <option value="lt150">Under 150 employees - 0.25%</option>
+            <option value="b150_999">150 to 999 employees - 0.45%</option>
+            <option value="b1000">1,000 or more employees - 0.65%</option>
+            <option value="b1000gov">1,000+ incl. state/local government - 0.85%</option>
+          </select>
+          <label class="check-inline" id="care-wrap" hidden><input type="checkbox" id="careInsurance"><span>Include long-term care insurance (age 40-64, +0.81% employer)</span></label>
+          <label class="check-inline" id="uk-wrap" hidden><input type="checkbox" id="ukAllowance" checked><span>Apply UK Employment Allowance (GBP 10,500/yr) to the local entity route only</span></label>
+        </div>
+      </div>
+      <p class="field-note">Defaults for setup and maintenance are planning estimates: US 2,500 / 6,500; UK 800 / 3,500; DE 2,500 / 6,000; JP 500,000 / 900,000; CA 2,000 / 5,000; AU 1,500 / 4,000; NL 2,000 / 5,500; SG 1,200 / 3,500; FR 2,500 / 6,000; KR 3,000,000 / 8,000,000 (local currency). Replace them with real quotes before deciding. Setup and maintenance are assumed to be the same in every contract year.</p>
+
+      <div class="btn-row">
+        <button type="button" class="btn" id="exampleBtn">Load example (US, 10 employees, 24 months)</button>
+        <button type="button" class="btn secondary" id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. RESULTS --------------------------------------------------------- -->
+  <section class="section" aria-labelledby="results">
+    <h2 class="section-title" id="results">Results: EOR vs local entity</h2>
+    <p class="section-lead">Both routes pay the same salary and employer statutory contributions. The difference is the EOR service fee versus the local entity's setup and running costs.</p>
+
+    <div class="result-area" id="result-area">
+      <div class="result-hero">
+        <div class="k" id="hero-kicker">Cheaper route over 24 months for 10 employees in the United States</div>
+        <div class="fig"><b id="hero-main">Local entity wins by USD 128,260.00</b></div>
+        <div class="sub" id="hero-sub">EOR total USD 2,297,600.00 - Local entity total USD 2,169,340.00</div>
+        <div class="result-tiles four" id="tiles">
+          <div><span>EOR total</span><b id="t-eor">USD 2,297,600.00</b></div>
+          <div><span>Local entity total</span><b id="t-entity">USD 2,169,340.00</b></div>
+          <div><span>Breakeven headcount</span><b id="t-breakeven">2 employees</b></div>
+          <div><span>Employer statutory burden</span><b id="t-burden">7.69% of salary</b></div>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-card is-key" id="card-eor">
+          <h3>Route A - Employer of record (EOR)</h3>
+          <div class="kv-list" id="eor-list"></div>
+        </div>
+        <div class="result-card is-key" id="card-entity">
+          <h3>Route B - Local entity</h3>
+          <div class="kv-list" id="entity-list"></div>
+        </div>
+        <div class="result-card" id="card-stat">
+          <h3>Employer statutory contributions (per employee, per year)</h3>
+          <div class="kv-list" id="stat-list"></div>
+          <div class="callout info" id="stat-note" hidden></div>
+        </div>
+        <div class="result-card" id="card-breakeven">
+          <h3>Breakeven headcount</h3>
+          <div class="kv-list" id="breakeven-list"></div>
+          <div class="callout info" id="breakeven-note">Breakeven is the smallest headcount at which the local entity route costs the same or less over the same contract length.</div>
+        </div>
+      </div>
+
+      <div class="chart-card" id="chart-card">
+        <h3>Contract total by route (local currency)</h3>
+        <div id="chart-eor" class="bar-chart" role="img" aria-label="Stacked bar chart comparing the EOR route total and the local entity route total"></div>
+        <div class="chart-legend">
+          <span><i class="swatch sw-salary"></i>Salary</span>
+          <span><i class="swatch sw-stat"></i>Employer statutory</span>
+          <span><i class="swatch sw-fee"></i>EOR service fees</span>
+          <span><i class="swatch sw-fixed"></i>Setup and maintenance</span>
+        </div>
+        <p class="hbar-note">Both bars use the same scale. Bars are HTML/CSS blocks, not images.</p>
+      </div>
+
+      <div class="callout" id="callout-dyn"></div>
+
+      <div class="callout warn">
+        <strong>Assumptions and limits.</strong> EOR fee = the list price you entered, excluding country-specific surcharges, benefits pass-through and deposits. Employer statutory contributions are the same in both routes because an EOR employs the person locally. Country simplifications: Australia adds a company-level payroll tax at the NSW rate (5.45% above AUD 1.2 million of annual wages, ESTIMATE) to both routes; Singapore CPF applies to citizens and permanent residents and is capped at SGD 8,000 of monthly Ordinary Wage; the Netherlands assumes the low Aof and Awf rates and an average Whk rate (ESTIMATE); France assumes full 2026 rates and omits the RGDU reduction; South Korea uses confirmed 2027 rates and a draft 2027 average industrial accident rate (ESTIMATE/PENDING). Excluded: US state unemployment insurance, Canadian provincial payroll taxes, German U1/U2 levies and accident insurance, French accident insurance (Carsat rate), versement mobilite and APEC, sector pension and 8% holiday allowance in the Netherlands, employer benefits beyond the statutory minimum, employee income tax, recruitment and office costs. Not legal, tax or accounting advice.
+      </div>
+
+      <div class="btn-row no-print">
+        <button type="button" class="btn" id="csvBtn">Download CSV</button>
+        <button type="button" class="btn secondary" id="printBtn">Print / Save PDF (A4)</button>
+        <button type="button" class="btn secondary" id="resetBtn2">Reset</button>
+      </div>
+
+      <div id="print-summary" class="print-only">
+        <div class="print-h1">EOR vs Local Entity - summary</div>
+        <p id="print-meta" style="font-size:11.5px;color:#586473;margin-top:2px"></p>
+        <div id="print-body"></div>
+        <p style="font-size:10.5px;color:#5f6b7a;margin-top:8px">Not legal, tax or accounting advice. Estimates based on 2026 employer statutory rates and the ECB reference rates of 29 December 2026 (editable). Verify with the official sources and a qualified local adviser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. COUNTRY COMPARISON ----------------------------------------------- -->
+  <section class="section" aria-labelledby="country-comparison">
+    <h2 class="section-title" id="country-comparison">Country comparison: the same salary in ten countries</h2>
+    <p class="section-lead">Takes the annual salary you entered, converts it to USD at the reference rates and then into each country's currency, and applies that country's employer statutory rates for one employee (2026 rates, 2027 for South Korea; no UK Employment Allowance, no Japan care insurance, no Australian payroll tax because that is a company-level cost). It answers: what would the same gross pay cost an employer in each country?</p>
+    <div class="tbl-scroll">
+      <table class="tbl cmp" id="cmp-table">
+        <thead>
+          <tr><th>Country</th><th class="num">Gross salary (local)</th><th class="num">Employer statutory (local)</th><th class="num">Total employer cost (local)</th><th class="num">Total (USD)</th><th class="num">Statutory burden</th></tr>
+        </thead>
+        <tbody id="cmp-tbody"></tbody>
+      </table>
+    </div>
+    <p class="table-note" id="cmp-note">Rows use the same USD-equivalent salary. The selected country is highlighted.</p>
+    <div class="chart-card" id="cmp-chart-card">
+      <h3>Total employer cost per employee per year (USD)</h3>
+      <div id="cmp-chart" class="bar-chart" role="img" aria-label="Bar chart comparing total employer cost per employee per year across ten countries"></div>
+      <div class="chart-legend">
+        <span><i class="swatch sw-salary"></i>Gross salary</span>
+        <span><i class="swatch sw-stat"></i>Employer statutory</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. METHODOLOGY ------------------------------------------------------ -->
+  <section class="section" aria-labelledby="methodology">
+    <h2 class="section-title" id="methodology">Method and formulas</h2>
+    <p class="section-lead">Every figure on this page can be reproduced from the steps below. The same pure functions (calc-engine.js) run the page and the automated tests.</p>
+    <ol class="howto" style="list-style:none">
+      <li><b>Employer statutory per employee</b> = the sum of the country's employer contribution lines from Country rules and rates (2026 rates; confirmed 2027 rates for South Korea). Each line is a rate applied to a base capped at the annual ceiling. Singapore uses the CPF age band you select; South Korea uses the selected employment-stability band.</li>
+      <li><b>Annual employment cost per employee</b> = gross salary + employer statutory.</li>
+      <li><b>Contract employment cost</b> = annual employment cost x headcount x (months / 12).</li>
+      <li><b>Australian payroll tax (Australia only)</b> = 5.45% x (annual wages - AUD 1,200,000), NSW default, ESTIMATE; it is a company-level statutory cost added to both routes.</li>
+      <li><b>EOR route total</b> = contract employment cost + Australian payroll tax + (USD fee per employee per month x headcount x months x FX local units per USD).</li>
+      <li><b>Local entity route total</b> = contract employment cost + Australian payroll tax + setup cost + (annual maintenance x years) + UK Apprenticeship Levy - UK Employment Allowance applied (UK only).</li>
+      <li><b>Difference</b> = EOR route total - local entity route total. Positive means the local entity is cheaper; negative means the EOR is cheaper.</li>
+      <li><b>Breakeven headcount</b> = the smallest whole number from 1 to 1,000 where the local entity route total is less than or equal to the EOR route total for the same salary, fee and contract length.</li>
+      <li><b>Country comparison</b> = the salary you entered is converted to USD, then to each country's currency at the reference rates, and that country's employer statutory rates are applied for one employee.</li>
+    </ol>
+
+    <h3 class="section-sub">EOR fee benchmarks (published list prices, checked 2026-12-30)</h3>
+    <div class="tbl-scroll">
+      <table class="tbl cmp">
+        <thead><tr><th>Provider</th><th>Published EOR price</th><th>Terms</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Deel</strong></td><td>USD 599 per EOR employee per month</td><td>Starting price; EOR covers legal employment in 130+ countries</td><td><a href="https://www.deel.com/pricing/" rel="nofollow noopener" target="_blank">deel.com/pricing</a></td></tr>
+          <tr><td><strong>Remote</strong></td><td>USD 599 per employee per month (annual contracts); USD 699 standard monthly pay-as-you-go</td><td>Starting price; no setup or onboarding fees</td><td><a href="https://remote.com/pricing" rel="nofollow noopener" target="_blank">remote.com/pricing</a>; <a href="https://support.remote.com/pricing/client-pricing-and-billing/how-much-is-the-management-fee-for-employees" rel="nofollow noopener" target="_blank">support.remote.com</a></td></tr>
+          <tr><td><strong>Oyster</strong></td><td>USD 599 per employee per month (annual contracts)</td><td>Starting price; also listed as EUR 555, GBP 425 or CAD 729 a month; refundable deposit applies</td><td><a href="https://www.oysterhr.com/pricing" rel="nofollow noopener" target="_blank">oysterhr.com/pricing</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">List prices are starting points. Country-specific quotes, contract length, volume and benefits change what you actually pay; ask each vendor for a written quote.</p>
+
+    <h3 class="section-sub">Included and excluded</h3>
+    <div class="result-grid">
+      <div class="result-card">
+        <h3>Included in the comparison</h3>
+        <div class="kv-list">
+          <div class="kv"><span class="k">Gross salary (contract total)</span></div>
+          <div class="kv"><span class="k">Employer statutory contributions for the selected country</span></div>
+          <div class="kv"><span class="k">EOR service fee at the USD monthly fee you enter</span></div>
+          <div class="kv"><span class="k">Local entity setup cost and annual maintenance</span></div>
+          <div class="kv"><span class="k">UK Employment Allowance and Apprenticeship Levy (UK only)</span></div>
+          <div class="kv"><span class="k">Japan long-term care insurance (optional toggle, age 40-64)</span></div>
+          <div class="kv"><span class="k">Australian payroll tax (NSW default, ESTIMATE) in both routes; workers compensation at the NSW average rate (ESTIMATE)</span></div>
+          <div class="kv"><span class="k">Singapore CPF by age band (citizens and PRs) and Skills Development Levy</span></div>
+          <div class="kv"><span class="k">Netherlands Aof, Awf, Wko, Ufo, Whk (ESTIMATE) and employer health levy (Zvw)</span></div>
+          <div class="kv"><span class="k">France social security, AGIRC-ARRCO (T1/T2, CEG, CET), Fnal and training/apprenticeship contribution</span></div>
+          <div class="kv"><span class="k">South Korea 2027 rates: pension, health, long-term care, unemployment, stability levy and draft average industrial accident rate (ESTIMATE/PENDING)</span></div>
+        </div>
+      </div>
+      <div class="result-card">
+        <h3>Not included</h3>
+        <div class="kv-list">
+          <div class="kv"><span class="k">Employee income tax and employee-side contributions (not an employer cost)</span></div>
+          <div class="kv"><span class="k">Employer benefits beyond the statutory minimum</span></div>
+          <div class="kv"><span class="k">US state unemployment insurance and state disability</span></div>
+          <div class="kv"><span class="k">Canadian provincial payroll health taxes and workers compensation</span></div>
+          <div class="kv"><span class="k">German U1/U2 levies and accident insurance (employer-specific)</span></div>
+          <div class="kv"><span class="k">Australian payroll tax outside NSW and industry-specific workers compensation rates</span></div>
+          <div class="kv"><span class="k">Dutch sector pension contributions, 8% holiday allowance and the high Awf rate for temporary contracts</span></div>
+          <div class="kv"><span class="k">Singapore foreign worker levies (CPF applies to citizens and PRs only)</span></div>
+          <div class="kv"><span class="k">French accident insurance (Carsat rate), versement mobilite, APEC and the RGDU reduction for salaries under 3 SMIC</span></div>
+          <div class="kv"><span class="k">Recruitment, visa, relocation, severance, office costs and German share capital (an asset, not a cost)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COUNTRY RULES ---------------------------------------------------- -->
+  <section class="section" aria-labelledby="country-rules">
+    <h2 class="section-title" id="country-rules">Country rules and rates (2026)</h2>
+    <p class="section-lead">Employer-side rates used by the calculator, with the official source for each. Labels match the statutory breakdown shown in the results.</p>
+
+    <div class="result-grid">
+      <div class="result-card country-card">
+        <h3>United States (USD)</h3>
+        <ul>
+          <li><strong>Social Security (OASDI):</strong> 6.2% on annual wages up to USD 184,500 (2026; USD 192,300 for 2027).</li>
+          <li><strong>Medicare (HI):</strong> 1.45% on all wages, no cap. The extra 0.9% above USD 200,000 is employee-only.</li>
+          <li><strong>FUTA:</strong> 6.0% on the first USD 7,000 per employee, less a credit of up to 5.4% for state unemployment tax paid, giving a net 0.6% (USD 42 maximum).</li>
+          <li><strong>Not included:</strong> state unemployment insurance (state and experience rated) and state disability.</li>
+        </ul>
+        <p class="table-note">Sources: <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="nofollow noopener" target="_blank">SSA contribution base</a>; <a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" rel="nofollow noopener" target="_blank">SSA 2026 fact sheet</a>; <a href="https://www.irs.gov/taxtopics/tc759" rel="nofollow noopener" target="_blank">IRS Topic 759</a>; <a href="https://www.irs.gov/instructions/i940" rel="nofollow noopener" target="_blank">IRS Form 940 instructions</a>.</p>
+      </div>
+
+      <div class="result-card country-card">
+        <h3>United Kingdom (GBP)</h3>
+        <ul>
+          <li><strong>Employer National Insurance (secondary, category A):</strong> 15% on earnings above the secondary threshold of GBP 5,000 a year (2026/27).</li>
+          <li><strong>Workplace pension (auto-enrolment minimum):</strong> 3% of qualifying earnings between GBP 6,240 and GBP 50,270 (2026/27).</li>
+          <li><strong>Employment Allowance:</strong> up to GBP 10,500 a year against employer National Insurance. Applied to the local entity route only, because one PAYE scheme per employer claims it and an EOR client does not.</li>
+          <li><strong>Apprenticeship Levy:</strong> 0.5% of the annual pay bill above GBP 3 million (GBP 15,000 allowance); added to the entity route when the UK pay bill exceeds GBP 3 million.</li>
+          <li><strong>Not included:</strong> Class 1A on benefits (15%), statutory sick, maternity and paternity pay, and pension above the statutory minimum.</li>
+        </ul>
+        <p class="table-note">Sources: <a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" rel="nofollow noopener" target="_blank">HMRC rates and thresholds 2026 to 2027</a>; <a href="https://www.gov.uk/claim-employment-allowance" rel="nofollow noopener" target="_blank">Employment Allowance</a>; <a href="https://www.gov.uk/guidance/pay-apprenticeship-levy" rel="nofollow noopener" target="_blank">Apprenticeship Levy</a>; <a href="https://www.thepensionsregulator.gov.uk/en/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/choose-a-pension-scheme/understanding-your-costs/making-contributions-to-your-pension-scheme" rel="nofollow noopener" target="_blank">The Pensions Regulator</a>.</p>
+      </div>
+
+      <div class="result-card country-card">
+        <h3>Germany (EUR)</h3>
+        <ul>
+          <li><strong>Statutory pension:</strong> 9.3% (half of 18.6%) up to EUR 101,400 a year (EUR 8,450 a month).</li>
+          <li><strong>Unemployment insurance:</strong> 1.3% (half of 2.6%) up to EUR 101,400 a year.</li>
+          <li><strong>Statutory health insurance:</strong> 7.3% plus half of the average additional contribution of 2.9% (1.45%), so 8.75%, up to EUR 69,750 a year (EUR 5,812.50 a month). Each fund sets its own rate.</li>
+          <li><strong>Long-term care insurance:</strong> 1.8% (half of 3.6%) up to EUR 69,750 a year. The 0.6% childless surcharge is employee-only; in Saxony the employer share is 1.3%.</li>
+          <li><strong>Insolvency levy (Insolvenzgeldumlage):</strong> 0.15% on pensionable pay.</li>
+          <li><strong>Not included:</strong> U1 and U2 reimbursement levies, accident insurance and Minijob rules.</li>
+        </ul>
+        <p class="table-note">Sources: <a href="https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html" rel="nofollow noopener" target="_blank">BMAS 2026 Rechengroessen</a>; <a href="https://www.bundesgesundheitsministerium.de/beitraege/seite" rel="nofollow noopener" target="_blank">BMG GKV contributions</a>; <a href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung" rel="nofollow noopener" target="_blank">BMG care insurance financing</a>; <a href="https://www.deutsche-rentenversicherung.de/KnappschaftBahnSee/DE/Aktuelles/Meldungen/2026/2026_01_02_Sozialversicherungsrechengroessen2026" rel="nofollow noopener" target="_blank">Deutsche Rentenversicherung 2026</a>; <a href="https://www.gesetze-im-internet.de/sgb_3/__341.html" rel="nofollow noopener" target="_blank">SGB III section 341</a>; <a href="https://www.gesetze-im-internet.de/sgb_3/__360.html" rel="nofollow noopener" target="_blank">SGB III section 360</a>.</p>
+      </div>
+
+      <div class="result-card country-card">
+        <h3>Japan (JPY)</h3>
+        <ul>
+          <li><strong>Health insurance (Kyokai Kenpo, Tokyo rate 9.85% split evenly):</strong> 4.925% on standard monthly pay up to JPY 1,390,000 (JPY 16.68 million a year). Rates vary by prefecture.</li>
+          <li><strong>Long-term care insurance:</strong> 0.81% (half of 1.62%) for employees aged 40 to 64; optional toggle.</li>
+          <li><strong>Child-rearing support levy:</strong> 0.115% (half of 0.23%), introduced from April 2026.</li>
+          <li><strong>Employees pension insurance:</strong> 9.15% (half of 18.3%) on standard monthly pay up to JPY 650,000 (JPY 7.8 million a year).</li>
+          <li><strong>Childcare contribution:</strong> 0.36% on the same pension base, employer only.</li>
+          <li><strong>Employment insurance:</strong> 0.85% of wages (general business; total 13.5 per 1,000 from April 2026). <strong>Workers compensation:</strong> 0.3% of wages (office and other businesses, rate table category 94; industry rates vary).</li>
+        </ul>
+        <p class="table-note">The calculator applies rates to salary capped at the annual ceiling instead of the 50-grade and 32-grade standard monthly pay tables, so payroll amounts can differ by a few yen. Sources: <a href="https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html" rel="nofollow noopener" target="_blank">Kyokai Kenpo FY2026 rates</a>; <a href="https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/003/index.html" rel="nofollow noopener" target="_blank">support levy rate</a>; <a href="https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html" rel="nofollow noopener" target="_blank">Japan Pension Service</a>; <a href="https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/20200825.html" rel="nofollow noopener" target="_blank">FY2026 contribution table</a>; <a href="https://www.mhlw.go.jp/content/001692566.pdf" rel="nofollow noopener" target="_blank">MHLW FY2026 employment insurance rates</a>; <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/rousaihoken06/rousai_hokenritsu_kaitei.html" rel="nofollow noopener" target="_blank">MHLW FY2026 workers compensation rates</a>; <a href="https://www.mhlw.go.jp/content/roumuhiritu_r05.pdf" rel="nofollow noopener" target="_blank">MHLW rate table</a>.</p>
+      </div>
+
+      <div class="result-card country-card">
+        <h3>Canada (CAD, outside Quebec)</h3>
+        <ul>
+          <li><strong>CPP (base + first additional):</strong> 5.95% on pensionable earnings between CAD 3,500 and CAD 74,600 (2026).</li>
+          <li><strong>CPP2 (second additional):</strong> 4% on earnings between CAD 74,600 and CAD 85,000 (maximum CAD 416).</li>
+          <li><strong>Employment Insurance:</strong> 2.282% (1.4 times the employee rate of 1.63%) on insurable earnings up to CAD 68,900 (maximum CAD 1,572.30).</li>
+          <li><strong>Quebec:</strong> uses the QPP (6.3%) and a reduced EI rate (1.82%) - not modelled.</li>
+          <li><strong>Not included:</strong> provincial payroll health taxes (for example Ontario Employer Health Tax), workers compensation boards and vacation pay.</li>
+        </ul>
+        <p class="table-note">Sources: <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html" rel="nofollow noopener" target="_blank">CRA CPP rates and maximums</a>; <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html" rel="nofollow noopener" target="_blank">CRA EI premium rates</a>; <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html" rel="nofollow noopener" target="_blank">CRA CPP2 rates</a>.</p>
+      </div>
+
+      <div class="result-card country-card">
+        <h3>Australia (AUD, 2026-27 financial year)</h3>
+        <ul>
+          <li><strong>Superannuation Guarantee:</strong> 12% of qualifying earnings up to the maximum contribution base of AUD 270,830 a year (2026-27). Since 1 July 2026 (Payday Super) super is paid each payday.</li>
+          <li><strong>Workers' compensation:</strong> state-based and industry-rated; the calculator uses the NSW average levy/premium rate of 1.30% of wages as an <strong>ESTIMATE</strong> (state averages 1.30% to 2.27%; industry rates run from about 0.2% to 15%).</li>
+          <li><strong>Payroll tax:</strong> state-based. The calculator adds the NSW rate of 5.45% on annual wages above the AUD 1,200,000 threshold, as a company-level cost in both routes: <strong>ESTIMATE</strong> (other states have different rates and thresholds).</li>
+          <li><strong>Not included:</strong> state payroll tax outside NSW, industry-specific workers compensation rates, and the Norfolk Island transitional super rate.</li>
+        </ul>
+        <p class="table-note">Sources: <a href="https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee/" rel="nofollow noopener" target="_blank">ATO - Super guarantee</a>; <a href="https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/thresholds-and-rates" rel="nofollow noopener" target="_blank">Revenue NSW - payroll tax thresholds and rates</a>; <a href="https://www.safeworkaustralia.gov.au/book/comparison-workers-compensation-arrangements-australia-and-new-zealand-2025-30th-edition/chapter-8-scheme-administrative-and-funding-arrangements/table-88-selected-industry-premium-rates-31-december-2025-payroll" rel="nofollow noopener" target="_blank">Safe Work Australia - Table 8.8 industry premium rates</a>.</p>
+      </div>
+
+      <div class="result-card country-card">
+        <h3>Netherlands (EUR)</h3>
+        <ul>
+          <li><strong>Aof premium (work incapacity, WIA), low rate:</strong> 6.27% (2026) for small employers; the high rate is 7.63%.</li>
+          <li><strong>Awf premium (unemployment, WW), low rate:</strong> 2.74% (2026) for permanent written contracts; the high rate is 7.74%.</li>
+          <li><strong>Wko surcharge (childcare):</strong> 0.50% (2026) on the Aof base. <strong>Ufo premium:</strong> 0.68% (2026).</li>
+          <li><strong>Whk premium (work disability, sector-rated):</strong> the calculator uses the 2026 average of 1.52% as an <strong>ESTIMATE</strong>; each employer gets its own rate from the Belastingdienst or UWV.</li>
+          <li><strong>Werkgeversheffing Zvw (employer health levy):</strong> 6.10% (2026) up to the maximum contribution wage of EUR 79,409.</li>
+          <li><strong>Not included:</strong> sector pension contributions, 8% holiday allowance, the high Awf rate for temporary contracts, and employee-side AOW, Anw and Wlz premiums.</li>
+        </ul>
+        <p class="table-note">Sources: <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-9-employed-persons-insurance-scheme-contributrions-2026" rel="nofollow noopener" target="_blank">Belastingdienst - Table 9 employed persons' insurance contributions 2026</a>; <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-12-other-amounts-2026" rel="nofollow noopener" target="_blank">Belastingdienst - Table 12 other amounts 2026</a>; <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/premiedifferentiatie-ww-lage-en-hoge-ww-premie" rel="nofollow noopener" target="_blank">Belastingdienst - low and high Awf premium</a>; <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/tabel_werkgeversheffing_zvw_of_bijdrage_zvw/tabel_werkgeversheffing_zvw_of_bijdrage_zvw" rel="nofollow noopener" target="_blank">Belastingdienst - Zvw table</a>; <a href="https://open.overheid.nl/documenten/916b30f3-eafd-4acf-bd5a-f58319dae544/file" rel="nofollow noopener" target="_blank">Government (open.overheid.nl) - maximum premium wage 2026</a>.</p>
+      </div>
+
+      <div class="result-card country-card">
+        <h3>Singapore (SGD)</h3>
+        <ul>
+          <li><strong>CPF employer contribution (citizens and PRs), from 1 January 2026:</strong> 17% (55 and below), 16% (above 55 to 60), 12.5% (above 60 to 65), 9% (above 65 to 70), 7.5% (above 70).</li>
+          <li><strong>CPF wage ceiling:</strong> Ordinary Wage ceiling SGD 8,000 a month (SGD 96,000 a year); annual wage ceiling SGD 102,000 including additional wages.</li>
+          <li><strong>Skills Development Levy (SDL):</strong> 0.25% of the first SGD 4,500 of monthly wages, minimum SGD 2 and maximum SGD 11.25 a month per employee.</li>
+          <li><strong>Not included:</strong> foreign worker levies, CPF for foreign employees and additional voluntary contributions.</li>
+        </ul>
+        <p class="table-note">Sources: <a href="https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay" rel="nofollow noopener" target="_blank">CPF Board - how much CPF contributions to pay</a>; <a href="https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-related-changes-taking-place-in-2026-what-you-need-to-know" rel="nofollow noopener" target="_blank">CPF Board - changes taking place in 2026</a>; <a href="https://www.cpf.gov.sg/employer/employer-obligations/skills-development-levy" rel="nofollow noopener" target="_blank">CPF Board - Skills Development Levy</a>.</p>
+      </div>
+
+      <div class="result-card country-card">
+        <h3>France (EUR)</h3>
+        <ul>
+          <li><strong>Health insurance (maladie-maternite):</strong> 13% (full 2026 rate). <strong>CSA:</strong> 0.30%. <strong>Family allowances:</strong> 5.25%.</li>
+          <li><strong>Old-age insurance:</strong> 8.55% up to the PASS (EUR 48,060 a year) and 2.11% on all pay. <strong>Social dialogue contribution:</strong> 0.016%.</li>
+          <li><strong>Unemployment insurance:</strong> 4.00% and <strong>AGS:</strong> 0.25%, both up to 4 PASS (EUR 192,240). <strong>Fnal:</strong> 0.10% up to PASS (under 50 employees).</li>
+          <li><strong>AGIRC-ARRCO:</strong> T1 6.01% up to PASS (4.72% + CEG 1.29%); T2 14.57% from PASS to 8 PASS (12.95% + CEG 1.62%); <strong>CET</strong> 0.21% above PASS.</li>
+          <li><strong>Vocational training and apprenticeship contribution:</strong> 1.00% for 11 or more employees, 0.55% under 11, plus the 0.68% apprenticeship tax (0.59% + 0.09%).</li>
+          <li><strong>Not included:</strong> accident insurance (Carsat rate, employer-specific), versement mobilite (transport levy), APEC, and the RGDU reduction for salaries under 3 SMIC (about EUR 68,300); the 2026 reduced rates of 7% and 3.45% are no longer general.</li>
+        </ul>
+        <p class="table-note">Sources: <a href="https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html" rel="nofollow noopener" target="_blank">URSSAF - Taux de cotisations, secteur prive</a>; <a href="https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html" rel="nofollow noopener" target="_blank">URSSAF - Plafonds de la Securite sociale 2026</a>; <a href="https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/montant-smic.html" rel="nofollow noopener" target="_blank">URSSAF - Montant du Smic</a>; <a href="https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes/cotisations-au-regime-agirc-arrco-en-2026.html" rel="nofollow noopener" target="_blank">AGIRC-ARRCO - cotisations 2026</a>.</p>
+      </div>
+
+      <div class="result-card country-card">
+        <h3>South Korea (KRW, 2027 rates)</h3>
+        <ul>
+          <li><strong>National Pension:</strong> 5.0% employer (10.0% total from 2027; the rate rises 0.5%p a year to 2033). Base capped at a monthly standard income of KRW 6,590,000 (KRW 79,080,000 a year).</li>
+          <li><strong>National Health Insurance:</strong> 3.595% employer (7.19% total, frozen for 2027).</li>
+          <li><strong>Long-term care insurance:</strong> 13.90% of the health premium, employer half (0.4997% of wages; 0.9994% total for 2027).</li>
+          <li><strong>Employment insurance:</strong> 1.0% employer for the unemployment benefit (2.0% total from 2027) plus the employment stability and skills levy: 0.25% under 150 employees, 0.45%, 0.65% or 0.85% for larger employers, chosen in the selector.</li>
+          <li><strong>Industrial accident compensation insurance:</strong> 1.47% average (1.41% industry average + 0.06% commuting) from the 2027 draft notice - <strong>ESTIMATE/PENDING</strong> until the final notice is issued.</li>
+          <li><strong>Not included:</strong> employment adjustment subsidies, the 2027 July standard income ceiling (not published yet), and severance or retirement allowances.</li>
+        </ul>
+        <p class="table-note">Sources: <a href="https://www.npsonair.kr/advantages/4062" rel="nofollow noopener" target="_blank">National Pension Service - 2027 changes</a>; <a href="https://www.law.go.kr/admRulLsInfoR.do?admRulSeq=2100000274228" rel="nofollow noopener" target="_blank">Standards notice 2026-31 (standard monthly income limits)</a>; <a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156780681" rel="nofollow noopener" target="_blank">Korea Policy Briefing - 2027 health insurance rate 7.19%</a>; <a href="https://www.mohw.go.kr/gallery.es?act=view&bid=0003&amp;list_no=380579&amp;mid=a10607030000" rel="nofollow noopener" target="_blank">MOHW - 2027 long-term care rate 13.90%</a>; <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490" rel="nofollow noopener" target="_blank">MOEL - employment insurance decree 2027</a>; <a href="https://moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200937" rel="nofollow noopener" target="_blank">MOEL - 2027 industrial accident rate draft notice</a>.</p>
+      </div>
+
+      <div class="result-card country-card">
+        <h3>Announced 2027 changes (verified on 2026-12-30)</h3>
+        <div class="kv-list">
+          <div class="kv"><span class="k">United States</span><span class="v long">OASDI cap USD 192,300 (rate 6.2% each)</span></div>
+          <div class="kv"><span class="k">Canada</span><span class="v long">YMPE CAD 76,700; CPP 5.75%; CPP2 to CAD 87,400; EI 1.64% to CAD 70,800</span></div>
+          <div class="kv"><span class="k">Japan</span><span class="v long">Pension cap JPY 680,000 from Sept 2027 (then 750,000 by 2029)</span></div>
+          <div class="kv"><span class="k">United Kingdom</span><span class="v">2027/28 figures not published yet</span></div>
+          <div class="kv"><span class="k">Germany</span><span class="v long">2027 rates not confirmed in an official source on the check date</span></div>
+          <div class="kv"><span class="k">Netherlands</span><span class="v long">Werkgeversheffing Zvw 6.27% (was 6.10%); maximum contribution wage EUR 82,543 (2027); other rates not yet checked</span></div>
+          <div class="kv"><span class="k">South Korea</span><span class="v long">Used by this calculator: pension 10.0% (5.0% each), health 7.19% frozen, long-term care 13.90% of the health premium, unemployment 2.0% (1.0% each), stability levy unchanged; industrial accident 1.47% draft</span></div>
+          <div class="kv"><span class="k">Australia</span><span class="v long">Super guarantee 12.00% continues from 1 July 2027</span></div>
+          <div class="kv"><span class="k">France</span><span class="v long">2027 figures not published in an official source on the check date</span></div>
+          <div class="kv"><span class="k">Singapore</span><span class="v long">CPF rates from 1 January 2026 apply; 2027 rates not announced yet</span></div>
+        </div>
+        <p class="table-note">The calculator uses 2026 rates except South Korea (2027 rates). Sources: <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="nofollow noopener" target="_blank">SSA contribution base</a>; <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html" rel="nofollow noopener" target="_blank">CRA CPP</a>; <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html" rel="nofollow noopener" target="_blank">CRA EI</a>; <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00024.html" rel="nofollow noopener" target="_blank">MHLW pension cap increase</a>; <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/veranderingen-bijdrage-zvw/percentages-zvw" rel="nofollow noopener" target="_blank">Belastingdienst - Zvw percentages (2027)</a>; <a href="https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee/" rel="nofollow noopener" target="_blank">ATO - Super guarantee</a>; <a href="https://www.npsonair.kr/advantages/4062" rel="nofollow noopener" target="_blank">NPS - 2027 changes</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SOURCES ---------------------------------------------------------- -->
+  <section class="section" aria-labelledby="sources">
+    <h2 class="section-title" id="sources">Sources</h2>
+    <p class="section-lead">Official government sources, vendor pricing pages and the ECB exchange rate snapshot used by this calculator, checked 2026-12-30. The HTTP check log is in <code>qa/url_http_check.json</code>.</p>
+    <h3 class="section-sub">United States - statutory rates and worker classification</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="est-tag">direct HTTP 403 - verified via web_fetch, 2026-12-30</span></div><b>SSA - Contribution and Benefit Base (2026: USD 184,500; 2027: USD 192,300; OASDI 6.2% each)</b><span><a href="https://www.ssa.gov/oact/cola/cbb.html" rel="nofollow noopener" target="_blank">https://www.ssa.gov/oact/cola/cbb.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 403 - verified via web_fetch, 2026-12-30</span></div><b>SSA - 2026 Social Security changes fact sheet (OASDI 6.2%, Medicare 1.45%, max taxable earnings USD 184,500)</b><span><a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" rel="nofollow noopener" target="_blank">https://www.ssa.gov/news/en/cola/factsheets/2026.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Topic no. 759, Form 940 and FUTA (6.0% on first USD 7,000; 5.4% credit; 0.6% net)</b><span><a href="https://www.irs.gov/taxtopics/tc759" rel="nofollow noopener" target="_blank">https://www.irs.gov/taxtopics/tc759</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Instructions for Form 940 (2026)</b><span><a href="https://www.irs.gov/instructions/i940" rel="nofollow noopener" target="_blank">https://www.irs.gov/instructions/i940</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Publication 15-A (2027), Employer&#x27;s Supplemental Tax Guide (common-law rules)</b><span><a href="https://www.irs.gov/publications/p15a" rel="nofollow noopener" target="_blank">https://www.irs.gov/publications/p15a</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Independent contractor (self-employed) or employee?</b><span><a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee" rel="nofollow noopener" target="_blank">https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Behavioral control</b><span><a href="https://www.irs.gov/businesses/small-businesses-self-employed/behavioral-control" rel="nofollow noopener" target="_blank">https://www.irs.gov/businesses/small-businesses-self-employed/behavioral-control</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Financial control</b><span><a href="https://www.irs.gov/businesses/small-businesses-self-employed/financial-control" rel="nofollow noopener" target="_blank">https://www.irs.gov/businesses/small-businesses-self-employed/financial-control</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Type of relationship</b><span><a href="https://www.irs.gov/businesses/small-businesses-self-employed/type-of-relationship" rel="nofollow noopener" target="_blank">https://www.irs.gov/businesses/small-businesses-self-employed/type-of-relationship</a></span></li>
+</ul>
+<h3 class="section-sub">United Kingdom - statutory rates and employment status</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>HMRC - Rates and thresholds for employers 2026 to 2027 (secondary threshold GBP 5,000; employer NIC 15%; Employment Allowance GBP 10,500)</b><span><a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" rel="nofollow noopener" target="_blank">https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>GOV.UK - Employment Allowance: what you&#x27;ll get (up to GBP 10,500)</b><span><a href="https://www.gov.uk/claim-employment-allowance" rel="nofollow noopener" target="_blank">https://www.gov.uk/claim-employment-allowance</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>GOV.UK - Pay Apprenticeship Levy (0.5% above GBP 3 million pay bill; GBP 15,000 allowance)</b><span><a href="https://www.gov.uk/guidance/pay-apprenticeship-levy" rel="nofollow noopener" target="_blank">https://www.gov.uk/guidance/pay-apprenticeship-levy</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>The Pensions Regulator - Making contributions to your pension scheme (employer minimum 3%; qualifying earnings GBP 6,240 to GBP 50,270 for 2026/27)</b><span><a href="https://www.thepensionsregulator.gov.uk/en/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/choose-a-pension-scheme/understanding-your-costs/making-contributions-to-your-pension-scheme" rel="nofollow noopener" target="_blank">https://www.thepensionsregulator.gov.uk/en/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/choose-a-pension-scheme/understanding-your-costs/making-contributions-to-your-pension-scheme</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>GOV.UK - Review of the Automatic Enrolment Earnings Trigger and Qualifying Earnings Band for 2026/27</b><span><a href="https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627" rel="nofollow noopener" target="_blank">https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>HMRC - Check employment status for tax (CEST)</b><span><a href="https://www.gov.uk/guidance/check-employment-status-for-tax" rel="nofollow noopener" target="_blank">https://www.gov.uk/guidance/check-employment-status-for-tax</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>HMRC - Understanding off-payroll working (IR35)</b><span><a href="https://www.gov.uk/guidance/understanding-off-payroll-working-ir35" rel="nofollow noopener" target="_blank">https://www.gov.uk/guidance/understanding-off-payroll-working-ir35</a></span></li>
+</ul>
+<h3 class="section-sub">Germany - statutory rates and status determination</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>BMAS - Sozialversicherungsrechengroessen-Verordnung 2026 (BBG 8,450 / 101,400 and 5,812.50 / 69,750 EUR)</b><span><a href="https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html" rel="nofollow noopener" target="_blank">https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>BMG - Beitraege der gesetzlichen Krankenversicherung (14.6%, average additional contribution 2.9%, BBG EUR 5,812.50)</b><span><a href="https://www.bundesgesundheitsministerium.de/beitraege/seite" rel="nofollow noopener" target="_blank">https://www.bundesgesundheitsministerium.de/beitraege/seite</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>BMG - Finanzierung der sozialen Pflegeversicherung (3.6% total; employer share 1.8%)</b><span><a href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung" rel="nofollow noopener" target="_blank">https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Deutsche Rentenversicherung - Sozialversicherungsrechengroessen 2026 (pension 18.6%, 9.3% each; unemployment 2.6%, 1.3% each)</b><span><a href="https://www.deutsche-rentenversicherung.de/KnappschaftBahnSee/DE/Aktuelles/Meldungen/2026/2026_01_02_Sozialversicherungsrechengroessen2026" rel="nofollow noopener" target="_blank">https://www.deutsche-rentenversicherung.de/KnappschaftBahnSee/DE/Aktuelles/Meldungen/2026/2026_01_02_Sozialversicherungsrechengroessen2026</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>SGB III section 341 - unemployment insurance contribution rate 2.6%</b><span><a href="https://www.gesetze-im-internet.de/sgb_3/__341.html" rel="nofollow noopener" target="_blank">https://www.gesetze-im-internet.de/sgb_3/__341.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>SGB III section 360 - insolvency levy rate 0.15%</b><span><a href="https://www.gesetze-im-internet.de/sgb_3/__360.html" rel="nofollow noopener" target="_blank">https://www.gesetze-im-internet.de/sgb_3/__360.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Deutsche Rentenversicherung - Selbststaendig oder abhaengig beschaeftigt: Scheinselbststaendigkeit erkennen</b><span><a href="https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Arbeitnehmer-und-Selbststaendige/03_Selbststaendige/scheinselbststaendigkeit" rel="nofollow noopener" target="_blank">https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Arbeitnehmer-und-Selbststaendige/03_Selbststaendige/scheinselbststaendigkeit</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>SGB IV section 7 - employment (Beschaeftigung) definition</b><span><a href="https://www.gesetze-im-internet.de/sgb_4/__7.html" rel="nofollow noopener" target="_blank">https://www.gesetze-im-internet.de/sgb_4/__7.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>SGB IV section 7a - status determination procedure (Feststellung des Erwerbsstatus)</b><span><a href="https://www.gesetze-im-internet.de/sgb_4/__7a.html" rel="nofollow noopener" target="_blank">https://www.gesetze-im-internet.de/sgb_4/__7a.html</a></span></li>
+</ul>
+<h3 class="section-sub">Japan - statutory rates and worker test</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Kyokai Kenpo - FY2026 prefecture health insurance rates (Tokyo 9.85%; care insurance 1.62%)</b><span><a href="https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html" rel="nofollow noopener" target="_blank">https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Kyokai Kenpo - child-rearing support levy rate (0.23% from April 2026)</b><span><a href="https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/003/index.html" rel="nofollow noopener" target="_blank">https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/003/index.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Japan Pension Service - Employees&#x27; pension insurance contribution (18.3%; 9.15% each; standard monthly pay grades 88,000 to 650,000 JPY)</b><span><a href="https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html" rel="nofollow noopener" target="_blank">https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Japan Pension Service - FY2026 contribution table (childcare contribution 0.36%, employer pays all)</b><span><a href="https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/20200825.html" rel="nofollow noopener" target="_blank">https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/20200825.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - FY2026 employment insurance rates (general business 13.5/1,000 total; employer 8.5/1,000)</b><span><a href="https://www.mhlw.go.jp/content/001692566.pdf" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/content/001692566.pdf</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - FY2026 workers&#x27; compensation rates (unchanged from FY2025)</b><span><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/rousaihoken06/rousai_hokenritsu_kaitei.html" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/rousaihoken06/rousai_hokenritsu_kaitei.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - FY2026 workers&#x27; compensation rate table (other businesses 3/1,000)</b><span><a href="https://www.mhlw.go.jp/content/roumuhiritu_r05.pdf" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/content/roumuhiritu_r05.pdf</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - phased increase of the standard monthly remuneration cap (JPY 650,000 to 750,000; JPY 680,000 from September 2027)</b><span><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00024.html" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00024.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - Who is a worker? (Labour Standards Act worker test)</b><span><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/index02.html" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/index02.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - Reference materials on the worker test under the Labour Standards Act</b><span><a href="https://www.mhlw.go.jp/content/001319389.pdf" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/content/001319389.pdf</a></span></li>
+</ul>
+<h3 class="section-sub">Canada - statutory rates and employment status</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>CRA - CPP contribution rates, maximums and exemptions (2026: YMPE CAD 74,600; exemption 3,500; 5.95% each; max CAD 4,230.45)</b><span><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html" rel="nofollow noopener" target="_blank">https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>CRA - EI premium rates and maximums (2026: CAD 68,900; 1.63%; employer 1.4 times; max employer CAD 1,572.30)</b><span><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html" rel="nofollow noopener" target="_blank">https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>CRA - Second additional CPP (CPP2) rates and maximums (2026: CAD 85,000; 4%; max CAD 416)</b><span><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html" rel="nofollow noopener" target="_blank">https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>CRA - Employee or Self-employed (RC4110 Rev.23)</b><span><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4110/employee-self-employed.html" rel="nofollow noopener" target="_blank">https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4110/employee-self-employed.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>CRA - Determine the employment status</b><span><a href="https://www.canada.ca/en/revenue-agency/services/tax/canada-pension-plan-cpp-employment-insurance-ei-rulings/employee-self-employed/determine-employment-status.html" rel="nofollow noopener" target="_blank">https://www.canada.ca/en/revenue-agency/services/tax/canada-pension-plan-cpp-employment-insurance-ei-rulings/employee-self-employed/determine-employment-status.html</a></span></li>
+</ul>
+<h3 class="section-sub">Australia - statutory rates and contractor status</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="est-tag">direct HTTP 403 - verified via web_fetch, 2026-12-30</span></div><b>ATO - Super guarantee (12.00% from 1 July 2025; maximum contribution base AUD 270,830 for 2026-27)</b><span><a href="https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee/" rel="nofollow noopener" target="_blank">https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee/</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>Fair Work Ombudsman - Independent contractors (whole of relationship test from 26 August 2024)</b><span><a href="https://www.fairwork.gov.au/find-help-for/independent-contractors" rel="nofollow noopener" target="_blank">https://www.fairwork.gov.au/find-help-for/independent-contractors</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>Fair Work Ombudsman - Sham contracting (Fair Work Act 2009; penalties)</b><span><a href="https://www.fairwork.gov.au/find-help-for/independent-contractors/sham-contracting" rel="nofollow noopener" target="_blank">https://www.fairwork.gov.au/find-help-for/independent-contractors/sham-contracting</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Revenue NSW - Payroll tax thresholds and rates (5.45% above AUD 1,200,000 for 2026-27)</b><span><a href="https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/thresholds-and-rates" rel="nofollow noopener" target="_blank">https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/thresholds-and-rates</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>Safe Work Australia - Table 8.8 selected industry premium rates (NSW average 1.30% of payroll; other states up to 2.27%)</b><span><a href="https://www.safeworkaustralia.gov.au/book/comparison-workers-compensation-arrangements-australia-and-new-zealand-2025-30th-edition/chapter-8-scheme-administrative-and-funding-arrangements/table-88-selected-industry-premium-rates-31-december-2025-payroll" rel="nofollow noopener" target="_blank">https://www.safeworkaustralia.gov.au/book/comparison-workers-compensation-arrangements-australia-and-new-zealand-2025-30th-edition/chapter-8-scheme-administrative-and-funding-arrangements/table-88-selected-industry-premium-rates-31-december-2025-payroll</a></span></li>
+</ul>
+<h3 class="section-sub">Netherlands - statutory rates and working relationships</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - Table 9 employed persons&#x27; insurance contributions 2026 (Aof 6.27%/7.63%, Awf 2.74%/7.74%, Wko 0.50%, Ufo 0.68%)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-9-employed-persons-insurance-scheme-contributrions-2026" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-9-employed-persons-insurance-scheme-contributrions-2026</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - Table 12 other amounts 2026 (employer&#x27;s levy Zvw 6.10%)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-12-other-amounts-2026" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-12-other-amounts-2026</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - low and high Awf premium (2.74% / 7.74% in 2026)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/premiedifferentiatie-ww-lage-en-hoge-ww-premie" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/premiedifferentiatie-ww-lage-en-hoge-ww-premie</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - Werkgeversheffing Zvw table (6.10% in 2026; 6.27% in 2027)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/tabel_werkgeversheffing_zvw_of_bijdrage_zvw/tabel_werkgeversheffing_zvw_of_bijdrage_zvw" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/tabel_werkgeversheffing_zvw_of_bijdrage_zvw/tabel_werkgeversheffing_zvw_of_bijdrage_zvw</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Government of the Netherlands - maximum premium wage and contribution wage 2026 (EUR 79,409; Whk average 1.52%)</b><span><a href="https://open.overheid.nl/documenten/916b30f3-eafd-4acf-bd5a-f58319dae544/file" rel="nofollow noopener" target="_blank">https://open.overheid.nl/documenten/916b30f3-eafd-4acf-bd5a-f58319dae544/file</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - Zvw percentages from 2027 (employer levy 6.27%, was 6.10% in 2026; employee contribution 5.02%)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/veranderingen-bijdrage-zvw/percentages-zvw" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/veranderingen-bijdrage-zvw/percentages-zvw</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - Arbeidsrelaties en handhaving (enforcement since 1 January 2025; penalties possible from 2026)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/handhaving" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/handhaving</a></span></li>
+</ul>
+<h3 class="section-sub">Singapore - CPF, SDL and contract of service</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>CPF Board - How much CPF contributions to pay (from 1 January 2026: employer 17% at 55 and below, 16%, 12.5%, 9%, 7.5%)</b><span><a href="https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay" rel="nofollow noopener" target="_blank">https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>CPF Board - CPF-related changes taking place in 2026 (Ordinary Wage ceiling SGD 8,000; annual ceiling SGD 102,000)</b><span><a href="https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-related-changes-taking-place-in-2026-what-you-need-to-know" rel="nofollow noopener" target="_blank">https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-related-changes-taking-place-in-2026-what-you-need-to-know</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>CPF Board - Skills Development Levy (0.25% of first SGD 4,500 a month; min SGD 2; max SGD 11.25)</b><span><a href="https://www.cpf.gov.sg/employer/employer-obligations/skills-development-levy" rel="nofollow noopener" target="_blank">https://www.cpf.gov.sg/employer/employer-obligations/skills-development-levy</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOM - How do I know if I am engaged under a contract of service or contract for service?</b><span><a href="https://www.mom.gov.sg/faq/contract-of-service/how-do-i-know-if-i-am-engaged-under-a-contract-of-service-or-contract-for-service" rel="nofollow noopener" target="_blank">https://www.mom.gov.sg/faq/contract-of-service/how-do-i-know-if-i-am-engaged-under-a-contract-of-service-or-contract-for-service</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOM - factors used to distinguish employees from self-employed persons (level of control; range of factors)</b><span><a href="https://www.mom.gov.sg/newsroom/press-replies/2019/0116-not-easy-to-have-single-test-on-what-constitutes-contract-of-service" rel="nofollow noopener" target="_blank">https://www.mom.gov.sg/newsroom/press-replies/2019/0116-not-easy-to-have-single-test-on-what-constitutes-contract-of-service</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOM - Employment Act: who it covers (contract of service)</b><span><a href="https://www.mom.gov.sg/employment-practices/employment-act/who-is-covered" rel="nofollow noopener" target="_blank">https://www.mom.gov.sg/employment-practices/employment-act/who-is-covered</a></span></li>
+</ul>
+<h3 class="section-sub">France - statutory rates and lien de subordination</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>URSSAF - Taux de cotisations, secteur prive (2026: maladie 13%, vieillesse 8.55%/2.11%, AF 5.25%, chomage 4.00%, AGS 0.25%, Fnal 0.10%)</b><span><a href="https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html" rel="nofollow noopener" target="_blank">https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>URSSAF - Plafonds de la Securite sociale 2026 (PASS EUR 48,060; monthly EUR 4,005)</b><span><a href="https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html" rel="nofollow noopener" target="_blank">https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>URSSAF - Montant du Smic (EUR 12.51/hour, EUR 1,897.35/month from 1 December 2026)</b><span><a href="https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/montant-smic.html" rel="nofollow noopener" target="_blank">https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/montant-smic.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>AGIRC-ARRCO - cotisations au regime Agirc-Arrco en 2026 (T1 4.72% + CEG 1.29%; T2 12.95% + CEG 1.62%; CET 0.21%)</b><span><a href="https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes/cotisations-au-regime-agirc-arrco-en-2026.html" rel="nofollow noopener" target="_blank">https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes/cotisations-au-regime-agirc-arrco-en-2026.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 200 - verified via web_fetch, 2026-12-30</span></div><b>Ministere du Travail - Le contrat de travail: les principales caracteristiques (lien de subordination)</b><span><a href="https://travail-emploi.gouv.fr/le-contrat-de-travail-les-principales-caracteristiques" rel="nofollow noopener" target="_blank">https://travail-emploi.gouv.fr/le-contrat-de-travail-les-principales-caracteristiques</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Code du travail L8221-6 (presumption of non-employment; permanent legal subordination)</b><span><a href="https://code.travail.gouv.fr/code-du-travail/l8221-6" rel="nofollow noopener" target="_blank">https://code.travail.gouv.fr/code-du-travail/l8221-6</a></span></li>
+</ul>
+<h3 class="section-sub">South Korea - 2027 statutory rates and worker test</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="est-tag">direct HTTP 403 - verified via web_fetch, 2026-12-30</span></div><b>National Pension Service - 2027 changes (pension rate 9.5% to 10%)</b><span><a href="https://www.npsonair.kr/advantages/4062" rel="nofollow noopener" target="_blank">https://www.npsonair.kr/advantages/4062</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>National Pension Service - four major insurance contributions (2026.01: pension 9.5%, health incl. care 8.1348%, employment 1.8%)</b><span><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do?menuId=24001131" rel="nofollow noopener" target="_blank">https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do?menuId=24001131</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOHW notice 2026-31 - standard monthly income limits (KRW 410,000 to 6,590,000, 2026-07 to 2027-06)</b><span><a href="https://www.law.go.kr/admRulLsInfoR.do?admRulSeq=2100000274228" rel="nofollow noopener" target="_blank">https://www.law.go.kr/admRulLsInfoR.do?admRulSeq=2100000274228</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOEL - employment insurance decree 2027 (unemployment benefit 1.8% to 2.0%; stability levy 0.25% to 0.85%)</b><span><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490" rel="nofollow noopener" target="_blank">https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Korea Policy Briefing - 15th Health Insurance Policy Review Committee (2027 rate 7.19% frozen)</b><span><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156780681" rel="nofollow noopener" target="_blank">https://www.korea.kr/briefing/policyBriefingView.do?newsId=156780681</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>NHIS - 2026 contribution rate notice (health 7.19%, long-term care 0.9448%)</b><span><a href="https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do" rel="nofollow noopener" target="_blank">https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOHW - 2027 long-term care rate (0.9994%; 13.90% of the health premium)</b><span><a href="https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=380579&amp;mid=a10607030000" rel="nofollow noopener" target="_blank">https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=380579&amp;mid=a10607030000</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOEL - 2027 industrial accident insurance rate draft notice (administrative pre-announcement, 2026-12-18)</b><span><a href="https://moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200937" rel="nofollow noopener" target="_blank">https://moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200937</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOEL - 2027 industrial accident rate draft attachment (industry average 1.41% + commuting 0.06% = 1.47%)</b><span><a href="https://www.moel.go.kr/common/downloadFile.do?file_seq=20261202218&amp;bbs_seq=20261200937&amp;bbs_id=18&amp;file_ext=hwpx" rel="nofollow noopener" target="_blank">https://www.moel.go.kr/common/downloadFile.do?file_seq=20261202218&amp;bbs_seq=20261200937&amp;bbs_id=18&amp;file_ext=hwpx</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOEL - worker status: use-and-subordination criteria (Supreme Court criteria restated)</b><span><a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202404091639188141000" rel="nofollow noopener" target="_blank">https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202404091639188141000</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Law.go.kr - Labour Standards Act article 2 (definition of worker)</b><span><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=000200&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=000200&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=11</a></span></li>
+</ul>
+<h3 class="section-sub">Exchange rate snapshot</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>ECB - Euro foreign exchange reference rates, 29 December 2026 (USD 1.0662, JPY 173.57, GBP 0.83415, CAD 1.5336, AUD 1.6385, KRW 1419.40, SGD 1.3864 per EUR)</b><span><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="nofollow noopener" target="_blank">https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html</a></span></li>
+</ul>
+<h3 class="section-sub">EOR vendor pricing pages</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Deel - Pricing (EOR starting at USD 599 per employee per month)</b><span><a href="https://www.deel.com/pricing/" rel="nofollow noopener" target="_blank">https://www.deel.com/pricing/</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Remote - Pricing (EOR starting at USD 599 per employee per month, annual contracts)</b><span><a href="https://remote.com/pricing" rel="nofollow noopener" target="_blank">https://remote.com/pricing</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Remote Help Center - How much is the management fee for employees? (standard PAYG USD 699)</b><span><a href="https://support.remote.com/pricing/client-pricing-and-billing/how-much-is-the-management-fee-for-employees" rel="nofollow noopener" target="_blank">https://support.remote.com/pricing/client-pricing-and-billing/how-much-is-the-management-fee-for-employees</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Oyster - Pricing (EOR USD 599 per employee per month, annual contracts)</b><span><a href="https://www.oysterhr.com/pricing" rel="nofollow noopener" target="_blank">https://www.oysterhr.com/pricing</a></span></li>
+</ul>
+  </section>
+
+  <!-- 7. FAQ -------------------------------------------------------------- -->
+  <section class="section" aria-labelledby="faq">
+    <h2 class="section-title" id="faq">Frequently asked questions</h2>
+    <div class="faq" style="margin-top:12px">
+<details><summary>How does the calculator compare EOR and a local entity?</summary><div class="a">For the country, headcount, salary and contract length you enter, the calculator adds salary plus the employer statutory contributions due in that country. It then adds the EOR service fee (USD per employee per month) to one route, and the local entity setup cost plus annual accounting, legal and payroll maintenance to the other. For Australia it also adds the company-level NSW payroll tax estimate to both routes. The lower total wins and the difference is shown in local currency and USD.</div></details>
+<details><summary>What is the breakeven headcount?</summary><div class="a">It is the smallest number of employees at which the local entity route costs the same or less than the EOR route over the same contract length. Setup and maintenance are largely fixed, while the EOR fee grows with every employee, so breakeven falls as headcount or contract length rises. The calculator tests every headcount from 1 to 1,000 and shows the first one where the entity route wins.</div></details>
+<details><summary>Which employer costs are included for each country?</summary><div class="a">United States: Social Security 6.2% up to USD 184,500, Medicare 1.45% with no cap, and FUTA 0.6% net on the first USD 7,000. United Kingdom: employer National Insurance 15% above GBP 5,000 and the 3% minimum workplace pension on qualifying earnings of GBP 6,240 to GBP 50,270. Germany: pension 9.3% and unemployment 1.3% up to EUR 101,400, health 8.75% and care 1.8% up to EUR 69,750, and the 0.15% insolvency levy. Japan: health 4.925%, child-rearing support levy 0.115%, pension 9.15% up to JPY 7.8 million a year, childcare contribution 0.36%, employment insurance 0.85% and workers compensation 0.3%. Canada: CPP 5.95% on CAD 3,500 to 74,600, CPP2 4% on CAD 74,600 to 85,000 and EI 2.282% up to CAD 68,900. Australia: superannuation guarantee 12% up to AUD 270,830, workers compensation 1.30% (NSW average, ESTIMATE) and NSW payroll tax 5.45% above AUD 1.2 million (ESTIMATE, both routes). Netherlands: Aof 6.27% and Awf 2.74% (low rates), Wko 0.50%, Ufo 0.68%, Whk 1.52% (ESTIMATE) and employer health levy Zvw 6.10%, all capped at EUR 79,409. Singapore: CPF employer 17% at 55 and below (16%, 12.5%, 9%, 7.5% for older bands) capped at SGD 8,000 a month, and the Skills Development Levy. France: health 13%, CSA 0.30%, old-age 8.55% up to PASS EUR 48,060 plus 2.11%, family allowances 5.25%, social dialogue 0.016%, unemployment 4.00% and AGS 0.25% up to 4 PASS, Fnal 0.10%, AGIRC-ARRCO T1 6.01% and T2 14.57%, CET 0.21% above PASS, and the training/apprenticeship contribution. South Korea (2027 rates): National Pension 5.0% (cap KRW 6,590,000 a month), health 3.595%, long-term care 13.90% of the health premium (0.4997%), unemployment 1.0%, employment stability levy 0.25% to 0.85% by firm size, and the 1.47% draft average industrial accident rate (ESTIMATE/PENDING).</div></details>
+<details><summary>What is left out of the comparison?</summary><div class="a">Excluded from both routes: income taxes withheld from the employee (not an employer cost), employer-provided benefits beyond the statutory minimum, US state unemployment insurance, Canadian provincial payroll taxes, German U1 and U2 levies and accident insurance, Australian payroll tax outside NSW and industry-specific workers compensation rates, Dutch sector pension contributions and the 8% holiday allowance, Singapore foreign worker levies, French accident insurance (Carsat rate), versement mobilite, APEC and the RGDU reduction for salaries under 3 SMIC, Korean severance and employment adjustment subsidies, recruitment and visa costs, severance, office costs, and the cash tied up in German share capital. The EOR fee is the published list price and excludes any country-specific surcharge or benefits pass-through, which vendors quote separately.</div></details>
+<details><summary>How are the state, provincial, sector and draft rates handled?</summary><div class="a">They are either estimated with a labelled default or excluded, and the page says which. Australia uses the NSW payroll tax rate and threshold (5.45% above AUD 1.2 million) and the NSW average workers compensation rate (1.30%), both tagged ESTIMATE. The Netherlands uses the 2026 sector average Whk rate (1.52%, ESTIMATE). South Korea uses the 2027 draft average industrial accident rate (1.47%, ESTIMATE/PENDING). US state unemployment tax, Canadian provincial payroll taxes and German U1/U2 are excluded because they depend on the state, industry and health fund.</div></details>
+<details><summary>How do the country-specific options work?</summary><div class="a">Singapore shows a CPF age-band selector (17% at 55 and below, 16%, 12.5%, 9% and 7.5%), because the employer rate falls with the employee&#x27;s age. South Korea shows an employment stability levy band selector (0.25% under 150 employees, 0.45%, 0.65% and 0.85%). Japan has a long-term care insurance checkbox for employees aged 40 to 64 (0.81%). The United Kingdom has an Employment Allowance checkbox (GBP 10,500 a year, applied to the local entity route only).</div></details>
+<details><summary>Where do the exchange rates come from?</summary><div class="a">The default rates are the European Central Bank euro reference rates of 29 December 2026, converted to local currency units per US dollar: EUR 0.93791, GBP 0.78236, JPY 162.79, CAD 1.43838, AUD 1.53677, SGD 1.30032 and KRW 1331.27. They are a dated snapshot, not a live feed, and you can edit the rate to match your own accounting rate.</div></details>
+<details><summary>How accurate is the country comparison chart?</summary><div class="a">It takes the salary you entered, converts it to USD at the reference rates and then into each country&#x27;s currency, and applies that country&#x27;s employer statutory rates for one employee with the same simplifications as the main calculation (no UK Employment Allowance, no Japan care insurance, no company-level Australian payroll tax). It is a planning comparison across ten countries, not a quote: rates, caps, state or regional charges and benefit costs differ by employer.</div></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <p class="disclaimer"><strong>Not legal, tax or accounting advice.</strong> Figures are simplified estimates based on 2026 statutory rates (2027 for South Korea) and a dated ECB exchange rate snapshot; local rules, benefits and vendor quotes vary. Verify with the official sources and a qualified local adviser before acting.</p>
+    <p><strong>Privacy:</strong> runs entirely in your browser. Inputs stay in localStorage under the key <code>ftb_eor_vs_entity_v2</code> until Reset. CSV files are built on your device. No analytics and no network requests.</p>
+    <p><a href="../index.html">Hub</a> - <a href="../contractor-vs-eor-risk-checklist/index.html">Contractor vs EOR Misclassification Risk Checklist</a></p>
+    <p>FreeToolBay - BorderPayIndex - basis date 2026-12-30</p>
+  </div>
+</footer>
+
+<script src="../calc-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.FTBEOR;
+  var KEY = 'ftb_eor_vs_entity_v2';
+  var CUR_SYMBOL = { USD: '$', GBP: 'GBP', EUR: 'EUR', JPY: 'JPY', CAD: 'CAD', AUD: 'A$', SGD: 'S$', KRW: 'KRW' };
+  var $ = function (id) { return document.getElementById(id); };
+  var storageOk = true;
+  try { window.localStorage.setItem('__t', '1'); window.localStorage.removeItem('__t'); } catch (e) { storageOk = false; }
+
+  function num(id, fb) { return E.toNum($(id).value, fb); }
+
+  function readInputs() {
+    var country = $('country').value;
+    var fx = {};
+    for (var i = 0; i < E.COUNTRY_ORDER.length; i++) {
+      var cur = E.COUNTRIES[E.COUNTRY_ORDER[i]].currency;
+      fx[cur] = E.FX_DEFAULT[cur];
+    }
+    var cur = E.COUNTRIES[country].currency;
+    fx[cur] = num('fxRate', E.FX_DEFAULT[cur]);
+    return {
+      country: country,
+      headcount: num('headcount', 10),
+      salary: num('salary', E.COUNTRIES[country].salaryDefault),
+      months: num('months', 24),
+      setupCost: num('setupCost', E.COUNTRIES[country].setupDefault),
+      annualMaintenance: num('maintenance', E.COUNTRIES[country].maintenanceDefault),
+      eorFeeMonthly: num('eorFee', 599),
+      fx: fx,
+      careInsurance: $('careInsurance').checked,
+      includeUKAllowance: $('ukAllowance').checked,
+      sgAgeBand: $('sgAgeBand').value,
+      krStabilityBand: $('krStabilityBand').value
+    };
+  }
+
+  function kv(label, value, opts) {
+    opts = opts || {};
+    var cls = 'kv' + (opts.total ? ' total' : '');
+    return '<div class="' + cls + '"><span class="k">' + label + (opts.sub ? '<small>' + opts.sub + '</small>' : '') + '</span><span class="v' + (opts.cls ? ' ' + opts.cls : '') + '">' + value + '</span></div>';
+  }
+
+  function fmtLocal(v, cur) { return E.formatMoney(v, cur); }
+  function barRow(name, valueText, note, segments, maxTotal) {
+    var html = '<div class="hbar-row"><div class="hbar-head"><span class="hbar-name">' + name + '</span><span class="hbar-val">' + valueText + (note ? '<small>' + note + '</small>' : '') + '</span></div><div class="hbar-track">';
+    for (var i = 0; i < segments.length; i++) {
+      var s = segments[i];
+      var w = maxTotal > 0 ? (s.value / maxTotal * 100) : 0;
+      html += '<span class="hbar-seg ' + s.cls + '" style="width:' + w.toFixed(3) + '%" title="' + s.title + '"></span>';
+    }
+    html += '</div></div>';
+    return html;
+  }
+
+  function render() {
+    var inp = readInputs();
+    var country = inp.country;
+    var meta = E.COUNTRIES[country];
+    var cur = meta.currency;
+    $('err-box').hidden = true;
+    var res = E.calcScenario(inp);
+    var usdSalary = res.salaryUsd;
+    var cmp = E.compareCountries(usdSalary, inp.fx);
+
+    /* hero */
+    var saveAmt = fmtLocal(Math.abs(res.difference), cur);
+    var heroMain, heroSub;
+    $('hero-kicker').textContent = 'Cheaper route over ' + res.months + ' months for ' + res.headcount + ' employee' + (res.headcount === 1 ? '' : 's') + ' in ' + res.countryName;
+    if (res.cheaper === 'entity') heroMain = 'Local entity wins by ' + saveAmt;
+    else if (res.cheaper === 'eor') heroMain = 'EOR wins by ' + saveAmt;
+    else heroMain = 'Tie: the two routes cost the same';
+    $('hero-main').textContent = heroMain;
+    heroSub = 'EOR total ' + fmtLocal(res.eorTotal, cur) + ' - Local entity total ' + fmtLocal(res.entityTotal, cur) + (cur === 'USD' ? '' : ' (USD ' + E.groupNumber(res.eorTotalUsd, 2) + ' vs USD ' + E.groupNumber(res.entityTotalUsd, 2) + ')');
+    $('hero-sub').textContent = heroSub;
+    $('t-eor').textContent = fmtLocal(res.eorTotal, cur);
+    $('t-entity').textContent = fmtLocal(res.entityTotal, cur);
+    $('t-breakeven').textContent = res.breakevenHeadcount === null ? 'None up to 1,000' : res.breakevenHeadcount + (res.breakevenHeadcount === 1 ? ' employee' : ' employees');
+    $('t-burden').textContent = E.formatPct(res.statutory.burdenPct) + ' of salary';
+
+    /* EOR card */
+    var e = '';
+    e += kv('Salary (contract total)', fmtLocal(res.totalSalary, cur), { sub: fmtLocal(res.salary, cur) + ' x ' + res.headcount + ' x ' + res.months + '/12' });
+    e += kv('Employer statutory (contract total)', fmtLocal(res.totalStatutory, cur), { sub: E.formatPct(res.statutory.burdenPct) + ' of salary' });
+    e += kv('EOR service fees', fmtLocal(res.eorFeesLocal, cur), { sub: 'USD ' + E.groupNumber(res.eorFeesUsd, 2) + ' (' + res.headcount + ' x ' + res.months + ' x USD ' + E.groupNumber(res.eorFeeMonthlyUsd, 2) + ')' });
+    if (res.country === 'AU') e += kv('Australian payroll tax (NSW, ESTIMATE)', fmtLocal(res.payrollTax, cur), { sub: 'company-level cost, both routes; 5.45% above AUD 1.2m wages' });
+    e += kv('EOR total', fmtLocal(res.eorTotal, cur), { total: true });
+    e += kv('Cost per employee per month', fmtLocal(res.eorCostPerEmployeeMonth, cur));
+    $('eor-list').innerHTML = e;
+
+    /* Entity card */
+    var f = '';
+    f += kv('Salary (contract total)', fmtLocal(res.totalSalary, cur), { sub: fmtLocal(res.salary, cur) + ' x ' + res.headcount + ' x ' + res.months + '/12' });
+    f += kv('Employer statutory (contract total)', fmtLocal(res.totalStatutory, cur), { sub: E.formatPct(res.statutory.burdenPct) + ' of salary' });
+    f += kv('Entity setup (one-time)', fmtLocal(res.setupCost, cur), { sub: 'ESTIMATE input' });
+    f += kv('Entity maintenance', fmtLocal(res.entityMaintenance, cur), { sub: fmtLocal(res.annualMaintenance, cur) + ' per year x ' + E.groupNumber(res.years, 2) + ' years' });
+    if (res.country === 'AU') f += kv('Australian payroll tax (NSW, ESTIMATE)', fmtLocal(res.payrollTax, cur), { sub: 'company-level cost, both routes; 5.45% above AUD 1.2m wages' });
+    if (res.country === 'UK') {
+      f += kv('Employment Allowance applied', '- ' + fmtLocal(res.ukAllowanceApplied, cur), { sub: res.includeUKAllowance ? 'entity route only; capped at employer NIC' : 'turned off', cls: res.ukAllowanceApplied > 0 ? 'pos' : '' });
+      if (res.apprenticeshipLevy > 0) f += kv('Apprenticeship Levy', fmtLocal(res.apprenticeshipLevy, cur), { sub: '0.5% above GBP 3m pay bill' });
+    }
+    f += kv('Local entity total', fmtLocal(res.entityTotal, cur), { total: true });
+    f += kv('Cost per employee per month', fmtLocal(res.entityCostPerEmployeeMonth, cur));
+    $('entity-list').innerHTML = f;
+
+    /* Statutory card */
+    var s = '';
+    for (var i = 0; i < res.statutory.items.length; i++) {
+      var it = res.statutory.items[i];
+      var ratePct = (it.rate * 100);
+      s += kv(it.label, fmtLocal(it.amount, cur), { sub: 'rate ' + E.groupNumber(ratePct, ratePct < 1 ? 3 : 2) + '% on ' + fmtLocal(it.base, cur) });
+    }
+    s += kv('Total employer statutory', fmtLocal(res.statutory.total, cur), { total: true, sub: E.formatPct(res.statutory.burdenPct) + ' of gross salary' });
+    $('stat-list').innerHTML = s;
+
+    /* country-specific note under the statutory card */
+    var note = '';
+    if (res.country === 'AU') note = '<strong>Australia:</strong> super is 12% of qualifying earnings up to AUD 270,830 (2026-27). Workers\' compensation is the NSW average 1.30% of wages (<strong>ESTIMATE</strong>; state and industry rates vary). Payroll tax (NSW 5.45% above AUD 1.2m) is added to both routes as a company-level <strong>ESTIMATE</strong>.';
+    else if (res.country === 'NL') note = '<strong>Netherlands:</strong> assumes the low Aof rate (6.27%, small employer) and low Awf rate (2.74%, permanent contract); temporary contracts pay the high Awf rate of 7.74%. Whk is the 2026 sector average 1.52% (<strong>ESTIMATE</strong>). All lines are capped at the premium wage of EUR 79,409.';
+    else if (res.country === 'SG') note = '<strong>Singapore:</strong> CPF applies to Singapore Citizens and PRs only and is calculated on Ordinary Wages capped at SGD 8,000 a month (SGD 96,000 a year); annual wage ceiling SGD 102,000. SDL is 0.25% of the first SGD 4,500 a month (min SGD 2, max SGD 11.25 a month).';
+    else if (res.country === 'FR') note = '<strong>France:</strong> uses the full 2026 rates (the reduced 7% and 3.45% rates are no longer general). Caps: PASS EUR 48,060, 4 PASS EUR 192,240, 8 PASS EUR 384,480. The RGDU reduction (salaries under 3 SMIC, about EUR 68,300) is not modelled; accident insurance (Carsat), versement mobilite and APEC are excluded. Training and apprenticeship contribution is 1.00% + 0.68% for 11 or more employees and 0.55% + 0.68% below 11.';
+    else if (res.country === 'KR') note = '<strong>South Korea:</strong> uses confirmed 2027 rates - National Pension 10.0% (5.0% employer, base capped at KRW 6,590,000 a month), health 7.19% (3.595% employer), long-term care 13.90% of the health premium (0.4997% employer), unemployment 2.0% (1.0% employer) and the stability levy for the selected firm-size band. The 1.47% average industrial accident rate is from the 2027 draft notice (<strong>ESTIMATE/PENDING</strong>).';
+    else if (res.country === 'JP') note = '<strong>Japan:</strong> Kyokai Kenpo Tokyo rate; care insurance is optional (age 40-64). Workers\' compensation uses the office / other business rate (3/1,000).';
+    else if (res.country === 'UK') note = '<strong>United Kingdom:</strong> Employment Allowance is applied to the local entity route only; the Apprenticeship Levy applies when the UK pay bill exceeds GBP 3 million.';
+    $('stat-note').hidden = note === '';
+    $('stat-note').innerHTML = note;
+
+    /* Breakeven card */
+    var b = '';
+    b += kv('Breakeven headcount', res.breakevenHeadcount === null ? 'None up to 1,000' : res.breakevenHeadcount + (res.breakevenHeadcount === 1 ? ' employee' : ' employees'));
+    b += kv('Your headcount', String(res.headcount));
+    b += kv('Cheaper at your headcount', res.cheaper === 'entity' ? 'Local entity' : (res.cheaper === 'eor' ? 'EOR' : 'Tie'));
+    var breakNote;
+    if (res.breakevenHeadcount === null) {
+      breakNote = 'Over this contract length the local entity route does not catch up with the EOR fee even at 1,000 employees with these assumptions.';
+    } else if (res.headcount >= res.breakevenHeadcount) {
+      breakNote = 'At ' + res.headcount + ' employee' + (res.headcount === 1 ? '' : 's') + ' the local entity route is already cheaper. It breaks even at ' + res.breakevenHeadcount + ' employee' + (res.breakevenHeadcount === 1 ? '' : 's') + ' over ' + res.months + ' months.';
+    } else {
+      breakNote = 'The EOR route is cheaper at ' + res.headcount + ' employee' + (res.headcount === 1 ? '' : 's') + '. The local entity route would break even at ' + res.breakevenHeadcount + ' employees over ' + res.months + ' months.';
+    }
+    $('breakeven-note').textContent = breakNote;
+    $('breakeven-list').innerHTML = b;
+
+    /* Chart: EOR vs entity */
+    var maxTotal = Math.max(res.eorTotal, res.entityTotal, 1);
+    var eorSeg = [
+      { cls: 'seg-salary', value: res.totalSalary, title: 'Salary ' + fmtLocal(res.totalSalary, cur) },
+      { cls: 'seg-stat', value: res.totalStatutory, title: 'Employer statutory ' + fmtLocal(res.totalStatutory, cur) },
+      { cls: 'seg-fee', value: res.eorFeesLocal, title: 'EOR fees ' + fmtLocal(res.eorFeesLocal, cur) }
+    ];
+    var entSeg = [
+      { cls: 'seg-salary', value: res.totalSalary, title: 'Salary ' + fmtLocal(res.totalSalary, cur) },
+      { cls: 'seg-stat', value: res.totalStatutory, title: 'Employer statutory ' + fmtLocal(res.totalStatutory, cur) },
+      { cls: 'seg-fixed', value: Math.max(0, res.entityTotal - res.totalEmploymentCost), title: 'Setup, maintenance and UK items ' + fmtLocal(Math.max(0, res.entityTotal - res.totalEmploymentCost), cur) }
+    ];
+    $('chart-eor').innerHTML = barRow('Route A - EOR', fmtLocal(res.eorTotal, cur), 'per employee per month ' + fmtLocal(res.eorCostPerEmployeeMonth, cur), eorSeg, maxTotal) +
+      barRow('Route B - Local entity', fmtLocal(res.entityTotal, cur), 'per employee per month ' + fmtLocal(res.entityCostPerEmployeeMonth, cur), entSeg, maxTotal);
+
+    /* Dynamic callout */
+    var callout = '<strong>Reading the result.</strong> ';
+    if (res.cheaper === 'entity') {
+      callout += 'The local entity route costs ' + fmtLocal(Math.abs(res.difference), cur) + ' (USD ' + E.groupNumber(Math.abs(res.differenceUsd), 2) + ') less than the EOR route over ' + res.months + ' months, about ' + E.formatPct(res.savingsPctOfEor) + ' of the EOR total. The EOR fee is USD ' + E.groupNumber(res.eorFeesUsd, 2) + ' in total.';
+    } else if (res.cheaper === 'eor') {
+      callout += 'The EOR route costs ' + fmtLocal(Math.abs(res.difference), cur) + ' (USD ' + E.groupNumber(Math.abs(res.differenceUsd), 2) + ') less than the local entity route over ' + res.months + ' months. Setup and maintenance (' + fmtLocal(res.setupCost + res.entityMaintenance, cur) + ') exceed the EOR fees (' + fmtLocal(res.eorFeesLocal, cur) + ').';
+    } else {
+      callout += 'Both routes cost the same over ' + res.months + ' months with these inputs.';
+    }
+    if (res.country === 'UK' && res.includeUKAllowance) {
+      callout += ' The UK Employment Allowance (' + fmtLocal(res.ukAllowanceApplied, cur) + ' over the contract) is applied to the entity route only.';
+    }
+    callout += ' All figures are estimates, not a quote.';
+    $('callout-dyn').innerHTML = callout;
+
+    /* Country comparison table + chart */
+    var rows = '';
+    var maxCmp = 0;
+    for (var c = 0; c < cmp.length; c++) if (cmp[c].totalUsd > maxCmp) maxCmp = cmp[c].totalUsd;
+    for (var k = 0; k < cmp.length; k++) {
+      var r = cmp[k];
+      rows += '<tr' + (r.country === country ? ' class="is-selected-row"' : '') + '><td>' + r.name + (r.country === country ? ' (selected)' : '') + '</td><td class="num">' + E.formatMoney(r.salaryLocal, r.currency) + '</td><td class="num">' + E.formatMoney(r.statutoryLocal, r.currency) + '</td><td class="num">' + E.formatMoney(r.totalLocal, r.currency) + '</td><td class="num">USD ' + E.groupNumber(r.totalUsd, 2) + '</td><td class="num">' + E.formatPct(r.burdenPct) + '</td></tr>';
+    }
+    $('cmp-tbody').innerHTML = rows;
+    $('cmp-note').textContent = 'Same USD-equivalent salary of USD ' + E.groupNumber(usdSalary, 2) + ' per employee per year, converted at the reference rates (1 USD = EUR ' + E.groupNumber(inp.fx.EUR, 5) + ', GBP ' + E.groupNumber(inp.fx.GBP, 5) + ', JPY ' + E.groupNumber(inp.fx.JPY, 2) + ', CAD ' + E.groupNumber(inp.fx.CAD, 5) + ', AUD ' + E.groupNumber(inp.fx.AUD, 5) + ', SGD ' + E.groupNumber(inp.fx.SGD, 5) + ', KRW ' + E.groupNumber(inp.fx.KRW, 2) + ').';
+
+    var chart = '';
+    for (var m = 0; m < cmp.length; m++) {
+      var cr = cmp[m];
+      var segs = [
+        { cls: 'seg-salary', value: cr.salaryUsd, title: 'Salary USD ' + E.groupNumber(cr.salaryUsd, 2) },
+        { cls: 'seg-stat', value: cr.statutoryUsd, title: 'Employer statutory USD ' + E.groupNumber(cr.statutoryUsd, 2) }
+      ];
+      chart += barRow(cr.name + (cr.country === country ? ' (selected)' : ''), 'USD ' + E.groupNumber(cr.totalUsd, 2), '+' + E.formatPct(cr.burdenPct) + ' statutory', segs, maxCmp);
+    }
+    $('cmp-chart').innerHTML = chart;
+
+    /* print summary */
+    $('print-meta').textContent = res.countryName + ' (' + res.rateYear + ' rates) - ' + res.headcount + ' employees - ' + res.months + ' months - ' + fmtLocal(res.salary, cur) + ' per employee per year - built 2026-12-30';
+    var pb = '<table class="tbl"><tbody>';
+    pb += '<tr><td>Cheaper route</td><td><strong>' + (res.cheaper === 'entity' ? 'Local entity' : (res.cheaper === 'eor' ? 'EOR' : 'Tie')) + '</strong></td></tr>';
+    pb += '<tr><td>EOR total</td><td>' + fmtLocal(res.eorTotal, cur) + ' (USD ' + E.groupNumber(res.eorTotalUsd, 2) + ')</td></tr>';
+    pb += '<tr><td>Local entity total</td><td>' + fmtLocal(res.entityTotal, cur) + ' (USD ' + E.groupNumber(res.entityTotalUsd, 2) + ')</td></tr>';
+    pb += '<tr><td>Difference</td><td>' + fmtLocal(Math.abs(res.difference), cur) + ' (' + res.cheaper + ' cheaper)</td></tr>';
+    pb += '<tr><td>Breakeven headcount</td><td>' + (res.breakevenHeadcount === null ? 'none up to 1,000' : res.breakevenHeadcount) + '</td></tr>';
+    pb += '<tr><td>Employer statutory per employee per year</td><td>' + fmtLocal(res.statutory.total, cur) + ' (' + E.formatPct(res.statutory.burdenPct) + ')</td></tr>';
+    if (res.country === 'AU') pb += '<tr><td>Australian payroll tax (NSW, ESTIMATE)</td><td>' + fmtLocal(res.payrollTax, cur) + '</td></tr>';
+    pb += '<tr><td>EOR service fees (USD)</td><td>USD ' + E.groupNumber(res.eorFeesUsd, 2) + '</td></tr>';
+    pb += '<tr><td>Entity setup / maintenance</td><td>' + fmtLocal(res.setupCost, cur) + ' / ' + fmtLocal(res.entityMaintenance, cur) + '</td></tr>';
+    if (res.country === 'UK') pb += '<tr><td>UK Employment Allowance applied</td><td>' + fmtLocal(res.ukAllowanceApplied, cur) + '</td></tr>';
+    pb += '</tbody></table>';
+    pb += '<table class="tbl" style="margin-top:8px"><thead><tr><th>Country (same USD salary)</th><th class="num">Total USD</th><th class="num">Burden</th></tr></thead><tbody>';
+    for (var p = 0; p < cmp.length; p++) pb += '<tr><td>' + cmp[p].name + '</td><td class="num">' + E.groupNumber(cmp[p].totalUsd, 2) + '</td><td class="num">' + E.formatPct(cmp[p].burdenPct) + '</td></tr>';
+    pb += '</tbody></table>';
+    $('print-body').innerHTML = pb;
+
+    save(inp);
+  }
+
+  function save(inp) {
+    if (!storageOk) return;
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({
+        country: inp.country, headcount: inp.headcount, salary: inp.salary, months: inp.months,
+        setupCost: inp.setupCost, annualMaintenance: inp.annualMaintenance, eorFeeMonthly: inp.eorFeeMonthly,
+        fx: inp.fx, careInsurance: inp.careInsurance, includeUKAllowance: inp.includeUKAllowance,
+        sgAgeBand: inp.sgAgeBand, krStabilityBand: inp.krStabilityBand
+      }));
+    } catch (e) { /* ignore quota errors */ }
+  }
+
+  function applyCountryDefaults(keepValues) {
+    var country = $('country').value;
+    var meta = E.COUNTRIES[country];
+    var cur = meta.currency;
+    $('salary-unit').textContent = cur;
+    $('salary-cur').textContent = CUR_SYMBOL[cur];
+    $('setup-unit').textContent = cur;
+    $('maint-unit').textContent = cur;
+    $('fx-unit').textContent = cur + ' per USD';
+    $('care-wrap').hidden = country !== 'JP';
+    $('uk-wrap').hidden = country !== 'UK';
+    $('sg-label').hidden = country !== 'SG';
+    $('sgAgeBand').hidden = country !== 'SG';
+    $('kr-label').hidden = country !== 'KR';
+    $('krStabilityBand').hidden = country !== 'KR';
+    $('fxRate').value = E.FX_DEFAULT[cur];
+    if (!keepValues) {
+      $('salary').value = meta.salaryDefault;
+      $('setupCost').value = meta.setupDefault;
+      $('maintenance').value = meta.maintenanceDefault;
+      $('sgAgeBand').value = 'le55';
+      $('krStabilityBand').value = 'lt150';
+    }
+  }
+
+  function loadState() {
+    if (!storageOk) return null;
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function setInputs(st) {
+    $('country').value = st.country || 'US';
+    var cur = E.COUNTRIES[$('country').value].currency;
+    $('salary-unit').textContent = cur;
+    $('salary-cur').textContent = CUR_SYMBOL[cur];
+    $('setup-unit').textContent = cur;
+    $('maint-unit').textContent = cur;
+    $('fx-unit').textContent = cur + ' per USD';
+    $('headcount').value = st.headcount;
+    $('months').value = st.months;
+    $('salary').value = st.salary;
+    $('eorFee').value = st.eorFeeMonthly;
+    $('setupCost').value = st.setupCost;
+    $('maintenance').value = st.annualMaintenance;
+    $('fxRate').value = (st.fx && st.fx[cur]) ? st.fx[cur] : E.FX_DEFAULT[cur];
+    $('careInsurance').checked = !!st.careInsurance;
+    $('ukAllowance').checked = st.includeUKAllowance !== false;
+    $('sgAgeBand').value = st.sgAgeBand || 'le55';
+    $('krStabilityBand').value = st.krStabilityBand || 'lt150';
+    $('care-wrap').hidden = $('country').value !== 'JP';
+    $('uk-wrap').hidden = $('country').value !== 'UK';
+    $('sg-label').hidden = $('country').value !== 'SG';
+    $('sgAgeBand').hidden = $('country').value !== 'SG';
+    $('kr-label').hidden = $('country').value !== 'KR';
+    $('krStabilityBand').hidden = $('country').value !== 'KR';
+  }
+
+  function exampleState() {
+    return { country: 'US', headcount: 10, months: 24, salary: 100000, eorFeeMonthly: 599, setupCost: 2500, annualMaintenance: 6500, fx: E.FX_DEFAULT, careInsurance: false, includeUKAllowance: true, sgAgeBand: 'le55', krStabilityBand: 'lt150' };
+  }
+
+  /* events */
+  $('country').addEventListener('change', function () { applyCountryDefaults(false); render(); });
+  ['headcount', 'months', 'salary', 'eorFee', 'setupCost', 'maintenance', 'fxRate'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('careInsurance').addEventListener('change', render);
+  $('ukAllowance').addEventListener('change', render);
+  $('sgAgeBand').addEventListener('change', render);
+  $('krStabilityBand').addEventListener('change', render);
+  var chips = document.querySelectorAll('.qchip');
+  for (var ci = 0; ci < chips.length; ci++) {
+    chips[ci].addEventListener('click', function () { $('eorFee').value = this.getAttribute('data-fee'); render(); });
+  }
+  $('exampleBtn').addEventListener('click', function () { setInputs(exampleState()); render(); });
+  function doReset() {
+    try { window.localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    setInputs(exampleState());
+    render();
+    if (storageOk) { try { window.localStorage.removeItem(KEY); } catch (e) { /* ignore */ } }
+  }
+  $('resetBtn').addEventListener('click', doReset);
+  $('resetBtn2').addEventListener('click', doReset);
+  $('printBtn').addEventListener('click', function () { window.print(); });
+  $('csvBtn').addEventListener('click', function () {
+    var inp = readInputs();
+    var res = E.calcScenario(inp);
+    var cmp = E.compareCountries(res.salaryUsd, inp.fx);
+    var csv = E.buildCalculatorCsv(inp, res, cmp);
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'eor-vs-local-entity-' + res.country + '-' + res.headcount + 'emp-' + res.months + 'mo.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  /* init */
+  $('storage-warn').hidden = storageOk;
+  var st = loadState();
+  if (st) setInputs(st); else setInputs(exampleState());
+  render();
+  window.__ftbCalc = { render: render, readInputs: readInputs, KEY: KEY };
+})();
+</script>
+</body>
+</html>

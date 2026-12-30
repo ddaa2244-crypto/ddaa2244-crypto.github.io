@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DomainFleet - a $0 client-side prototype that turns a domain CSV into an auditable 0-100 risk score for expiry, TLS, SPF, DMARC, DKIM and MX.">
+<title>DomainFleet - $0 domain, TLS and email-authentication risk dashboard</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABCUlEQVR42sXXzU7CUBAF4LN0eRY8gK/Ka4CIIqioiPzIz9PBSbpoetOZ3jQ3nSZfcjptZiZd9QLGxev4VhJyLl708gDah5/1cEDN4ScVA9QL/KsQoF7gqEKAavhBN4HAvUIgcKdgeBg9FuHNAP8UDMUWcGaAWwVDsQWcGeCvgqHYAs4McKMQCPxRCAR+Kxh6f3KnZwr8UjD0XsDpmQLXCobeCzg9U+CngqH3Ak7PFPihEAh8VwgErhQM2Z/c6dEFXCoYshdwenQB3xQM2Qs4PbqACwVD9gJOjy7gq0Ig8EUhUPVfONdNgPqv+FmFAPUCMxUCNE9HTyoOqP18ONXDAeSdlCd6uSBrzh3NFMIS4L8CeQAAAABJRU5ErkJggg==">
+<style>
+:root {
+  --bg: #0b1220;
+  --bg-2: #0f172a;
+  --card: #111c30;
+  --card-2: #14223a;
+  --line: #26344c;
+  --line-soft: #1c2940;
+  --text: #e6edf7;
+  --muted: #a6b6cc;
+  --accent: #34d399;
+  --accent-strong: #6ee7b7;
+  --accent-ink: #04241a;
+  --critical: #f87171;
+  --warning: #fbbf24;
+  --watch: #60a5fa;
+  --ok: #34d399;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  font-size: 16px; line-height: 1.6;
+}
+h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+a { color: var(--accent-strong); }
+code { font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 0.9em; background: #0b1526; border: 1px solid var(--line-soft); border-radius: 5px; padding: 1px 5px; color: var(--accent-strong); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 300; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 8px; font-weight: 700; }
+.skip-link:focus { left: 12px; }
+
+/* banner */
+.proto-banner {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  padding: 9px 24px; background: #172036; border-bottom: 2px solid var(--accent);
+  font-size: 13px; color: #d9e4f3;
+}
+.proto-banner strong { color: var(--accent-strong); letter-spacing: 0.05em; font-size: 12.5px; }
+.proto-banner .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+/* header */
+.site-header {
+  max-width: 1200px; margin: 0 auto; padding: 16px 24px 4px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+.brand-mark { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+.brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.header-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 14px; }
+.header-nav a:not(.btn) { color: #cdd9ea; text-decoration: none; }
+.header-nav a:not(.btn):hover { color: var(--accent-strong); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 9px; padding: 10px 16px; font: inherit; font-size: 14px; font-weight: 700;
+  text-decoration: none; border: 1px solid transparent; white-space: nowrap; cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--accent-strong); }
+.btn-ghost { background: #13203a; color: var(--text); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--accent); }
+.btn-sm { padding: 7px 12px; font-size: 13px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+
+/* toc */
+.toc { max-width: 1200px; margin: 10px auto 0; padding: 4px 24px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.toc-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.toc a { font-size: 13px; color: #cdd9ea; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; background: #101b2f; }
+.toc a:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+/* layout */
+main { max-width: 1200px; margin: 0 auto; padding: 10px 24px 40px; }
+section { padding: 44px 0 8px; scroll-margin-top: 56px; }
+.section-head { max-width: 760px; margin-bottom: 22px; }
+.eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; color: var(--accent-strong); }
+h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.02em; margin-top: 6px; }
+.section-lead { color: var(--muted); margin-top: 10px; font-size: 16.5px; }
+h3 { font-size: 17px; font-weight: 750; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 34px; align-items: center; padding: 34px 0 10px; }
+.hero h1 { font-size: clamp(34px, 4.8vw, 56px); font-weight: 850; letter-spacing: -0.03em; margin-top: 12px; }
+.hero .hl { color: var(--accent-strong); }
+.hero .lead { color: #c7d5e8; font-size: 18px; margin-top: 16px; max-width: 58ch; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.hero-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 20px; }
+.hero-facts li { font-size: 12.5px; color: #cdd9ea; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; background: #101b2f; }
+
+.hero-mock { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: 0 22px 50px rgba(2, 8, 20, 0.55); min-width: 0; }
+.mock-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.mock-title { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.mock-sub { font-size: 12px; color: var(--muted); }
+.mock-row { display: grid; grid-template-columns: 1fr 92px 34px 86px; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line-soft); font-size: 13.5px; }
+.mock-domain { font-weight: 700; overflow-wrap: anywhere; }
+.mock-track { height: 8px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+.mock-fill { display: block; height: 100%; border-radius: 999px; }
+.mock-fill.severe { background: var(--critical); }
+.mock-fill.high { background: #fb923c; }
+.mock-fill.low { background: var(--ok); }
+.mock-score { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.mock-note { font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+
+/* shared cards & grids */
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px; padding: 20px; min-width: 0; }
+.card p { color: #c7d5e8; font-size: 14.5px; margin-top: 8px; }
+.card .num { display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: #0e2a22; color: var(--accent-strong); border: 1px solid #1d4b3c; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+.card .pts { font-size: 12px; font-weight: 800; color: var(--accent-strong); border: 1px solid #1d4b3c; background: #0e2a22; border-radius: 999px; padding: 2px 9px; display: inline-block; margin-bottom: 8px; }
+
+.callout { margin-top: 16px; background: #172036; border: 1px solid var(--accent); border-left-width: 6px; border-radius: 12px; padding: 14px 16px; font-size: 14.5px; color: #d9e4f3; }
+.callout strong { color: var(--accent-strong); }
+
+.steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
+.steps li { background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px; padding: 18px; counter-increment: step; }
+.steps li::before { content: "0" counter(step); display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-strong); margin-bottom: 8px; }
+.steps p { color: #c7d5e8; font-size: 14px; margin-top: 6px; }
+
+/* tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--line); background: #0d1729; }
+td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; color: #cdd9ea; }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: var(--text); }
+.tbl-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+.bands { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.b-low { background: #a7f3d0; color: #064e3b; }
+.b-moderate { background: #fde68a; color: #451a03; }
+.b-high { background: #fdba74; color: #431407; }
+.b-severe { background: #fca5a5; color: #450a0a; }
+
+/* roadmap */
+.roadmap { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.roadmap li { background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px; padding: 18px; border-top: 3px solid var(--line); }
+.roadmap li.now { border-top-color: var(--accent); }
+.roadmap .phase { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); }
+.roadmap .when { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.roadmap h3 { margin-top: 10px; }
+.roadmap p { color: #c7d5e8; font-size: 14px; margin-top: 6px; }
+
+/* pricing */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.plan { background: var(--card); border: 1px solid var(--line-soft); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.plan.featured { border-color: var(--accent); background: var(--card-2); }
+.plan .plan-tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.plan.featured .plan-tag { color: var(--accent-strong); }
+.plan .price { font-size: 34px; font-weight: 850; letter-spacing: -0.02em; }
+.plan .price small { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+.plan p { color: #c7d5e8; font-size: 14px; }
+.plan ul { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; font-size: 13.5px; color: #cdd9ea; }
+.plan li { padding-left: 16px; position: relative; }
+.plan li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.plan .btn { margin-top: auto; }
+
+/* faq */
+.faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
+.faq-item { background: var(--card); border: 1px solid var(--line-soft); border-radius: 12px; padding: 16px 18px; }
+.faq-q { font-size: 16px; font-weight: 750; }
+.faq-a { color: #c7d5e8; font-size: 14.5px; margin-top: 6px; }
+
+/* cta */
+.cta-box { background: var(--card-2); border: 1px solid var(--accent); border-radius: 18px; padding: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+.cta-box h2 { margin-top: 4px; }
+.cta-box .section-lead { margin-top: 8px; max-width: 60ch; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-fine { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+
+footer.site-footer { max-width: 1200px; margin: 0 auto; padding: 18px 24px 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line-soft); }
+
+/* responsive */
+@media (max-width: 1020px) {
+  .hero { grid-template-columns: 1fr; gap: 22px; }
+  .grid-3, .steps, .roadmap, .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  body { font-size: 15px; }
+  .proto-banner { padding: 8px 14px; font-size: 12px; }
+  .site-header { padding: 12px 14px 2px; }
+  .toc { padding: 4px 14px 8px; }
+  main { padding: 6px 14px 30px; }
+  section { padding: 32px 0 4px; }
+  .grid-3, .grid-2, .steps, .roadmap, .plans { grid-template-columns: 1fr; }
+  .mock-row { grid-template-columns: 1fr 64px 30px 78px; }
+  .cta-box { padding: 20px 16px; }
+  .card, .plan { padding: 16px; }
+  td, th { padding: 9px 10px; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="proto-banner" role="note">
+  <span class="dot" aria-hidden="true"></span>
+  <strong>SIMULATED / CLIENT-SIDE ONLY</strong>
+  <span>No live WHOIS, DNS or TLS lookups &middot; runs entirely in your browser</span>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="DomainFleet home">
+    <span class="brand-mark" aria-hidden="true">DF</span>
+    <span class="brand-name">DomainFleet</span>
+  </a>
+  <nav class="header-nav" aria-label="Primary">
+    <a href="#features">Checks</a>
+    <a href="#scoring">Scoring</a>
+    <a href="#limits">Browser limits</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-primary btn-sm" href="app/index.html">Open prototype</a>
+  </nav>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <span class="toc-label">On this page</span>
+  <a href="#problem">The problem</a>
+  <a href="#features">Six checks</a>
+  <a href="#how-it-works">How it works</a>
+  <a href="#scoring">Scoring</a>
+  <a href="#limits">Browser limits</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#faq">FAQ</a>
+  <a href="#cta">Try it</a>
+</nav>
+
+<main id="main">
+
+  <div class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">$0 prototype &middot; client-side only &middot; no account</p>
+      <h1>Your domains, certificates and email records. <span class="hl">One risk score.</span></h1>
+      <p class="lead">DomainFleet turns a CSV of your domains into an auditable 0-100 risk score covering expiry, TLS, SPF, DMARC, DKIM and MX - with copy-ready fixes for every finding. It runs entirely in your browser: no signup, no server, no network calls.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="app/index.html">Open the prototype</a>
+        <a class="btn btn-ghost" href="#scoring">See the scoring model</a>
+      </div>
+      <ul class="hero-facts">
+        <li>0-100 additive score</li>
+        <li>CSV upload or paste</li>
+        <li>CSV and JSON export</li>
+        <li>A4 one-page report</li>
+      </ul>
+    </div>
+
+    <div class="hero-mock" role="img" aria-label="Illustrative dashboard preview with sample example domains: globex.example 93 SEVERE, fabrikam.example 62 SEVERE, adatum.example 39 HIGH, example.com 0 LOW">
+      <div class="mock-head">
+        <span class="mock-title">Portfolio snapshot</span>
+        <span class="mock-sub">15 domains &middot; as of 2026-12-30</span>
+      </div>
+      <div class="mock-row">
+        <span class="mock-domain">globex.example</span>
+        <span class="mock-track"><span class="mock-fill severe" style="width:93%"></span></span>
+        <span class="mock-score">93</span>
+        <span class="badge b-severe">SEVERE</span>
+      </div>
+      <div class="mock-row">
+        <span class="mock-domain">fabrikam.example</span>
+        <span class="mock-track"><span class="mock-fill severe" style="width:62%"></span></span>
+        <span class="mock-score">62</span>
+        <span class="badge b-severe">SEVERE</span>
+      </div>
+      <div class="mock-row">
+        <span class="mock-domain">adatum.example</span>
+        <span class="mock-track"><span class="mock-fill high" style="width:39%"></span></span>
+        <span class="mock-score">39</span>
+        <span class="badge b-high">HIGH</span>
+      </div>
+      <div class="mock-row">
+        <span class="mock-domain">example.com</span>
+        <span class="mock-track"><span class="mock-fill low" style="width:2%"></span></span>
+        <span class="mock-score">0</span>
+        <span class="badge b-low">LOW</span>
+      </div>
+      <p class="mock-note">Illustrative sample data - reserved example domains only (example.com, *.example).</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="problem">
+    <div class="section-head">
+      <p class="eyebrow">Why it exists</p>
+      <h2 id="problem">Domain hygiene fails quietly at scale</h2>
+      <p class="section-lead">Spreadsheets and renewal emails do not catch a lapsed certificate at 2 a.m. DomainFleet puts the quiet failures on one screen before they page anyone.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="num" aria-hidden="true">01</span>
+        <h3>Expiry you notice too late</h3>
+        <p>A domain can pass its expiry date or enter a redemption period before anyone looks. D-day grading puts anything at 14 days or fewer into CRITICAL, and an expired domain scores 35 points on its own.</p>
+      </article>
+      <article class="card">
+        <span class="num" aria-hidden="true">02</span>
+        <h3>Email anyone can spoof</h3>
+        <p>A missing SPF record, a <code>+all</code> ending or a <code>p=none</code> DMARC policy leaves the door open for spoofed invoices and phishing sent in your domain's name.</p>
+      </article>
+      <article class="card">
+        <span class="num" aria-hidden="true">03</span>
+        <h3>20+ domains, 5 consoles, 0 clarity</h3>
+        <p>Agencies, small teams and multi-site operators juggle registrars, CDNs and mail providers. One CSV and one score replace the weekly chase across tabs.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="features">
+    <div class="section-head">
+      <p class="eyebrow">What it checks</p>
+      <h2 id="features">Six checks in one dashboard</h2>
+      <p class="section-lead">Each check has a fixed weight so the total always adds up to 100 and every point can be explained.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="pts">35 pts</span>
+        <h3>Domain expiry</h3>
+        <p>D-day grade: CRITICAL at 14 days or fewer, WARNING at 30 or fewer, WATCH at 60 or fewer, OK beyond 60. Expired domains are flagged and scored the full 35 points.</p>
+      </article>
+      <article class="card">
+        <span class="pts">25 pts</span>
+        <h3>TLS certificate</h3>
+        <p>Certificate expiry with the same grade thresholds. When auto-renew is marked ON, the component is cut to 40% of its value so managed certificates do not drown the list.</p>
+      </article>
+      <article class="card">
+        <span class="pts">15 pts</span>
+        <h3>SPF</h3>
+        <p>Parses <code>v=spf1</code> records: counts DNS-querying mechanisms against the RFC 7208 limit of 10, and separates <code>-all</code> from <code>~all</code>, <code>?all</code> and pass-all records.</p>
+      </article>
+      <article class="card">
+        <span class="pts">15 pts</span>
+        <h3>DMARC</h3>
+        <p>Policy <code>p=none</code>, <code>quarantine</code> or <code>reject</code>, <code>pct</code> coverage and whether an aggregate-report address (<code>rua</code>) is present.</p>
+      </article>
+      <article class="card">
+        <span class="pts">5 pts</span>
+        <h3>DKIM</h3>
+        <p>Pass, fail, or none/unknown for the domain's signing status - a failing selector is called out with the record to check.</p>
+      </article>
+      <article class="card">
+        <span class="pts">5 pts</span>
+        <h3>MX</h3>
+        <p>Whether the domain receives mail at all. A domain with no MX caps its email-authentication points at a nominal level instead of inflating the score.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-it-works">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-it-works">CSV in, risk report out</h2>
+      <p class="section-lead">No account, no API key and no server: the whole prototype is static files you open locally, plus your CSV.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Load your inventory</h3>
+        <p>Start from the bundled 15-domain sample or upload / paste your own CSV. Required column: <code>domain</code>. Optional: registrar, expires_on, ssl_expires_on, ssl_auto_renew, spf, dmarc_policy, dmarc_rua, dmarc_pct, dkim, mx, notes.</p>
+      </li>
+      <li>
+        <h3>Local rule engine scores every row</h3>
+        <p><code>domain-engine.js</code> is made of pure functions: no network, no randomness. The same CSV and the same evaluation date always produce the same score.</p>
+      </li>
+      <li>
+        <h3>Triage on one screen</h3>
+        <p>Filter by expiry grade, TLD or text. Sort by score, expiry or SSL. Click any row for the point breakdown and copy-ready DNS records or actions.</p>
+      </li>
+      <li>
+        <h3>Export and print</h3>
+        <p>Download CSV or JSON, or print a one-page A4 summary for a stakeholder review. Everything is saved to localStorage on your own device.</p>
+      </li>
+    </ol>
+    <div class="callout">
+      <strong>SIMULATED / CLIENT-SIDE ONLY.</strong> The prototype does not query WHOIS, DNS or TLS endpoints. It parses the CSV you provide and applies documented rules locally. Nothing is uploaded, scanned or shared.
+    </div>
+  </section>
+
+  <section aria-labelledby="scoring">
+    <div class="section-head">
+      <p class="eyebrow">Transparent by design</p>
+      <h2 id="scoring">A 0-100 risk score you can audit</h2>
+      <p class="section-lead">Six weighted components add up to 100. Higher means riskier. Every point is visible in the domain detail panel, with a plain-English note for each component.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Scoring components and their point rules</caption>
+        <thead>
+          <tr><th scope="col">Component</th><th scope="col">Max</th><th scope="col">Point rules</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Domain expiry</strong></td><td>35</td><td>Expired or 7 days or fewer: 35 &middot; 14 or fewer: 30 &middot; 30 or fewer: 21 &middot; 60 or fewer: 11 &middot; 90 or fewer: 4 &middot; beyond 90: 0 &middot; no date: 16</td></tr>
+          <tr><td><strong>TLS certificate</strong></td><td>25</td><td>Expired or 7 days or fewer: 25 &middot; 14 or fewer: 21 &middot; 30 or fewer: 14 &middot; 60 or fewer: 8 &middot; 90 or fewer: 3 &middot; beyond 90: 0 &middot; no date: 15 &middot; auto-renew ON multiplies by 0.4</td></tr>
+          <tr><td><strong>SPF</strong></td><td>15</td><td>Missing: 15 &middot; invalid syntax or more than 10 DNS lookups: 13 &middot; valid: <code>-all</code> 0, <code>~all</code> 4, <code>?all</code> 7, no all 6, redirect-only 6, <code>+all</code> 12 &middot; +3 at 8-10 lookups</td></tr>
+          <tr><td><strong>DMARC</strong></td><td>15</td><td>Missing: 15 &middot; unrecognised policy: 12 &middot; <code>p=none</code>: 11 &middot; <code>p=quarantine</code>: 5 &middot; <code>p=reject</code>: 0 &middot; +3 when pct is below 100 &middot; +2 when rua is missing</td></tr>
+          <tr><td><strong>DKIM</strong></td><td>5</td><td>pass: 0 &middot; fail: 5 &middot; none or unknown: 3</td></tr>
+          <tr><td><strong>MX</strong></td><td>5</td><td>yes: 0 &middot; no: 2 &middot; unknown: 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">When <code>mx=no</code>, SPF and DMARC are each capped at 4 points and DKIM at 2, because the domain does not receive mail. Final score = min(100, sum of the six components).</p>
+    <div class="bands" aria-label="Risk bands">
+      <span class="badge b-low">LOW 0-14</span>
+      <span class="badge b-moderate">MODERATE 15-34</span>
+      <span class="badge b-high">HIGH 35-59</span>
+      <span class="badge b-severe">SEVERE 60-100</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits">
+    <div class="section-head">
+      <p class="eyebrow">Honesty first</p>
+      <h2 id="limits">What a browser can and cannot check at $0</h2>
+      <p class="section-lead">The prototype is simulated on purpose. Here is exactly what changes when the same rules move behind a $0 free-tier backend.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Browser limitations versus a $0 backend path</caption>
+        <thead>
+          <tr><th scope="col">Check</th><th scope="col">In a static browser page</th><th scope="col">$0 backend path</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>WHOIS (port 43)</strong></td><td>Not possible: browsers cannot open raw TCP sockets.</td><td>Not needed: use RDAP over HTTPS instead (RFC 7482, 7483, 9083).</td></tr>
+          <tr><td><strong>Domain expiry via RDAP</strong></td><td>Partial: plain HTTPS JSON, but CORS headers vary by registry and rate limits apply.</td><td>Server-side fetch from a Worker, guided by the IANA RDAP bootstrap file, cached in KV.</td></tr>
+          <tr><td><strong>DNS records (SPF, DMARC, DKIM, MX)</strong></td><td>Only through CORS-enabled DNS-over-HTTPS resolvers. Cloudflare and Google both returned Access-Control-Allow-Origin: * in our 2026-12-30 probe.</td><td>DoH from a Worker: same protocol, no browser CORS dependency.</td></tr>
+          <tr><td><strong>TLS certificate chain</strong></td><td>Not readable from a page: browsers expose no peer-certificate API to scripts.</td><td>Certificate Transparency logs (RFC 6962) or a server-side TLS probe.</td></tr>
+          <tr><td><strong>Scoring and reports</strong></td><td>Fully local and deterministic.</td><td>The same engine, scheduled by a cron trigger.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">Full design, primary sources and free-tier thresholds: <code>docs/dns-whois-rdap-architecture.md</code>, included in this package.</p>
+  </section>
+
+  <section aria-labelledby="roadmap">
+    <div class="section-head">
+      <p class="eyebrow">Roadmap</p>
+      <h2 id="roadmap">From CSV prototype to live monitoring</h2>
+      <p class="section-lead">Each step is sized to stay on free tiers for a small portfolio. Nothing beyond phase 0 is built yet.</p>
+    </div>
+    <ol class="roadmap">
+      <li class="now">
+        <span class="phase">Phase 0</span>
+        <p class="when">Now</p>
+        <h3>$0 client-side prototype</h3>
+        <p>This package: CSV in, 0-100 score out, copy-ready records, CSV/JSON export, one-page A4 report and localStorage.</p>
+      </li>
+      <li>
+        <span class="phase">Phase 1</span>
+        <p class="when">Next</p>
+        <h3>$0 backend on free tiers</h3>
+        <p>Cloudflare Worker plus Cron Trigger calls DoH and RDAP and stores snapshots in Workers KV - inside the Workers Free plan (100,000 requests per day, 10 ms CPU per call).</p>
+      </li>
+      <li>
+        <span class="phase">Phase 2</span>
+        <p class="when">After that</p>
+        <h3>Snapshots and alerts</h3>
+        <p>Daily diff against the previous snapshot, Certificate Transparency checks for TLS expiry and a scheduled GitHub Actions run as an alternative runner.</p>
+      </li>
+      <li>
+        <span class="phase">Phase 3</span>
+        <p class="when">Only if needed</p>
+        <h3>Team features</h3>
+        <p>Shared portfolios, roles and longer history - considered only when free-tier limits are actually outgrown. No billing exists in the prototype.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="pricing">
+    <div class="section-head">
+      <p class="eyebrow">Pricing direction</p>
+      <h2 id="pricing">Free to run. No account.</h2>
+      <p class="section-lead">There is nothing to buy in this prototype. The numbers below are free-tier ceilings the design is built around.</p>
+    </div>
+    <div class="plans">
+      <article class="plan featured">
+        <span class="plan-tag">Available now - this package</span>
+        <p class="price">$0 <small>forever, offline</small></p>
+        <p>The complete dashboard, scoring engine, sample data, exports and print report. Runs from local files in your browser.</p>
+        <ul>
+          <li>No signup, no analytics, no network calls</li>
+          <li>CSV upload, paste and download</li>
+          <li>CSV / JSON export and A4 print report</li>
+          <li>localStorage on your own device</li>
+        </ul>
+        <a class="btn btn-primary" href="app/index.html">Open prototype</a>
+      </article>
+      <article class="plan">
+        <span class="plan-tag">Planned - not built yet</span>
+        <p class="price">$0 <small>within free tiers</small></p>
+        <p>The same rules behind a Cloudflare Worker: DoH and RDAP checks, daily snapshots, no account login beyond a token.</p>
+        <ul>
+          <li>DoH checks for SPF, DMARC, DKIM and MX</li>
+          <li>RDAP lookup for domain expiry</li>
+          <li>Cron Trigger once per day</li>
+          <li>Workers KV snapshot storage</li>
+        </ul>
+        <span class="btn btn-ghost" aria-disabled="true">Design only</span>
+      </article>
+      <article class="plan">
+        <span class="plan-tag">Planned - no price set</span>
+        <p class="price">Not priced <small>no billing in prototype</small></p>
+        <p>Team and agency features are considered only if usage outgrows the free tiers, for example more than 100,000 Worker requests per day or 1,000 KV writes per day.</p>
+        <ul>
+          <li>Shared inventory and roles</li>
+          <li>Longer snapshot history</li>
+          <li>More frequent polling</li>
+          <li>Alert delivery</li>
+        </ul>
+        <span class="btn btn-ghost" aria-disabled="true">Not available</span>
+      </article>
+    </div>
+    <p class="tbl-note">Free-tier limits quoted above were read from Cloudflare's and GitHub's official documentation on 2026-12-30 and linked in the architecture document. No payment is collected anywhere in this prototype.</p>
+  </section>
+
+  <section aria-labelledby="faq">
+    <div class="section-head">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq">Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3 class="faq-q">What is DomainFleet?</h3>
+        <p class="faq-a">DomainFleet is a $0 client-side prototype for monitoring domain expiry, TLS certificates, DNS, SPF, DKIM and DMARC health across a portfolio of domains. It runs entirely in your browser from a CSV file you provide.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Does DomainFleet perform live WHOIS or DNS lookups?</h3>
+        <p class="faq-a">No. The prototype is simulated and client-side only: it parses your CSV and applies transparent rules locally. Browsers cannot open WHOIS (TCP 43) sockets or read remote DNS and TLS chains directly, so live checks are documented as a future $0 backend design.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Is my data uploaded anywhere?</h3>
+        <p class="faq-a">No. Every record stays in your browser's localStorage. There are no analytics, no fonts or scripts from third-party hosts, and no network requests.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">How is the 0-100 risk score calculated?</h3>
+        <p class="faq-a">Domain expiry (35), TLS (25), SPF (15), DMARC (15), DKIM (5) and MX (5) points add up to a maximum of 100. Each component is shown in the domain detail panel so you can audit every point.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Which domains are included in the sample data?</h3>
+        <p class="faq-a">The sample CSV uses reserved example domains only: example.com, example.org, example.net, example.edu and names under the reserved .example TLD. No real third-party company domains are used.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">How do I import my own domains?</h3>
+        <p class="faq-a">Upload a CSV file or paste rows into the import box. The required column is domain; optional columns cover registrar, expiry dates, SSL auto-renewal, SPF, DMARC, DKIM and MX.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">What does the D-day grading mean?</h3>
+        <p class="faq-a">Domain and SSL expiry are graded CRITICAL at 14 days or fewer, WARNING at 30 days or fewer, WATCH at 60 days or fewer and OK beyond 60 days. Dates already in the past are CRITICAL.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Can I use the recommended DNS records as-is?</h3>
+        <p class="faq-a">Treat them as starting points. Each recommendation is generated from a template; verify selectors, IP ranges and mail hosts with your DNS or email provider before publishing.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Is there a backend or a paid plan?</h3>
+        <p class="faq-a">Not yet. The package includes an architecture document describing how the same rules can run on free-tier Cloudflare Workers, cron triggers and GitHub Actions once live lookups are added.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Can I print or export a summary for stakeholders?</h3>
+        <p class="faq-a">Yes. The app prints a one-page A4 summary report and exports the evaluated portfolio as CSV or JSON.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cta">
+    <div class="cta-box">
+      <div>
+        <p class="eyebrow">Ready when you are</p>
+        <h2 id="cta">Try it on the sample portfolio</h2>
+        <p class="section-lead">Open the prototype, load the bundled 15-domain sample and see the full score breakdown in under a minute. Or upload your own CSV - it never leaves your browser.</p>
+        <p class="cta-fine">Open the dashboard directly — no signup, no install, and your CSV never leaves your browser.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="app/index.html">Open the prototype</a>
+        <a class="btn btn-ghost" href="#scoring">Review the scoring</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>DomainFleet &middot; v1.0.0 &middot; built 2026-12-30 &middot; $0 &middot; no network requests &middot; SIMULATED / CLIENT-SIDE ONLY</p>
+</footer>
+
+<script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://ddaa2244-crypto.github.io/domainfleet/#software","name":"DomainFleet","description":"DomainFleet is a $0 client-side prototype that scores domain expiry, TLS, SPF, DMARC, DKIM and MX risk on a 0-100 scale from a CSV inventory.","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser (client-side only)","url":"https://ddaa2244-crypto.github.io/domainfleet/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Domain expiry D-day grading and scoring","TLS certificate expiry scoring with auto-renew discount","SPF record parsing and lookup limit check","DMARC policy, pct and rua scoring","DKIM and MX status scoring","CSV and JSON export with one-page A4 report"]},{"@type":"BreadcrumbList","@id":"https://ddaa2244-crypto.github.io/domainfleet/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"DomainFleet","item":"https://ddaa2244-crypto.github.io/domainfleet/"},{"@type":"ListItem","position":2,"name":"MVP prototype","item":"https://ddaa2244-crypto.github.io/domainfleet/#how-it-works"}]},{"@type":"FAQPage","@id":"https://ddaa2244-crypto.github.io/domainfleet/#faq","mainEntity":[{"@type":"Question","name":"What is DomainFleet?","acceptedAnswer":{"@type":"Answer","text":"DomainFleet is a $0 client-side prototype for monitoring domain expiry, TLS certificates, DNS, SPF, DKIM and DMARC health across a portfolio of domains. It runs entirely in your browser from a CSV file you provide."}},{"@type":"Question","name":"Does DomainFleet perform live WHOIS or DNS lookups?","acceptedAnswer":{"@type":"Answer","text":"No. The prototype is simulated and client-side only: it parses your CSV and applies transparent rules locally. Browsers cannot open WHOIS (TCP 43) sockets or read remote DNS and TLS chains directly, so live checks are documented as a future $0 backend design."}},{"@type":"Question","name":"Is my data uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Every record stays in your browser's localStorage. There are no analytics, no fonts or scripts from third-party hosts, and no network requests."}},{"@type":"Question","name":"How is the 0-100 risk score calculated?","acceptedAnswer":{"@type":"Answer","text":"Domain expiry (35), TLS (25), SPF (15), DMARC (15), DKIM (5) and MX (5) points add up to a maximum of 100. Each component is shown in the domain detail panel so you can audit every point."}},{"@type":"Question","name":"Which domains are included in the sample data?","acceptedAnswer":{"@type":"Answer","text":"The sample CSV uses reserved example domains only: example.com, example.org, example.net, example.edu and names under the reserved .example TLD. No real third-party company domains are used."}},{"@type":"Question","name":"How do I import my own domains?","acceptedAnswer":{"@type":"Answer","text":"Upload a CSV file or paste rows into the import box. The required column is domain; optional columns cover registrar, expiry dates, SSL auto-renewal, SPF, DMARC, DKIM and MX."}},{"@type":"Question","name":"What does the D-day grading mean?","acceptedAnswer":{"@type":"Answer","text":"Domain and SSL expiry are graded CRITICAL at 14 days or fewer, WARNING at 30 days or fewer, WATCH at 60 days or fewer and OK beyond 60 days. Dates already in the past are CRITICAL."}},{"@type":"Question","name":"Can I use the recommended DNS records as-is?","acceptedAnswer":{"@type":"Answer","text":"Treat them as starting points. Each recommendation is generated from a template; verify selectors, IP ranges and mail hosts with your DNS or email provider before publishing."}},{"@type":"Question","name":"Is there a backend or a paid plan?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The package includes an architecture document describing how the same rules can run on free-tier Cloudflare Workers, cron triggers and GitHub Actions once live lookups are added."}},{"@type":"Question","name":"Can I print or export a summary for stakeholders?","acceptedAnswer":{"@type":"Answer","text":"Yes. The app prints a one-page A4 summary report and exports the evaluated portfolio as CSV or JSON."}}]}]}</script>
+</body>
+</html>

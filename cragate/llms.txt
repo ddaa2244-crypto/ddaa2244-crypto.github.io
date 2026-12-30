@@ -1,0 +1,70 @@
+# CRAGate — EU Cyber Resilience Act Self-Assessment
+
+> Free, offline, zero-upload self-assessment and guide for the EU Cyber Resilience Act:
+> Regulation (EU) 2024/2847 of 23 October 2024 (OJ L, 2024/2847, 20.11.2024).
+> Not legal advice. Educational planning tool only.
+
+## What is on this site
+
+- index.html — CRA 2026–2027 guide and landing page (single static HTML file)
+- app/index.html — self-assessment calculator (single static HTML file): product classification, milestone countdown, Annex I readiness checklist, Article 64 penalty cap calculator, Markdown and CSV report download, localStorage save and reset
+- llms.txt — this summary
+
+## Canonical URLs
+
+- Guide: https://ddaa2244-crypto.github.io/cragate/
+- App: https://ddaa2244-crypto.github.io/cragate/app/
+- Home: https://ddaa2244-crypto.github.io/cragate/
+
+## Key verified facts (Regulation (EU) 2024/2847)
+
+- Publication: OJ L, 2024/2847, 20 November 2024. Entry into force: 10 December 2024 (Article 71(1)).
+- Chapter IV (Articles 35–51, notified bodies) applies from 11 June 2026 (Article 71(2)).
+- Article 14 reporting obligations apply from 11 September 2026 (Article 71(2)); ENISA Single Reporting Platform operational from 11 September 2026.
+- Regulation applies in full from 11 December 2027 (Article 71(2)).
+- Products placed on the market before 11 December 2027 are subject only upon a substantial modification from that date (Article 69(2)); Article 14 obligations apply to all in-scope products including those placed before (Article 69(3)).
+- Scope (Article 2(1)): products with digital elements made available on the EU market whose intended purpose or reasonably foreseeable use includes a direct or indirect logical or physical data connection to a device or network.
+- Exclusions (Article 2(2)–(8)): medical devices (2017/745), in vitro diagnostics (2017/746), motor vehicles (2019/2144), products certified under aviation Regulation (EU) 2018/1139, marine equipment (Directive 2014/90/EU), spare parts replacing identical components, national security or defence or classified information; other Union rules may limit or exclude by delegated act (Article 2(5)).
+- Cloud or SaaS is in scope only when it is a remote data processing solution as defined in Article 3(2) (Recital 12); cloud service models such as SaaS, PaaS, IaaS fall under NIS2 (Directive (EU) 2022/2555).
+- Free and open-source software is in scope only when made available on the market, i.e. supplied in the course of a commercial activity (Recital 18). Open-source software stewards have light-touch duties under Article 24; their Article 14 reporting duties apply from 11 December 2027 (Article 24(3)).
+- Classes: Default (everything else in scope, Article 32(1)); Important Class I — 19 categories in Annex III; Important Class II — 4 categories in Annex III; Critical — 3 categories in Annex IV (Article 8). Commission Implementing Regulation (EU) 2025/2392 sets technical descriptions.
+- Conformity assessment (Article 32): Default = internal control (Module A) or Module B+C, Module H, or a European cybersecurity certification scheme; Important Class I = Module A only if harmonised standards, common specifications or a certification scheme (assurance at least 'substantial') are applied in full, otherwise Module B+C or Module H; Class II = Module B+C, Module H or a certification scheme; Critical = Article 8(1) certification scheme or, failing that, Article 32(3) procedures; FOSS under Annex III may use Article 32(1) procedures if the technical documentation is made public at placing on the market (Article 32(5)).
+- Article 14 reporting clock: early warning within 24 hours of becoming aware; notification within 72 hours; final report for an actively exploited vulnerability no later than 14 days after a corrective or mitigating measure is available; final report for a severe incident within one month after the 72-hour incident notification. Notifications go through the Single Reporting Platform (Article 16) to the coordinating CSIRT and ENISA.
+- Article 64 fines (higher of fixed amount or turnover percentage): Article 64(2) — Annex I essential requirements and Articles 13 and 14 obligations: EUR 15,000,000 or 2.5% of total worldwide annual turnover for the preceding financial year; Article 64(3) — other obligations listed there: EUR 10,000,000 or 2%; Article 64(4) — incorrect, incomplete or misleading information: EUR 5,000,000 or 1%.
+- Support period at least five years unless expected use is shorter (Article 13(8)); security updates available for at least 10 years after issue or the remainder of the support period, whichever is longer (Article 13(9)).
+- Commission guidance on CRA implementation was published on 27 July 2026 (C(2026) 6013) and is non-binding.
+- Baseline snapshot date for the package: 30 December 2026. On that date Article 14 reporting had applied for 110 days and full application was 346 days away.
+
+## Primary sources (checked 30 December 2026)
+
+- Regulation (EU) 2024/2847: https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+- ELI record: http://data.europa.eu/eli/reg/2024/2847/oj
+- European Commission CRA policy: https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act
+- European Commission implementation: https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation
+- European Commission reporting obligations: https://digital-strategy.ec.europa.eu/en/policies/cra-reporting
+- European Commission conformity assessment: https://digital-strategy.ec.europa.eu/en/policies/cra-conformity-assessment
+- European Commission legislative summary: https://digital-strategy.ec.europa.eu/en/policies/cra-summary
+- Commission guidance (27 July 2026): https://digital-strategy.ec.europa.eu/en/library/commission-publishes-new-guidance-support-timely-cyber-resilience-act-implementation
+- Commission implementation FAQs: https://digital-strategy.ec.europa.eu/en/library/cyber-resilience-act-implementation-frequently-asked-questions
+- ENISA Single Reporting Platform: https://www.enisa.europa.eu/topics/product-security/vulnerability-services/eu-incident-response-and-cyber-crisis-management/single-reporting-platform-srp
+- ENISA SRP launch (11 September 2026): https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched
+- Implementing Regulation (EU) 2025/2392: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2392
+
+## Tool facts
+
+- CRAGate runs 100% client-side in a single HTML file. No network requests: Content-Security-Policy blocks connections (default-src 'none'; connect-src 'none').
+- Inputs stay in the browser; state is stored only in localStorage under the key cragate.v1.state and can be cleared with Reset all data.
+- Readiness scoring: 34 weighted baseline checks (total weight 100) plus class-specific checks. The score is a self-scoring aid, not an audit or certification.
+- Outputs: Markdown report and CSV report generated in the browser; print-friendly stylesheet.
+- No accounts, no payments, no analytics, no cookies, no external fonts or scripts.
+
+## FAQ (short)
+
+- Is CRAGate legal advice? No — educational self-assessment only; check the Official Journal text and qualified counsel.
+- Does my data leave my browser? No — no uploads, no network calls.
+- Does the CRA apply to SaaS or open-source software? Only to remote data processing solutions (Article 3(2), Recital 12) and to FOSS supplied in the course of a commercial activity (Recital 18); see the guide for details.
+- When does it apply? Reporting from 11 September 2026; full application from 11 December 2027.
+
+## Usage terms
+
+Free to use, copy and adapt for internal compliance planning. Do not present CRAGate as legal advice, a certification, a notified body or an official EU service.

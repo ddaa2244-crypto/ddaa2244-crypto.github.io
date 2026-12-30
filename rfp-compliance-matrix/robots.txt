@@ -1,0 +1,4 @@
+# RFP Compliance Matrix Builder - robots.txt
+User-agent: *
+Allow: /
+Sitemap: https://ddaa2244-crypto.github.io/rfp-compliance-matrix/sitemap.xml

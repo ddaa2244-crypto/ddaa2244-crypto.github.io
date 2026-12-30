@@ -1,0 +1,41 @@
+# Tariff & HS-Code Watch — EU CBAM (EU) 2026/2865 변경 추적 MVP
+
+> B2B $0 정적 프로토타입. Commission Implementing Regulation (EU) 2026/2865 of 21 December 2026(개정 대상: Implementing Regulation (EU) 2025/2621)의 CBAM 기본값 변경을 CN 코드·국가별로 추적한다. 2026-12-29 OJ L 2026/2865 게재, 2027-01-01 적용. 모든 화면 데이터는 [샘플]이며 법적 조언이 아니다.
+
+## Canonical facts
+
+- Regulation: Commission Implementing Regulation (EU) 2026/2865 of 21 December 2026 amending Implementing Regulation (EU) 2025/2621 as regards certain default values.
+- OJ: OJ L, 2026/2865, 29.12.2026. ELI: http://data.europa.eu/eli/reg_impl/2026/2865/oj
+- Adopted: 2026-12-21. Entry into force: day of publication. Applies from: 2027-01-01.
+- Legal basis: Regulation (EU) 2023/956 (CBAM), Article 7(7).
+- Annex I: Türkiye cement rows replaced; 6 numeric country-specific default values newly populated. Egypt iron & steel rows replaced; 193 numeric CN code default values newly populated vs 2025/2621.
+- Annex II: 127 country/territory indirect emission factors replaced; 122 numeric values changed (103 up, 19 down), 5 unchanged.
+- Scope caveat: this regulation does NOT amend EU common customs tariff duty rates or HS/CN nomenclature. UK/US tariff rates in the app are a separate reference lane.
+- Source verification: 37 primary-source URLs (EUR-Lex / USITC / UK Trade Tariff) verified HTTP 200; 30 USITC/UK URLs returned 200 again on 2026-12-30 KST recheck. EUR-Lex 7 URLs returned 200 at first check and 202 AWS WAF challenge on recheck; full document loaded in browser. See docs/sources-matrix.md.
+
+## Files
+
+- `app/index.html`: offline static app. CSP default-src 'none'; connect-src 'none'; external requests 0; [샘플] label; search/filter/diff/checklist/CSV/JSON/localStorage.
+- `index.html`: public landing page; nav ↔ h2 anchors 1:1; SVG 0; JSON-LD with \uXXXX escapes; FAQ.
+- `docs/sources-matrix.md`: 37 verified source rows, HTTP status/times, non-200 attempts, regulation facts.
+- `docs/sources-verification.json`: machine-readable verification log.
+- `NOTICE`: IEA data licence notice (CC BY-NC-SA 4.0, non-commercial use) and attribution.
+- `robots.txt`, `sitemap.xml`.
+
+## Official sources
+
+- EUR-Lex 2026/2865 EN: https://eur-lex.europa.eu/eli/reg_impl/2026/2865/oj/eng
+- EUR-Lex 2025/2621 EN: https://eur-lex.europa.eu/eli/reg_impl/2025/2621/oj/eng
+- EUR-Lex 2023/956 EN: https://eur-lex.europa.eu/eli/reg/2023/956/oj/eng
+- USITC HTS REST search 2523: https://hts.usitc.gov/reststop/search?keyword=2523
+- UK Trade Tariff 2523100010: https://www.trade-tariff.service.gov.uk/commodities/2523100010
+
+## Caveats
+
+- [샘플] 프로토타입이며 법적 효력·법적 조언 없음. 실제 신고 전 EUR-Lex 원문 대조 필수.
+
+## Licensing notice — IEA data (CC BY-NC-SA 4.0)
+
+- The Annex II indirect emission default values reproduced in this pack include data from the International Energy Agency (IEA).
+- As stated in the notice attached to the Annex II source text, that IEA data is provided under **CC BY-NC-SA 4.0** (Attribution-NonCommercial-ShareAlike 4.0 International, non-commercial use only). Attribution: IEA — International Energy Agency, via European Commission, Commission Implementing Regulation (EU) 2026/2865, Annex II (OJ L 2026/2865, 2026-12-29).
+- Commercial use requires a separate licence from the IEA. This public static prototype uses [샘플] data and is not legal advice. See `NOTICE` for the full notice.

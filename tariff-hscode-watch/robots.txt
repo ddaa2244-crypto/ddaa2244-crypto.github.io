@@ -1,0 +1,4 @@
+# Tariff & HS-Code Watch - robots.txt
+User-agent: *
+Allow: /
+Sitemap: https://ddaa2244-crypto.github.io/tariff-hscode-watch/sitemap.xml

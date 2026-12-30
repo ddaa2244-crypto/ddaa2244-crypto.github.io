@@ -1,0 +1,39 @@
+# DomainFleet
+
+> DomainFleet is a $0, client-side-only prototype that turns a CSV of domains into an auditable 0-100 risk score for domain expiry, TLS certificates, SPF, DMARC, DKIM and MX, with copy-ready DNS records and a one-page A4 report.
+
+Status: Live public prototype — SIMULATED / CLIENT-SIDE ONLY (no live WHOIS, DNS or TLS lookups).
+
+## What it is
+
+- Static HTML/CSS/JS prototype: no server, no account, no network requests.
+- MODE: SIMULATED / CLIENT-SIDE ONLY. It parses a CSV you provide and applies documented rules locally. It does not perform live WHOIS, DNS or TLS lookups.
+- Scoring: six additive components sum to 100 risk points - domain expiry 35, TLS 25, SPF 15, DMARC 15, DKIM 5, MX 5. Risk bands: LOW 0-14, MODERATE 15-34, HIGH 35-59, SEVERE 60-100.
+- D-day grades: CRITICAL 14 days or fewer, WARNING 30 days or fewer, WATCH 60 days or fewer, OK beyond 60 days.
+- Sample inventory: 15 reserved example domains only (example.com, example.org, example.net, example.edu and names under the reserved .example TLD).
+- Data handling: everything stays in the browser; records are saved to localStorage under the key domainfleet.v1. Reset is available in the app.
+
+## Pages
+
+- https://ddaa2244-crypto.github.io/domainfleet/ - landing page (index.html)
+- https://ddaa2244-crypto.github.io/domainfleet/app/ - prototype dashboard (app/index.html)
+
+## Key files on this site
+
+- app/index.html - dashboard UI
+- app/domain-engine.js - pure-function scoring engine (works in browser and Node)
+- app/app.js - UI controller (filters, sorting, detail panel, copy, export, print, localStorage)
+- app/data/sample-domains.csv - sample inventory (15 rows)
+- index.html - landing page
+- docs/dns-whois-rdap-architecture.md - design for live RDAP, DNS-over-HTTPS and TLS checks on $0 free tiers, with primary sources verified 2026-12-30
+
+## What it is not
+
+- Not a live scanner and not a WHOIS, DNS or TLS client.
+- Not affiliated with any real company; all sample domains are reserved examples.
+- No pricing page, no signup, no payments, no external requests.
+
+## Standards referenced
+
+- RDAP: RFC 7482, RFC 7483, RFC 9083, RFC 9224; IANA RDAP bootstrap https://data.iana.org/rdap/dns.json
+- SPF: RFC 7208; DMARC: RFC 7489; DKIM: RFC 6376; DoH: RFC 8484; Certificate Transparency: RFC 6962

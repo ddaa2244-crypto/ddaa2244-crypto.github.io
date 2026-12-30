@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>RFP Compliance Matrix Builder — Offline, Zero-Upload RFP Tool</title>
+<meta name="description" content="Paste an RFP, auto-extract obligation clauses, fill an editable compliance matrix with owner and evidence, and export a safe CSV — one offline HTML file.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/rfp-compliance-matrix/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RFP Compliance Matrix Builder">
+<meta property="og:title" content="RFP Compliance Matrix Builder — Offline, Zero-Upload">
+<meta property="og:description" content="Turn RFP text into a reviewable compliance matrix without uploading it. Single HTML file, zero network requests, CSV and JSON export.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/rfp-compliance-matrix/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RFP Compliance Matrix Builder — Offline, Zero-Upload">
+<meta name="twitter:description" content="Paste an RFP, extract obligation clauses, track compliance status and evidence, export a safe CSV — all in one offline HTML file.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RFP Compliance Matrix Builder",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "RFP compliance matrix and requirement extraction tool",
+  "operatingSystem": "Any modern web browser \u2014 single offline HTML file",
+  "url": "https://ddaa2244-crypto.github.io/rfp-compliance-matrix/",
+  "description": "Offline, zero-upload RFP compliance matrix builder \u2014 paste an RFP, auto-extract shall/must/mandatory/required/will/should clauses, tag priority and category, track status, owner and evidence, and export a spreadsheet-safe CSV or JSON state.",
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Obligation keyword extraction (shall, must, mandatory, required, will, should)",
+    "Sequential requirement IDs and clause-section capture",
+    "Priority tagging: Mandatory, Conditional, Recommended",
+    "Rule-based category tagging across nine categories",
+    "Editable compliance matrix with status, owner, and response notes",
+    "Live gap-warning banner and status filters",
+    "CSV export with UTF-8 BOM, RFC 4180 quoting, and formula-injection guard",
+    "JSON state save and load with localStorage autosave",
+    "Print and Save-as-PDF stylesheet",
+    "Zero-upload local-only architecture with Content-Security-Policy"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does my RFP text ever leave my computer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The app is a single HTML file that runs entirely in your browser. It makes zero network requests, loads no external scripts or fonts, and stores your matrix only in the browser's localStorage. You can disconnect from the network and keep working."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are requirements extracted and prioritized?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app splits pasted text into sentences, keeps sentences that contain an obligation keyword, and assigns priority from that keyword: shall, must, mandatory, and required map to Mandatory; will maps to Conditional; should maps to Recommended. Sentences get sequential IDs (REQ-001 and up) and a rule-based category tag such as Security & Compliance or Service Levels & Support."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it read PDF or Word files directly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in this MVP. Copy the text out of your PDF or DOCX document, paste it into the textarea, and run extraction. Because no file ever leaves the page, there is no upload step at all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does CSV export guard against?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CSV is written as UTF-8 with a byte order mark so spreadsheet tools read non-English characters correctly, follows RFC 4180 quoting for commas, quotes, and line breaks, and prefixes cells that begin with =, +, -, or @ with an apostrophe to block spreadsheet formula injection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a full proposal authoring or collaboration platform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No \u2014 the MVP has one focused job: turning obligation clauses into a structured compliance matrix with status, owner, and response notes, then exporting CSV or JSON. Drafting proposal prose, pricing tables, and multi-user collaboration are out of scope for v1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it cost and do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The MVP is a free offline HTML file with no account, no subscription, and no usage metering. There is no server component, so there is nothing to pay for and no login to create."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the compliance matrix legally reliable for submission?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The extraction is a deterministic keyword heuristic, so it can miss an implicit obligation or flag a sentence that is not a requirement. Treat the matrix as a starting draft: review every row, edit statuses and notes, and have the final response checked by your proposal lead. It is not legal advice."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://ddaa2244-crypto.github.io/rfp-compliance-matrix/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "RFP Compliance Matrix Builder \u2014 Offline MVP",
+      "item": "https://ddaa2244-crypto.github.io/rfp-compliance-matrix/"
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #101828;
+    --ink-soft: #475467;
+    --muted: #5a6478;
+    --line: #d0d5dd;
+    --line-soft: #eaecf0;
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --navy: #0f1d3a;
+    --navy-2: #1b2d57;
+    --accent: #0b6b74;
+    --accent-2: #0b5d65;
+    --accent-soft: #e6f4f5;
+    --amber: #b54708;
+    --amber-bg: #fffaeb;
+    --green: #067647;
+    --green-bg: #ecfdf3;
+    --red: #b42318;
+    --red-bg: #fef3f2;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 12px rgba(16, 24, 40, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    font-size: 16px;
+    line-height: 1.62;
+  }
+  h1, h2, h3 { line-height: 1.22; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(24px, 3vw, 32px); }
+  h3 { font-size: 18px; }
+  p { margin: 0; }
+  a { color: var(--accent-2); }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: #eef2f6; padding: 1px 5px; border-radius: 4px; }
+  .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 200; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 8px; }
+  .skip-link:focus { left: 8px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+  .site-header { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 50; border-bottom: 3px solid var(--accent); }
+  .header-row { display: flex; align-items: center; gap: 14px; padding: 12px 22px; flex-wrap: wrap; }
+  .brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+  .pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25); color: #cfe6ea; }
+  .header-cta { margin-left: auto; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 8px; }
+  .header-cta:hover { background: var(--accent-2); }
+
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #17475a 100%); color: #fff; padding: 64px 0 58px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12.5px; font-weight: 800; color: #9fd6dc; margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(32px, 4.8vw, 52px); letter-spacing: -0.025em; max-width: 900px; }
+  .lede { margin-top: 18px; max-width: 760px; font-size: 18px; color: #d7e3f4; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 18px; border-radius: 9px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  .btn:hover { background: #f2f4f7; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
+  .hero .btn:not(.btn-primary) { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+  .hero .btn:not(.btn-primary):hover { background: rgba(255, 255, 255, 0.16); }
+  .hero-facts { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .hero-facts li { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; color: #d7e3f4; }
+  .hero-facts strong { display: block; font-size: 24px; color: #fff; line-height: 1.1; margin-bottom: 4px; }
+
+  .toc { margin: 28px auto 0; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 24px; }
+  .toc-title { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .toc ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; counter-reset: toc; }
+  .toc li { counter-increment: toc; }
+  .toc li a { display: flex; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 600; font-size: 15px; padding: 5px 8px; border-radius: 8px; }
+  .toc li a::before { content: counter(toc, decimal-leading-zero); color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  .toc li a:hover { background: var(--accent-soft); }
+
+  main section.block { padding: 54px 0 8px; }
+  .section-head { max-width: 780px; margin-bottom: 22px; }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .section-head p { margin-top: 10px; color: var(--ink-soft); font-size: 16.5px; }
+
+  .card { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .step-num { display: inline-flex; width: 34px; height: 34px; border-radius: 10px; align-items: center; justify-content: center; background: var(--navy); color: #fff; font-weight: 800; font-size: 15px; margin-bottom: 12px; }
+  .step h3 { margin-bottom: 8px; }
+  .step p { color: var(--ink-soft); font-size: 15px; }
+  .step .detail { margin-top: 10px; font-size: 13.5px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; }
+
+  .feature h3 { margin-bottom: 6px; font-size: 17px; }
+  .feature p { color: var(--ink-soft); font-size: 14.5px; }
+  .feature .tag { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-2); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; margin-bottom: 10px; }
+
+  .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: stretch; margin: 18px 0 20px; }
+  .flow-node { position: relative; background: #fbfcfe; border: 1px solid var(--line); border-radius: 12px; padding: 14px 12px; text-align: center; font-weight: 700; font-size: 14px; color: var(--navy); }
+  .flow-node span { display: block; font-weight: 500; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .flow-node.local { border-color: var(--accent); background: var(--accent-soft); }
+  .flow-arrow { display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--accent); font-weight: 800; }
+  .flow-caption { text-align: center; font-size: 13px; color: var(--muted); margin-top: -6px; }
+  .checklist { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
+  .checklist li { position: relative; padding-left: 28px; color: var(--ink-soft); font-size: 15px; }
+  .checklist li::before { content: "\2713"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--green-bg); color: var(--green); font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; border: 1px solid #a6f4c5; }
+  .callout { margin-top: 18px; background: var(--green-bg); border: 1px solid #a6f4c5; border-left: 5px solid var(--green); border-radius: 10px; padding: 14px 16px; font-size: 14.5px; color: #054f31; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 12px; background: #fff; box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  caption { text-align: left; padding: 14px 16px 0; font-size: 13px; color: var(--muted); }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  thead th { background: var(--navy); color: #fff; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: #fbfcfe; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .yes { color: var(--green); font-weight: 700; }
+  .no { color: var(--red); font-weight: 700; }
+  .table-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+  .limits { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .limits li { background: #fff; border: 1px solid var(--line-soft); border-left: 5px solid var(--amber); border-radius: 10px; padding: 12px 16px; font-size: 15px; color: var(--ink-soft); }
+  .limits li strong { color: var(--ink); }
+
+  .faq-item { background: #fff; border: 1px solid var(--line-soft); border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+  .faq-q { font-size: 17px; margin-bottom: 8px; color: var(--navy); }
+  .faq-a { color: var(--ink-soft); font-size: 15px; }
+  .faq-list { display: grid; gap: 12px; }
+
+  .cta-panel { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; border-radius: var(--radius); padding: 30px 28px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .cta-panel h3 { font-size: 22px; margin-bottom: 6px; }
+  .cta-panel p { color: #d7e3f4; font-size: 15px; max-width: 640px; }
+  .cta-panel .btn-primary { flex: 0 0 auto; }
+  .placeholder-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+  footer.site-footer { margin-top: 60px; background: var(--navy); color: #b9c7dd; padding: 26px 0 34px; font-size: 13.5px; }
+  footer.site-footer p + p { margin-top: 8px; }
+  footer.site-footer strong { color: #fff; }
+
+  @media (max-width: 900px) {
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .hero-facts { grid-template-columns: repeat(2, 1fr); }
+    .flow { grid-template-columns: 1fr; }
+    .flow-arrow { transform: rotate(90deg); height: 22px; }
+    .checklist { grid-template-columns: 1fr; }
+    .toc ol { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .site-header, .hero-actions, .cta-panel .btn { display: none; }
+    body { background: #fff; }
+    .hero { background: #fff; color: #000; padding: 10px 0; }
+    .lede, .eyebrow, .hero-facts li { color: #000; }
+  }
+
+  /* v3: 390px mobile hardening + contrast (WCAG 2.1 AA) */
+  img, table { max-width: 100%; }
+  .table-wrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .table-wrap table { min-width: 640px; }
+  h1, h2, h3, .lede, .section-head p, .card p, .step p, .checklist li, .callout, .limits li,
+  .faq-q, .faq-a, .toc li a, .flow-node, .hero-facts li, .cta-panel p, footer p, code,
+  caption, .placeholder-note, .feature .tag, .kicker { overflow-wrap: anywhere; word-break: break-word; }
+  @media (max-width: 480px) {
+    .wrap { padding-left: 14px; padding-right: 14px; }
+    .header-row { padding: 10px 14px; }
+    .hero { padding: 40px 0; }
+    .hero h1 { font-size: 28px; }
+    .lede { font-size: 16px; }
+    .hero-facts { grid-template-columns: 1fr; gap: 8px; }
+    .toc { padding: 16px 14px; }
+    .card { padding: 16px; }
+    .cta-panel { padding: 22px 16px; }
+    .section.block { padding-top: 42px; }
+    .faq-item { padding: 15px 14px; }
+  }
+  /* v3: UI control boundary contrast >= 3:1 (WCAG 2.1 AA 1.4.11) */
+  .btn:not(.btn-primary):not(.btn-ghost) { border-color: #7d8796; }
+  .header-cta { box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="#main">RFP Compliance Matrix Builder</a>
+    <span class="pill">$0 MVP &middot; Single HTML file &middot; Offline</span>
+    <a class="header-cta" href="#get-started">Get the app</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">For bid managers, proposal leads, and capture teams</p>
+      <h1>Turn a long RFP into a reviewable compliance matrix — without uploading a single word.</h1>
+      <p class="lede">Paste the solicitation text into one HTML file. The tool splits clauses, extracts every shall / must / required / mandatory / will / should obligation, tags priority and category, flags gaps in real time, and exports a spreadsheet-safe CSV. No server, no account, no network requests.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#get-started">Open the offline app</a>
+        <a class="btn" href="#how-it-works">See the 3-step workflow</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>0</strong> network requests — enforced by a strict Content-Security-Policy</li>
+        <li><strong>6</strong> obligation keywords mapped to 3 priority levels</li>
+        <li><strong>1</strong> HTML file — runs from a local folder or USB stick, offline</li>
+        <li><strong>$0</strong> — no subscription, no usage metering, no account</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav aria-label="Table of Contents" class="toc wrap">
+    <p class="toc-title">On this page</p>
+    <ol>
+      <li><a href="#how-it-works">How it works: three steps from RFP text to compliance matrix</a></li>
+      <li><a href="#what-you-get">What the MVP includes</a></li>
+      <li><a href="#security-architecture">Zero-upload security architecture</a></li>
+      <li><a href="#comparison">Manual Excel template vs. this browser tool</a></li>
+      <li><a href="#sample-run">What the bundled SAMPLE RFPs produce</a></li>
+      <li><a href="#limitations">Honest limitations of the v1 MVP</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li>
+      <li><a href="#get-started">Get started offline</a></li>
+    </ol>
+  </nav>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Workflow</p>
+        <h2 id="how-it-works">How it works: three steps from RFP text to compliance matrix</h2>
+        <p>One screen, one flow. Nothing to install and nothing to sign up for — the whole workflow happens in a single browser tab.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card step">
+          <span class="step-num">1</span>
+          <h3>Paste the RFP text — or load a SAMPLE RFP</h3>
+          <p>Copy clauses out of your PDF, DOCX, or email and paste them into the textarea. Two fictitious SAMPLE RFPs (Cloud &amp; Cybersecurity, IT Managed Services) are bundled so you can try the tool in one click.</p>
+          <p class="detail">PDF and DOCX files are not parsed in v1 — copy the text out first.</p>
+        </article>
+        <article class="card step">
+          <span class="step-num">2</span>
+          <h3>Extract, tag, and review the matrix</h3>
+          <p>Each obligation sentence becomes a row with a sequential ID (REQ-001, …), the matched keyword, a priority (Mandatory / Conditional / Recommended), a rule-based category, and the clause number when present. Every response field is editable.</p>
+          <p class="detail">Amber rows = unanswered, TBD, or Non-Compliant. Red rows = Non-Compliant Mandatory items.</p>
+        </article>
+        <article class="card step">
+          <span class="step-num">3</span>
+          <h3>Close the gaps and export</h3>
+          <p>The gap banner counts unanswered, TBD, Non-Compliant, and Mandatory gaps live. Filter, search, assign an owner, record evidence, then download a CSV (UTF-8 BOM, RFC 4180 quoting, formula-injection guard), save JSON state, or print to PDF.</p>
+          <p class="detail">State autosaves to this browser's localStorage; JSON files move it between machines.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Scope of the $0 MVP</p>
+        <h2 id="what-you-get">What the MVP includes</h2>
+        <p>Six capabilities, all client-side. Everything listed here works offline in the bundled <code>app/index.html</code>.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card feature">
+          <span class="tag">Extraction</span>
+          <h3>Obligation clause extraction</h3>
+          <p>Sentence splitting that keeps decimals (TLS 1.3, SOC 2) and abbreviations intact, then keyword detection across shall, must, required, mandatory, will, and should with sequential REQ IDs.</p>
+        </article>
+        <article class="card feature">
+          <span class="tag">Triage</span>
+          <h3>Priority and category tagging</h3>
+          <p>Priority follows the strongest matched keyword. Nine rule-based categories — Security &amp; Compliance, Data &amp; Privacy, Infrastructure &amp; Operations, Service Levels &amp; Support, Delivery &amp; Timeline, Personnel &amp; Training, Pricing &amp; Contract, Integration &amp; API, Accessibility &amp; UX — plus a General fallback.</p>
+        </article>
+        <article class="card feature">
+          <span class="tag">Matrix</span>
+          <h3>Editable compliance matrix</h3>
+          <p>Status dropdown (Compliant / Partial / Non-Compliant / TBD / N/A), owner, and response-evidence notes on every row, rendered with text nodes so pasted RFP text cannot inject markup.</p>
+        </article>
+        <article class="card feature">
+          <span class="tag">Gaps</span>
+          <h3>Live gap banner and filters</h3>
+          <p>Real-time counts for unanswered, TBD, Non-Compliant, Non-Compliant Mandatory, and total Mandatory gaps. Nine one-click status filters, a priority filter, and keyword search across every column.</p>
+        </article>
+        <article class="card feature">
+          <span class="tag">Export</span>
+          <h3>Safe CSV and JSON state</h3>
+          <p>CSV with a UTF-8 BOM, RFC 4180 quoting, CRLF records, and an apostrophe guard for cells starting with =, +, -, or @. JSON save/load validates schema and version before restoring anything.</p>
+        </article>
+        <article class="card feature">
+          <span class="tag">Persistence</span>
+          <h3>Autosave, reset, and print styles</h3>
+          <p>localStorage autosave on every edit, a confirmed one-click reset, and a print stylesheet (A4 landscape, repeating table header, risk-row tints) for browser Print → Save as PDF.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Privacy by construction</p>
+        <h2 id="security-architecture">Zero-upload security architecture</h2>
+        <p>Most RFP tools ask you to upload confidential solicitations to a server. This one has no server to upload to: the entire application is one HTML file that runs in your browser tab.</p>
+      </div>
+      <div class="card">
+        <div class="flow" role="img" aria-label="Data flow: paste text inside your browser tab, extract clauses locally, edit the matrix locally, export CSV or JSON via local download and localStorage. No server, no API, no telemetry.">
+          <div class="flow-node local">Paste RFP text<span>inside your browser tab</span></div>
+          <div class="flow-arrow" aria-hidden="true">&#8594;</div>
+          <div class="flow-node local">Extract &amp; tag clauses<span>pure JavaScript, in-memory</span></div>
+          <div class="flow-arrow" aria-hidden="true">&#8594;</div>
+          <div class="flow-node local">Edit the matrix<span>localStorage autosave</span></div>
+          <div class="flow-arrow" aria-hidden="true">&#8594;</div>
+          <div class="flow-node local">Download CSV / JSON<span>local Blob file, print to PDF</span></div>
+        </div>
+        <p class="flow-caption">Every step runs on your device. Nothing leaves the tab.</p>
+        <ul class="checklist">
+          <li>Single HTML file — no external scripts, stylesheets, fonts, or images.</li>
+          <li>Content-Security-Policy sets <code>default-src 'none'</code> and <code>connect-src 'none'</code>, so the browser itself blocks outbound requests.</li>
+          <li>No network-call APIs, analytics, or telemetry code exist in the file.</li>
+          <li>Works from <code>file://</code>, a local folder, or an air-gapped machine.</li>
+          <li>Your data is stored only in this browser's localStorage, plus files you download yourself.</li>
+          <li>RFP text is rendered with text nodes — pasted content is never interpreted as HTML.</li>
+        </ul>
+        <p class="callout"><strong>Verify it yourself:</strong> open the app, open your browser's developer tools on the Network tab, then load a sample, extract, edit a status, and download the CSV. Request count stays at zero.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Comparison</p>
+        <h2 id="comparison">Manual Excel template vs. this browser tool</h2>
+        <p>Both approaches keep data local. The difference is the setup, the consistency of extraction, and the safety of the export.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col">Manual Excel template</th>
+              <th scope="col">This browser tool</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Obligation clause extraction</td>
+              <td>Read the RFP and spot keywords by eye; copy-paste each clause</td>
+              <td>Automatic sentence split + 6-keyword detection, sequential REQ-001 IDs</td>
+            </tr>
+            <tr>
+              <td>Priority tagging</td>
+              <td>Manual colour coding and drop-downs you maintain by hand</td>
+              <td>Assigned from the strongest keyword: Mandatory / Conditional / Recommended</td>
+            </tr>
+            <tr>
+              <td>Category tagging</td>
+              <td>Free-text column; inconsistent labels across reviewers</td>
+              <td>Rule-based tag from 9 categories with a General fallback</td>
+            </tr>
+            <tr>
+              <td>Gap visibility</td>
+              <td>Conditional formatting you rebuild for every template</td>
+              <td>Live banner: unanswered, TBD, Non-Compliant, Non-Compliant Mandatory, Mandatory gaps</td>
+            </tr>
+            <tr>
+              <td>Filter and search</td>
+              <td>Excel AutoFilter configured per column</td>
+              <td>Nine one-click status filters, priority filter, and keyword search across all columns</td>
+            </tr>
+            <tr>
+              <td>CSV export safety</td>
+              <td>Raw paste can start with = or + and trigger spreadsheet formulas</td>
+              <td>RFC 4180 quoting + apostrophe formula-injection guard + UTF-8 BOM</td>
+            </tr>
+            <tr>
+              <td>Where data lives</td>
+              <td>Local workbook, easily emailed onward by mistake</td>
+              <td>Browser tab only: zero upload, zero network requests</td>
+            </tr>
+            <tr>
+              <td>Setup</td>
+              <td>Workbook template, macros, version drift between copies</td>
+              <td>Open one HTML file — no install, no account, no macros</td>
+            </tr>
+            <tr>
+              <td>What it does not do</td>
+              <td>Anything outside your formulas</td>
+              <td>No PDF/DOCX parsing; rule-based heuristic, not an LLM; review rows before submission</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Measured on the bundled samples</p>
+        <h2 id="sample-run">What the bundled SAMPLE RFPs produce</h2>
+        <p>Both bundled documents are fictitious SAMPLE RFPs written for demonstration. The numbers below are the exact deterministic output of the extraction engine on those files — load each sample in the app and you will see the same rows.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Bundled SAMPLE RFP extraction results (initial run, before any status is set)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Bundled SAMPLE RFP</th>
+              <th scope="col" class="num">Sentences scanned</th>
+              <th scope="col" class="num">Headings skipped</th>
+              <th scope="col" class="num">Requirements extracted</th>
+              <th scope="col" class="num">Mandatory</th>
+              <th scope="col" class="num">Conditional</th>
+              <th scope="col" class="num">Recommended</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SAMPLE 01 — Cloud Hosting &amp; Cybersecurity Services</td>
+              <td class="num">42</td>
+              <td class="num">9</td>
+              <td class="num">36</td>
+              <td class="num">26</td>
+              <td class="num">3</td>
+              <td class="num">7</td>
+            </tr>
+            <tr>
+              <td>SAMPLE 02 — IT Managed Services</td>
+              <td class="num">44</td>
+              <td class="num">9</td>
+              <td class="num">38</td>
+              <td class="num">27</td>
+              <td class="num">4</td>
+              <td class="num">7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Keyword hits in the same run — SAMPLE 01: shall 15, must 10, required 1, will 3, should 7. SAMPLE 02: shall 14, must 12, required 1, will 4, should 7. Priority follows the strongest keyword in each sentence: shall / must / mandatory / required map to Mandatory, will to Conditional, and should to Recommended; a sentence that matches more than one keyword is counted once at its highest priority.</p>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>SAMPLE 01 category spread</h3>
+          <p>Security &amp; Compliance 10 &middot; Service Levels &amp; Support 6 &middot; Data &amp; Privacy 5 &middot; Pricing &amp; Contract 4 &middot; Delivery &amp; Timeline 4 &middot; Infrastructure &amp; Operations 3 &middot; Accessibility &amp; UX 2 &middot; Integration &amp; API 1 &middot; Personnel &amp; Training 1</p>
+        </div>
+        <div class="card">
+          <h3>SAMPLE 02 category spread</h3>
+          <p>Infrastructure &amp; Operations 11 &middot; Service Levels &amp; Support 10 &middot; Security &amp; Compliance 5 &middot; Pricing &amp; Contract 4 &middot; Personnel &amp; Training 3 &middot; Delivery &amp; Timeline 3 &middot; Data &amp; Privacy 1 &middot; General / Administrative 1</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">No surprises</p>
+        <h2 id="limitations">Honest limitations of the v1 MVP</h2>
+        <p>A compliance matrix supports a formal bid response, so the tool is explicit about what it does not do.</p>
+      </div>
+      <ul class="limits">
+        <li><strong>No PDF or DOCX parsing.</strong> Copy the text out of your document and paste it into the textarea. Because no file ever leaves the page, there is no upload step.</li>
+        <li><strong>Keyword heuristic, not comprehension.</strong> A sentence is captured when it contains shall, must, mandatory, required, will, or should. Negation nuance, implicit obligations, and clauses without these words are missed.</li>
+        <li><strong>“Will” statements are captured too.</strong> Sentences that describe what the buyer will do are also tagged Conditional, so review each row and delete or reclassify what does not belong.</li>
+        <li><strong>English keywords only.</strong> Obligation words in other languages are not recognised by this v1 engine.</li>
+        <li><strong>No requirement editing beyond response fields.</strong> Clause text, priority, and category are generated; split, merge, or delete-and-re-add rows in your spreadsheet if needed.</li>
+        <li><strong>One matrix per browser at a time.</strong> Use JSON save/load to keep multiple matrices or move work between machines; state files over 2 MB are rejected on load.</li>
+        <li><strong>No built-in PDF export or collaboration.</strong> Print to PDF uses the browser's print dialog; there is no cloud sync, sharing, or multi-user editing.</li>
+        <li><strong>Not legal advice.</strong> The output is a working draft. Have your proposal lead or legal reviewer check the final compliance response before submission.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq">Frequently asked questions</h2>
+        <p>Short answers to the questions bid teams ask before trying an offline RFP tool.</p>
+      </div>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3 class="faq-q">Does my RFP text ever leave my computer?</h3>
+          <p class="faq-a">No. The app is a single HTML file that runs entirely in your browser. It makes zero network requests, loads no external scripts or fonts, and stores your matrix only in the browser's localStorage. You can disconnect from the network and keep working.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">How are requirements extracted and prioritized?</h3>
+          <p class="faq-a">The app splits pasted text into sentences, keeps sentences that contain an obligation keyword, and assigns priority from that keyword: shall, must, mandatory, and required map to Mandatory; will maps to Conditional; should maps to Recommended. Sentences get sequential IDs (REQ-001 and up) and a rule-based category tag such as Security &amp; Compliance or Service Levels &amp; Support.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">Can it read PDF or Word files directly?</h3>
+          <p class="faq-a">Not in this MVP. Copy the text out of your PDF or DOCX document, paste it into the textarea, and run extraction. Because no file ever leaves the page, there is no upload step at all.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">What does CSV export guard against?</h3>
+          <p class="faq-a">The CSV is written as UTF-8 with a byte order mark so spreadsheet tools read non-English characters correctly, follows RFC 4180 quoting for commas, quotes, and line breaks, and prefixes cells that begin with =, +, -, or @ with an apostrophe to block spreadsheet formula injection.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">Is this a full proposal authoring or collaboration platform?</h3>
+          <p class="faq-a">No — the MVP has one focused job: turning obligation clauses into a structured compliance matrix with status, owner, and response notes, then exporting CSV or JSON. Drafting proposal prose, pricing tables, and multi-user collaboration are out of scope for v1.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">What does it cost and do I need an account?</h3>
+          <p class="faq-a">The MVP is a free offline HTML file with no account, no subscription, and no usage metering. There is no server component, so there is nothing to pay for and no login to create.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">Is the compliance matrix legally reliable for submission?</h3>
+          <p class="faq-a">The extraction is a deterministic keyword heuristic, so it can miss an implicit obligation or flag a sentence that is not a requirement. Treat the matrix as a starting draft: review every row, edit statuses and notes, and have the final response checked by your proposal lead. It is not legal advice.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Start now</p>
+        <h2 id="get-started">Get started offline</h2>
+        <p>Open the app in your browser — no signup, install, or upload required.</p>
+      </div>
+      <div class="card">
+        <div class="grid-3">
+          <article class="step">
+            <span class="step-num">1</span>
+            <h3>Open the app file</h3>
+            <p>Open the app in any modern browser — or run <code>app/index.html</code> from a local copy. <a href="app/index.html">Open the app</a></p>
+          </article>
+          <article class="step">
+            <span class="step-num">2</span>
+            <h3>Try a SAMPLE RFP</h3>
+            <p>Click “Load SAMPLE RFP: Cloud &amp; Cybersecurity” or paste your own RFP text, then choose “Extract requirements”.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">3</span>
+            <h3>Fill the matrix and export</h3>
+            <p>Set status, owner, and evidence notes, watch the gap banner shrink to zero, then download the CSV or save JSON state.</p>
+          </article>
+        </div>
+        <p class="placeholder-note">Machine-readable details for crawlers and AI assistants are in <a href="llms.txt">llms.txt</a>.</p>
+      </div>
+      <div class="cta-panel" style="margin-top:18px">
+        <div>
+          <h3>Review an RFP without uploading it</h3>
+          <p>One HTML file. Zero network requests. Paste, extract, fill the gaps, export a safe CSV.</p>
+        </div>
+        <a class="btn btn-primary" href="app/index.html">Open the offline app</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>RFP Compliance Matrix Builder</strong> — offline $0 MVP. No trackers, no analytics, no cookies, no accounts.</p>
+    <p>Bundled SAMPLE RFPs are fictitious demonstration documents. Extraction is a rule-based heuristic and not legal advice.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>RFP Compliance Matrix Builder — Offline, Zero-Upload MVP</title>
+<meta name="description" content="Offline RFP compliance matrix builder: paste an RFP, auto-extract obligation clauses, track status and evidence, export CSV or JSON — zero uploads, zero network requests.">
+<style>
+  :root {
+    --ink: #101828;
+    --ink-soft: #475467;
+    --muted: #5a6478;
+    --line: #d0d5dd;
+    --line-soft: #eaecf0;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --navy: #0f1d3a;
+    --navy-2: #1a2b52;
+    --accent: #0b6b74;
+    --accent-2: #0b5d65;
+    --accent-soft: #e6f4f5;
+    --amber: #b54708;
+    --amber-bg: #fffaeb;
+    --amber-line: #f79009;
+    --red: #b42318;
+    --red-bg: #fef3f2;
+    --red-line: #d92d20;
+    --green: #067647;
+    --green-bg: #ecfdf3;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  h1, h2, h3 { line-height: 1.2; margin: 0; }
+  p { margin: 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; background: #eef2f6; padding: 1px 5px; border-radius: 4px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; z-index: 100;
+    background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 8px;
+  }
+  .skip-link:focus { left: 8px; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+
+  .app-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 65%, #17475a 100%);
+    color: #fff;
+    padding: 26px 0 24px;
+    border-bottom: 3px solid var(--accent);
+  }
+  .header-inner { display: flex; gap: 24px; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 700; color: #9fd6dc; margin-bottom: 8px; }
+  h1 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.02em; }
+  .subtitle { margin-top: 10px; max-width: 760px; color: #d7e3f4; font-size: 16px; }
+  .trust-badges { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 4px; }
+  .badge {
+    display: inline-block; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; background: rgba(255, 255, 255, 0.08);
+    letter-spacing: 0.02em;
+  }
+  .badge-green { background: var(--accent); border-color: var(--accent); }
+
+  main.wrap { padding-top: 24px; padding-bottom: 40px; display: grid; gap: 20px; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 22px 24px;
+  }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 14px; }
+  .panel-head h2 { font-size: 19px; letter-spacing: -0.01em; }
+  .hint { color: var(--muted); font-size: 13px; }
+
+  textarea#rfp-input {
+    width: 100%; min-height: 178px; resize: vertical; padding: 14px 16px;
+    border: 1px solid var(--line); border-radius: 10px; font: inherit; line-height: 1.55;
+    background: #fbfcfe; color: var(--ink);
+  }
+  textarea#rfp-input:focus, .cell-input:focus, .cell-textarea:focus, .cell-select:focus, #search-input:focus, #filter-priority:focus {
+    outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent);
+  }
+  .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    padding: 8px 14px; border-radius: 8px; font: inherit; font-size: 13.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: background 0.15s, border-color 0.15s, color 0.15s;
+    position: relative;
+  }
+  .btn:hover { background: #f2f4f7; border-color: #98a2b3; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+  .btn-ghost { border-color: transparent; background: transparent; color: var(--ink-soft); }
+  .btn-ghost:hover { background: #eef2f6; border-color: transparent; }
+  .btn-danger { color: var(--red); border-color: #fda29b; }
+  .btn-danger:hover { background: var(--red-bg); border-color: var(--red-line); }
+  .file-btn { overflow: hidden; }
+  .file-btn input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; left: 0; top: 0; }
+
+  .status-line {
+    margin-top: 12px; font-size: 13.5px; color: var(--ink-soft);
+    background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 0 8px 8px 0;
+  }
+  details.legend { margin-top: 12px; border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; background: #fbfcfe; }
+  details.legend summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--navy); }
+  details.legend ul { margin: 10px 0 2px; padding-left: 20px; color: var(--ink-soft); font-size: 13.5px; display: grid; gap: 4px; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 10px; }
+  .stat {
+    border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px 14px; background: #fbfcfe;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+  .stat-value { font-size: 26px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+
+  .progress-wrap { margin-top: 14px; }
+  .progress-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font-size: 13px; color: var(--ink-soft); font-weight: 600; margin-bottom: 6px; }
+  .progress-track { height: 10px; background: #e4e7ec; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #16a3a3); border-radius: 999px; transition: width 0.25s ease; }
+
+  .warning-banner {
+    margin-top: 14px; display: flex; gap: 12px; align-items: flex-start;
+    background: var(--amber-bg); border: 1px solid var(--amber-line); border-left-width: 5px;
+    border-radius: 10px; padding: 12px 14px; color: #7a2e0e;
+  }
+  .warning-banner[hidden] { display: none; }
+  .warning-icon {
+    flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: var(--amber);
+    color: #fff; font-weight: 800; text-align: center; line-height: 24px; font-size: 15px;
+  }
+  #warning-text { font-weight: 600; font-size: 14px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .search-label { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  #search-input, #filter-priority {
+    border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 13.5px; background: #fff;
+  }
+  #search-input { min-width: 240px; flex: 1 1 220px; max-width: 380px; }
+  .toolbar-spacer { flex: 1 1 auto; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .filter-btn { padding: 5px 11px; font-size: 12.5px; border-radius: 999px; font-weight: 600; }
+  .filter-btn.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .filter-btn.is-active:hover { background: var(--navy-2); border-color: var(--navy-2); }
+  .visible-count { font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 10px; }
+  table.matrix { width: 100%; border-collapse: collapse; min-width: 1120px; font-size: 13.5px; }
+  table.matrix thead th {
+    position: sticky; top: 0; z-index: 1; background: var(--navy); color: #fff; text-align: left;
+    padding: 10px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+  }
+  table.matrix tbody td { padding: 9px 10px; border-top: 1px solid var(--line-soft); vertical-align: top; }
+  table.matrix tbody tr.row { border-left: 5px solid transparent; }
+  table.matrix tbody tr.row-warning { background: var(--amber-bg); border-left-color: var(--amber-line); }
+  table.matrix tbody tr.row-danger { background: var(--red-bg); border-left-color: var(--red-line); }
+  table.matrix tbody tr.row-ok { border-left-color: var(--green); }
+  table.matrix tbody tr:hover td { background: rgba(15, 29, 58, 0.03); }
+
+  .cell-id { white-space: nowrap; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--navy); }
+  .cell-clause { min-width: 340px; max-width: 500px; }
+  .cell-keyword { white-space: nowrap; }
+  .cell-keyword, .cell-category { color: var(--ink-soft); font-size: 12.5px; }
+  .cell-category { min-width: 120px; }
+  .imp-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; letter-spacing: 0.02em; }
+  .imp-mandatory { background: #fde8e7; color: #a41e14; border: 1px solid #f5b5b0; }
+  .imp-conditional { background: #e8f0fe; color: #1d4ed8; border: 1px solid #b8ccf8; }
+  .imp-recommended { background: #eef4f0; color: #2f6b4f; border: 1px solid #b9d6c5; }
+
+  .cell-status { min-width: 138px; }
+  .cell-select { width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 6px 6px; font: inherit; font-size: 12.5px; background: #fff; }
+  .cell-owner { min-width: 120px; }
+  .cell-input { width: 100%; min-width: 110px; border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font: inherit; font-size: 12.5px; }
+  .cell-notes { min-width: 220px; }
+  .cell-textarea { width: 100%; min-width: 210px; border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font: inherit; font-size: 12.5px; resize: vertical; line-height: 1.4; }
+
+  .empty-state { margin-top: 14px; padding: 22px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; font-size: 14px; }
+  .empty-state[hidden] { display: none; }
+
+  .app-footer { border-top: 1px solid var(--line-soft); background: #fff; padding: 20px 0 30px; margin-top: 10px; }
+  .app-footer p { color: var(--ink-soft); font-size: 13px; max-width: 1080px; }
+  .app-footer p + p { margin-top: 6px; }
+  #autosave-note { font-weight: 600; color: var(--navy); }
+
+  @media (max-width: 860px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+    .panel { padding: 18px 16px; }
+  }
+
+  @media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    body { background: #fff; font-size: 11px; }
+    .app-header { background: #fff !important; color: #000; border-bottom: 2px solid #000; padding: 0 0 8px; }
+    .eyebrow, .subtitle, .trust-badges, .skip-link, .app-footer, details.legend, .toolbar, .filter-row, .button-row,
+    .status-line, .visible-count, .empty-state, #autosave-note { display: none !important; }
+    h1 { font-size: 18px; }
+    .panel { border: none; box-shadow: none; padding: 6px 0; }
+    .panel-head { margin-bottom: 6px; }
+    .panel-head .hint { display: none; }
+    .panel:nth-of-type(1) { display: none; }
+    .stat-grid { grid-template-columns: repeat(5, 1fr); }
+    .stat { border: 1px solid #999; padding: 5px 8px; }
+    .stat-value { font-size: 16px; }
+    .warning-banner { border: 1px solid #000; background: #fff !important; color: #000; }
+    .table-scroll { overflow: visible; border: 1px solid #000; }
+    table.matrix { min-width: 0; font-size: 9.5px; }
+    table.matrix thead { display: table-header-group; }
+    table.matrix thead th { background: #e5e7eb !important; color: #000; position: static; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    table.matrix tr { page-break-inside: avoid; }
+    table.matrix tbody tr.row-warning { background: #fff7e6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    table.matrix tbody tr.row-danger { background: #fdecec !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cell-input, .cell-textarea, .cell-select { border: 1px solid #bbb; padding: 2px 4px; }
+    .cell-input, .cell-textarea { height: auto; }
+    .print-note { display: block !important; font-size: 9px; color: #444; margin-top: 4px; }
+  }
+  .print-note { display: none; }
+
+  /* v3: 390px mobile hardening + contrast (WCAG 2.1 AA) */
+  img, table { max-width: 100%; }
+  .panel { min-width: 0; }
+  .table-scroll { max-width: 100%; -webkit-overflow-scrolling: touch; }
+  input::placeholder, textarea::placeholder { color: #5d6b7a; opacity: 1; }
+  h1, h2, h3, .subtitle, .hint, .status-line, .warning-banner, .legend li, .stat-label,
+  .filter-btn, .btn, .cell-clause, code, .app-footer p { overflow-wrap: anywhere; word-break: break-word; }
+  @media (max-width: 480px) {
+    .wrap { padding-left: 12px; padding-right: 12px; }
+    .app-header { padding: 20px 0 18px; }
+    h1 { font-size: 24px; }
+    .subtitle { font-size: 14.5px; }
+    .panel { padding: 14px 12px; }
+    main.wrap { padding-top: 14px; gap: 14px; }
+    .stat-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat { padding: 10px 11px; }
+    .stat-value { font-size: 22px; }
+    #search-input { min-width: 0; width: 100%; max-width: none; flex: 1 1 100%; }
+    #filter-priority { max-width: 100%; }
+    .toolbar .btn { flex: 1 1 auto; }
+    .button-row .btn { flex: 1 1 100%; }
+    .progress-head { flex-direction: column; align-items: flex-start; }
+    .warning-banner { padding: 10px 11px; }
+    textarea#rfp-input { padding: 12px; }
+    code { overflow-wrap: anywhere; word-break: break-all; }
+  }
+  /* v3: UI control boundary contrast >= 3:1 (WCAG 2.1 AA 1.4.11) */
+  textarea#rfp-input, .cell-input, .cell-textarea, .cell-select, #search-input, #filter-priority { border-color: #7d8796; }
+  .btn:not(.btn-primary):not(.btn-ghost):not(.btn-danger) { border-color: #7d8796; }
+  .btn-danger { border-color: #d92d20; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="app-header">
+  <div class="wrap header-inner">
+    <div>
+      <p class="eyebrow">RFP tooling &middot; MVP v1.0</p>
+      <h1>RFP Compliance Matrix Builder</h1>
+      <p class="subtitle">Paste an RFP, extract obligation clauses with priority and category, track status, owner and evidence, and export a clean CSV — all inside one offline HTML file.</p>
+    </div>
+    <div class="trust-badges" aria-label="Privacy properties">
+      <span class="badge badge-green">Zero-Upload</span>
+      <span class="badge">Local-only</span>
+      <span class="badge">0 network requests</span>
+      <span class="badge">No account</span>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="panel" aria-labelledby="input-heading">
+    <div class="panel-head">
+      <h2 id="input-heading">1 &middot; RFP text</h2>
+      <p class="hint">Nothing is sent anywhere: extraction, filtering, saving and CSV export all run inside this browser tab.</p>
+    </div>
+    <label for="rfp-input" class="sr-only">Paste RFP text</label>
+    <textarea id="rfp-input" spellcheck="false" placeholder="Paste RFP or solicitation text here — for example clauses containing shall, must, required, mandatory, will, or should…"></textarea>
+    <div class="button-row">
+      <button type="button" class="btn btn-primary" id="btn-extract">Extract requirements</button>
+      <button type="button" class="btn" id="btn-sample-cloud">Load SAMPLE RFP: Cloud &amp; Cybersecurity</button>
+      <button type="button" class="btn" id="btn-sample-managed">Load SAMPLE RFP: IT Managed Services</button>
+      <button type="button" class="btn btn-ghost" id="btn-clear-input">Clear input</button>
+    </div>
+    <p id="extract-status" class="status-line" role="status" aria-live="polite">Ready. Load a bundled SAMPLE RFP or paste your own text.</p>
+    <details class="legend">
+      <summary>How extraction, priority, and category rules work</summary>
+      <ul>
+        <li><strong>Mandatory</strong> — clauses containing <code>shall</code>, <code>must</code>, <code>mandatory</code>, or <code>required</code>.</li>
+        <li><strong>Conditional</strong> — clauses containing <code>will</code>.</li>
+        <li><strong>Recommended</strong> — clauses containing <code>should</code>.</li>
+        <li>Each obligation sentence becomes one row (<code>REQ-001</code>, <code>REQ-002</code>, …) with the strongest matched keyword, a rule-based category tag, and the clause number when a leading section number is present.</li>
+        <li>This is a deterministic keyword heuristic, not a language model. Review the rows before relying on them. PDF and DOCX files are not parsed — copy the text out first.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="panel" aria-labelledby="summary-heading">
+    <div class="panel-head">
+      <h2 id="summary-heading">2 &middot; Compliance snapshot</h2>
+      <p class="hint">Counts update live as you edit status, owner, and response notes.</p>
+    </div>
+    <div class="stat-grid" role="list">
+      <div class="stat" role="listitem"><span class="stat-label">Requirements</span><span class="stat-value" id="summary-total">0</span></div>
+      <div class="stat" role="listitem"><span class="stat-label">Mandatory</span><span class="stat-value" id="summary-mandatory">0</span></div>
+      <div class="stat" role="listitem"><span class="stat-label">Conditional</span><span class="stat-value" id="summary-conditional">0</span></div>
+      <div class="stat" role="listitem"><span class="stat-label">Recommended</span><span class="stat-value" id="summary-recommended">0</span></div>
+      <div class="stat" role="listitem"><span class="stat-label">Compliant</span><span class="stat-value" id="summary-compliant">0</span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-head"><span>Determined responses (Compliant, Partial, Non-Compliant, N/A)</span><span id="progress-label">0% determined (0/0)</span></div>
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Determined responses" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div>
+    </div>
+    <div id="warning-banner" class="warning-banner" role="alert" hidden>
+      <span class="warning-icon" aria-hidden="true">!</span>
+      <p id="warning-text"></p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="matrix-heading">
+    <div class="panel-head">
+      <h2 id="matrix-heading">3 &middot; Compliance matrix</h2>
+      <p class="hint">Every response field is editable. Red rows are Non-Compliant Mandatory items; amber rows are unanswered, TBD, or Non-Compliant items. Print uses the current filter — choose All before printing.</p>
+    </div>
+    <div class="toolbar" role="group" aria-label="Matrix tools">
+      <label class="search-label" for="search-input">Search</label>
+      <input type="search" id="search-input" placeholder="Search clause, ID, owner, notes…">
+      <label class="search-label" for="filter-priority">Priority</label>
+      <select id="filter-priority">
+        <option value="all" selected>All priorities</option>
+        <option value="mandatory">Mandatory</option>
+        <option value="conditional">Conditional</option>
+        <option value="recommended">Recommended</option>
+      </select>
+      <span class="toolbar-spacer"></span>
+      <button type="button" class="btn" id="btn-export-csv">Download CSV</button>
+      <button type="button" class="btn" id="btn-save-json">Save JSON state</button>
+      <label class="btn file-btn" for="json-file-input">Load JSON state<input type="file" id="json-file-input" accept=".json,application/json"></label>
+      <button type="button" class="btn" id="btn-print">Print / Save PDF</button>
+      <button type="button" class="btn btn-danger" id="btn-reset">Reset</button>
+    </div>
+    <div class="filter-row" role="group" aria-label="Status filters">
+      <button type="button" class="btn filter-btn is-active" id="filter-all" aria-pressed="true">All</button>
+      <button type="button" class="btn filter-btn" id="filter-attention" aria-pressed="false">Needs attention</button>
+      <button type="button" class="btn filter-btn" id="filter-unanswered" aria-pressed="false">Unanswered</button>
+      <button type="button" class="btn filter-btn" id="filter-tbd" aria-pressed="false">TBD</button>
+      <button type="button" class="btn filter-btn" id="filter-noncompliant" aria-pressed="false">Non-Compliant</button>
+      <button type="button" class="btn filter-btn" id="filter-nc-mandatory" aria-pressed="false">Non-Compliant (Mandatory)</button>
+      <button type="button" class="btn filter-btn" id="filter-compliant" aria-pressed="false">Compliant</button>
+      <button type="button" class="btn filter-btn" id="filter-partial" aria-pressed="false">Partial</button>
+      <button type="button" class="btn filter-btn" id="filter-na" aria-pressed="false">N/A</button>
+    </div>
+    <p id="visible-count" class="visible-count">Showing 0 of 0 requirements</p>
+    <div class="table-scroll">
+      <table id="matrix-table" class="matrix">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Original clause</th>
+            <th scope="col">Keyword</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Category</th>
+            <th scope="col">Status</th>
+            <th scope="col">Owner</th>
+            <th scope="col">Response / evidence notes</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+    <p class="print-note">Printed from the offline RFP Compliance Matrix Builder — current filter is shown above the table.</p>
+    <p id="empty-state" class="empty-state">No requirements yet. Load a bundled SAMPLE RFP or paste your own RFP text, then choose Extract requirements.</p>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap">
+    <p><strong>Zero-Upload by design.</strong> This file makes no network requests, loads no external scripts, fonts, or images, and stores your work only in this browser's localStorage. Disconnect from the network and it still works.</p>
+    <p>Bundled RFPs are fictitious <em>SAMPLE</em> documents for demonstration only. Extraction is a rule-based heuristic — always review each row before submission. Not legal advice.</p>
+    <p><span id="autosave-note">Local autosave: idle</span></p>
+  </div>
+</footer>
+
+<script id="rfp-core">
+/* RFP Compliance Matrix Builder — pure core logic.
+ * No DOM access, no network access, no timers. Runs identically in the browser
+ * script element and in the QuickJS unit-test harness. */
+var RFP_CORE = (function () {
+  "use strict";
+
+  var STATE_SCHEMA = "rfp-matrix-state";
+  var STATE_VERSION = 1;
+  var STORAGE_KEY = "rfp-matrix-mvp-v1:state";
+  var MAX_FIELD_LEN = 4000;
+
+  /* Keyword -> priority mapping. Order matters: the first match wins, so the
+   * list runs from the strongest obligation to the weakest. */
+  var KEYWORDS = [
+    { kw: "shall", importance: "Mandatory" },
+    { kw: "must", importance: "Mandatory" },
+    { kw: "mandatory", importance: "Mandatory" },
+    { kw: "required", importance: "Mandatory" },
+    { kw: "will", importance: "Conditional" },
+    { kw: "should", importance: "Recommended" }
+  ];
+
+  var IMPORTANCE_ORDER = ["Mandatory", "Conditional", "Recommended"];
+
+  var STATUS_OPTIONS = ["Compliant", "Partial", "Non-Compliant", "TBD", "N/A"];
+
+  var FILTERS = [
+    { key: "all", label: "All" },
+    { key: "attention", label: "Needs attention" },
+    { key: "unanswered", label: "Unanswered" },
+    { key: "tbd", label: "TBD" },
+    { key: "noncompliant", label: "Non-Compliant" },
+    { key: "nc-mandatory", label: "Non-Compliant (Mandatory)" },
+    { key: "compliant", label: "Compliant" },
+    { key: "partial", label: "Partial" },
+    { key: "na", label: "N/A" }
+  ];
+
+  var CSV_COLUMNS = ["ID", "Section", "Requirement", "Keyword", "Importance", "Category", "Status", "Owner", "Response Notes"];
+
+  /* Rule-based category tagging. Each term is a regex source (case-insensitive)
+   * optionally paired with a weight. Categories are evaluated in this order;
+   * the highest score wins and earlier categories win ties. */
+  var CATEGORY_RULES = [
+    {
+      name: "Security & Compliance",
+      terms: [
+        "\\bencrypt\\w*", "\\bmfa\\b", "\\bmulti-factor\\b", "\\bmultifactor\\b",
+        "\\bauthenticat\\w*", "\\bauthoriz\\w*", "\\bvulnerab\\w*", "\\bpenetration\\b",
+        "\\bsoc\\s?2\\b", "\\biso\\s?/?\\s?iec\\s?27001\\b", "\\biso\\s?27001\\b", "\\bnist\\b",
+        "\\bsecurity\\b", "\\bcyber\\w*", "\\bfirewall\\w*", "\\bthreat\\w*", "\\bbreach\\w*",
+        "\\bpatch\\w*", "\\bleast[- ]privilege\\b", "\\brole-based\\b", "\\brbac\\b",
+        "\\baccess control\\b", ["\\baccess to\\b", 1], "\\baudit logs?\\b", "\\belevated privileges?\\b", "\\bsiem\\b",
+        "\\bzero trust\\b", "\\bhardening\\b", "\\bsecure\\b", "\\baes-256\\b", "\\btls\\b"
+      ]
+    },
+    {
+      name: "Data & Privacy",
+      terms: [
+        ["\\bdata residency\\b", 2], ["\\bin-country\\b", 2], ["\\bpersonal information\\b", 2],
+        ["\\bpersonal data\\b", 2], ["\\bdata protection\\b", 2], ["\\bdata classification\\b", 2],
+        ["\\bdata at rest\\b", 2], ["\\bin transit\\b", 1], ["\\bdata transfer\\b", 2],
+        "\\bprivacy\\b", "\\bgdpr\\b", "\\bpii\\b", "\\bretention\\b", "\\bretain\\w*",
+        "\\bdelet\\w*", "\\banonymi[sz]\\w*", "\\bsubprocessor\\w*", "\\bdata subject\\w*", "\\bconsent\\b"
+      ]
+    },
+    {
+      name: "Infrastructure & Operations",
+      terms: [
+        "\\bcloud\\b", "\\bhosting\\b", "\\bhosted\\b", ["\\bfailover\\b", 2],
+        ["\\bdisaster recovery\\b", 2], ["\\brecovery time objective\\b", 2], "\\brto\\b", "\\brpo\\b",
+        ["\\brecovery point objective\\b", 2], "\\bresilien\\w*", "\\bredundan\\w*", "\\bregions?\\b",
+        "\\bservers?\\b", "\\bdata cent(?:re|er)s?\\b", "\\bnetwork\\w*", "\\bswitches?\\b",
+        "\\bendpoint\\w*", "\\bdevices?\\b", "\\blaptops?\\b", "\\bdesktops?\\b", "\\bmacos\\b",
+        "\\bwindows\\b", ["\\boperating system\\b", 2], ["\\basset inventory\\b", 2], "\\binventory\\b",
+        "\\bmonitor\\w*", "\\binfrastructure\\b", "\\bkubernetes\\b", "\\bcontainers?\\b",
+        "\\bstorage\\b", "\\bscal(?:e|ing|ability)\\b", ["\\bwide area network\\b", 2],
+        ["\\blocal area network\\b", 2], "\\bwan\\b", "\\blan\\b", "\\blinks?\\b", "\\bbandwidth\\b",
+        ["\\bconfiguration backups?\\b", 2], "\\bconfiguration\\b"
+      ]
+    },
+    {
+      name: "Service Levels & Support",
+      terms: [
+        "\\bsla\\b", "\\bservice levels?\\b", "\\buptime\\b", "\\bavailability\\b", "\\bsupport\\b",
+        ["\\bservice desk\\b", 2], ["\\bhelp ?desk\\b", 2], "\\bticket\\w*", "\\bincidents?\\b",
+        ["\\bresponse time\\b", 2], ["\\bfirst response\\b", 2], "\\brespond to\\b", "\\bresolve\\b",
+        "\\bresolution\\b", "\\b24x7\\b", "\\b24/7\\b", "\\bescalat\\w*", ["\\bmaintenance window\\w*", 2],
+        ["\\bbusiness hours\\b", 2], "\\bseverity\\b", "\\bpriorit(?:y|ies)\\s*\\d\\b", "\\bself-service\\b",
+        ["\\bknowledge base\\b", 2], ["\\bservice reports?\\b", 2], ["\\bservice review\\b", 2],
+        ["\\bservice improvement\\b", 2], ["\\bservice continuity\\b", 2], "\\bdisputes?\\b"
+      ]
+    },
+    {
+      name: "Delivery & Timeline",
+      terms: [
+        "\\bimplement\\w*", "\\btimeline\\w*", "\\bmilestones?\\b", "\\bschedul\\w*", "\\bgo-live\\b",
+        "\\bgo live\\b", "\\brollout\\b", "\\breadiness\\b", ["\\bproject plan\\b", 2], "\\btransition\\b",
+        "\\bonboarding\\b", "\\bworkshops?\\b", "\\bdeadlines?\\b", "\\bcompletion\\b", "\\bacceptance criteria\\b",
+        "\\bdeliver\\w*", "\\blaunch\\b", "\\bphases?\\b"
+      ]
+    },
+    {
+      name: "Personnel & Training",
+      terms: [
+        "\\bpersonnel\\b", "\\btraining\\b", "\\bcertif\\w*", "\\bstaff\\b", "\\bresum[eé]s?\\b",
+        "\\bclearance\\b", ["\\bbackground check\\w*", 2], ["\\bservice delivery manager\\b", 3],
+        ["\\baccount manager\\b", 2], "\\bawareness\\b", "\\bknowledge\\b", "\\bskills?\\b",
+        "\\beducat\\w*", "\\bassigned\\b"
+      ]
+    },
+    {
+      name: "Pricing & Contract",
+      terms: [
+        "\\bprice\\w*", ["\\bpricing schedule\\b", 3], "\\bcosts?\\b", "\\bfees?\\b", "\\binvoic\\w*",
+        "\\bpayments?\\b", "\\bpay\\b", "\\bcontract(?!or)\\w*", ["\\bpricing\\b", 2], "\\bwarrant\\w*", "\\bdiscount\\w*",
+        "\\brates?\\b", "\\bbudget\\w*", "\\binsurance\\b", "\\bindemnif\\w*", "\\bpenalt\\w*",
+        "\\brenewal\\b", "\\blicen[cs]e\\w*", ["\\bpurchase order\\b", 2], "\\bsubcontract\\w*", ["\\bprice lock\\b", 2]
+      ]
+    },
+    {
+      name: "Integration & API",
+      terms: [
+        "\\bintegrat\\w*", "\\bapis?\\b", "\\binterfaces?\\b", "\\binteroperability\\b", "\\bsso\\b",
+        "\\bsaml\\b", "\\boidc\\b", "\\bopenid\\b", ["\\bidentity provider\\b", 2], "\\bwebhooks?\\b",
+        "\\berp\\b", "\\bcrm\\b", "\\bldap\\b", ["\\bactive directory\\b", 2], "\\bdirectory\\b",
+        ["\\bdata feed\\b", 2], "\\bimports?\\b", "\\bexports?\\b"
+      ]
+    },
+    {
+      name: "Accessibility & UX",
+      terms: [
+        ["\\baccessib\\w*", 2], "\\bwcag\\b", ["\\bsection 508\\b", 2], ["\\bscreen reader\\w*", 2],
+        "\\bkeyboard\\b", "\\bbraille\\b", "\\bmultilingual\\b", "\\busability\\b", "\\bresponsive\\b"
+      ]
+    },
+    { name: "General / Administrative", terms: [] }
+  ];
+
+  var DEFAULT_CATEGORY = "General / Administrative";
+
+  var ABBREVIATIONS = ["e.g.", "i.e.", "etc.", "vs.", "no.", "inc.", "ltd.", "co.", "fig.", "sec.", "mr.", "ms.", "dr.", "st."];
+
+  var KW_REGEX = {};
+  (function compileKeywords() {
+    for (var i = 0; i < KEYWORDS.length; i++) {
+      KW_REGEX[KEYWORDS[i].kw] = new RegExp("\\b" + KEYWORDS[i].kw + "\\b", "i");
+    }
+  })();
+
+  var COMPILED_RULES = null;
+  function compiledRules() {
+    if (COMPILED_RULES) return COMPILED_RULES;
+    var out = [];
+    for (var i = 0; i < CATEGORY_RULES.length; i++) {
+      var cat = CATEGORY_RULES[i];
+      var terms = [];
+      for (var j = 0; j < cat.terms.length; j++) {
+        var entry = cat.terms[j];
+        var pattern = entry;
+        var weight = 1;
+        if (Object.prototype.toString.call(entry) === "[object Array]") {
+          pattern = entry[0];
+          weight = entry[1];
+        }
+        terms.push({ re: new RegExp(pattern, "gi"), weight: weight });
+      }
+      out.push({ name: cat.name, terms: terms });
+    }
+    COMPILED_RULES = out;
+    return out;
+  }
+
+  var SECTION_PREFIX_RE = /^(SECTION\s+\d+(?:\.\d+)*|PART\s+[A-Z0-9]+|APPENDIX\s+[A-Z0-9]+|ANNEX\s+[A-Z0-9]+|(?:\d+\.)*\d+)[.):]?\s+/i;
+
+  function pad3(n) {
+    var s = String(n);
+    while (s.length < 3) s = "0" + s;
+    return s;
+  }
+
+  function normalizeText(raw) {
+    if (typeof raw !== "string") return "";
+    var t = raw.replace(/^\uFEFF/, "");
+    t = t.replace(/\r\n?/g, "\n");
+    t = t.replace(/\u00A0/g, " ");
+    t = t.replace(/\t/g, "  ");
+    return t;
+  }
+
+  function collapseSpaces(text) {
+    return String(text).replace(/\s+/g, " ").trim();
+  }
+
+  function cleanSectionToken(token) {
+    return String(token || "").replace(/[.):]+$/, "").trim();
+  }
+
+  /* Split one line into sentences without breaking decimals (1.3, 99.9) or
+   * common abbreviations (e.g., i.e., etc.). */
+  function splitSentences(line) {
+    var out = [];
+    var s = String(line || "");
+    var start = 0;
+    var i = 0;
+    while (i < s.length) {
+      var ch = s.charAt(i);
+      if (ch !== "." && ch !== "!" && ch !== "?") { i++; continue; }
+      var j = i + 1;
+      if (j >= s.length) break;
+      var sawSpace = false;
+      while (j < s.length && /\s/.test(s.charAt(j))) { sawSpace = true; j++; }
+      if (!sawSpace) { i++; continue; }
+      var nx = s.charAt(j);
+      if (!/[A-Z0-9"'(\[]/.test(nx)) { i++; continue; }
+      if (ch === ".") {
+        var prev = i > 0 ? s.charAt(i - 1) : "";
+        if (/\d/.test(prev) && /\d/.test(nx)) { i++; continue; }
+        var before = s.slice(start, i + 1).toLowerCase();
+        var m = before.match(/[a-z.]+$/);
+        var prevWord = m ? m[0] : "";
+        if (ABBREVIATIONS.indexOf(prevWord) !== -1) { i++; continue; }
+        if (/^[a-z]\.$/.test(prevWord)) { i++; continue; }
+      }
+      var piece = s.slice(start, i + 1).trim();
+      if (piece) out.push(piece);
+      start = j;
+      i = j;
+    }
+    var tail = s.slice(start).trim();
+    if (tail) out.push(tail);
+    return out;
+  }
+
+  function looksLikeHeading(line) {
+    var t = String(line || "").trim();
+    if (!t) return false;
+    if (t.length > 90) return false;
+    if (/[.!?]$/.test(t)) return false;
+    var words = t.split(/\s+/).length;
+    var numbered = SECTION_PREFIX_RE.test(t);
+    var isCaps = t === t.toUpperCase() && /[A-Z]{3,}/.test(t);
+    if (!(numbered || isCaps)) return false;
+    if (words > 10) return false;
+    if (detectObligation(t) && words > 4) return false;
+    return true;
+  }
+
+  function detectObligation(text) {
+    var s = String(text || "");
+    for (var i = 0; i < KEYWORDS.length; i++) {
+      if (KW_REGEX[KEYWORDS[i].kw].test(s)) {
+        return { keyword: KEYWORDS[i].kw, importance: KEYWORDS[i].importance };
+      }
+    }
+    return null;
+  }
+
+  function countMatches(re, text) {
+    var m = text.match(re);
+    return m ? m.length : 0;
+  }
+
+  function classifyCategory(text) {
+    var s = String(text || "");
+    var rules = compiledRules();
+    var bestName = DEFAULT_CATEGORY;
+    var bestScore = 0;
+    for (var i = 0; i < rules.length; i++) {
+      var score = 0;
+      var terms = rules[i].terms;
+      for (var j = 0; j < terms.length; j++) {
+        score += countMatches(terms[j].re, s) * terms[j].weight;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestName = rules[i].name;
+      }
+    }
+    return bestName;
+  }
+
+  function extractRequirements(rawText, options) {
+    var minLen = (options && options.minLength) || 25;
+    var text = normalizeText(rawText);
+    var lines = text.split("\n");
+    var requirements = [];
+    var seen = {};
+    var stats = {
+      chars: text.length,
+      lines: lines.length,
+      headingsSkipped: 0,
+      sentencesScanned: 0,
+      candidates: 0,
+      shortSkipped: 0,
+      duplicatesSkipped: 0,
+      extracted: 0,
+      byImportance: { Mandatory: 0, Conditional: 0, Recommended: 0 },
+      byCategory: {},
+      byKeyword: {}
+    };
+    var currentSection = "";
+    var seq = 0;
+
+    for (var li = 0; li < lines.length; li++) {
+      var t = lines[li].trim();
+      if (!t) continue;
+      if (looksLikeHeading(t)) {
+        stats.headingsSkipped++;
+        var hm = SECTION_PREFIX_RE.exec(t);
+        if (hm) currentSection = cleanSectionToken(hm[1]);
+        continue;
+      }
+      var body = t.replace(/^[\-\u2022\u2013\u2014*]\s*/, "");
+      var section = currentSection;
+      var sm = SECTION_PREFIX_RE.exec(body);
+      if (sm) {
+        section = cleanSectionToken(sm[1]);
+        body = body.slice(sm[0].length);
+      }
+      var sentences = splitSentences(body);
+      for (var si = 0; si < sentences.length; si++) {
+        stats.sentencesScanned++;
+        var clean = collapseSpaces(sentences[si]);
+        if (!clean) continue;
+        var ob = detectObligation(clean);
+        if (!ob) continue;
+        stats.candidates++;
+        if (clean.length < minLen) { stats.shortSkipped++; continue; }
+        var key = clean.toLowerCase();
+        if (seen[key]) { stats.duplicatesSkipped++; continue; }
+        seen[key] = true;
+        seq++;
+        var category = classifyCategory(clean);
+        requirements.push({
+          id: "REQ-" + pad3(seq),
+          section: section,
+          text: clean,
+          keyword: ob.keyword,
+          importance: ob.importance,
+          category: category,
+          status: "",
+          owner: "",
+          notes: ""
+        });
+        stats.extracted++;
+        stats.byImportance[ob.importance]++;
+        stats.byCategory[category] = (stats.byCategory[category] || 0) + 1;
+        stats.byKeyword[ob.keyword] = (stats.byKeyword[ob.keyword] || 0) + 1;
+      }
+    }
+    return { requirements: requirements, stats: stats };
+  }
+
+  function isAttention(req) {
+    var st = req && req.status;
+    return st === "" || st === undefined || st === null || st === "TBD" || st === "Non-Compliant";
+  }
+
+  function rowRiskClass(req) {
+    if (!req) return "row";
+    if (req.status === "Non-Compliant" && req.importance === "Mandatory") return "row row-danger";
+    if (isAttention(req)) return "row row-warning";
+    if (req.status === "Compliant") return "row row-ok";
+    return "row";
+  }
+
+  function statusCounts(requirements) {
+    var reqs = requirements || [];
+    var c = {
+      total: reqs.length,
+      byStatus: { "": 0, "Compliant": 0, "Partial": 0, "Non-Compliant": 0, "TBD": 0, "N/A": 0 },
+      unanswered: 0,
+      tbd: 0,
+      nonCompliant: 0,
+      nonCompliantMandatory: 0,
+      attention: 0,
+      mandatoryGaps: 0,
+      compliant: 0,
+      partial: 0,
+      na: 0,
+      determined: 0,
+      completionPct: 0,
+      mandatory: 0,
+      conditional: 0,
+      recommended: 0
+    };
+    for (var i = 0; i < reqs.length; i++) {
+      var r = reqs[i];
+      var st = STATUS_OPTIONS.indexOf(r.status) !== -1 ? r.status : "";
+      c.byStatus[st]++;
+      if (st === "") c.unanswered++;
+      else if (st === "TBD") c.tbd++;
+      else if (st === "Non-Compliant") c.nonCompliant++;
+      else if (st === "Compliant") c.compliant++;
+      else if (st === "Partial") c.partial++;
+      else if (st === "N/A") c.na++;
+      var attn = isAttention(r);
+      if (attn) c.attention++;
+      if (st === "Non-Compliant" && r.importance === "Mandatory") c.nonCompliantMandatory++;
+      if (r.importance === "Mandatory") { c.mandatory++; if (attn) c.mandatoryGaps++; }
+      else if (r.importance === "Conditional") c.conditional++;
+      else if (r.importance === "Recommended") c.recommended++;
+    }
+    c.determined = c.compliant + c.partial + c.nonCompliant + c.na;
+    c.completionPct = c.total ? Math.round((c.determined / c.total) * 100) : 0;
+    return c;
+  }
+
+  function normalizeView(view) {
+    var v = view || {};
+    var filter = typeof v.filter === "string" ? v.filter : "all";
+    var known = false;
+    for (var i = 0; i < FILTERS.length; i++) if (FILTERS[i].key === filter) known = true;
+    if (!known) filter = "all";
+    var priority = typeof v.priority === "string" ? v.priority.toLowerCase() : "all";
+    if (["all", "mandatory", "conditional", "recommended"].indexOf(priority) === -1) priority = "all";
+    var search = typeof v.search === "string" ? v.search.trim().toLowerCase() : "";
+    return { filter: filter, priority: priority, search: search };
+  }
+
+  function matchesFilter(req, filter) {
+    var st = req.status || "";
+    if (filter === "all") return true;
+    if (filter === "attention") return isAttention(req);
+    if (filter === "unanswered") return st === "";
+    if (filter === "tbd") return st === "TBD";
+    if (filter === "noncompliant") return st === "Non-Compliant";
+    if (filter === "nc-mandatory") return st === "Non-Compliant" && req.importance === "Mandatory";
+    if (filter === "compliant") return st === "Compliant";
+    if (filter === "partial") return st === "Partial";
+    if (filter === "na") return st === "N/A";
+    return true;
+  }
+
+  function filterRequirements(requirements, view) {
+    var reqs = requirements || [];
+    var v = normalizeView(view);
+    var out = [];
+    for (var i = 0; i < reqs.length; i++) {
+      var r = reqs[i];
+      if (!matchesFilter(r, v.filter)) continue;
+      if (v.priority !== "all" && String(r.importance || "").toLowerCase() !== v.priority) continue;
+      if (v.search) {
+        var hay = [r.id, r.section, r.text, r.keyword, r.importance, r.category, r.status, r.owner, r.notes].join(" ").toLowerCase();
+        if (hay.indexOf(v.search) === -1) continue;
+      }
+      out.push(r);
+    }
+    return out;
+  }
+
+  function needsFormulaGuard(s) {
+    if (s === "") return false;
+    var first = s.charAt(0);
+    if (first === "\t" || first === "\r") return true;
+    var trimmed = s.replace(/^[\s\u0000-\u001f]+/, "");
+    var head = trimmed.charAt(0);
+    return head === "=" || head === "+" || head === "-" || head === "@";
+  }
+
+  /* RFC 4180 quoting on top of a spreadsheet formula-injection guard:
+   * any cell whose first meaningful character is = + - or @ (or that starts
+   * with a tab/CR) gets a leading apostrophe so spreadsheets treat it as text. */
+  function csvField(value) {
+    var s = value === null || value === undefined ? "" : String(value);
+    if (needsFormulaGuard(s)) s = "'" + s;
+    if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function buildCSV(requirements) {
+    var reqs = requirements || [];
+    var rows = [CSV_COLUMNS.map(csvField).join(",")];
+    for (var i = 0; i < reqs.length; i++) {
+      var r = reqs[i];
+      rows.push([
+        r.id, r.section, r.text, r.keyword, r.importance,
+        r.category, r.status, r.owner, r.notes
+      ].map(csvField).join(","));
+    }
+    return "\uFEFF" + rows.join("\r\n") + "\r\n";
+  }
+
+  function str(value, maxLen) {
+    if (typeof value !== "string") return "";
+    return value.length > maxLen ? value.slice(0, maxLen) : value;
+  }
+
+  function createState(requirements, meta) {
+    return {
+      schema: STATE_SCHEMA,
+      version: STATE_VERSION,
+      savedAt: new Date().toISOString(),
+      meta: meta && typeof meta === "object" ? meta : {},
+      requirements: requirements || []
+    };
+  }
+
+  function serializeState(state) {
+    return JSON.stringify({
+      schema: STATE_SCHEMA,
+      version: STATE_VERSION,
+      savedAt: (state && state.savedAt) || new Date().toISOString(),
+      meta: (state && state.meta) || {},
+      requirements: (state && state.requirements) || []
+    }, null, 2);
+  }
+
+  function parseState(jsonText) {
+    var obj;
+    try {
+      obj = JSON.parse(String(jsonText));
+    } catch (e) {
+      return { ok: false, error: "Invalid JSON." };
+    }
+    if (!obj || typeof obj !== "object" || Object.prototype.toString.call(obj) === "[object Array]") {
+      return { ok: false, error: "State must be a JSON object." };
+    }
+    if (obj.schema !== STATE_SCHEMA) return { ok: false, error: "Unrecognized state schema." };
+    if (obj.version !== STATE_VERSION) return { ok: false, error: "Unsupported state version." };
+    if (Object.prototype.toString.call(obj.requirements) !== "[object Array]") {
+      return { ok: false, error: "Field 'requirements' must be an array." };
+    }
+    var reqs = [];
+    for (var i = 0; i < obj.requirements.length; i++) {
+      var raw = obj.requirements[i];
+      if (!raw || typeof raw !== "object") continue;
+      var status = STATUS_OPTIONS.indexOf(raw.status) !== -1 ? raw.status : "";
+      var importance = IMPORTANCE_ORDER.indexOf(raw.importance) !== -1 ? raw.importance : "Conditional";
+      var id = str(raw.id, 40) || ("REQ-" + pad3(i + 1));
+      var text = str(raw.text, MAX_FIELD_LEN);
+      if (!text) continue;
+      reqs.push({
+        id: id,
+        section: str(raw.section, 40),
+        text: text,
+        keyword: str(raw.keyword, 20),
+        importance: importance,
+        category: str(raw.category, 60) || DEFAULT_CATEGORY,
+        status: status,
+        owner: str(raw.owner, 120),
+        notes: str(raw.notes, MAX_FIELD_LEN)
+      });
+    }
+    return {
+      ok: true,
+      state: {
+        schema: STATE_SCHEMA,
+        version: STATE_VERSION,
+        savedAt: str(obj.savedAt, 40),
+        meta: (obj.meta && typeof obj.meta === "object" && Object.prototype.toString.call(obj.meta) !== "[object Array]") ? obj.meta : {},
+        requirements: reqs
+      }
+    };
+  }
+
+  return {
+    STATE_SCHEMA: STATE_SCHEMA,
+    STATE_VERSION: STATE_VERSION,
+    STORAGE_KEY: STORAGE_KEY,
+    KEYWORDS: KEYWORDS,
+    IMPORTANCE_ORDER: IMPORTANCE_ORDER,
+    STATUS_OPTIONS: STATUS_OPTIONS,
+    FILTERS: FILTERS,
+    CSV_COLUMNS: CSV_COLUMNS,
+    CATEGORY_RULES: CATEGORY_RULES,
+    DEFAULT_CATEGORY: DEFAULT_CATEGORY,
+    normalizeText: normalizeText,
+    collapseSpaces: collapseSpaces,
+    splitSentences: splitSentences,
+    looksLikeHeading: looksLikeHeading,
+    detectObligation: detectObligation,
+    classifyCategory: classifyCategory,
+    extractRequirements: extractRequirements,
+    isAttention: isAttention,
+    rowRiskClass: rowRiskClass,
+    statusCounts: statusCounts,
+    filterRequirements: filterRequirements,
+    needsFormulaGuard: needsFormulaGuard,
+    csvField: csvField,
+    buildCSV: buildCSV,
+    createState: createState,
+    serializeState: serializeState,
+    parseState: parseState
+  };
+})();
+
+</script>
+<script id="app-ui">
+/* RFP Compliance Matrix Builder — UI wiring (DOM only; no network calls). */
+(function () {
+  "use strict";
+
+  var C = RFP_CORE;
+  var SAMPLE_RFPS = {"cloud": {"label": "SAMPLE RFP — Cloud & Cybersecurity Services", "text": "SAMPLE RFP — ILLUSTRATIVE DOCUMENT FOR DEMO USE ONLY\nRFP Reference: SAMPLE-RFP-2027-CS-001\nIssuing Office: Sample Public Agency — Office of Digital Services\nTitle: Cloud Hosting and Cybersecurity Services\n\n1. BACKGROUND AND PURPOSE\nThis sample solicitation describes an illustrative procurement for cloud hosting and cybersecurity services. The information below is fictional and provided only to demonstrate requirement extraction. All clauses are examples of realistic RFP language; treat them as illustrative only.\n\n2. SCOPE OF SERVICES\n2.1 The Contractor shall provide managed cloud hosting for production workloads across two geographically separate regions.\n2.2 The solution must support automated failover with a recovery time objective (RTO) of four hours or less and a recovery point objective (RPO) of fifteen minutes or less.\n2.3 The Contractor shall maintain a disaster recovery plan and shall test the plan at least once every twelve months.\n2.4 All data at rest and in transit must be encrypted using AES-256 and TLS 1.3 or later.\n2.5 The Contractor is required to enforce multi-factor authentication for all administrative access to Agency systems.\n2.6 The solution will integrate with the Agency's existing identity provider using SAML 2.0 or OpenID Connect.\n2.7 The Contractor should provide a self-service portal where Agency staff can review resource usage and open support tickets.\n2.8 The Contractor shall complete a third-party penetration test annually and provide the executive summary to the Agency within ten business days.\n2.9 The Contractor must notify the Agency of any confirmed security incident within 24 hours of detection.\n2.10 The solution should display a real-time availability dashboard for all production services.\n\n3. SECURITY AND COMPLIANCE REQUIREMENTS\n3.1 The Contractor shall hold a current SOC 2 Type II attestation and an ISO/IEC 27001 certification for the duration of the contract.\n3.2 The Contractor must comply with all applicable data protection laws, including the Agency's privacy policy for personal information.\n3.3 Access to Agency data is restricted to named personnel and must be reviewed by the Contractor every quarter.\n3.4 The Contractor shall implement role-based access control and obtain Agency approval before granting elevated privileges.\n3.5 Security logs shall be retained for at least 365 days and made available to the Agency on request.\n3.6 The Contractor should provide quarterly vulnerability scan reports within five business days of each scan.\n3.7 The Contractor must patch critical vulnerabilities on internet-facing systems within 7 calendar days of disclosure.\n\n4. DATA PROTECTION AND PRIVACY\n4.1 All Agency data must remain within the designated in-country region and shall not be transferred to another region without written approval.\n4.2 The Contractor shall delete all Agency data within 30 days after contract termination and confirm deletion in writing.\n4.3 Personal information must be handled in accordance with the applicable privacy law, and any subprocessor must be disclosed to the Agency in advance.\n4.4 The Contractor should provide a data classification guide to Agency staff within 30 days of contract start.\n\n5. SERVICE LEVELS AND SUPPORT\n5.1 The Contractor shall provide 24x7 support with a first response time of 30 minutes or less for Severity 1 incidents.\n5.2 The Contractor must guarantee 99.9% monthly uptime for production services.\n5.3 The Contractor shall notify the Agency at least five business days before any planned maintenance window.\n5.4 The Contractor should offer a named technical account manager as the primary point of contact.\n5.5 The Contractor will deliver monthly service reports that summarize incidents, uptime, and open action items.\n\n6. DELIVERY AND TIMELINE\n6.1 The Contractor shall complete implementation within 90 days of contract award.\n6.2 The Contractor must provide a detailed project plan with milestones and acceptance criteria.\n6.3 The Contractor shall deliver two training sessions for Agency IT staff before go-live.\n6.4 The Contractor should publish a go-live readiness report at least ten business days before launch.\n\n7. PRICING AND CONTRACT TERMS\n7.1 The Contractor shall submit a fixed monthly price for each service tier and identify all one-time implementation fees.\n7.2 All invoices must be submitted monthly and shall reference the purchase order number.\n7.3 The Contractor should include a three-year price lock for recurring service fees.\n7.4 The Contractor must maintain commercial general liability insurance of at least the amount stated in the contract schedule.\n\n8. ACCESSIBILITY AND REPORTING\n8.1 The Contractor shall ensure that every user-facing screen meets WCAG 2.2 AA success criteria.\n8.2 The Contractor will provide an annual accessibility conformance report (ACR) for the hosted platform.\n"}, "managed": {"label": "SAMPLE RFP — IT Managed Services", "text": "SAMPLE RFP — ILLUSTRATIVE DOCUMENT FOR DEMO USE ONLY\nRFP Reference: SAMPLE-RFP-2027-MS-002\nIssuing Office: Sample Enterprise Procurement Team\nTitle: IT Managed Services (Service Desk, Endpoint Management, and Network Operations)\n\n1. OVERVIEW\nThis illustrative solicitation describes an IT managed services engagement for a mid-size organisation. All names, figures, and clauses are fictional examples for demonstration. Nothing in this document constitutes a real procurement notice.\n\n2. SERVICE DESK AND END-USER SUPPORT\n2.1 The Contractor shall operate a single service desk as the first point of contact for all end-user incidents and service requests.\n2.2 The service desk must support telephone, email, and chat channels during business hours from 08:00 to 18:00 local time.\n2.3 The Contractor shall respond to Priority 1 incidents within 15 minutes and provide updates every 30 minutes until resolution.\n2.4 The Contractor must resolve at least 85% of Priority 2 incidents within four business hours.\n2.5 The Contractor should provide a self-service knowledge base containing at least 100 articles by the end of the first quarter.\n2.6 The Contractor will provide monthly service review meetings with the client's IT steering group.\n2.7 All service desk tickets must be recorded in the client's ticketing system through the published API.\n\n3. ENDPOINT MANAGEMENT\n3.1 The Contractor shall manage and patch approximately 1,200 Windows laptops and 300 macOS devices.\n3.2 The endpoint management platform must be enrolled on all in-scope devices within 30 days of contract start.\n3.3 The Contractor shall deploy operating system security updates to all managed devices within 14 days of release.\n3.4 The Contractor must maintain an accurate IT asset inventory and update it at least monthly.\n3.5 The Contractor should provide automated device lifecycle reporting for hardware older than four years.\n3.6 Lost or stolen devices shall be reported to the client's security team within two hours of discovery.\n\n4. NETWORK OPERATIONS\n4.1 The Contractor shall monitor all wide area network links and local area network switches on a 24x7 basis.\n4.2 The Contractor must investigate and escalate network outages within 10 minutes of alert generation.\n4.3 Changes to production network devices must follow the client's change management process and receive written approval.\n4.4 The Contractor shall maintain current network diagrams and configuration backups for all managed network devices.\n4.5 The Contractor should review firewall rules every quarter and remove rules that are no longer used.\n4.6 The Contractor will operate a redundant link between the primary and secondary data centres where available.\n\n5. SECURITY OPERATIONS\n5.1 The Contractor shall provide security monitoring for managed endpoints and network devices.\n5.2 The Contractor must report suspected security breaches to the client within one hour of confirmation.\n5.3 Access to client systems shall follow least-privilege principles and must be reviewed monthly.\n5.4 The Contractor should provide a quarterly security posture report to the client's executive team.\n5.5 The Contractor is required to complete annual security awareness training for all assigned staff.\n\n6. TRANSITION AND TRANSFORMATION\n6.1 The Contractor shall complete transition from the incumbent provider within 120 days of contract signature.\n6.2 The Contractor must provide a transition plan that identifies dependencies, risks, and key milestones.\n6.3 The Contractor shall transfer all service knowledge to client staff through documented knowledge articles before contract end.\n6.4 The Contractor should deliver at least four knowledge transfer workshops during the first year.\n6.5 The Contractor will provide a quarterly innovation proposal covering automation opportunities.\n\n7. GOVERNANCE, PRICING, AND REPORTING\n7.1 The Contractor shall provide a named service delivery manager who is available five days per week.\n7.2 The Contractor must submit invoices according to the payment milestones in the pricing schedule.\n7.3 The Contractor should offer volume-based pricing tiers for additional devices.\n7.4 The Contractor shall maintain a service improvement plan and review it with the client each quarter.\n7.5 The Contractor must hold valid professional indemnity insurance for the duration of the contract.\n\n8. GENERAL PROVISIONS\n8.1 The Contractor shall comply with the client's acceptable use, information security, and data protection policies.\n8.2 Subcontractors must be approved in writing by the client before performing any in-scope work.\n8.3 The Contractor should provide an annual service continuity test report.\n8.4 The Contractor will provide a single point of contact for escalation of service disputes.\n"}};
+
+  var state = { schema: C.STATE_SCHEMA, version: C.STATE_VERSION, savedAt: "", meta: {}, requirements: [] };
+  var ui = { filter: "all", search: "", priority: "all" };
+  var els = {};
+  var started = false;
+
+  var IDS = [
+    "rfp-input", "btn-sample-cloud", "btn-sample-managed", "btn-extract", "btn-clear-input", "extract-status",
+    "summary-total", "summary-mandatory", "summary-conditional", "summary-recommended", "summary-compliant",
+    "progress-label", "progress-fill", "progress-track", "warning-banner", "warning-text",
+    "search-input", "filter-priority",
+    "filter-all", "filter-attention", "filter-unanswered", "filter-tbd", "filter-noncompliant",
+    "filter-nc-mandatory", "filter-compliant", "filter-partial", "filter-na",
+    "btn-export-csv", "btn-save-json", "json-file-input", "btn-print", "btn-reset",
+    "matrix-body", "matrix-table", "visible-count", "empty-state", "autosave-note"
+  ];
+
+  function byId(id) { return document.getElementById(id); }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function nowIso() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + "T" +
+      pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+  }
+
+  function setText(el, text) { if (el) el.textContent = text; }
+
+  function setStatus(message) {
+    setText(els["extract-status"], message);
+  }
+
+  function emptyState() {
+    return { schema: C.STATE_SCHEMA, version: C.STATE_VERSION, savedAt: "", meta: {}, requirements: [] };
+  }
+
+  function persist() {
+    try {
+      state.savedAt = nowIso();
+      window.localStorage.setItem(C.STORAGE_KEY, JSON.stringify(state));
+      setText(els["autosave-note"], "Local autosave: saved " + state.savedAt + " (browser localStorage only)");
+    } catch (e) {
+      setText(els["autosave-note"], "Local autosave: unavailable in this browser context");
+    }
+  }
+
+  function restoreAutosave() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(C.STORAGE_KEY); } catch (e) { raw = null; }
+    if (!raw) return false;
+    var parsed = C.parseState(raw);
+    if (parsed.ok && parsed.state.requirements.length > 0) {
+      state = parsed.state;
+      setStatus("Restored " + state.requirements.length + " requirements from local autosave.");
+      setText(els["autosave-note"], "Local autosave: restored from browser localStorage");
+      return true;
+    }
+    return false;
+  }
+
+  function resetView() {
+    ui.filter = "all";
+    ui.search = "";
+    ui.priority = "all";
+    if (els["search-input"]) els["search-input"].value = "";
+    if (els["filter-priority"]) els["filter-priority"].value = "all";
+  }
+
+  function loadSample(key) {
+    var sample = SAMPLE_RFPS[key];
+    if (!sample) return;
+    els["rfp-input"].value = sample.text;
+    var result = C.extractRequirements(sample.text);
+    state = C.createState(result.requirements, { label: sample.label, source: "bundled-sample" });
+    resetView();
+    setStatus("Loaded " + sample.label + " (illustrative sample): " + result.requirements.length +
+      " requirements extracted from " + result.stats.sentencesScanned + " sentences (" +
+      result.stats.byImportance.Mandatory + " Mandatory, " + result.stats.byImportance.Conditional +
+      " Conditional, " + result.stats.byImportance.Recommended + " Recommended).");
+    persist();
+    render();
+  }
+
+  function extractFromInput() {
+    var raw = els["rfp-input"].value || "";
+    if (!raw.replace(/\s+/g, "")) {
+      setStatus("Paste RFP text or load a bundled SAMPLE RFP first.");
+      return;
+    }
+    var result = C.extractRequirements(raw);
+    if (result.requirements.length === 0) {
+      setStatus("No obligation keywords (shall, must, mandatory, required, will, should) were found. " +
+        "Check that the text contains full requirement sentences.");
+      return;
+    }
+    state = C.createState(result.requirements, { label: "Pasted RFP text", source: "user-input" });
+    resetView();
+    setStatus("Extracted " + result.requirements.length + " requirements from " + result.stats.sentencesScanned +
+      " sentences (" + result.stats.byImportance.Mandatory + " Mandatory, " +
+      result.stats.byImportance.Conditional + " Conditional, " + result.stats.byImportance.Recommended +
+      " Recommended). Review each row before relying on it.");
+    persist();
+    render();
+  }
+
+  function buildStatusSelect(req) {
+    var select = document.createElement("select");
+    select.className = "cell-select status-select";
+    select.setAttribute("aria-label", "Status for " + req.id);
+    var blank = document.createElement("option");
+    blank.value = "";
+    blank.textContent = "Select…";
+    select.appendChild(blank);
+    for (var i = 0; i < C.STATUS_OPTIONS.length; i++) {
+      var opt = document.createElement("option");
+      opt.value = C.STATUS_OPTIONS[i];
+      opt.textContent = C.STATUS_OPTIONS[i];
+      select.appendChild(opt);
+    }
+    select.value = req.status || "";
+    select.addEventListener("change", function () {
+      req.status = select.value;
+      persist();
+      render();
+    });
+    return select;
+  }
+
+  function buildRow(req) {
+    var tr = document.createElement("tr");
+    tr.className = C.rowRiskClass(req);
+    tr.setAttribute("data-req-id", req.id);
+
+    function td(text, cls) {
+      var cell = document.createElement("td");
+      if (cls) cell.className = cls;
+      if (text !== undefined && text !== null) cell.textContent = text;
+      return cell;
+    }
+
+    tr.appendChild(td(req.id, "cell-id"));
+    tr.appendChild(td(req.text, "cell-clause"));
+    tr.appendChild(td(req.keyword, "cell-keyword"));
+
+    var impCell = document.createElement("td");
+    impCell.className = "cell-importance";
+    var badge = document.createElement("span");
+    badge.className = "imp-badge imp-" + String(req.importance).toLowerCase().replace(/[^a-z]+/g, "-");
+    badge.textContent = req.importance;
+    impCell.appendChild(badge);
+    tr.appendChild(impCell);
+
+    tr.appendChild(td(req.category, "cell-category"));
+
+    var statusCell = document.createElement("td");
+    statusCell.className = "cell-status";
+    statusCell.appendChild(buildStatusSelect(req));
+    tr.appendChild(statusCell);
+
+    var ownerCell = document.createElement("td");
+    ownerCell.className = "cell-owner";
+    var ownerInput = document.createElement("input");
+    ownerInput.type = "text";
+    ownerInput.className = "cell-input";
+    ownerInput.placeholder = "Unassigned";
+    ownerInput.setAttribute("aria-label", "Owner for " + req.id);
+    ownerInput.value = req.owner || "";
+    ownerInput.addEventListener("input", function () {
+      req.owner = ownerInput.value;
+      persist();
+    });
+    ownerCell.appendChild(ownerInput);
+    tr.appendChild(ownerCell);
+
+    var notesCell = document.createElement("td");
+    notesCell.className = "cell-notes";
+    var notesInput = document.createElement("textarea");
+    notesInput.rows = 2;
+    notesInput.className = "cell-textarea";
+    notesInput.placeholder = "Response evidence, document references, caveats…";
+    notesInput.setAttribute("aria-label", "Response notes for " + req.id);
+    notesInput.value = req.notes || "";
+    notesInput.addEventListener("input", function () {
+      req.notes = notesInput.value;
+      persist();
+    });
+    notesCell.appendChild(notesInput);
+    tr.appendChild(notesCell);
+
+    return tr;
+  }
+
+  function render() {
+    var reqs = state.requirements;
+    var counts = C.statusCounts(reqs);
+
+    setText(els["summary-total"], String(counts.total));
+    setText(els["summary-mandatory"], String(counts.mandatory));
+    setText(els["summary-conditional"], String(counts.conditional));
+    setText(els["summary-recommended"], String(counts.recommended));
+    setText(els["summary-compliant"], String(counts.compliant));
+    setText(els["progress-label"], counts.completionPct + "% determined (" + counts.determined + "/" + counts.total + ")");
+    if (els["progress-fill"]) els["progress-fill"].style.width = counts.completionPct + "%";
+    if (els["progress-track"]) els["progress-track"].setAttribute("aria-valuenow", String(counts.completionPct));
+
+    if (counts.attention > 0) {
+      els["warning-banner"].hidden = false;
+      setText(els["warning-text"], "Gaps to close: " + counts.unanswered + " unanswered, " + counts.tbd +
+        " TBD, " + counts.nonCompliant + " Non-Compliant (" + counts.nonCompliantMandatory +
+        " Non-Compliant Mandatory). Mandatory items needing attention: " + counts.mandatoryGaps + ".");
+    } else {
+      els["warning-banner"].hidden = true;
+      setText(els["warning-text"], "");
+    }
+
+    for (var fi = 0; fi < C.FILTERS.length; fi++) {
+      var f = C.FILTERS[fi];
+      var btn = els["filter-" + f.key];
+      if (!btn) continue;
+      btn.className = f.key === ui.filter ? "btn filter-btn is-active" : "btn filter-btn";
+      btn.setAttribute("aria-pressed", f.key === ui.filter ? "true" : "false");
+    }
+
+    var visible = C.filterRequirements(reqs, ui);
+    var tbody = els["matrix-body"];
+    tbody.innerHTML = "";
+    for (var i = 0; i < visible.length; i++) {
+      tbody.appendChild(buildRow(visible[i]));
+    }
+
+    if (visible.length === 0) {
+      els["empty-state"].hidden = false;
+      els["empty-state"].textContent = reqs.length === 0
+        ? "No requirements yet. Load a bundled SAMPLE RFP or paste your own RFP text, then choose Extract requirements."
+        : "No rows match the current filter or search.";
+    } else {
+      els["empty-state"].hidden = true;
+      els["empty-state"].textContent = "";
+    }
+    setText(els["visible-count"], "Showing " + visible.length + " of " + counts.total + " requirements");
+  }
+
+  function download(filename, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.setAttribute("href", url);
+    a.setAttribute("download", filename);
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    if (typeof setTimeout === "function") {
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+  }
+
+  function exportCSV() {
+    if (state.requirements.length === 0) {
+      setStatus("Nothing to export yet. Extract requirements first.");
+      return;
+    }
+    var csv = C.buildCSV(state.requirements);
+    download("rfp-compliance-matrix.csv", csv, "text/csv;charset=utf-8");
+    setStatus("CSV download prepared: " + state.requirements.length +
+      " rows, UTF-8 BOM, RFC 4180 quoting, formula-injection guard.");
+  }
+
+  function saveJSON() {
+    if (state.requirements.length === 0) {
+      setStatus("Nothing to save yet. Extract requirements first.");
+      return;
+    }
+    state.savedAt = nowIso();
+    download("rfp-compliance-matrix-state.json", C.serializeState(state), "application/json");
+    setStatus("JSON state download prepared: " + state.requirements.length + " rows with status, owner, and notes.");
+  }
+
+  function applyLoadedJSON(text) {
+    var parsed = C.parseState(text);
+    if (!parsed.ok) {
+      setStatus("Could not load JSON state: " + parsed.error);
+      return false;
+    }
+    state = parsed.state;
+    resetView();
+    persist();
+    render();
+    setStatus("Loaded " + state.requirements.length + " requirements from JSON state file.");
+    return true;
+  }
+
+  function loadJSONFile() {
+    var input = els["json-file-input"];
+    if (!input.files || !input.files.length) return;
+    var file = input.files[0];
+    if (file.size > 2 * 1024 * 1024) {
+      setStatus("State file is larger than 2 MB and was not loaded.");
+      input.value = "";
+      return;
+    }
+    if (typeof file.text === "function") {
+      file.text().then(function (text) {
+        applyLoadedJSON(text);
+        input.value = "";
+      }, function () {
+        setStatus("Could not read the selected file.");
+        input.value = "";
+      });
+    } else if (typeof FileReader === "function") {
+      var reader = new FileReader();
+      reader.onload = function () {
+        applyLoadedJSON(String(reader.result || ""));
+        input.value = "";
+      };
+      reader.onerror = function () {
+        setStatus("Could not read the selected file.");
+        input.value = "";
+      };
+      reader.readAsText(file);
+    }
+  }
+
+  function resetAll() {
+    var ok = true;
+    if (typeof window.confirm === "function") {
+      ok = window.confirm("Clear the current matrix, input text, and local autosave?");
+    }
+    if (!ok) return;
+    state = emptyState();
+    els["rfp-input"].value = "";
+    resetView();
+    try { window.localStorage.removeItem(C.STORAGE_KEY); } catch (e) { /* ignore */ }
+    setText(els["autosave-note"], "Local autosave: cleared");
+    setStatus("Cleared. Local autosave removed.");
+    render();
+  }
+
+  function initApp() {
+    if (started) return;
+    started = true;
+    for (var i = 0; i < IDS.length; i++) els[IDS[i]] = byId(IDS[i]);
+
+    for (var fi = 0; fi < C.FILTERS.length; fi++) {
+      (function (key) {
+        var b = els["filter-" + key];
+        if (b) b.addEventListener("click", function () { ui.filter = key; render(); });
+      })(C.FILTERS[fi].key);
+    }
+
+    if (els["btn-sample-cloud"]) els["btn-sample-cloud"].addEventListener("click", function () { loadSample("cloud"); });
+    if (els["btn-sample-managed"]) els["btn-sample-managed"].addEventListener("click", function () { loadSample("managed"); });
+    if (els["btn-extract"]) els["btn-extract"].addEventListener("click", extractFromInput);
+    if (els["btn-clear-input"]) els["btn-clear-input"].addEventListener("click", function () {
+      els["rfp-input"].value = "";
+      setStatus("Input cleared. The current matrix was not changed.");
+    });
+    if (els["search-input"]) els["search-input"].addEventListener("input", function () {
+      ui.search = els["search-input"].value;
+      render();
+    });
+    if (els["filter-priority"]) els["filter-priority"].addEventListener("change", function () {
+      ui.priority = els["filter-priority"].value;
+      render();
+    });
+    if (els["btn-export-csv"]) els["btn-export-csv"].addEventListener("click", exportCSV);
+    if (els["btn-save-json"]) els["btn-save-json"].addEventListener("click", saveJSON);
+    if (els["json-file-input"]) els["json-file-input"].addEventListener("change", loadJSONFile);
+    if (els["btn-print"]) els["btn-print"].addEventListener("click", function () {
+      if (typeof window.print === "function") window.print();
+    });
+    if (els["btn-reset"]) els["btn-reset"].addEventListener("click", resetAll);
+
+    restoreAutosave();
+    if (els["filter-priority"]) els["filter-priority"].value = ui.priority;
+    render();
+  }
+
+  window.__RFP_DEBUG__ = {
+    getState: function () { return state; },
+    getView: function () { return ui; },
+    loadSample: loadSample,
+    extractFromInput: extractFromInput,
+    applyLoadedJSON: applyLoadedJSON,
+    exportCSV: exportCSV,
+    saveJSON: saveJSON,
+    resetAll: resetAll,
+    restoreAutosave: restoreAutosave,
+    render: render
+  };
+
+  if (typeof document !== "undefined" && document.getElementById) {
+    initApp();
+  }
+})();
+
+</script>
+</body>
+</html>

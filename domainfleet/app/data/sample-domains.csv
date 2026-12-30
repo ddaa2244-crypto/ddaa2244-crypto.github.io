@@ -1,0 +1,16 @@
+domain,registrar,expires_on,ssl_expires_on,ssl_auto_renew,spf,dmarc_policy,dmarc_rua,dmarc_pct,dkim,mx,notes
+example.com,Example Registrar,2027-07-18,2027-05-10,yes,v=spf1 include:_spf.example.net -all,reject,mailto:dmarc@example.com,100,pass,yes,Primary marketing site and corporate mail
+example.org,Example Registrar,2027-04-29,2027-02-22,yes,v=spf1 mx include:_spf.example.org ~all,quarantine,mailto:dmarc@example.org,100,pass,yes,"Foundation site, newsletter sending"
+example.net,Example Registrar,2027-03-15,2027-03-05,no,v=spf1 include:_spf.example.net -all,reject,mailto:dmarc@example.net,100,pass,yes,API and status page
+example.edu,Example Registrar,2027-04-01,2027-01-20,no,v=spf1 include:_spf.example.edu -all,quarantine,mailto:dmarc@example.edu,100,pass,yes,"Course portal, manual certificate renewal"
+acme.example,Northwind Domains,2027-01-04,2027-06-01,yes,v=spf1 include:_spf.example.net -all,reject,mailto:dmarc@acme.example,100,pass,yes,"Campaign microsite, domain held by the agency"
+northwind.example,Northwind Domains,2027-01-27,2027-02-22,no,v=spf1 include:_spf.example.net -all,quarantine,,100,pass,yes,"Storefront, renewal calendar not set"
+contoso.example,Contoso Registry Services,2027-02-22,2027-04-29,yes,v=spf1 include:_spf.contoso.example ~all,quarantine,mailto:dmarc@contoso.example,100,pass,yes,"Regional site, legacy SPF from previous host"
+globex.example,Globex Domains,2026-12-25,2026-12-28,no,,,,,none,yes,"Acquired brand, never migrated"
+initech.example,Initech DNS,2027-07-18,2027-07-18,no,v=spf1 ip4:203.0.113.0/24 include:_spf.example.net +all,none,mailto:dmarc@initech.example,100,pass,yes,"Lead-gen site, outsourced mail setup"
+umbrella.example,Umbrella Registrar,2027-04-29,2027-02-13,no,v=spf1 include:_spf.example.net -all,reject,mailto:dmarc@umbrella.example,100,pass,yes,Docs portal on a single wildcard certificate
+fabrikam.example,Fabrikam Domains,2027-03-15,2026-12-20,no,v=spf1 include:_spf1.example.net include:_spf2.example.net include:_spf3.example.net include:_spf4.example.net include:_spf5.example.net include:_spf6.example.net include:_spf7.example.net include:_spf8.example.net include:_spf9.example.net include:_spf10.example.net include:_spf11.example.net -all,,,,fail,yes,"B2B storefront, SPF grown by appending includes"
+woodgrove.example,Woodgrove Registrar,2027-04-01,2027-03-05,yes,v=spf1 include:_spf1.example.net include:_spf2.example.net include:_spf3.example.net include:_spf4.example.net include:_spf5.example.net include:_spf6.example.net include:_spf7.example.net include:_spf8.example.net include:_spf9.example.net include:_spf10.example.net include:_spf11.example.net include:_spf12.example.net -all,reject,mailto:dmarc@woodgrove.example,100,pass,yes,"Multi-vendor mail stack, SPF never flattened"
+tailspin.example,Tailspin DNS,2027-06-01,2027-04-08,yes,v=spf1 mx -all,reject,mailto:dmarc@tailspin.example,100,pass,yes,"Static brochure site, mail via one exchange"
+litware.example,Litware Domains,2027-07-18,2027-07-18,yes,,,,,none,no,"Parked domain, no mailboxes"
+adatum.example,Adatum Registrar,2027-01-21,2027-03-30,no,v=spf1 mx ~all,quarantine,mailto:dmarc@adatum.example,50,none,yes,"Old brochure site, DMARC pilot running at 50 percent"

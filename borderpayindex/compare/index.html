@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BorderPayIndex: 10-Country EOR Cost Comparison UI | FreeToolBay</title>
+<meta name="description" content="BorderPayIndex comparison UI: compare up to ten countries side by side on employer statutory burden, total EOR cost, local entity cost, breakeven headcount, misclassification max weight and 2027 rate changes. Filters, sorting, presets, diff badges, CSV/JSON export and A4 print. Not advice.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/borderpayindex/compare/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="BorderPayIndex: 10-Country EOR Cost Comparison UI | FreeToolBay">
+<meta property="og:description" content="Interactive 10-country EOR comparison: salary and team size sliders, EOR fee assumptions, region filter, sorting, presets, lowest and highest badges, CSV/JSON export and A4 print.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/borderpayindex/compare/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BorderPayIndex: 10-Country EOR Cost Comparison UI">
+<meta name="twitter:description" content="Compare ten countries on employer statutory burden, EOR vs local entity cost, breakeven headcount, misclassification max weight and 2027 changes. Browser-only, no signup.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BorderPayIndex 10-Country EOR Cost Comparison UI","applicationCategory":"BusinessApplication","operatingSystem":"Any web browser","url":"https://ddaa2244-crypto.github.io/borderpayindex/compare/","description":"Free browser comparison UI that compares up to ten countries side by side on employer statutory burden, total EOR cost, total local entity cost, breakeven headcount, misclassification max weight and 2027 rate changes.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Country chips for up to 10 countries with a minimum of 2 selected","Region filter: All, Americas, Europe, APAC","Annual salary slider USD 60,000 to 250,000 and team size 1 to 15","EOR monthly fee assumptions USD 499, 599, 699 or custom","Sort by burden, EOR total, entity total, breakeven, risk max weight or 2027 change","Presets: Lowest Burden, Lowest Breakeven, 2027 Rate Changes, APAC vs EU","Lowest and highest diff badges and pure HTML/CSS comparison bars","Filtered CSV and JSON download, one-page A4 print summary, localStorage key ftb_eor_compare_v3"],"publisher":{"@type":"Organization","name":"FreeToolBay"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BorderPayIndex hub","item":"https://ddaa2244-crypto.github.io/borderpayindex/"},{"@type":"ListItem","position":2,"name":"10-Country EOR Cost Comparison UI","item":"https://ddaa2244-crypto.github.io/borderpayindex/compare/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the BorderPayIndex comparison UI do?","acceptedAnswer":{"@type":"Answer","text":"It compares up to ten countries side by side: employer statutory burden, total EOR cost, total local entity cost, breakeven headcount, misclassification max weight and 2027 rate-change status. Choose country chips, a region filter (All, Americas, Europe or APAC), an annual salary in USD from 60,000 to 250,000, a team size from 1 to 15 and an EOR monthly fee assumption (USD 499, 599 or 699 by default, editable). Everything recalculates in your browser from the same pure engine (calc-engine.js) used by the calculator and checklist; nothing is uploaded."}},{"@type":"Question","name":"How are the comparison totals calculated?","acceptedAnswer":{"@type":"Answer","text":"Each country's employer statutory contributions are computed on the salary converted to local currency at the ECB reference rates of 29 December 2026 (2026 rates; confirmed 2027 rates for South Korea). A fixed 24-month contract is used. EOR total is salary plus statutory contributions plus the Australian NSW payroll tax estimate for Australia plus the EOR fee (USD per employee per month x headcount x 24 months, converted to local currency). Local entity total is salary plus statutory contributions plus NSW payroll tax plus the default setup cost and 24 months of default annual maintenance, with the UK Employment Allowance and Apprenticeship Levy applied on the entity route. Setup and maintenance defaults are ESTIMATE values."}},{"@type":"Question","name":"What do the sort options and presets mean?","acceptedAnswer":{"@type":"Answer","text":"You can sort by employer statutory burden %, total EOR cost, total local entity cost, breakeven headcount, misclassification max weight (high to low) or 2027 rate change (changed first). The Lowest Burden preset sorts by statutory burden; Lowest Breakeven sorts by the smallest headcount at which the local entity route costs the same or less; 2027 Rate Changes narrows the view to the five countries with an announced 2027 rate or threshold change (US, CA, JP, NL and KR); APAC vs EU compares the four APAC countries (JP, AU, SG and KR) with the four European countries (UK, DE, NL and FR) sorted by total EOR cost."}},{"@type":"Question","name":"Why at most 10 countries and at least 2?","acceptedAnswer":{"@type":"Answer","text":"Ten is every country the data covers. At least two are required because a comparison needs a pair: the lowest and highest badges and diff highlights only make sense with two or more countries. The region filter (All, Americas, Europe, APAC) narrows the table to the countries of that region among your selection, and selections that would leave fewer than two countries in view are blocked."}},{"@type":"Question","name":"What are the lowest and highest badges?","acceptedAnswer":{"@type":"Answer","text":"For the visible countries the table marks the lowest and highest employer statutory burden, total EOR cost, total local entity cost and misclassification max weight, plus the lowest breakeven headcount. Ties share the badge. They highlight the range inside your filtered selection only, not a global ranking."}},{"@type":"Question","name":"What is the misclassification max weight?","acceptedAnswer":{"@type":"Answer","text":"It is the sum of the 14 question weights in the country's contractor misclassification risk checklist, from 2 to 5 per question. A higher maximum means the country's official employment-status test spreads more weight across the factors the checklist asks about. The weights are a structured reading of official guidance, not an official score; run the checklist to score a specific arrangement."}},{"@type":"Question","name":"How do I export or print the filtered view?","acceptedAnswer":{"@type":"Answer","text":"Download CSV and Download JSON build files on your device from the currently visible, sorted countries and the current salary, headcount and fee assumptions. Print / Save PDF formats a one-page A4 summary with the inputs, comparison table and disclaimer. Your inputs are saved only in this browser's localStorage under ftb_eor_compare_v3 until you press Reset."}},{"@type":"Question","name":"Where do the rates, 2027 changes and sources come from, and is this advice?","acceptedAnswer":{"@type":"Answer","text":"Employer rates and thresholds come from the official government sources checked 2026-12-30 and listed in the Sources section (2026 rates; confirmed 2027 rates for South Korea). Announced 2027 changes carry a status: changed, unchanged, not published or not announced. State, provincial and sector averages and draft rates are tagged ESTIMATE; the South Korean industrial accident rate (1.47%) is ESTIMATE/PENDING. This is a general research tool, not legal, tax or accounting advice; confirm with official sources and a qualified local adviser."}}]}</script>
+<style>
+/* FreeToolBay tool pages - self-contained styles (matches the FreeToolBay hub look) */
+:root {
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --line: #dce1e8;
+  --line-soft: #eaeef2;
+  --text: #18202b;
+  --muted: #586473;
+  --faint: #5f6b7a;
+  --brand: #184b84;
+  --brand-dark: #123a68;
+  --brand-soft: #eaf1f9;
+  --ok: #0c6b4f;
+  --ok-soft: #e7f3ee;
+  --warn: #8a5100;
+  --warn-soft: #fcf1e1;
+  --bad: #a52c22;
+  --bad-soft: #faeceb;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 6px 20px rgba(16, 24, 40, .05);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid #9cc2ee; outline-offset: 2px;
+}
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+.wrap-narrow { max-width: 800px; margin: 0 auto; padding: 0 18px; }
+
+/* Header */
+.site-head { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-head .in {
+  max-width: 960px; margin: 0 auto; padding: 0 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 60px;
+}
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; flex: 0 0 auto; }
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--brand); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800;
+}
+.site-nav { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; white-space: nowrap;
+  font-size: 14px; font-weight: 600; color: var(--muted); border-radius: 8px;
+}
+.site-nav a:hover { background: var(--brand-soft); color: var(--brand-dark); text-decoration: none; }
+.site-nav a[aria-current="page"] { color: var(--brand-dark); }
+
+/* Tool head */
+.tool-head { padding: 26px 0 4px; }
+.crumbs { font-size: 13px; color: var(--muted); }
+.crumbs a { color: var(--muted); font-weight: 600; }
+.crumbs span { color: var(--faint); padding: 0 4px; }
+.tool-head h1 { margin-top: 8px; font-size: clamp(25px, 4.6vw, 33px); line-height: 1.27; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
+.tool-head .lead { margin-top: 8px; color: var(--muted); font-size: 15.5px; max-width: 720px; }
+.tool-head .basis-line { margin-top: 10px; font-size: 13px; color: var(--faint); }
+
+/* How to use box (directly above the input form, never collapsed) */
+.howto {
+  margin-top: 16px; background: var(--surface); border: 1px solid #bcd3ea; border-left: 5px solid var(--brand);
+  border-radius: var(--radius); padding: 16px 18px 14px; box-shadow: var(--shadow);
+}
+.howto-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--brand-dark); }
+.howto-steps {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; letter-spacing: .02em;
+  color: var(--brand-dark); background: var(--brand-soft); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+}
+.howto-lead { margin-top: 6px; font-size: 14.5px; font-weight: 600; line-height: 1.5; color: #2b3644; }
+.howto-lead b { color: var(--brand-dark); }
+.howto ol { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: howto; }
+.howto li { position: relative; padding-left: 36px; font-size: 14.5px; line-height: 1.55; color: #2b3644; }
+.howto li::before {
+  content: counter(howto) "."; counter-increment: howto;
+  position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--brand); color: #fff; font-size: 13px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.howto li b { color: var(--text); }
+.howto-foot { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cfdceb; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.howto-foot .hint { font-size: 13px; color: var(--muted); flex: 1 1 200px; }
+
+/* Panels and fields */
+.panel {
+  margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow);
+}
+.panel h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 12px; }
+.panel + .panel { margin-top: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field > label, .field > .label { font-size: 13.5px; font-weight: 700; color: #374151; }
+.field .hint { font-size: 12.5px; color: var(--faint); line-height: 1.45; }
+.input, .select {
+  width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; font-size: 16px; font-variant-numeric: tabular-nums;
+}
+.input:focus, .select:focus { border-color: var(--brand); }
+.input-wrap { position: relative; }
+.input-wrap .unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--faint); pointer-events: none; }
+.input-wrap .input { padding-right: 40px; }
+.input-wrap .unit.pre { right: auto; left: 12px; }
+.input-wrap .pre ~ .input { padding-left: 44px; padding-right: 40px; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.field-row + .field-row, .field + .field, .field-row + .field, .field + .field-row { margin-top: 12px; }
+.field-row .field + .field { margin-top: 0; }
+
+.quick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.qchip {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--brand-soft); font-weight: 700; font-size: 14px; color: var(--brand-dark); cursor: pointer;
+}
+.qchip:hover { border-color: var(--brand); background: #dfeaf6; }
+
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--brand); flex: 0 0 auto; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--brand);
+  background: var(--brand); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none;
+}
+.btn:hover { background: var(--brand-dark); text-decoration: none; }
+.btn.secondary { background: #fff; color: var(--brand-dark); border-color: var(--line); }
+.btn.secondary:hover { background: var(--brand-soft); }
+.btn.small { min-height: 44px; padding: 0 12px; font-size: 13.5px; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* Collapsible more options */
+.more-box { border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; margin-top: 16px; }
+.more-box > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 54px; padding: 12px 14px; font-weight: 800; font-size: 14.5px; cursor: pointer; list-style: none; color: var(--brand-dark);
+}
+.more-box > summary::-webkit-details-marker { display: none; }
+.more-box > summary::after { content: "+"; flex: none; font-size: 22px; font-weight: 600; color: var(--brand-dark); line-height: 1; }
+.more-box[open] > summary::after { content: "-"; }
+.more-box .more-body { padding: 2px 14px 16px; }
+.more-box h3 { font-size: 13.5px; font-weight: 800; margin: 14px 0 8px; color: var(--text); }
+.more-box h3:first-child { margin-top: 4px; }
+
+/* Result hero */
+.result-area { margin-top: 16px; }
+.result-hero {
+  background: #13273f; color: #fff; border-radius: var(--radius); padding: 20px 18px;
+}
+.result-hero .k { font-size: 13.5px; color: rgba(255,255,255,.82); font-weight: 600; }
+.result-hero .fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.result-hero .fig b { font-size: clamp(34px, 8vw, 46px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.result-hero .sub { margin-top: 6px; font-size: 13.5px; color: rgba(255,255,255,.86); line-height: 1.55; }
+.result-hero .sub b { color: #fff; }
+.result-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.result-tiles > div { background: rgba(255,255,255,.12); border-radius: 10px; padding: 10px 11px; min-width: 0; }
+.result-tiles span { display: block; font-size: 12px; color: rgba(255,255,255,.82); }
+.result-tiles b { display: block; margin-top: 2px; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Result cards */
+.result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.result-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.result-card.is-key { border-color: #bcd3ea; box-shadow: var(--shadow); }
+.result-card h3 { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; color: var(--brand-dark); }
+.kv-list { display: flex; flex-direction: column; gap: 5px; }
+.kv { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; line-height: 1.45; }
+.kv .k { color: var(--muted); flex: 1 1 auto; }
+.kv .k small { display: block; color: var(--faint); font-size: 11.5px; font-weight: 600; line-height: 1.4; margin-top: 1px; }
+.kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; flex: 0 0 auto; }
+.kv.total { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 2px; font-weight: 800; }
+.kv.total .k { color: var(--text); font-weight: 800; }
+.kv .v.pos { color: var(--ok); }
+.kv .v.neg { color: var(--bad); }
+
+/* Callouts */
+.callout { border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.55; margin-top: 10px; border: 1px solid var(--line-soft); background: #f7f9fb; color: var(--muted); }
+.callout strong { color: var(--text); }
+.callout.warn { background: var(--warn-soft); border-color: #f0dcbe; color: #6b4a16; }
+.callout.warn strong { color: #4d340c; }
+.callout.info { background: var(--brand-soft); border-color: #cddff1; color: #23415f; }
+.callout.info strong { color: var(--brand-dark); }
+.callout.ok { background: var(--ok-soft); border-color: #c6dfd2; color: #14523f; }
+.callout ul { margin: 4px 0 0; padding-left: 18px; }
+.callout li + li { margin-top: 3px; }
+
+/* Sections */
+.section { margin-top: 30px; }
+.section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+.section-lead { margin-top: 6px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+/* Tables */
+.tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.tbl th, table.tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+table.tbl th { font-size: 12.5px; color: var(--faint); font-weight: 700; background: #f8fafc; }
+table.tbl td.num, table.tbl th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.tbl tr:last-child td { border-bottom: 0; }
+table.tbl tr.total td { font-weight: 800; border-top: 2px solid var(--line); }
+table.tbl td strong { font-weight: 800; }
+table.tbl.ex { table-layout: fixed; }
+table.tbl.ex th:first-child, table.tbl.ex td:first-child { width: 26%; }
+table.tbl.ex th.num { white-space: normal; line-height: 1.3; }
+table.tbl.ex td, table.tbl.ex th { padding-left: 8px; padding-right: 8px; }
+table.tbl.ex td.num, table.tbl.ex th.num { font-size: 13px; }
+table.tbl.cmp { font-size: 13px; }
+table.tbl.cmp th:first-child, table.tbl.cmp td:first-child { width: 20%; }
+table.tbl.cmp td, table.tbl.cmp th { white-space: normal; padding: 8px 9px; }
+table.tbl.lim { table-layout: fixed; }
+table.tbl.lim th:first-child, table.tbl.lim td:first-child { width: 31%; }
+table.tbl.lim td, table.tbl.lim th { white-space: normal; }
+table.tbl.log { min-width: 760px; }
+.table-note { margin-top: 8px; font-size: 12.5px; color: var(--faint); line-height: 1.55; }
+
+/* FAQ */
+.faq { margin-top: 30px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+.faq details + details { margin-top: 8px; }
+.faq summary { min-height: 50px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q"; display: inline-flex; width: 22px; height: 22px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 6px; background: var(--brand-soft); color: var(--brand-dark); font-size: 12px; font-weight: 800; }
+.faq details[open] summary { border-bottom: 1px solid var(--line-soft); }
+.faq .a { padding: 12px 0 16px; font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+.faq .a b { color: var(--text); }
+
+/* Other tools and footer */
+.other-tools { margin-top: 30px; }
+.other-tools h2 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+.other-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.other-grid a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-decoration: none; }
+.other-grid a:hover { border-color: #b9d1ea; background: #fbfdff; }
+.other-grid b { display: block; font-size: 14.5px; color: var(--text); }
+.other-grid span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.site-foot { margin-top: 36px; padding: 22px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--faint); font-size: 12.5px; line-height: 1.7; }
+.site-foot .in { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+.site-foot a { color: var(--muted); }
+.site-foot h2 { font-size: 13.5px; font-weight: 800; color: var(--muted); margin: 14px 0 4px; }
+.site-foot ul { margin: 0; padding-left: 18px; }
+.site-foot li { margin-bottom: 3px; }
+.site-foot .disclaimer { margin-top: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.section-head h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+.err-box { margin-top: 12px; background: var(--bad-soft); border: 1px solid #efc7c2; color: var(--bad); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 600; }
+.foot-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+/* Mileage calculator additions */
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 4px 11px; background: #eef2f7; color: var(--muted); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.brand { background: var(--brand-soft); color: var(--brand-dark); }
+.bm { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.bm-row { display: grid; grid-template-columns: minmax(130px, 215px) minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.bm-row .nm { font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1.35; }
+.bm-row .val { font-size: 13.5px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bm-track { height: 14px; border-radius: 999px; background: #e8ecf1; overflow: hidden; }
+.bm-fill { display: block; height: 100%; border-radius: 999px; background: var(--brand); }
+.bm-fill.ok { background: var(--ok); }
+.bm-fill.warn { background: #c98a1e; }
+.bm-fill.gray { background: #9aa7b6; }
+.tp-title { font-size: 13px; font-weight: 800; color: var(--brand-dark); margin: 10px 0 4px; }
+.tp-title:first-child { margin-top: 0; }
+.tp-sep { border: 0; border-top: 1px dashed var(--line); margin: 10px 0 4px; }
+.src-list { margin: 0; padding-left: 18px; }
+.src-list li { margin-bottom: 5px; }
+.status-ok { color: var(--ok); font-weight: 700; }
+.status-bad { color: var(--bad); font-weight: 700; }
+.status-pending { color: var(--warn); font-weight: 700; }
+.ex-cond { color: var(--muted); font-size: 12px; line-height: 1.4; display: block; margin-top: 2px; }
+#print-summary { display: none; }
+#print-summary h1 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+#print-summary .ps-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+#print-summary h2 { font-size: 15px; font-weight: 800; margin: 16px 0 6px; }
+#print-summary .tbl { font-size: 13px; }
+@media (max-width: 700px) {
+  .tool-head { padding: 16px 0 2px; }
+  .crumbs { font-size: 12.5px; }
+  .tool-head h1 { margin-top: 6px; font-size: 22px; line-height: 1.24; }
+  .tool-head .lead { margin-top: 6px; font-size: 14px; line-height: 1.5; }
+  .tool-head .basis-line { margin-top: 8px; font-size: 12px; line-height: 1.45; }
+  .field-row, .field-row.three { grid-template-columns: 1fr 1fr; }
+  .field-row.three > :first-child { grid-column: 1 / -1; }
+  .result-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .result-tiles b { font-size: 13.5px; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+  .site-nav a { padding: 0 7px; font-size: 13px; }
+  .panel { padding: 15px; margin-top: 12px; }
+  .howto { margin-top: 12px; padding: 12px 12px 10px; }
+  .howto-title { font-size: 14.5px; gap: 6px; }
+  .howto-lead { margin-top: 4px; font-size: 13.5px; line-height: 1.45; }
+  .howto ol { margin-top: 8px; gap: 6px; }
+  .howto li { font-size: 13.5px; line-height: 1.48; padding-left: 32px; }
+  .howto li::before { width: 24px; height: 24px; font-size: 12px; top: 1px; }
+  .howto-foot { margin-top: 10px; padding-top: 8px; gap: 8px; }
+  .howto-foot .btn { width: 100%; }
+  .howto-foot .hint { flex-basis: 100%; font-size: 12px; line-height: 1.4; }
+  .result-grid { grid-template-columns: 1fr; }
+  .section { margin-top: 24px; }
+  .section-title { font-size: 18px; }
+  table.tbl { font-size: 13px; }
+  table.tbl th, table.tbl td { padding: 8px 7px; }
+  table.tbl.ex td, table.tbl.ex th { padding-left: 5px; padding-right: 5px; }
+  table.tbl.ex td.num, table.tbl.ex th.num { font-size: 12px; }
+  table.tbl.lim { font-size: 12px; }
+  table.tbl.lim th, table.tbl.lim td { padding: 7px 4px; }
+  table.tbl.cmp { min-width: 680px; }
+}
+@media (max-width: 620px) {
+  .site-nav a.opt { display: none; }
+  .brand { font-size: 17px; }
+}
+@media (max-width: 480px) {
+  .result-tiles { grid-template-columns: 1fr; }
+  .result-tiles > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .result-tiles span { display: inline; white-space: normal; }
+  .result-tiles b { display: inline; font-size: 16px; white-space: nowrap; overflow: visible; text-overflow: clip; }
+  .qchip { flex: 1 1 auto; }
+}
+@media (max-width: 420px) {
+  .field-row, .field-row.three { grid-template-columns: 1fr; }
+  .field-row.three > :first-child { grid-column: auto; }
+}
+@media (max-width: 520px) {
+  .bm-row { grid-template-columns: 1fr auto; }
+  .bm-track { grid-column: 1 / -1; grid-row: 2; }
+}
+@media print {
+  body { background: #fff; }
+  .no-print, .site-head, .site-foot, .other-tools, .faq, .howto, .result-area,
+  #input-panel, #favr-section, #log-section, .btn-row { display: none !important; }
+  #print-summary { display: block !important; }
+  .panel { border: 0; box-shadow: none; padding: 0; margin: 0; }
+  .tbl-scroll { overflow: visible; border: 0; }
+  .section { margin-top: 18px; }
+}
+
+/* ---- BorderPayIndex shared page additions ---- */
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pill { display: inline-flex; align-items: center; min-height: 30px; padding: 2px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: #eef2f6; color: var(--muted); line-height: 1.35; }
+.pill.brand { background: var(--brand-soft); color: var(--brand-dark); }
+.pill.ok { background: var(--ok-soft); color: #0c5a43; }
+.pill.warn { background: var(--warn-soft); color: #6b4a16; }
+
+/* In-page table of contents (English nav) */
+.toc { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: 8px; font-size: 13.5px; font-weight: 700; color: var(--brand-dark); }
+.toc a::before { content: counter(toc); display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 50%; background: var(--brand-soft); font-size: 11.5px; font-weight: 800; }
+.toc a:hover { background: var(--brand-soft); text-decoration: none; }
+
+/* Field grids */
+.field-row.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.field-row.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.field.span-2 { grid-column: span 2; }
+.field-note { margin-top: 8px; font-size: 12.5px; color: var(--faint); line-height: 1.5; }
+.section-sub { margin-top: 18px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.qchip { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--brand-soft); font-weight: 700; font-size: 13.5px; color: var(--brand-dark); cursor: pointer; }
+.qchip:hover { border-color: var(--brand); background: #dfeaf6; }
+.check-inline { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.check-inline input { width: 20px; height: 20px; accent-color: var(--brand); flex: 0 0 auto; }
+.est-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .03em; border-radius: 6px; padding: 1px 6px; background: var(--warn-soft); color: #6b4a16; border: 1px solid #f0dcbe; white-space: nowrap; }
+.src-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .03em; border-radius: 6px; padding: 1px 6px; background: var(--ok-soft); color: #0c5a43; border: 1px solid #c6dfd2; white-space: nowrap; }
+
+/* Result extras */
+.result-tiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kv .v small { display: block; color: var(--faint); font-size: 11.5px; font-weight: 600; line-height: 1.4; white-space: normal; margin-top: 1px; }
+.country-card .kv { flex-wrap: wrap; }
+.kv .v.long { white-space: normal; overflow-wrap: anywhere; text-align: left; flex: 1 1 100%; }
+.kv .k small { display: block; color: var(--faint); font-size: 11.5px; font-weight: 600; line-height: 1.4; margin-top: 1px; }
+.verdict { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 2px 12px; font-size: 13px; font-weight: 800; background: var(--ok-soft); color: #0c5a43; }
+.verdict.warn { background: var(--warn-soft); color: #6b4a16; }
+.verdict.neutral { background: var(--brand-soft); color: var(--brand-dark); }
+
+/* Pure HTML/CSS bar charts (no vector tags) */
+.chart-card { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.chart-card h3 { font-size: 14.5px; font-weight: 800; color: var(--brand-dark); margin-bottom: 10px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: 0 0 auto; }
+.sw-salary { background: #184b84; }
+.sw-stat { background: #d98b2b; }
+.sw-fee { background: #7b4fa8; }
+.sw-fixed { background: #2c7a5b; }
+.hbar-row + .hbar-row { margin-top: 14px; }
+.hbar-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font-size: 13.5px; line-height: 1.4; margin-bottom: 4px; }
+.hbar-name { font-weight: 800; color: var(--text); }
+.hbar-val { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hbar-val small { font-weight: 600; color: var(--faint); margin-left: 4px; }
+.hbar-track { display: flex; width: 100%; height: 22px; background: #edf1f5; border-radius: 6px; overflow: hidden; }
+.hbar-seg { display: block; height: 100%; min-width: 0; }
+.seg-salary { background: #184b84; }
+.seg-stat { background: #d98b2b; }
+.seg-fee { background: #7b4fa8; }
+.seg-fixed { background: #2c7a5b; }
+.hbar-note { font-size: 12px; color: var(--faint); margin-top: 3px; line-height: 1.45; }
+.is-selected-row td { background: #f3f8fd; font-weight: 800; }
+
+/* Risk tool */
+.q-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.q-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.q-card.is-yes { border-color: #e3b5b0; background: #fdf6f5; }
+.q-card.is-unsure { border-color: #e6d3b0; background: #fdfaf3; }
+.q-card.is-no { border-color: #b7d6c5; background: #f6fbf8; }
+.q-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.q-no { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 50%; background: var(--brand); color: #fff; font-size: 12px; font-weight: 800; flex: 0 0 auto; }
+.q-cat { font-size: 11.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--brand-dark); background: var(--brand-soft); border-radius: 6px; padding: 1px 7px; }
+.q-weight { font-size: 11.5px; font-weight: 700; color: var(--faint); }
+.q-text { font-size: 14.5px; font-weight: 600; line-height: 1.5; color: var(--text); }
+.seg-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.seg-opt { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; line-height: 1.25; }
+.seg-opt input { width: 16px; height: 16px; accent-color: var(--brand); flex: 0 0 auto; margin: 0; }
+.seg-opt:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
+.seg-opt.is-yes:has(input:checked) { border-color: #b23a2e; background: #faeceb; color: #8d241b; }
+.seg-opt.is-no:has(input:checked) { border-color: #2c7a5b; background: var(--ok-soft); color: #0c5a43; }
+
+.score-wrap { margin-top: 12px; }
+.score-meter { height: 26px; background: #edf1f5; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.score-fill { height: 100%; background: linear-gradient(90deg, #2c7a5b 0%, #d98b2b 55%, #a52c22 100%); }
+.score-scale { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--faint); margin-top: 3px; font-weight: 700; }
+.grade-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 14px; font-weight: 800; font-size: 15px; line-height: 1.4; white-space: nowrap; }
+.grade-low { background: #e7f3ee; color: #0c5a43; }
+.grade-moderate { background: #eaf1f9; color: #123a68; }
+.grade-elevated { background: #fcf1e1; color: #6b4a16; }
+.grade-high { background: #faeceb; color: #8d241b; }
+.top-factor { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.top-factor:last-child { border-bottom: 0; }
+.top-factor .tf-rank { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+.top-factor .tf-text { font-size: 13.5px; line-height: 1.5; color: var(--text); }
+.top-factor .tf-text small { display: block; color: var(--faint); font-size: 11.5px; font-weight: 700; margin-top: 2px; }
+.top-factor .tf-pts { font-size: 13px; font-weight: 800; color: var(--brand-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Documentation checklist */
+.checklist { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.check-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.check-item input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--brand); }
+.check-item .ct { display: block; font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.45; }
+.check-item .cd { display: block; font-size: 13px; color: var(--muted); line-height: 1.55; margin-top: 3px; }
+.check-item.is-done { border-color: #b7d6c5; background: #f4faf7; }
+
+/* Source list */
+.src-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.src-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+.src-list li b { display: block; color: var(--text); font-size: 13.5px; }
+.src-list li span { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.src-list li .badge-row { margin-bottom: 3px; }
+.src-list .est-tag, .src-list .src-tag { white-space: normal; }
+.country-card h3 { font-size: 15px; font-weight: 800; color: var(--brand-dark); }
+.country-card p, .country-card li { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.country-card ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* Print helpers */
+.print-only { display: none; }
+.print-kv { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 4px; }
+.print-kv td { padding: 3px 4px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
+.print-kv td:last-child { text-align: right; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.print-badge { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; font-size: 11.5px; font-weight: 700; }
+
+/* Hub */
+.hub-hero { padding: 28px 0 2px; }
+.hub-hero .kicker { font-size: 13px; font-weight: 800; letter-spacing: .02em; color: var(--brand-dark); text-transform: uppercase; }
+.hub-hero h1 { margin-top: 8px; font-size: clamp(26px, 4.8vw, 36px); line-height: 1.25; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
+.hub-hero .lead { margin-top: 10px; color: var(--muted); font-size: 16px; max-width: 780px; line-height: 1.6; }
+.hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.hub-card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid #bcd3ea; border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); min-width: 0; }
+.hub-card .hub-no { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--brand-dark); letter-spacing: .02em; text-transform: uppercase; }
+.hub-card .hub-no i { font-style: normal; display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff; align-items: center; justify-content: center; font-size: 12.5px; }
+.hub-card .hub-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; margin: 0; }
+.hub-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.hub-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.hub-card ul li + li { margin-top: 3px; }
+.hub-card .btn { margin-top: auto; align-self: flex-start; }
+.hub-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.hub-step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.hub-step b { display: block; font-size: 14px; color: var(--brand-dark); }
+.hub-step span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+@media (max-width: 700px) {
+  .site-nav a.opt { display: none; }
+  .result-grid { grid-template-columns: 1fr; }
+  .field-row.three { grid-template-columns: 1fr 1fr; }
+  .field-row.four, .field-row.five { grid-template-columns: 1fr 1fr; }
+  .field.span-2 { grid-column: 1 / -1; }
+  .result-tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hub-grid { grid-template-columns: 1fr; }
+  .hub-steps { grid-template-columns: 1fr; }
+  .check-item { padding: 10px 12px; }
+}
+@media (max-width: 480px) {
+  .result-tiles.four { grid-template-columns: 1fr; }
+  .site-head .in { padding: 0 12px; gap: 6px; }
+  .site-nav { gap: 0; }
+  .site-nav a { padding: 0 5px; font-size: 12.5px; }
+  .brand { font-size: 16px; gap: 6px; }
+  .brand-mark { width: 26px; height: 26px; font-size: 13px; }
+  .seg-options { gap: 4px; }
+  .seg-opt { font-size: 12.5px; padding: 4px 4px; }
+}
+@media (max-width: 420px) {
+  .field-row.three, .field-row.four, .field-row.five { grid-template-columns: 1fr; }
+}
+@page { margin: 12mm; }
+@media print {
+  .no-print { display: none !important; }
+  .site-head, .site-foot, .tool-head, .crumbs, .pill-row, .toc, .howto { display: none !important; }
+  main > section { display: none !important; }
+  main > section:has(#print-summary) { display: block !important; margin: 0 !important; }
+  main > section:has(#print-summary) > .section-title,
+  main > section:has(#print-summary) > .section-lead { display: none !important; }
+  #result-area { display: block !important; }
+  #result-area > * { display: none !important; }
+  #result-area > #print-summary { display: block !important; }
+  #print-summary { display: block !important; }
+  .wrap-narrow, .wrap { max-width: none; padding: 0; }
+  body { font-size: 11.5px; background: #fff; }
+  .print-only .print-h1 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .print-only .tbl { font-size: 10.5px; }
+  .print-only table.tbl th, .print-only table.tbl td { padding: 4px 5px; }
+  .result-area { margin-top: 0; }
+}
+
+/* Hub grid: three-card layout and mobile-safe navigation */
+.hub-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .hub-grid.three { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .site-head .in { min-width: 0; }
+  .site-nav { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { flex: 0 0 auto; }
+}
+
+/* BorderPayIndex comparison UI styles (pure CSS, no external assets) */
+
+/* Builder controls */
+.country-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.country-chip { min-height: 40px; padding: 0 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.country-chip b { font-weight: 800; }
+.country-chip[aria-pressed="false"] { background: #f4f6f9; color: var(--faint); border-style: dashed; }
+.country-chip[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand-dark); border-color: var(--brand); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chip-row .qchip { min-height: 40px; padding: 0 12px; font-size: 13px; }
+.qchip[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.qchip[aria-pressed="false"] { background: #f4f6f9; color: var(--brand-dark); }
+.range { width: 100%; height: 34px; accent-color: var(--brand); margin: 2px 0 0; }
+.range-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.range-row .input { max-width: 150px; min-height: 44px; }
+.range-val { font-size: 13.5px; font-weight: 800; color: var(--brand-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.field-note { font-size: 12.5px; color: var(--faint); line-height: 1.45; margin-top: 2px; }
+.status-line { min-height: 20px; margin-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--brand-dark); }
+.status-line.is-warn { color: #8d241b; }
+
+/* Hero tiles wrap on smaller widths */
+.result-hero .result-tiles b { white-space: normal; overflow: visible; text-overflow: clip; font-size: 15.5px; line-height: 1.25; overflow-wrap: anywhere; }
+.result-hero .fig b { overflow-wrap: anywhere; }
+
+/* Summary table */
+table.tbl.cmp3 { min-width: 880px; font-size: 12.5px; table-layout: auto; }
+table.tbl.cmp3 th, table.tbl.cmp3 td { padding: 8px 6px; }
+table.tbl.cmp3 td.num, table.tbl.cmp3 th.num { white-space: normal; }
+table.tbl.cmp3 th:first-child, table.tbl.cmp3 td:first-child { width: 15%; }
+table.tbl.cmp3 .cell-main { white-space: normal; }
+table.tbl.cmp3 .diff-badge { white-space: nowrap; }
+table.tbl.cmp3 th { vertical-align: bottom; }
+table.tbl.cmp3 td { vertical-align: top; }
+.cell-main { display: block; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cell-sub { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--faint); line-height: 1.4; }
+.diff-badge { display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; vertical-align: middle; }
+.diff-badge.low { background: var(--ok-soft); color: #0c5a43; border: 1px solid #c6dfd2; }
+.diff-badge.high { background: var(--bad-soft); color: #8d241b; border: 1px solid #efc9c5; }
+.route-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+.route-tag.entity { background: var(--ok-soft); color: #0c5a43; }
+.route-tag.eor { background: var(--brand-soft); color: var(--brand-dark); }
+.route-tag.tie { background: #eef2f7; color: var(--muted); }
+.chg-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .01em; background: #eef2f7; color: var(--muted); white-space: nowrap; }
+.chg-tag.changed { background: var(--warn-soft); color: #6b4a16; }
+.chg-tag.unchanged { background: var(--ok-soft); color: #0c5a43; }
+.chg-tag.not_published, .chg-tag.not_confirmed, .chg-tag.not_announced { background: #eef2f7; color: #4b5765; }
+.sort-hdr { border: 0; background: none; padding: 0; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--faint); text-align: left; cursor: pointer; line-height: 1.35; }
+.sort-hdr:hover { color: var(--brand-dark); text-decoration: underline; }
+.sort-hdr.is-active { color: var(--brand-dark); }
+.sort-hdr.is-active::after { content: " \25BC"; font-size: 10px; }
+th.num .sort-hdr { text-align: right; }
+.empty-row td { text-align: center; color: var(--muted); font-weight: 600; padding: 18px 10px; }
+
+/* Highlight cards */
+.hl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.hl-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+.hl-card.is-low { border-color: #c6dfd2; background: #f6fbf9; }
+.hl-card.is-high { border-color: #efc9c5; background: #fdf8f7; }
+.hl-k { display: block; font-size: 12px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--muted); }
+.hl-v { display: block; margin-top: 3px; font-size: 16.5px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.hl-s { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--brand-dark); font-variant-numeric: tabular-nums; }
+
+/* Pure HTML/CSS comparison bars */
+.cmp-bars { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.cmp-bar-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.cmp-bar-legend span.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.cmp-bar-legend .sw.eor, .cb-fill.eor { background: var(--brand); }
+.cmp-bar-legend .sw.ent, .cb-fill.ent { background: var(--ok); }
+.cmp-bar-row { display: grid; grid-template-columns: minmax(118px, 190px) minmax(0, 1fr) auto; column-gap: 10px; row-gap: 4px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line-soft); }
+.cmp-bar-row:first-of-type { border-top: 0; }
+.cb-nm { grid-row: 1 / span 2; font-size: 13px; font-weight: 800; line-height: 1.3; }
+.cb-nm span { display: block; font-size: 11.5px; font-weight: 600; color: var(--faint); }
+.cb-track { height: 12px; border-radius: 999px; background: #e8ecf1; overflow: hidden; min-width: 0; }
+.cb-fill { display: block; height: 100%; border-radius: 999px; }
+.cb-val { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* Detail cards */
+.cmp-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.cmp-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cmp-card .pill { font-size: 11px; padding: 2px 8px; }
+.cmp-note { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.cmp-facts { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.cmp-facts li + li { margin-top: 2px; }
+.cmp-tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 11.5px; color: var(--faint); }
+.cmp-src { margin-top: 8px; font-size: 12px; color: var(--faint); overflow-wrap: anywhere; }
+
+/* Data links */
+.data-links { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.data-links li + li { margin-top: 3px; }
+.data-links.two-col { columns: 2; column-gap: 20px; }
+.data-links a { font-weight: 700; }
+
+/* Method list */
+.method-list { margin: 12px 0 0; padding-left: 20px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.method-list li + li { margin-top: 4px; }
+.method-list b { color: var(--text); }
+
+/* Print summary table */
+#print-summary table.tbl { margin-top: 6px; }
+#print-summary .print-kv { margin-top: 8px; }
+
+@media (max-width: 700px) {
+  .hl-grid { grid-template-columns: 1fr 1fr; }
+  .cmp-cards { grid-template-columns: 1fr; }
+  .data-links.two-col { columns: 1; }
+  .range-row .input { max-width: 120px; }
+  .cmp-bar-row { grid-template-columns: minmax(90px, 130px) minmax(0, 1fr) auto; }
+}
+@media (max-width: 480px) {
+  .hl-grid { grid-template-columns: 1fr; }
+  .cmp-bar-row { grid-template-columns: 1fr auto; }
+  .cb-nm { grid-row: auto; grid-column: 1 / -1; }
+  .cb-track { grid-column: 1 / -1; }
+  .cb-val { text-align: left; }
+  .country-chip { flex: 1 1 auto; justify-content: center; }
+}
+
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">F</span>FreeToolBay</a>
+    <nav class="site-nav" aria-label="EOR research tools">
+      <a href="../index.html" class="opt">Hub</a>
+      <a href="../global-eor-vs-local-entity-calculator/index.html">EOR vs entity</a>
+      <a href="index.html" aria-current="page">Compare</a>
+      <a href="../contractor-vs-eor-risk-checklist/index.html" aria-label="Contractor vs EOR misclassification checklist">Checklist</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="tool-head">
+    <p class="crumbs"><a href="../index.html">Hub</a><span>/</span>BorderPayIndex 10-Country Comparison UI</p>
+    <h1>BorderPayIndex: compare EOR and local entity cost in ten countries side by side</h1>
+    <p class="lead">Pick at least two of the ten countries (United States, United Kingdom, Germany, Japan, Canada, Australia, the Netherlands, Singapore, France and South Korea), set an annual salary of USD 60,000 to 250,000, a team of 1 to 15 employees and an EOR monthly fee assumption, then filter, sort and compare employer statutory burden, total EOR cost, total local entity cost, breakeven headcount, misclassification max weight and 2027 rate-change status. Everything recalculates in your browser from the shared engine; nothing is uploaded.</p>
+    <p class="basis-line">Basis: 2026 employer statutory rates for US, UK, DE, JP, CA, AU, NL, SG, FR and confirmed 2027 rates for KR from official government sources (checked 2026-12-30) - FX snapshot: ECB reference rates, 29 Dec 2026 - fixed 24-month contract - build date 2026-12-30</p>
+    <div class="pill-row">
+      <span class="pill ok">100% browser calculation - nothing uploaded</span>
+      <span class="pill brand">$0 - no signup</span>
+      <span class="pill">10 countries - min 2, max 10</span>
+      <span class="pill warn">Not legal or tax advice</span>
+    </div>
+  </section>
+
+  <nav class="toc no-print" aria-label="On this page">
+    <ol>
+      <li><a href="#compare-builder">Comparison builder</a></li>
+      <li><a href="#comparison-table">Side-by-side table</a></li>
+      <li><a href="#diff-highlights">Diff highlights</a></li>
+      <li><a href="#selected-countries">Selected countries</a></li>
+      <li><a href="#export-print">Export and print</a></li>
+      <li><a href="#methodology">Method and assumptions</a></li>
+      <li><a href="#sources">Sources</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ol>
+  </nav>
+
+  <div class="callout warn no-print" style="margin-top:14px">
+    <strong>Planning estimates, not a quote.</strong> Every figure is a planning estimate and nothing here is legal, tax or accounting advice. EOR fees and statutory rates are inputs you can check and change.
+  </div>
+
+  <!-- 1. COMPARISON BUILDER ---------------------------------------------- -->
+  <section class="section" aria-labelledby="compare-builder">
+    <h2 class="section-title" id="compare-builder">Comparison builder</h2>
+    <p class="section-lead">Choose the countries, region, salary, team size, EOR fee assumption and sort order. The table, highlight cards, bars and detail cards below all use the same visible, sorted selection. Contract length is fixed at 24 months so the countries stay comparable.</p>
+
+    <div class="panel" id="builder-panel">
+      <div id="storage-warn" class="callout warn" hidden><strong>Local storage is not available in this browser.</strong> You can still compare, but your inputs will not be saved between visits.</div>
+
+      <div class="field">
+        <label id="chips-label">Countries to compare (at least 2, at most 10)</label>
+        <div class="country-chips" id="country-chips" role="group" aria-labelledby="chips-label"></div>
+        <p class="field-note">Each chip toggles a country. A selection that would leave fewer than 2 countries in view is blocked with a message.</p>
+      </div>
+
+      <div class="field-row three" style="margin-top:14px">
+        <div class="field">
+          <label id="region-label">Region filter</label>
+          <div class="chip-row" id="region-btns" role="group" aria-labelledby="region-label">
+            <button type="button" class="qchip region-btn" data-region="All" aria-pressed="true">All</button>
+            <button type="button" class="qchip region-btn" data-region="Americas" aria-pressed="false">Americas</button>
+            <button type="button" class="qchip region-btn" data-region="Europe" aria-pressed="false">Europe</button>
+            <button type="button" class="qchip region-btn" data-region="APAC" aria-pressed="false">APAC</button>
+          </div>
+          <p class="field-note">Americas: US, CA. Europe: UK, DE, NL, FR. APAC: JP, AU, SG, KR.</p>
+        </div>
+        <div class="field">
+          <label for="sortKey">Sort by</label>
+          <select class="select" id="sortKey">
+            <option value="burden">Burden % (low to high)</option>
+            <option value="eorTotal">Total EOR cost (low to high)</option>
+            <option value="entityTotal">Total entity cost (low to high)</option>
+            <option value="breakeven">Breakeven headcount (low to high)</option>
+            <option value="riskWeight">Risk max weight (high to low)</option>
+            <option value="change2027">2027 change (changed first)</option>
+          </select>
+          <p class="field-note">The same sort can be applied from the table column headers.</p>
+        </div>
+        <div class="field">
+          <label>Quick presets</label>
+          <div class="chip-row" id="preset-btns">
+            <button type="button" class="qchip preset-btn" data-preset="burden">Lowest Burden</button>
+            <button type="button" class="qchip preset-btn" data-preset="breakeven">Lowest Breakeven</button>
+            <button type="button" class="qchip preset-btn" data-preset="change2027">2027 Rate Changes</button>
+            <button type="button" class="qchip preset-btn" data-preset="region">APAC vs EU</button>
+          </div>
+          <p class="field-note">APAC vs EU selects JP, AU, SG, KR, UK, DE, NL and FR sorted by total EOR cost.</p>
+        </div>
+      </div>
+
+      <div class="field-row three" style="margin-top:14px">
+        <div class="field">
+          <label for="salaryRange">Annual salary per employee in USD (60,000 to 250,000)</label>
+          <input class="range" id="salaryRange" type="range" min="60000" max="250000" step="5000" value="100000">
+          <div class="range-row">
+            <input class="input" id="salaryNum" type="number" inputmode="numeric" min="60000" max="250000" step="1000" value="100000" aria-label="Annual salary per employee in USD">
+            <span class="range-val" id="salaryVal">USD 100,000</span>
+          </div>
+          <div class="chip-row" id="salary-chips">
+            <button type="button" class="qchip sal-chip" data-salary="60000">$60k</button>
+            <button type="button" class="qchip sal-chip" data-salary="100000">$100k</button>
+            <button type="button" class="qchip sal-chip" data-salary="150000">$150k</button>
+            <button type="button" class="qchip sal-chip" data-salary="250000">$250k</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="headcountRange">Team size (1 to 15 employees)</label>
+          <input class="range" id="headcountRange" type="range" min="1" max="15" step="1" value="10">
+          <div class="range-row">
+            <input class="input" id="headcountNum" type="number" inputmode="numeric" min="1" max="15" step="1" value="10" aria-label="Team size in employees">
+            <span class="range-val" id="headcountVal">10 employees</span>
+          </div>
+          <p class="field-note">The same team size is applied to every country in view.</p>
+        </div>
+        <div class="field">
+          <label for="feeNum">EOR monthly fee per employee (USD, editable)</label>
+          <div class="chip-row" id="fee-chips">
+            <button type="button" class="qchip fee-chip" data-fee="499">$499</button>
+            <button type="button" class="qchip fee-chip" data-fee="599">$599</button>
+            <button type="button" class="qchip fee-chip" data-fee="699">$699</button>
+          </div>
+          <div class="range-row">
+            <input class="input" id="feeNum" type="number" inputmode="numeric" min="0" max="2000" step="10" value="599" aria-label="EOR monthly fee per employee in USD">
+            <span class="range-val" id="feeVal">USD 599 / month</span>
+          </div>
+          <p class="field-note">$599 is the published starting list price of Deel, Remote and Oyster (Remote and Oyster state annual contracts; Deel's pricing FAQ says month-to-month terms are available); $699 is Remote's standard monthly price; $499 is a lower negotiated assumption.</p>
+        </div>
+      </div>
+
+      <p class="status-line" id="status-msg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="result-hero" id="compare-hero" style="margin-top:14px">
+      <div class="k">EOR total spread between the highest and lowest visible country (24 months, same team)</div>
+      <div class="fig"><b id="hero-main">-</b></div>
+      <div class="sub" id="hero-sub">-</div>
+      <div class="result-tiles four" id="hero-tiles">
+        <div><span>Countries compared</span><b id="t-count">10</b></div>
+        <div><span>Lowest statutory burden</span><b id="t-low-burden">-</b></div>
+        <div><span>Lowest total EOR cost</span><b id="t-low-eor">-</b></div>
+        <div><span>Lowest breakeven headcount</span><b id="t-low-breakeven">-</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SIDE-BY-SIDE TABLE ---------------------------------------------- -->
+  <section class="section" aria-labelledby="comparison-table">
+    <h2 class="section-title" id="comparison-table">Side-by-side comparison table</h2>
+    <p class="section-lead">One row per visible country in the sorted order. Badges mark the lowest and highest value in the visible selection only: LOWEST in green, HIGHEST in red. Ties share the badge. Click a column heading to sort by that column.</p>
+    <div class="tbl-scroll">
+      <table class="tbl cmp3" id="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Country</th>
+            <th scope="col" class="num"><button type="button" class="sort-hdr" data-sort="burden" aria-label="Sort by employer statutory burden %" title="Employer statutory burden %">Burden %</button></th>
+            <th scope="col" class="num"><button type="button" class="sort-hdr" data-sort="eorTotal" aria-label="Sort by total EOR cost, 24 months, USD" title="Total EOR cost (24 months, USD)">Total EOR (USD)</button></th>
+            <th scope="col" class="num"><button type="button" class="sort-hdr" data-sort="entityTotal" aria-label="Sort by total local entity cost, 24 months, USD" title="Total local entity cost (24 months, USD)">Total entity (USD)</button></th>
+            <th scope="col">Cheaper</th>
+            <th scope="col" class="num"><button type="button" class="sort-hdr" data-sort="breakeven" aria-label="Sort by breakeven headcount" title="Breakeven headcount">Breakeven</button></th>
+            <th scope="col" class="num"><button type="button" class="sort-hdr" data-sort="riskWeight" aria-label="Sort by misclassification max weight" title="Max misclassification weight (sum of 14 question weights)">Risk max</button></th>
+            <th scope="col"><button type="button" class="sort-hdr" data-sort="change2027" aria-label="Sort by 2027 rate change" title="2027 rate change">2027 change</button></th>
+          </tr>
+        </thead>
+        <tbody id="compare-tbody">
+          <tr class="empty-row"><td colspan="8">Loading comparison...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note" id="table-note">Totals: 24-month contract, same team size for every country, salary converted at the ECB reference rates of 29 December 2026, EOR fee per employee per month in USD converted to local currency. Employer statutory contributions are the same under both routes; the routes differ by the EOR fee versus default local-entity setup and annual maintenance (ESTIMATE). Australia adds NSW payroll tax to both routes; the UK applies the Employment Allowance and Apprenticeship Levy on the entity route. Not legal or tax advice.</p>
+  </section>
+
+  <!-- 3. DIFF HIGHLIGHTS -------------------------------------------------- -->
+  <section class="section" aria-labelledby="diff-highlights">
+    <h2 class="section-title" id="diff-highlights">Diff highlights: lowest and highest in view</h2>
+    <p class="section-lead">The extremes of the current visible selection, followed by pure HTML/CSS bars that compare total EOR cost and total local entity cost for each country on the same scale.</p>
+    <div class="hl-grid" id="highlight-cards">
+      <div class="hl-card"><span class="hl-k">Lowest employer statutory burden</span><b class="hl-v">-</b><span class="hl-s">-</span></div>
+    </div>
+    <div class="cmp-bars" id="compare-bars">
+      <div class="cmp-bar-legend"><span><span class="sw eor"></span>Total EOR cost (24 mo)</span><span><span class="sw ent"></span>Total local entity cost (24 mo)</span></div>
+      <div id="bars-body"><p class="field-note">Loading comparison bars...</p></div>
+    </div>
+  </section>
+
+  <!-- 4. SELECTED COUNTRIES ---------------------------------------------- -->
+  <section class="section" aria-labelledby="selected-countries">
+    <h2 class="section-title" id="selected-countries">Selected countries in detail</h2>
+    <p class="section-lead">One card per visible country: the numbers behind the table row, the 2027 change note, key rate facts, ESTIMATE tags and the primary official source.</p>
+    <div class="cmp-cards" id="detail-cards"></div>
+  </section>
+
+  <!-- 5. EXPORT AND PRINT ------------------------------------------------ -->
+  <section class="section" aria-labelledby="export-print">
+    <h2 class="section-title" id="export-print">Export and print</h2>
+    <p class="section-lead no-print">Download the currently visible countries in their sorted order, or print a one-page A4 summary. Files are built on your device; nothing is uploaded.</p>
+    <div class="btn-row no-print">
+      <button type="button" class="btn" id="csvBtn">Download CSV</button>
+      <button type="button" class="btn" id="jsonBtn">Download JSON</button>
+      <button type="button" class="btn secondary" id="printBtn">Print / Save PDF (A4)</button>
+      <button type="button" class="btn secondary" id="resetBtn">Reset</button>
+    </div>
+    <div class="result-grid no-print" style="margin-top:12px">
+      <div class="result-card">
+        <h3>Machine-readable data and summaries</h3>
+        <ul class="data-links">
+          <li><a href="../llms.txt">llms.txt</a> - agent and developer index in llmstxt.org format</li>
+          <li><a href="../data/borderpayindex-10-country-summary.md">data/borderpayindex-10-country-summary.md</a> - 10-country summary with official URLs</li>
+          <li><a href="../data/country-matrix-10.json">data/country-matrix-10.json</a> - full ten-country matrix (JSON)</li>
+          <li><a href="../data/country-matrix-10.csv">data/country-matrix-10.csv</a> - full ten-country matrix (CSV)</li>
+        </ul>
+      </div>
+      <div class="result-card">
+        <h3>Country summaries (.md)</h3>
+        <ul class="data-links two-col">
+          <li><a href="../data/country-summary/us.md">United States (us.md)</a></li>
+          <li><a href="../data/country-summary/uk.md">United Kingdom (uk.md)</a></li>
+          <li><a href="../data/country-summary/de.md">Germany (de.md)</a></li>
+          <li><a href="../data/country-summary/jp.md">Japan (jp.md)</a></li>
+          <li><a href="../data/country-summary/ca.md">Canada (ca.md)</a></li>
+          <li><a href="../data/country-summary/au.md">Australia (au.md)</a></li>
+          <li><a href="../data/country-summary/nl.md">Netherlands (nl.md)</a></li>
+          <li><a href="../data/country-summary/sg.md">Singapore (sg.md)</a></li>
+          <li><a href="../data/country-summary/fr.md">France (fr.md)</a></li>
+          <li><a href="../data/country-summary/kr.md">South Korea (kr.md)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div id="print-summary" class="print-only">
+      <div class="print-h1">BorderPayIndex - 10-country EOR comparison summary</div>
+      <p id="print-meta" style="font-size:11.5px;color:#586473;margin-top:2px"></p>
+      <div id="print-body"></div>
+      <p style="font-size:10.5px;color:#5f6b7a;margin-top:8px">Not legal, tax or accounting advice. Estimates based on 2026 employer statutory rates (2027 for South Korea) and the ECB reference rates of 29 December 2026.</p>
+    </div>
+  </section>
+
+  <!-- 6. METHODOLOGY ----------------------------------------------------- -->
+  <section class="section" aria-labelledby="methodology">
+    <h2 class="section-title" id="methodology">Method and assumptions</h2>
+    <p class="section-lead">The comparison UI calls the same pure engine (calc-engine.js) as the calculator and checklist. One salary, team size and fee assumption is applied to every country; nothing is stored on a server.</p>
+    <ol class="method-list">
+      <li><b>Salary conversion.</b> Annual salary in USD (60,000 to 250,000) is converted to each country's currency with the ECB euro reference rates of 29 December 2026: EUR 0.93791, GBP 0.78236, JPY 162.79, CAD 1.43838, AUD 1.53677, SGD 1.30032 and KRW 1331.27 local units per USD.</li>
+      <li><b>Employer statutory contributions.</b> Each country's employer contribution lines are applied to the local salary with their annual ceilings (2026 rates; confirmed 2027 rates for South Korea). Burden % is employer statutory contributions divided by salary. Singapore uses the CPF band for 55 and below; South Korea uses the under-150-employees stability levy; Japan care insurance is off; Australian workers compensation uses the 1.30% NSW average (ESTIMATE) and the Netherlands the sector average Whk 1.52% (ESTIMATE).</li>
+      <li><b>Total EOR cost (24 months).</b> (salary + employer statutory) x headcount x 2 years + Australian NSW payroll tax estimate (5.45% above AUD 1.2 million, added to both routes) + EOR fee x headcount x 24 months x FX.</li>
+      <li><b>Total local entity cost (24 months).</b> (salary + employer statutory) x headcount x 2 years + Australian NSW payroll tax + local-entity setup cost + 2 x annual maintenance + UK Apprenticeship Levy - UK Employment Allowance. Setup and maintenance are the per-country ESTIMATE defaults (for example United States USD 2,500 setup and USD 6,500 a year).</li>
+      <li><b>Breakeven headcount.</b> The smallest headcount from 1 to 1,000 at which the local entity route costs the same or less over the same 24-month contract. When no headcount up to 1,000 reaches it, the table shows "None &lt;= 1,000".</li>
+      <li><b>Cheaper route and difference.</b> The lower of the two totals in USD; the difference is shown in USD for the same team size and contract length.</li>
+      <li><b>Misclassification max weight.</b> Sum of the 14 question weights (2 to 5 each) from the contractor misclassification risk checklist for that country. It is a structured reading of official guidance, not an official score; run the checklist to score a real arrangement.</li>
+      <li><b>2027 rate change.</b> Announced 2027 rate or threshold changes verified on 2026-12-30: CHANGED for US, CA, JP, NL and KR; UNCHANGED for AU (super guarantee 12.00% continues); NOT PUBLISHED for UK and FR; NOT CONFIRMED for DE; NOT ANNOUNCED for SG.</li>
+    </ol>
+    <div class="callout warn">
+      <strong>Excluded and estimated.</strong> Excluded from both routes: US state unemployment insurance, Canadian provincial payroll taxes, German U1/U2 levies and accident insurance, Australian payroll tax outside NSW and industry-specific workers compensation rates, French Carsat accident rate, versement mobilite, APEC and the RGDU reduction, Dutch sector pension and 8% holiday allowance, Singapore foreign worker levies, Korean severance, employee income tax, benefits beyond the statutory minimum, recruitment, visa and office costs. [ESTIMATE] marks setup and maintenance defaults, state or sector average rates and draft rates; the South Korean industrial accident rate (1.47%) is [ESTIMATE/PENDING]. Vendor quotes vary. This is a general research tool, not legal, tax or accounting advice.
+    </div>
+  </section>
+
+  <!-- 7. SOURCES --------------------------------------------------------- -->
+  <section class="section" aria-labelledby="sources">
+    <h2 class="section-title" id="sources">Sources checked on 2026-12-30</h2>
+    <p class="section-lead">Official government sources, vendor pricing pages and the ECB exchange rate snapshot used across this site. Every figure quoted on this page comes from these sources; the check log is in <code>qa/url_http_check.json</code>.</p>
+    <h3 class="section-sub">United States - statutory rates and worker classification</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="est-tag">direct HTTP 403 - verified via web_fetch, 2026-12-30</span></div><b>SSA - Contribution and Benefit Base (2026: USD 184,500; 2027: USD 192,300; OASDI 6.2% each)</b><span><a href="https://www.ssa.gov/oact/cola/cbb.html" rel="nofollow noopener" target="_blank">https://www.ssa.gov/oact/cola/cbb.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 403 - verified via web_fetch, 2026-12-30</span></div><b>SSA - 2026 Social Security changes fact sheet (OASDI 6.2%, Medicare 1.45%, max taxable earnings USD 184,500)</b><span><a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" rel="nofollow noopener" target="_blank">https://www.ssa.gov/news/en/cola/factsheets/2026.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Topic no. 759, Form 940 and FUTA (6.0% on first USD 7,000; 5.4% credit; 0.6% net)</b><span><a href="https://www.irs.gov/taxtopics/tc759" rel="nofollow noopener" target="_blank">https://www.irs.gov/taxtopics/tc759</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Instructions for Form 940 (2026)</b><span><a href="https://www.irs.gov/instructions/i940" rel="nofollow noopener" target="_blank">https://www.irs.gov/instructions/i940</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Publication 15-A (2027), Employer&#x27;s Supplemental Tax Guide (common-law rules)</b><span><a href="https://www.irs.gov/publications/p15a" rel="nofollow noopener" target="_blank">https://www.irs.gov/publications/p15a</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Independent contractor (self-employed) or employee?</b><span><a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee" rel="nofollow noopener" target="_blank">https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Behavioral control</b><span><a href="https://www.irs.gov/businesses/small-businesses-self-employed/behavioral-control" rel="nofollow noopener" target="_blank">https://www.irs.gov/businesses/small-businesses-self-employed/behavioral-control</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Financial control</b><span><a href="https://www.irs.gov/businesses/small-businesses-self-employed/financial-control" rel="nofollow noopener" target="_blank">https://www.irs.gov/businesses/small-businesses-self-employed/financial-control</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>IRS - Type of relationship</b><span><a href="https://www.irs.gov/businesses/small-businesses-self-employed/type-of-relationship" rel="nofollow noopener" target="_blank">https://www.irs.gov/businesses/small-businesses-self-employed/type-of-relationship</a></span></li>
+</ul>
+<h3 class="section-sub">United Kingdom - statutory rates and employment status</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>HMRC - Rates and thresholds for employers 2026 to 2027 (secondary threshold GBP 5,000; employer NIC 15%; Employment Allowance GBP 10,500)</b><span><a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" rel="nofollow noopener" target="_blank">https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>GOV.UK - Employment Allowance: what you&#x27;ll get (up to GBP 10,500)</b><span><a href="https://www.gov.uk/claim-employment-allowance" rel="nofollow noopener" target="_blank">https://www.gov.uk/claim-employment-allowance</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>GOV.UK - Pay Apprenticeship Levy (0.5% above GBP 3 million pay bill; GBP 15,000 allowance)</b><span><a href="https://www.gov.uk/guidance/pay-apprenticeship-levy" rel="nofollow noopener" target="_blank">https://www.gov.uk/guidance/pay-apprenticeship-levy</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>The Pensions Regulator - Making contributions to your pension scheme (employer minimum 3%; qualifying earnings GBP 6,240 to GBP 50,270 for 2026/27)</b><span><a href="https://www.thepensionsregulator.gov.uk/en/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/choose-a-pension-scheme/understanding-your-costs/making-contributions-to-your-pension-scheme" rel="nofollow noopener" target="_blank">https://www.thepensionsregulator.gov.uk/en/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/choose-a-pension-scheme/understanding-your-costs/making-contributions-to-your-pension-scheme</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>GOV.UK - Review of the Automatic Enrolment Earnings Trigger and Qualifying Earnings Band for 2026/27</b><span><a href="https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627" rel="nofollow noopener" target="_blank">https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>HMRC - Check employment status for tax (CEST)</b><span><a href="https://www.gov.uk/guidance/check-employment-status-for-tax" rel="nofollow noopener" target="_blank">https://www.gov.uk/guidance/check-employment-status-for-tax</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>HMRC - Understanding off-payroll working (IR35)</b><span><a href="https://www.gov.uk/guidance/understanding-off-payroll-working-ir35" rel="nofollow noopener" target="_blank">https://www.gov.uk/guidance/understanding-off-payroll-working-ir35</a></span></li>
+</ul>
+<h3 class="section-sub">Germany - statutory rates and status determination</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>BMAS - Sozialversicherungsrechengroessen-Verordnung 2026 (BBG 8,450 / 101,400 and 5,812.50 / 69,750 EUR)</b><span><a href="https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html" rel="nofollow noopener" target="_blank">https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>BMG - Beitraege der gesetzlichen Krankenversicherung (14.6%, average additional contribution 2.9%, BBG EUR 5,812.50)</b><span><a href="https://www.bundesgesundheitsministerium.de/beitraege/seite" rel="nofollow noopener" target="_blank">https://www.bundesgesundheitsministerium.de/beitraege/seite</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>BMG - Finanzierung der sozialen Pflegeversicherung (3.6% total; employer share 1.8%)</b><span><a href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung" rel="nofollow noopener" target="_blank">https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Deutsche Rentenversicherung - Sozialversicherungsrechengroessen 2026 (pension 18.6%, 9.3% each; unemployment 2.6%, 1.3% each)</b><span><a href="https://www.deutsche-rentenversicherung.de/KnappschaftBahnSee/DE/Aktuelles/Meldungen/2026/2026_01_02_Sozialversicherungsrechengroessen2026" rel="nofollow noopener" target="_blank">https://www.deutsche-rentenversicherung.de/KnappschaftBahnSee/DE/Aktuelles/Meldungen/2026/2026_01_02_Sozialversicherungsrechengroessen2026</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>SGB III section 341 - unemployment insurance contribution rate 2.6%</b><span><a href="https://www.gesetze-im-internet.de/sgb_3/__341.html" rel="nofollow noopener" target="_blank">https://www.gesetze-im-internet.de/sgb_3/__341.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>SGB III section 360 - insolvency levy rate 0.15%</b><span><a href="https://www.gesetze-im-internet.de/sgb_3/__360.html" rel="nofollow noopener" target="_blank">https://www.gesetze-im-internet.de/sgb_3/__360.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Deutsche Rentenversicherung - Selbststaendig oder abhaengig beschaeftigt: Scheinselbststaendigkeit erkennen</b><span><a href="https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Arbeitnehmer-und-Selbststaendige/03_Selbststaendige/scheinselbststaendigkeit" rel="nofollow noopener" target="_blank">https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Arbeitnehmer-und-Selbststaendige/03_Selbststaendige/scheinselbststaendigkeit</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>SGB IV section 7 - employment (Beschaeftigung) definition</b><span><a href="https://www.gesetze-im-internet.de/sgb_4/__7.html" rel="nofollow noopener" target="_blank">https://www.gesetze-im-internet.de/sgb_4/__7.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>SGB IV section 7a - status determination procedure (Feststellung des Erwerbsstatus)</b><span><a href="https://www.gesetze-im-internet.de/sgb_4/__7a.html" rel="nofollow noopener" target="_blank">https://www.gesetze-im-internet.de/sgb_4/__7a.html</a></span></li>
+</ul>
+<h3 class="section-sub">Japan - statutory rates and worker test</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Kyokai Kenpo - FY2026 prefecture health insurance rates (Tokyo 9.85%; care insurance 1.62%)</b><span><a href="https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html" rel="nofollow noopener" target="_blank">https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Kyokai Kenpo - child-rearing support levy rate (0.23% from April 2026)</b><span><a href="https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/003/index.html" rel="nofollow noopener" target="_blank">https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/003/index.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Japan Pension Service - Employees&#x27; pension insurance contribution (18.3%; 9.15% each; standard monthly pay grades 88,000 to 650,000 JPY)</b><span><a href="https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html" rel="nofollow noopener" target="_blank">https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-01.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Japan Pension Service - FY2026 contribution table (childcare contribution 0.36%, employer pays all)</b><span><a href="https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/20200825.html" rel="nofollow noopener" target="_blank">https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/20200825.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - FY2026 employment insurance rates (general business 13.5/1,000 total; employer 8.5/1,000)</b><span><a href="https://www.mhlw.go.jp/content/001692566.pdf" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/content/001692566.pdf</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - FY2026 workers&#x27; compensation rates (unchanged from FY2025)</b><span><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/rousaihoken06/rousai_hokenritsu_kaitei.html" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/rousaihoken06/rousai_hokenritsu_kaitei.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - FY2026 workers&#x27; compensation rate table (other businesses 3/1,000)</b><span><a href="https://www.mhlw.go.jp/content/roumuhiritu_r05.pdf" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/content/roumuhiritu_r05.pdf</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - phased increase of the standard monthly remuneration cap (JPY 650,000 to 750,000; JPY 680,000 from September 2027)</b><span><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00024.html" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00024.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - Who is a worker? (Labour Standards Act worker test)</b><span><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/index02.html" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/index02.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MHLW - Reference materials on the worker test under the Labour Standards Act</b><span><a href="https://www.mhlw.go.jp/content/001319389.pdf" rel="nofollow noopener" target="_blank">https://www.mhlw.go.jp/content/001319389.pdf</a></span></li>
+</ul>
+<h3 class="section-sub">Canada - statutory rates and employment status</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>CRA - CPP contribution rates, maximums and exemptions (2026: YMPE CAD 74,600; exemption 3,500; 5.95% each; max CAD 4,230.45)</b><span><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html" rel="nofollow noopener" target="_blank">https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>CRA - EI premium rates and maximums (2026: CAD 68,900; 1.63%; employer 1.4 times; max employer CAD 1,572.30)</b><span><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html" rel="nofollow noopener" target="_blank">https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>CRA - Second additional CPP (CPP2) rates and maximums (2026: CAD 85,000; 4%; max CAD 416)</b><span><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html" rel="nofollow noopener" target="_blank">https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>CRA - Employee or Self-employed (RC4110 Rev.23)</b><span><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4110/employee-self-employed.html" rel="nofollow noopener" target="_blank">https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4110/employee-self-employed.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>CRA - Determine the employment status</b><span><a href="https://www.canada.ca/en/revenue-agency/services/tax/canada-pension-plan-cpp-employment-insurance-ei-rulings/employee-self-employed/determine-employment-status.html" rel="nofollow noopener" target="_blank">https://www.canada.ca/en/revenue-agency/services/tax/canada-pension-plan-cpp-employment-insurance-ei-rulings/employee-self-employed/determine-employment-status.html</a></span></li>
+</ul>
+<h3 class="section-sub">Australia - statutory rates and contractor status</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="est-tag">direct HTTP 403 - verified via web_fetch, 2026-12-30</span></div><b>ATO - Super guarantee (12.00% from 1 July 2025; maximum contribution base AUD 270,830 for 2026-27)</b><span><a href="https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee/" rel="nofollow noopener" target="_blank">https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee/</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>Fair Work Ombudsman - Independent contractors (whole of relationship test from 26 August 2024)</b><span><a href="https://www.fairwork.gov.au/find-help-for/independent-contractors" rel="nofollow noopener" target="_blank">https://www.fairwork.gov.au/find-help-for/independent-contractors</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>Fair Work Ombudsman - Sham contracting (Fair Work Act 2009; penalties)</b><span><a href="https://www.fairwork.gov.au/find-help-for/independent-contractors/sham-contracting" rel="nofollow noopener" target="_blank">https://www.fairwork.gov.au/find-help-for/independent-contractors/sham-contracting</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Revenue NSW - Payroll tax thresholds and rates (5.45% above AUD 1,200,000 for 2026-27)</b><span><a href="https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/thresholds-and-rates" rel="nofollow noopener" target="_blank">https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/thresholds-and-rates</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>Safe Work Australia - Table 8.8 selected industry premium rates (NSW average 1.30% of payroll; other states up to 2.27%)</b><span><a href="https://www.safeworkaustralia.gov.au/book/comparison-workers-compensation-arrangements-australia-and-new-zealand-2025-30th-edition/chapter-8-scheme-administrative-and-funding-arrangements/table-88-selected-industry-premium-rates-31-december-2025-payroll" rel="nofollow noopener" target="_blank">https://www.safeworkaustralia.gov.au/book/comparison-workers-compensation-arrangements-australia-and-new-zealand-2025-30th-edition/chapter-8-scheme-administrative-and-funding-arrangements/table-88-selected-industry-premium-rates-31-december-2025-payroll</a></span></li>
+</ul>
+<h3 class="section-sub">Netherlands - statutory rates and working relationships</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - Table 9 employed persons&#x27; insurance contributions 2026 (Aof 6.27%/7.63%, Awf 2.74%/7.74%, Wko 0.50%, Ufo 0.68%)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-9-employed-persons-insurance-scheme-contributrions-2026" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-9-employed-persons-insurance-scheme-contributrions-2026</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - Table 12 other amounts 2026 (employer&#x27;s levy Zvw 6.10%)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-12-other-amounts-2026" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-12-other-amounts-2026</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - low and high Awf premium (2.74% / 7.74% in 2026)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/premiedifferentiatie-ww-lage-en-hoge-ww-premie" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/premiedifferentiatie-ww-lage-en-hoge-ww-premie</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - Werkgeversheffing Zvw table (6.10% in 2026; 6.27% in 2027)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/tabel_werkgeversheffing_zvw_of_bijdrage_zvw/tabel_werkgeversheffing_zvw_of_bijdrage_zvw" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/tabel_werkgeversheffing_zvw_of_bijdrage_zvw/tabel_werkgeversheffing_zvw_of_bijdrage_zvw</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Government of the Netherlands - maximum premium wage and contribution wage 2026 (EUR 79,409; Whk average 1.52%)</b><span><a href="https://open.overheid.nl/documenten/916b30f3-eafd-4acf-bd5a-f58319dae544/file" rel="nofollow noopener" target="_blank">https://open.overheid.nl/documenten/916b30f3-eafd-4acf-bd5a-f58319dae544/file</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - Zvw percentages from 2027 (employer levy 6.27%, was 6.10% in 2026; employee contribution 5.02%)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/veranderingen-bijdrage-zvw/percentages-zvw" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/veranderingen-bijdrage-zvw/percentages-zvw</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Belastingdienst - Arbeidsrelaties en handhaving (enforcement since 1 January 2025; penalties possible from 2026)</b><span><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/handhaving" rel="nofollow noopener" target="_blank">https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/handhaving</a></span></li>
+</ul>
+<h3 class="section-sub">Singapore - CPF, SDL and contract of service</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>CPF Board - How much CPF contributions to pay (from 1 January 2026: employer 17% at 55 and below, 16%, 12.5%, 9%, 7.5%)</b><span><a href="https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay" rel="nofollow noopener" target="_blank">https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>CPF Board - CPF-related changes taking place in 2026 (Ordinary Wage ceiling SGD 8,000; annual ceiling SGD 102,000)</b><span><a href="https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-related-changes-taking-place-in-2026-what-you-need-to-know" rel="nofollow noopener" target="_blank">https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-related-changes-taking-place-in-2026-what-you-need-to-know</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>CPF Board - Skills Development Levy (0.25% of first SGD 4,500 a month; min SGD 2; max SGD 11.25)</b><span><a href="https://www.cpf.gov.sg/employer/employer-obligations/skills-development-levy" rel="nofollow noopener" target="_blank">https://www.cpf.gov.sg/employer/employer-obligations/skills-development-levy</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOM - How do I know if I am engaged under a contract of service or contract for service?</b><span><a href="https://www.mom.gov.sg/faq/contract-of-service/how-do-i-know-if-i-am-engaged-under-a-contract-of-service-or-contract-for-service" rel="nofollow noopener" target="_blank">https://www.mom.gov.sg/faq/contract-of-service/how-do-i-know-if-i-am-engaged-under-a-contract-of-service-or-contract-for-service</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOM - factors used to distinguish employees from self-employed persons (level of control; range of factors)</b><span><a href="https://www.mom.gov.sg/newsroom/press-replies/2019/0116-not-easy-to-have-single-test-on-what-constitutes-contract-of-service" rel="nofollow noopener" target="_blank">https://www.mom.gov.sg/newsroom/press-replies/2019/0116-not-easy-to-have-single-test-on-what-constitutes-contract-of-service</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOM - Employment Act: who it covers (contract of service)</b><span><a href="https://www.mom.gov.sg/employment-practices/employment-act/who-is-covered" rel="nofollow noopener" target="_blank">https://www.mom.gov.sg/employment-practices/employment-act/who-is-covered</a></span></li>
+</ul>
+<h3 class="section-sub">France - statutory rates and lien de subordination</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>URSSAF - Taux de cotisations, secteur prive (2026: maladie 13%, vieillesse 8.55%/2.11%, AF 5.25%, chomage 4.00%, AGS 0.25%, Fnal 0.10%)</b><span><a href="https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html" rel="nofollow noopener" target="_blank">https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>URSSAF - Plafonds de la Securite sociale 2026 (PASS EUR 48,060; monthly EUR 4,005)</b><span><a href="https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html" rel="nofollow noopener" target="_blank">https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 0 - verified via web_fetch, 2026-12-30</span></div><b>URSSAF - Montant du Smic (EUR 12.51/hour, EUR 1,897.35/month from 1 December 2026)</b><span><a href="https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/montant-smic.html" rel="nofollow noopener" target="_blank">https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/montant-smic.html</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>AGIRC-ARRCO - cotisations au regime Agirc-Arrco en 2026 (T1 4.72% + CEG 1.29%; T2 12.95% + CEG 1.62%; CET 0.21%)</b><span><a href="https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes/cotisations-au-regime-agirc-arrco-en-2026.html" rel="nofollow noopener" target="_blank">https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes/cotisations-au-regime-agirc-arrco-en-2026.html</a></span></li>
+<li><div class="badge-row"><span class="est-tag">direct HTTP 200 - verified via web_fetch, 2026-12-30</span></div><b>Ministere du Travail - Le contrat de travail: les principales caracteristiques (lien de subordination)</b><span><a href="https://travail-emploi.gouv.fr/le-contrat-de-travail-les-principales-caracteristiques" rel="nofollow noopener" target="_blank">https://travail-emploi.gouv.fr/le-contrat-de-travail-les-principales-caracteristiques</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Code du travail L8221-6 (presumption of non-employment; permanent legal subordination)</b><span><a href="https://code.travail.gouv.fr/code-du-travail/l8221-6" rel="nofollow noopener" target="_blank">https://code.travail.gouv.fr/code-du-travail/l8221-6</a></span></li>
+</ul>
+<h3 class="section-sub">South Korea - 2027 statutory rates and worker test</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="est-tag">direct HTTP 403 - verified via web_fetch, 2026-12-30</span></div><b>National Pension Service - 2027 changes (pension rate 9.5% to 10%)</b><span><a href="https://www.npsonair.kr/advantages/4062" rel="nofollow noopener" target="_blank">https://www.npsonair.kr/advantages/4062</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>National Pension Service - four major insurance contributions (2026.01: pension 9.5%, health incl. care 8.1348%, employment 1.8%)</b><span><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do?menuId=24001131" rel="nofollow noopener" target="_blank">https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do?menuId=24001131</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOHW notice 2026-31 - standard monthly income limits (KRW 410,000 to 6,590,000, 2026-07 to 2027-06)</b><span><a href="https://www.law.go.kr/admRulLsInfoR.do?admRulSeq=2100000274228" rel="nofollow noopener" target="_blank">https://www.law.go.kr/admRulLsInfoR.do?admRulSeq=2100000274228</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOEL - employment insurance decree 2027 (unemployment benefit 1.8% to 2.0%; stability levy 0.25% to 0.85%)</b><span><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490" rel="nofollow noopener" target="_blank">https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Korea Policy Briefing - 15th Health Insurance Policy Review Committee (2027 rate 7.19% frozen)</b><span><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156780681" rel="nofollow noopener" target="_blank">https://www.korea.kr/briefing/policyBriefingView.do?newsId=156780681</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>NHIS - 2026 contribution rate notice (health 7.19%, long-term care 0.9448%)</b><span><a href="https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do" rel="nofollow noopener" target="_blank">https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOHW - 2027 long-term care rate (0.9994%; 13.90% of the health premium)</b><span><a href="https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=380579&amp;mid=a10607030000" rel="nofollow noopener" target="_blank">https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=380579&amp;mid=a10607030000</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOEL - 2027 industrial accident insurance rate draft notice (administrative pre-announcement, 2026-12-18)</b><span><a href="https://moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200937" rel="nofollow noopener" target="_blank">https://moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200937</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOEL - 2027 industrial accident rate draft attachment (industry average 1.41% + commuting 0.06% = 1.47%)</b><span><a href="https://www.moel.go.kr/common/downloadFile.do?file_seq=20261202218&amp;bbs_seq=20261200937&amp;bbs_id=18&amp;file_ext=hwpx" rel="nofollow noopener" target="_blank">https://www.moel.go.kr/common/downloadFile.do?file_seq=20261202218&amp;bbs_seq=20261200937&amp;bbs_id=18&amp;file_ext=hwpx</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>MOEL - worker status: use-and-subordination criteria (Supreme Court criteria restated)</b><span><a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202404091639188141000" rel="nofollow noopener" target="_blank">https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202404091639188141000</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Law.go.kr - Labour Standards Act article 2 (definition of worker)</b><span><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=000200&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=11" rel="nofollow noopener" target="_blank">https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=000200&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=11</a></span></li>
+</ul>
+<h3 class="section-sub">Exchange rate snapshot</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>ECB - Euro foreign exchange reference rates, 29 December 2026 (USD 1.0662, JPY 173.57, GBP 0.83415, CAD 1.5336, AUD 1.6385, KRW 1419.40, SGD 1.3864 per EUR)</b><span><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="nofollow noopener" target="_blank">https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html</a></span></li>
+</ul>
+<h3 class="section-sub">EOR vendor pricing pages</h3>
+<ul class="src-list">
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Deel - Pricing (EOR starting at USD 599 per employee per month)</b><span><a href="https://www.deel.com/pricing/" rel="nofollow noopener" target="_blank">https://www.deel.com/pricing/</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Remote - Pricing (EOR starting at USD 599 per employee per month, annual contracts)</b><span><a href="https://remote.com/pricing" rel="nofollow noopener" target="_blank">https://remote.com/pricing</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Remote Help Center - How much is the management fee for employees? (standard PAYG USD 699)</b><span><a href="https://support.remote.com/pricing/client-pricing-and-billing/how-much-is-the-management-fee-for-employees" rel="nofollow noopener" target="_blank">https://support.remote.com/pricing/client-pricing-and-billing/how-much-is-the-management-fee-for-employees</a></span></li>
+<li><div class="badge-row"><span class="src-tag">HTTP 200 - direct check 2026-12-30</span></div><b>Oyster - Pricing (EOR USD 599 per employee per month, annual contracts)</b><span><a href="https://www.oysterhr.com/pricing" rel="nofollow noopener" target="_blank">https://www.oysterhr.com/pricing</a></span></li>
+</ul>
+  </section>
+
+  <!-- 8. FAQ -------------------------------------------------------------- -->
+  <section class="section" aria-labelledby="faq">
+    <h2 class="section-title" id="faq">Frequently asked questions</h2>
+    <div class="faq" style="margin-top:12px">
+<details><summary>What does the BorderPayIndex comparison UI do?</summary><div class="a">It compares up to ten countries side by side: employer statutory burden, total EOR cost, total local entity cost, breakeven headcount, misclassification max weight and 2027 rate-change status. Choose country chips, a region filter (All, Americas, Europe or APAC), an annual salary in USD from 60,000 to 250,000, a team size from 1 to 15 and an EOR monthly fee assumption (USD 499, 599 or 699 by default, editable). Everything recalculates in your browser from the same pure engine (calc-engine.js) used by the calculator and checklist; nothing is uploaded.</div></details>
+<details><summary>How are the comparison totals calculated?</summary><div class="a">Each country&#x27;s employer statutory contributions are computed on the salary converted to local currency at the ECB reference rates of 29 December 2026 (2026 rates; confirmed 2027 rates for South Korea). A fixed 24-month contract is used. EOR total is salary plus statutory contributions plus the Australian NSW payroll tax estimate for Australia plus the EOR fee (USD per employee per month x headcount x 24 months, converted to local currency). Local entity total is salary plus statutory contributions plus NSW payroll tax plus the default setup cost and 24 months of default annual maintenance, with the UK Employment Allowance and Apprenticeship Levy applied on the entity route. Setup and maintenance defaults are ESTIMATE values.</div></details>
+<details><summary>What do the sort options and presets mean?</summary><div class="a">You can sort by employer statutory burden %, total EOR cost, total local entity cost, breakeven headcount, misclassification max weight (high to low) or 2027 rate change (changed first). The Lowest Burden preset sorts by statutory burden; Lowest Breakeven sorts by the smallest headcount at which the local entity route costs the same or less; 2027 Rate Changes narrows the view to the five countries with an announced 2027 rate or threshold change (US, CA, JP, NL and KR); APAC vs EU compares the four APAC countries (JP, AU, SG and KR) with the four European countries (UK, DE, NL and FR) sorted by total EOR cost.</div></details>
+<details><summary>Why at most 10 countries and at least 2?</summary><div class="a">Ten is every country the data covers. At least two are required because a comparison needs a pair: the lowest and highest badges and diff highlights only make sense with two or more countries. The region filter (All, Americas, Europe, APAC) narrows the table to the countries of that region among your selection, and selections that would leave fewer than two countries in view are blocked.</div></details>
+<details><summary>What are the lowest and highest badges?</summary><div class="a">For the visible countries the table marks the lowest and highest employer statutory burden, total EOR cost, total local entity cost and misclassification max weight, plus the lowest breakeven headcount. Ties share the badge. They highlight the range inside your filtered selection only, not a global ranking.</div></details>
+<details><summary>What is the misclassification max weight?</summary><div class="a">It is the sum of the 14 question weights in the country&#x27;s contractor misclassification risk checklist, from 2 to 5 per question. A higher maximum means the country&#x27;s official employment-status test spreads more weight across the factors the checklist asks about. The weights are a structured reading of official guidance, not an official score; run the checklist to score a specific arrangement.</div></details>
+<details><summary>How do I export or print the filtered view?</summary><div class="a">Download CSV and Download JSON build files on your device from the currently visible, sorted countries and the current salary, headcount and fee assumptions. Print / Save PDF formats a one-page A4 summary with the inputs, comparison table and disclaimer. Your inputs are saved only in this browser&#x27;s localStorage under ftb_eor_compare_v3 until you press Reset.</div></details>
+<details><summary>Where do the rates, 2027 changes and sources come from, and is this advice?</summary><div class="a">Employer rates and thresholds come from the official government sources checked 2026-12-30 and listed in the Sources section (2026 rates; confirmed 2027 rates for South Korea). Announced 2027 changes carry a status: changed, unchanged, not published or not announced. State, provincial and sector averages and draft rates are tagged ESTIMATE; the South Korean industrial accident rate (1.47%) is ESTIMATE/PENDING. This is a general research tool, not legal, tax or accounting advice; confirm with official sources and a qualified local adviser.</div></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <p class="disclaimer"><strong>Not legal, tax or accounting advice.</strong> The comparison UI is a general estimate for planning and research based on official sources checked 2026-12-30. Rates, thresholds and rules change; local practice and individual facts decide outcomes. Verify with the official sources and a qualified local adviser.</p>
+    <p><strong>Privacy:</strong> runs entirely in your browser. Inputs stay in localStorage (ftb_eor_compare_v3) until Reset. CSV and JSON files are built on your device. No analytics and no network requests.</p>
+    <p><a href="../global-eor-vs-local-entity-calculator/index.html">Global EOR vs Local Entity Cost Calculator</a> - <a href="../contractor-vs-eor-risk-checklist/index.html">Contractor vs EOR Misclassification Risk Checklist</a> - <a href="../llms.txt">llms.txt</a></p>
+    <p>FreeToolBay - BorderPayIndex - basis date 2026-12-30</p>
+  </div>
+</footer>
+
+<script src="../calc-engine.js"></script>
+<script>
+var FTB_FACTS = {"US":{"keyFacts":["OASDI 6.2% up to USD 184,500 (2026)","Medicare 1.45% no cap","FUTA 0.6% net on first USD 7,000","IRS common-law test"],"estimateTags":["Entity setup/maintenance defaults are ESTIMATE","State unemployment insurance excluded"],"headline":"FICA 7.65% + FUTA 0.6% (net)","primaryUrl":"https://www.ssa.gov/news/en/cola/factsheets/2026.html","primaryTitle":"SSA - 2026 Social Security changes fact sheet (OASDI 6.2%, Medicare 1.45%, max taxable earnings USD 184,500)"},"UK":{"keyFacts":["Employer NIC 15% above GBP 5,000","Pension 3% on GBP 6,240-50,270","Employment Allowance GBP 10,500 (entity route only)","IR35 / CEST"],"estimateTags":["Entity setup/maintenance defaults are ESTIMATE"],"headline":"Employer NIC 15% + pension 3% min.","primaryUrl":"https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027","primaryTitle":"HMRC - Rates and thresholds for employers 2026 to 2027 (secondary threshold GBP 5,000; employer NIC 15%; Employment Allowance GBP 10,500)"},"DE":{"keyFacts":["Pension 9.3% + unemployment 1.3% up to EUR 101,400","Health 8.75% + care 1.8% up to EUR 69,750","Insolvency levy 0.15%","SGB IV section 7"],"estimateTags":["Entity setup/maintenance defaults are ESTIMATE","U1/U2 and accident insurance excluded"],"headline":"Social insurance ~21-24% (capped)","primaryUrl":"https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html","primaryTitle":"BMAS - Sozialversicherungsrechengroessen-Verordnung 2026 (BBG 8,450 / 101,400 and 5,812.50 / 69,750 EUR)"},"JP":{"keyFacts":["Health 4.925% up to JPY 16.68m","Pension 9.15% up to JPY 7.8m","Care 0.81% (40-64, optional)","Labour Standards Act worker test"],"estimateTags":["Entity setup/maintenance defaults are ESTIMATE","Annual ceiling approximation instead of pay-grade tables"],"headline":"Social insurance ~15-16% (capped)","primaryUrl":"https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html","primaryTitle":"Kyokai Kenpo - FY2026 prefecture health insurance rates (Tokyo 9.85%; care insurance 1.62%)"},"CA":{"keyFacts":["CPP 5.95% on CAD 3,500-74,600","CPP2 4% to CAD 85,000","EI 2.282% to CAD 68,900","CRA common-law test"],"estimateTags":["Entity setup/maintenance defaults are ESTIMATE","Provincial payroll taxes excluded"],"headline":"CPP 5.95% + CPP2 4% + EI 2.282%","primaryUrl":"https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html","primaryTitle":"CRA - CPP contribution rates, maximums and exemptions (2026: YMPE CAD 74,600; exemption 3,500; 5.95% each; max CAD 4,230.45)"},"AU":{"keyFacts":["Super 12% up to AUD 270,830 (2026-27)","Workers comp 1.30% NSW average [ESTIMATE]","Payroll tax NSW 5.45% above AUD 1.2m [ESTIMATE]","Fair Work Act whole-of-relationship test"],"estimateTags":["Workers comp 1.30% NSW average ESTIMATE","Payroll tax NSW 5.45% / AUD 1.2m ESTIMATE","Entity setup/maintenance defaults are ESTIMATE"],"headline":"Super 12% + workers comp ~1.3% [ESTIMATE]","primaryUrl":"https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee/","primaryTitle":"ATO - Super guarantee (12.00% from 1 July 2025; maximum contribution base AUD 270,830 for 2026-27)"},"NL":{"keyFacts":["Aof 6.27% + Awf 2.74% (low rates)","Whk 1.52% [ESTIMATE] + Wko 0.50% + Ufo 0.68%","Zvw 6.10%","Cap EUR 79,409","Wet DBA enforcement"],"estimateTags":["Whk 1.52% sector average ESTIMATE","Entity setup/maintenance defaults are ESTIMATE"],"headline":"Employer social premiums ~17.8% (capped)","primaryUrl":"https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-9-employed-persons-insurance-scheme-contributrions-2026","primaryTitle":"Belastingdienst - Table 9 employed persons' insurance contributions 2026 (Aof 6.27%/7.63%, Awf 2.74%/7.74%, Wko 0.50%, Ufo 0.68%)"},"SG":{"keyFacts":["CPF 17% at 55 and below (age bands to 7.5%)","CPF cap SGD 8,000 a month","SDL 0.25% of first SGD 4,500 (max SGD 11.25)","MOM contract of service test"],"estimateTags":["Entity setup/maintenance defaults are ESTIMATE","CPF applies to citizens and PRs only"],"headline":"CPF 17% (age band) + SDL","primaryUrl":"https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay","primaryTitle":"CPF Board - How much CPF contributions to pay (from 1 January 2026: employer 17% at 55 and below, 16%, 12.5%, 9%, 7.5%)"},"FR":{"keyFacts":["Maladie 13%, AF 5.25%, CSA 0.30%","Pension 8.55% (PASS 48,060) + 2.11%","Chomage 4.00% + AGS 0.25% (up to 4 PASS)","AGIRC-ARRCO T1 6.01% / T2 14.57%","Lien de subordination"],"estimateTags":["Entity setup/maintenance defaults are ESTIMATE","RGDU reduction, Carsat accident rate, versement mobilite and APEC excluded"],"headline":"Employer contributions ~41%","primaryUrl":"https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html","primaryTitle":"URSSAF - Taux de cotisations, secteur prive (2026: maladie 13%, vieillesse 8.55%/2.11%, AF 5.25%, chomage 4.00%, AGS 0.25%, Fnal 0.10%)"},"KR":{"keyFacts":["2027 rates","Pension 5.0% (cap KRW 6,590,000/month)","Health 3.595% + long-term care 13.90% of health","Unemployment 1.0% + stability 0.25-0.85%","Industrial accident 1.47% [ESTIMATE/PENDING]"],"estimateTags":["Industrial accident 1.47% is a 2027 draft rate ESTIMATE/PENDING","July 2027 standard income ceiling not published","Entity setup/maintenance defaults are ESTIMATE"],"headline":"Social insurance ~11.8% (2027 rates)","primaryUrl":"https://www.npsonair.kr/advantages/4062","primaryTitle":"National Pension Service - 2027 changes (pension rate 9.5% to 10%)"}};
+(function () {
+  'use strict';
+  var E = window.FTBEOR;
+  if (!E) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'ftb_eor_compare_v3';
+  var ORDER = E.COUNTRY_ORDER;
+  var SORTS = ['burden', 'eorTotal', 'entityTotal', 'breakeven', 'riskWeight', 'change2027'];
+  var storageOk = true;
+  try { window.localStorage.setItem('__ftb_c3', '1'); window.localStorage.removeItem('__ftb_c3'); } catch (err) { storageOk = false; }
+
+  function defaultState() {
+    return { selected: ORDER.slice(), region: 'All', salaryUsd: 100000, headcount: 10, eorFeeMonthly: 599, sort: 'burden' };
+  }
+  var state = defaultState();
+
+  function clampNum(v, lo, hi) { v = Number(v); if (!isFinite(v)) return lo; return v < lo ? lo : (v > hi ? hi : v); }
+  function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function moneyUsd(v) { return E.formatMoneyUsd(v); }
+  function moneyLoc(v, cur) { return E.formatMoney(v, cur); }
+  function pct(v) { return E.formatPct(v); }
+  function has(arr, code) { return arr.indexOf(code) >= 0; }
+  function names(codes) {
+    var out = [];
+    for (var i = 0; i < codes.length; i++) out.push(E.COUNTRIES[codes[i]].name);
+    return out.join(', ');
+  }
+
+  function loadState() {
+    if (!storageOk) return;
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return;
+      var st = JSON.parse(raw);
+      if (!st || typeof st !== 'object') return;
+      if (Array.isArray(st.selected)) {
+        var sel = [];
+        for (var i = 0; i < ORDER.length; i++) if (st.selected.indexOf(ORDER[i]) >= 0) sel.push(ORDER[i]);
+        if (sel.length >= 2) state.selected = sel;
+      }
+      if (E.COMPARE_REGIONS.indexOf(st.region) >= 0) state.region = st.region;
+      state.salaryUsd = Math.round(clampNum(st.salaryUsd, E.COMPARE_SALARY_MIN, E.COMPARE_SALARY_MAX));
+      state.headcount = Math.round(clampNum(st.headcount, E.COMPARE_HEADCOUNT_MIN, E.COMPARE_HEADCOUNT_MAX));
+      state.eorFeeMonthly = Math.round(clampNum(st.eorFeeMonthly, 0, 2000));
+      if (SORTS.indexOf(st.sort) >= 0) state.sort = st.sort;
+    } catch (err) { /* ignore corrupt storage */ }
+  }
+  function saveState() {
+    if (!storageOk) return;
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) { /* ignore */ }
+  }
+
+  function allRows() {
+    return E.compareAtSalary({ salaryUsd: state.salaryUsd, headcount: state.headcount, eorFeeMonthly: state.eorFeeMonthly });
+  }
+  function visibleRows() {
+    return E.sortCompareRows(E.filterCompareRows(allRows(), state.selected, state.region), state.sort);
+  }
+
+  function showMsg(text, warn) {
+    var el = $('status-msg');
+    el.textContent = text || '';
+    if (warn) el.classList.add('is-warn'); else el.classList.remove('is-warn');
+  }
+
+  function setRegion(region) {
+    if (E.COMPARE_REGIONS.indexOf(region) < 0) region = 'All';
+    state.region = region;
+    if (region !== 'All') {
+      var rc = E.regionCountries(region);
+      for (var i = 0; i < rc.length; i++) if (state.selected.indexOf(rc[i]) < 0) state.selected.push(rc[i]);
+      state.selected = ORDER.filter(function (c) { return state.selected.indexOf(c) >= 0; });
+    }
+  }
+
+  function toggleCountry(code) {
+    var idx = state.selected.indexOf(code);
+    if (idx >= 0) {
+      var remaining = state.selected.filter(function (c) { return c !== code; });
+      var vis = E.filterCompareRows(allRows(), remaining, state.region);
+      if (vis.length < 2) {
+        showMsg('Select at least 2 countries to compare. ' + E.COUNTRIES[code].name + ' stays in the selection.', true);
+        return;
+      }
+      state.selected = remaining;
+      showMsg('Removed ' + E.COUNTRIES[code].name + ' from the comparison.');
+    } else {
+      state.selected.push(code);
+      state.selected = ORDER.filter(function (c) { return state.selected.indexOf(c) >= 0; });
+      if (state.region !== 'All' && E.countryRegion(code) !== state.region) {
+        state.region = 'All';
+        showMsg('Added ' + E.COUNTRIES[code].name + '; region filter set to All so it is visible.');
+      } else {
+        showMsg('Added ' + E.COUNTRIES[code].name + ' to the comparison.');
+      }
+    }
+    render(true);
+  }
+
+  function applyPreset(name) {
+    if (name === 'burden') {
+      state.selected = ORDER.slice(); state.region = 'All'; state.sort = 'burden';
+      showMsg('Preset: Lowest Burden - all 10 countries sorted by employer statutory burden %.');
+    } else if (name === 'breakeven') {
+      state.selected = ORDER.slice(); state.region = 'All'; state.sort = 'breakeven';
+      showMsg('Preset: Lowest Breakeven - all 10 countries sorted by breakeven headcount.');
+    } else if (name === 'change2027') {
+      state.selected = ORDER.filter(function (c) { return E.CHANGE_2027[c].changed; });
+      state.region = 'All'; state.sort = 'burden';
+      showMsg('Preset: 2027 Rate Changes - US, CA, JP, NL and KR (announced 2027 changes), sorted by burden.');
+    } else if (name === 'region') {
+      state.selected = ORDER.filter(function (c) { return E.countryRegion(c) === 'APAC' || E.countryRegion(c) === 'Europe'; });
+      state.region = 'All'; state.sort = 'eorTotal';
+      showMsg('Preset: APAC vs EU - JP, AU, SG, KR, UK, DE, NL and FR sorted by total EOR cost.');
+    }
+    render(true);
+  }
+
+  function buildChips() {
+    var html = '';
+    for (var i = 0; i < ORDER.length; i++) {
+      var c = ORDER[i];
+      html += '<button type="button" class="qchip country-chip" data-country="' + c + '" aria-pressed="false" aria-label="' + escHtml(E.COUNTRIES[c].name + ' (' + E.countryRegion(c) + ')') + '"><b>' + c + '</b> ' + escHtml(E.COUNTRIES[c].name) + '</button>';
+    }
+    $('country-chips').innerHTML = html;
+  }
+
+  function syncControls() {
+    var chips = document.querySelectorAll('.country-chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', has(state.selected, chips[i].getAttribute('data-country')) ? 'true' : 'false');
+    }
+    var rb = document.querySelectorAll('.region-btn');
+    for (var j = 0; j < rb.length; j++) rb[j].setAttribute('aria-pressed', rb[j].getAttribute('data-region') === state.region ? 'true' : 'false');
+    var sc = document.querySelectorAll('.sal-chip');
+    for (var k = 0; k < sc.length; k++) sc[k].setAttribute('aria-pressed', Number(sc[k].getAttribute('data-salary')) === state.salaryUsd ? 'true' : 'false');
+    var fc = document.querySelectorAll('.fee-chip');
+    for (var m = 0; m < fc.length; m++) fc[m].setAttribute('aria-pressed', Number(fc[m].getAttribute('data-fee')) === state.eorFeeMonthly ? 'true' : 'false');
+    $('sortKey').value = state.sort;
+    $('salaryRange').value = String(Math.round(state.salaryUsd / 5000) * 5000);
+    $('salaryNum').value = String(state.salaryUsd);
+    $('salaryVal').textContent = 'USD ' + E.groupNumber(state.salaryUsd, 0);
+    $('headcountRange').value = String(state.headcount);
+    $('headcountNum').value = String(state.headcount);
+    $('headcountVal').textContent = state.headcount + (state.headcount === 1 ? ' employee' : ' employees');
+    $('feeNum').value = String(state.eorFeeMonthly);
+    $('feeVal').textContent = 'USD ' + E.groupNumber(state.eorFeeMonthly, 0) + ' / month';
+    var sh = document.querySelectorAll('.sort-hdr');
+    for (var n = 0; n < sh.length; n++) {
+      var on = sh[n].getAttribute('data-sort') === state.sort;
+      if (on) sh[n].classList.add('is-active'); else sh[n].classList.remove('is-active');
+      sh[n].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function badgeHtml(which) {
+    return ' <span class="diff-badge ' + which + '" data-badge="' + which + '">' + (which === 'low' ? 'LOWEST' : 'HIGHEST') + '</span>';
+  }
+
+  function routeTag(r) {
+    if (r.cheaper === 'entity') return '<span class="route-tag entity">Local entity</span><span class="cell-sub">saves ' + moneyUsd(Math.abs(r.differenceUsd)) + '</span>';
+    if (r.cheaper === 'eor') return '<span class="route-tag eor">EOR</span><span class="cell-sub">saves ' + moneyUsd(Math.abs(r.differenceUsd)) + '</span>';
+    return '<span class="route-tag tie">Tie</span><span class="cell-sub">same total</span>';
+  }
+
+  function renderHero(rows, hl) {
+    if (!rows.length) {
+      $('hero-main').textContent = '-';
+      $('hero-sub').textContent = 'No countries in view. Select at least 2 countries.';
+      $('t-count').textContent = '0';
+      $('t-low-burden').textContent = '-';
+      $('t-low-eor').textContent = '-';
+      $('t-low-breakeven').textContent = '-';
+      return;
+    }
+    var minEor = null, maxEor = null, minBurden = null, minBe = null, entityCheaper = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (minEor === null || r.eorTotalUsd < minEor) minEor = r.eorTotalUsd;
+      if (maxEor === null || r.eorTotalUsd > maxEor) maxEor = r.eorTotalUsd;
+      if (minBurden === null || r.burdenPct < minBurden) minBurden = r.burdenPct;
+      if (r.breakevenHeadcount !== null && (minBe === null || r.breakevenHeadcount < minBe)) minBe = r.breakevenHeadcount;
+      if (r.cheaper === 'entity') entityCheaper++;
+    }
+    $('hero-main').textContent = moneyUsd(maxEor - minEor);
+    $('hero-sub').textContent = 'EOR total spread across ' + rows.length + ' visible countries (24 months, same team). Lowest: ' + names(hl.lowestEor) + ' (' + moneyUsd(minEor) + ') - highest: ' + names(hl.highestEor) + ' (' + moneyUsd(maxEor) + '). Local entity is cheaper in ' + entityCheaper + ' of ' + rows.length + ' countries.';
+    $('t-count').textContent = String(rows.length);
+    $('t-low-burden').textContent = names(hl.lowestBurden) + ' ' + pct(minBurden);
+    $('t-low-eor').textContent = names(hl.lowestEor) + ' ' + moneyUsd(minEor);
+    if (!hl.lowestBreakeven.length || minBe === null) $('t-low-breakeven').textContent = 'None <= 1,000';
+    else if (hl.lowestBreakeven.length === 1) $('t-low-breakeven').textContent = names(hl.lowestBreakeven) + ' ' + minBe + (minBe === 1 ? ' employee' : ' employees');
+    else $('t-low-breakeven').textContent = minBe + (minBe === 1 ? ' employee' : ' employees') + ' (' + hl.lowestBreakeven.length + ' countries tie)';
+  }
+
+  function renderTable(rows, hl) {
+    var body = $('compare-tbody');
+    if (!rows.length) {
+      body.innerHTML = '<tr class="empty-row"><td colspan="8">No countries in view. Select at least 2 countries.</td></tr>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var burdenBadge = (has(hl.lowestBurden, r.country) ? badgeHtml('low') : '') + (has(hl.highestBurden, r.country) ? badgeHtml('high') : '');
+      var eorBadge = (has(hl.lowestEor, r.country) ? badgeHtml('low') : '') + (has(hl.highestEor, r.country) ? badgeHtml('high') : '');
+      var entBadge = (has(hl.lowestEntity, r.country) ? badgeHtml('low') : '') + (has(hl.highestEntity, r.country) ? badgeHtml('high') : '');
+      var beBadge = has(hl.lowestBreakeven, r.country) ? badgeHtml('low') : '';
+      var riskBadge = (has(hl.lowestRisk, r.country) ? badgeHtml('low') : '') + (has(hl.highestRisk, r.country) ? badgeHtml('high') : '');
+      var beText = r.breakevenHeadcount === null ? 'None &lt;= 1,000' : String(r.breakevenHeadcount);
+      var beSub = r.breakevenHeadcount === null ? 'entity never cheaper within 1,000 staff' : (r.breakevenHeadcount === 1 ? 'employee' : 'employees');
+      html += '<tr data-country="' + r.country + '">' +
+        '<td><strong>' + escHtml(r.name) + '</strong><span class="cell-sub">' + r.country + ' - ' + r.region + '</span></td>' +
+        '<td class="num"><span class="cell-main">' + pct(r.burdenPct) + burdenBadge + '</span><span class="cell-sub">' + moneyLoc(r.statutoryLocal, r.currency) + ' / yr</span></td>' +
+        '<td class="num"><span class="cell-main">' + moneyUsd(r.eorTotalUsd) + eorBadge + '</span><span class="cell-sub">' + moneyUsd(r.eorCostPerEmployeeMonthUsd) + ' / emp-month</span></td>' +
+        '<td class="num"><span class="cell-main">' + moneyUsd(r.entityTotalUsd) + entBadge + '</span></td>' +
+        '<td>' + routeTag(r) + '</td>' +
+        '<td class="num"><span class="cell-main">' + beText + beBadge + '</span><span class="cell-sub">' + beSub + '</span></td>' +
+        '<td class="num"><span class="cell-main">' + r.riskMaxWeight + riskBadge + '</span><span class="cell-sub">sum of 14 question weights</span></td>' +
+        '<td><span class="chg-tag ' + r.changeStatus + '">' + r.change2027Label + '</span><span class="cell-sub">' + r.rateYear + ' rates applied</span></td>' +
+        '</tr>';
+    }
+    body.innerHTML = html;
+  }
+
+  function firstRowBy(rows, codes) {
+    for (var i = 0; i < rows.length; i++) if (has(codes, rows[i].country)) return rows[i];
+    return null;
+  }
+
+  function hlCard(cls, label, value, sub) {
+    return '<div class="hl-card ' + cls + '"><span class="hl-k">' + label + '</span><b class="hl-v">' + value + '</b><span class="hl-s">' + sub + '</span></div>';
+  }
+
+  function renderHighlights(rows, hl) {
+    var cards = '';
+    var r;
+    r = firstRowBy(rows, hl.lowestBurden);
+    cards += hlCard('is-low', 'Lowest employer statutory burden', r ? escHtml(names(hl.lowestBurden)) : '-', r ? pct(r.burdenPct) + ' of salary at ' + moneyUsd(state.salaryUsd) : '-');
+    r = firstRowBy(rows, hl.highestBurden);
+    cards += hlCard('is-high', 'Highest employer statutory burden', r ? escHtml(names(hl.highestBurden)) : '-', r ? pct(r.burdenPct) + ' of salary at ' + moneyUsd(state.salaryUsd) : '-');
+    r = firstRowBy(rows, hl.lowestEor);
+    cards += hlCard('is-low', 'Lowest total EOR cost (24 mo)', r ? escHtml(names(hl.lowestEor)) : '-', r ? moneyUsd(r.eorTotalUsd) : '-');
+    r = firstRowBy(rows, hl.lowestEntity);
+    cards += hlCard('is-low', 'Lowest total local entity cost (24 mo)', r ? escHtml(names(hl.lowestEntity)) : '-', r ? moneyUsd(r.entityTotalUsd) : '-');
+    r = firstRowBy(rows, hl.lowestBreakeven);
+    cards += hlCard('is-low', 'Lowest breakeven headcount', r ? escHtml(names(hl.lowestBreakeven)) : 'None <= 1,000', r ? (r.breakevenHeadcount === 1 ? '1 employee' : r.breakevenHeadcount + ' employees') : 'no visible country breaks even within 1,000 staff');
+    r = firstRowBy(rows, hl.highestRisk);
+    cards += hlCard('is-high', 'Highest misclassification max weight', r ? escHtml(names(hl.highestRisk)) : '-', r ? r.riskMaxWeight + ' (sum of 14 question weights)' : '-');
+    cards += hlCard('', '2027 rate changes in view', hl.changed2027.length ? escHtml(names(hl.changed2027)) : 'None', hl.changed2027.length ? hl.changed2027.length + ' of ' + rows.length + ' visible countries have an announced 2027 change' : 'No announced 2027 change among the visible countries');
+    var lowRisk = firstRowBy(rows, hl.lowestRisk);
+    cards += hlCard('', 'Lowest misclassification max weight', lowRisk ? escHtml(names(hl.lowestRisk)) : '-', lowRisk ? lowRisk.riskMaxWeight + ' (sum of 14 question weights)' : '-');
+    $('highlight-cards').innerHTML = cards;
+
+    var maxTotal = 0;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].eorTotalUsd > maxTotal) maxTotal = rows[i].eorTotalUsd;
+      if (rows[i].entityTotalUsd > maxTotal) maxTotal = rows[i].entityTotalUsd;
+    }
+    var bars = '';
+    for (var j = 0; j < rows.length; j++) {
+      var x = rows[j];
+      var wEor = maxTotal > 0 ? Math.max(6, Math.round(x.eorTotalUsd / maxTotal * 1000) / 10) : 0;
+      var wEnt = maxTotal > 0 ? Math.max(6, Math.round(x.entityTotalUsd / maxTotal * 1000) / 10) : 0;
+      bars += '<div class="cmp-bar-row" data-country="' + x.country + '">' +
+        '<div class="cb-nm">' + escHtml(x.name) + '<span>' + x.country + ' - ' + x.region + '</span></div>' +
+        '<div class="cb-track" aria-hidden="true"><span class="cb-fill eor" style="width:' + wEor + '%"></span></div>' +
+        '<div class="cb-val">EOR ' + moneyUsd(x.eorTotalUsd) + '</div>' +
+        '<div class="cb-track" aria-hidden="true"><span class="cb-fill ent" style="width:' + wEnt + '%"></span></div>' +
+        '<div class="cb-val">Entity ' + moneyUsd(x.entityTotalUsd) + '</div>' +
+        '</div>';
+    }
+    $('bars-body').innerHTML = bars || '<p class="field-note">No countries in view.</p>';
+  }
+
+  function renderCards(rows) {
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var f = FTB_FACTS[r.country] || { keyFacts: [], estimateTags: [], primaryUrl: '', primaryTitle: '', headline: '' };
+      var facts = '';
+      for (var j = 0; j < f.keyFacts.length; j++) facts += '<li>' + escHtml(f.keyFacts[j]) + '</li>';
+      var tags = '';
+      for (var k = 0; k < f.estimateTags.length; k++) tags += '<span class="est-tag">ESTIMATE</span> ' + escHtml(f.estimateTags[k]) + ' ';
+      html += '<article class="result-card cmp-card" data-country="' + r.country + '">' +
+        '<h3>' + escHtml(r.name) + ' (' + r.country + ') <span class="pill brand">' + r.region + '</span></h3>' +
+        '<div class="kv-list">' +
+        '<div class="kv"><span class="k">Rate year / currency</span><span class="v">' + r.rateYear + ' / ' + r.currency + '</span></div>' +
+        '<div class="kv"><span class="k">Salary at FX ' + E.groupNumber(r.fxLocalPerUsd, 5) + '</span><span class="v">' + moneyLoc(r.salaryLocal, r.currency) + '</span></div>' +
+        '<div class="kv"><span class="k">Employer statutory (per employee, year)</span><span class="v">' + moneyLoc(r.statutoryLocal, r.currency) + ' (' + pct(r.burdenPct) + ')</span></div>' +
+        '<div class="kv"><span class="k">Total EOR cost, 24 months</span><span class="v">' + moneyUsd(r.eorTotalUsd) + '</span></div>' +
+        '<div class="kv"><span class="k">Total local entity cost, 24 months</span><span class="v">' + moneyUsd(r.entityTotalUsd) + '</span></div>' +
+        '<div class="kv"><span class="k">Cheaper route</span><span class="v">' + (r.cheaper === 'tie' ? 'tie' : (r.cheaper === 'entity' ? 'local entity' : 'EOR')) + ' (' + moneyUsd(Math.abs(r.differenceUsd)) + ')</span></div>' +
+        '<div class="kv"><span class="k">Breakeven headcount</span><span class="v">' + (r.breakevenHeadcount === null ? 'None &lt;= 1,000' : r.breakevenHeadcount) + '</span></div>' +
+        '<div class="kv"><span class="k">Max misclassification weight</span><span class="v">' + r.riskMaxWeight + '</span></div>' +
+        '<div class="kv"><span class="k">2027 rate change</span><span class="v">' + r.change2027Label + '</span></div>' +
+        '</div>' +
+        '<p class="cmp-note"><strong>2027 note:</strong> ' + escHtml(r.change2027Note) + '</p>' +
+        '<ul class="cmp-facts">' + facts + '</ul>' +
+        '<p class="cmp-tags">' + tags + '</p>' +
+        '<p class="cmp-src">Primary official source: <a href="' + escHtml(f.primaryUrl) + '" rel="nofollow noopener" target="_blank">' + escHtml(f.primaryUrl) + '</a></p>' +
+        '</article>';
+    }
+    $('detail-cards').innerHTML = html || '<p class="field-note">No countries in view.</p>';
+  }
+
+  function sortLabel(key) {
+    for (var i = 0; i < E.COMPARE_SORTS.length; i++) if (E.COMPARE_SORTS[i].key === key) return E.COMPARE_SORTS[i].label;
+    return key;
+  }
+
+  function renderPrint(rows) {
+    $('print-meta').textContent = 'Salary USD ' + E.groupNumber(state.salaryUsd, 0) + ' per employee - team ' + state.headcount + ' - 24 months - EOR fee USD ' + E.groupNumber(state.eorFeeMonthly, 0) + ' per employee per month - region ' + state.region + ' - ' + rows.length + ' countries - sorted by ' + sortLabel(state.sort) + ' - basis 2026-12-30';
+    var h = '<table class="tbl"><thead><tr><th>#</th><th>Country</th><th class="num">Burden %</th><th class="num">EOR total USD</th><th class="num">Entity total USD</th><th>Cheaper</th><th class="num">Breakeven</th><th class="num">Risk max</th><th>2027</th></tr></thead><tbody>';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      h += '<tr><td>' + (i + 1) + '</td><td><strong>' + escHtml(r.name) + '</strong> (' + r.country + ')</td><td class="num">' + pct(r.burdenPct) + '</td><td class="num">' + moneyUsd(r.eorTotalUsd) + '</td><td class="num">' + moneyUsd(r.entityTotalUsd) + '</td><td>' + (r.cheaper === 'tie' ? 'tie' : (r.cheaper === 'entity' ? 'local entity' : 'EOR')) + '</td><td class="num">' + (r.breakevenHeadcount === null ? 'None' : r.breakevenHeadcount) + '</td><td class="num">' + r.riskMaxWeight + '</td><td>' + r.change2027Label + '</td></tr>';
+    }
+    h += '</tbody></table>';
+    $('print-body').innerHTML = h;
+  }
+
+  function render(save) {
+    if (save !== false) saveState();
+    var rows = visibleRows();
+    var hl = E.compareHighlights(rows);
+    syncControls();
+    renderHero(rows, hl);
+    renderTable(rows, hl);
+    renderHighlights(rows, hl);
+    renderCards(rows);
+    renderPrint(rows);
+  }
+
+  function download(filename, text, mime) {
+    var blob = new Blob([text], { type: mime });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function currentParams() {
+    return { salaryUsd: state.salaryUsd, headcount: state.headcount, eorFeeMonthly: state.eorFeeMonthly, region: state.region, sort: state.sort, selected: state.selected.slice() };
+  }
+  function csvText() { return E.buildCompareCsv(visibleRows(), currentParams()); }
+  function jsonText() { return E.buildCompareJson(visibleRows(), currentParams()); }
+
+  /* ---------- events ---------- */
+  $('country-chips').addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.country-chip') : null;
+    if (!btn) return;
+    toggleCountry(btn.getAttribute('data-country'));
+  });
+  $('region-btns').addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.region-btn') : null;
+    if (!btn) return;
+    setRegion(btn.getAttribute('data-region'));
+    showMsg('Region filter: ' + state.region + '.');
+    render(true);
+  });
+  $('preset-btns').addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.preset-btn') : null;
+    if (!btn) return;
+    applyPreset(btn.getAttribute('data-preset'));
+  });
+  $('sortKey').addEventListener('change', function () {
+    if (SORTS.indexOf(this.value) >= 0) state.sort = this.value;
+    render(true);
+  });
+  $('compare-table').addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.sort-hdr') : null;
+    if (!btn) return;
+    var s = btn.getAttribute('data-sort');
+    if (SORTS.indexOf(s) >= 0) { state.sort = s; render(true); showMsg('Sorted by ' + sortLabel(s) + '.'); }
+  });
+  $('salaryRange').addEventListener('input', function () {
+    state.salaryUsd = Math.round(clampNum(this.value, E.COMPARE_SALARY_MIN, E.COMPARE_SALARY_MAX));
+    showMsg('');
+    render(true);
+  });
+  $('salaryNum').addEventListener('change', function () {
+    var v = Number(this.value);
+    if (!isFinite(v) || this.value === '') v = 100000;
+    state.salaryUsd = Math.round(clampNum(v, E.COMPARE_SALARY_MIN, E.COMPARE_SALARY_MAX));
+    showMsg('');
+    render(true);
+  });
+  $('salary-chips').addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.sal-chip') : null;
+    if (!btn) return;
+    state.salaryUsd = Number(btn.getAttribute('data-salary'));
+    showMsg('Salary preset: USD ' + E.groupNumber(state.salaryUsd, 0) + ' per employee.');
+    render(true);
+  });
+  $('headcountRange').addEventListener('input', function () {
+    state.headcount = Math.round(clampNum(this.value, E.COMPARE_HEADCOUNT_MIN, E.COMPARE_HEADCOUNT_MAX));
+    showMsg('');
+    render(true);
+  });
+  $('headcountNum').addEventListener('change', function () {
+    var v = Number(this.value);
+    if (!isFinite(v) || this.value === '') v = 10;
+    state.headcount = Math.round(clampNum(v, E.COMPARE_HEADCOUNT_MIN, E.COMPARE_HEADCOUNT_MAX));
+    showMsg('');
+    render(true);
+  });
+  $('fee-chips').addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.fee-chip') : null;
+    if (!btn) return;
+    state.eorFeeMonthly = Number(btn.getAttribute('data-fee'));
+    showMsg('EOR fee assumption: USD ' + E.groupNumber(state.eorFeeMonthly, 0) + ' per employee per month.');
+    render(true);
+  });
+  $('feeNum').addEventListener('change', function () {
+    var v = Number(this.value);
+    if (!isFinite(v) || this.value === '') v = 599;
+    state.eorFeeMonthly = Math.round(clampNum(v, 0, 2000));
+    showMsg('');
+    render(true);
+  });
+  $('csvBtn').addEventListener('click', function () {
+    download('borderpayindex-compare-' + state.salaryUsd + 'usd-' + state.headcount + 'staff-' + state.eorFeeMonthly + 'fee.csv', csvText(), 'text/csv;charset=utf-8');
+  });
+  $('jsonBtn').addEventListener('click', function () {
+    download('borderpayindex-compare-' + state.salaryUsd + 'usd-' + state.headcount + 'staff-' + state.eorFeeMonthly + 'fee.json', jsonText(), 'application/json;charset=utf-8');
+  });
+  $('printBtn').addEventListener('click', function () { window.print(); });
+  $('resetBtn').addEventListener('click', function () {
+    try { window.localStorage.removeItem(KEY); } catch (err) { /* ignore */ }
+    state = defaultState();
+    showMsg('Reset to defaults: all 10 countries, region All, USD 100,000 salary, 10 employees, USD 599 fee, sorted by burden.');
+    render(false);
+  });
+
+  /* ---------- init ---------- */
+  $('storage-warn').hidden = storageOk;
+  buildChips();
+  loadState();
+  render(false);
+  window.__ftbCompare = {
+    state: function () { return state; },
+    rows: visibleRows,
+    csv: csvText,
+    json: jsonText,
+    render: render,
+    KEY: KEY,
+    api: E
+  };
+})();
+</script>
+</body>
+</html>

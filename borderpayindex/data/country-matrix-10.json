@@ -1,0 +1,1293 @@
+{
+  "meta": {
+    "dataset": "borderpayindex-10-country-matrix",
+    "project": "BorderPayIndex",
+    "dataFile": "country-matrix-10.json",
+    "version": "03",
+    "asOf": "2026-12-30",
+    "countries": 10,
+    "rateBasis": "2026 employer statutory rates; confirmed 2027 rates for KR",
+    "fxSnapshot": "ECB euro reference rates 29 December 2026, converted to local currency units per USD",
+    "comparisonSalaryUsd": 100000,
+    "compareDefaultScenario": {
+      "salaryUsd": 100000,
+      "headcount": 10,
+      "months": 24,
+      "eorFeeMonthlyUsd": 599
+    },
+    "regions": [
+      "All",
+      "Americas",
+      "Europe",
+      "APAC"
+    ],
+    "regionMembers": {
+      "Americas": [
+        "US",
+        "CA"
+      ],
+      "Europe": [
+        "UK",
+        "DE",
+        "NL",
+        "FR"
+      ],
+      "APAC": [
+        "JP",
+        "AU",
+        "SG",
+        "KR"
+      ]
+    },
+    "change2027Legend": "changed = announced 2027 rate or threshold change; unchanged = confirmed same rate; not_published / not_confirmed / not_announced = no official 2027 figure confirmed on 2026-12-30.",
+    "disclaimer": "Not legal, tax or accounting advice. Planning estimates only; verify with the official sources and a qualified local adviser.",
+    "estimateNote": "ESTIMATE marks planning assumptions, state or sector average rates and draft rates (KR industrial accident 1.47% is PENDING)."
+  },
+  "countries": [
+    {
+      "code": "US",
+      "name": "United States",
+      "currency": "USD",
+      "region": "Americas",
+      "rateYear": "2026",
+      "fxLocalPerUsd": 1.0,
+      "defaults": {
+        "salary": 100000,
+        "setupEstimate": 2500,
+        "maintenanceEstimate": 6500
+      },
+      "headline": "FICA 7.65% + FUTA 0.6% (net)",
+      "statutory": {
+        "total": 7692.0,
+        "burdenPct": 7.69,
+        "items": [
+          {
+            "key": "oasdi",
+            "label": "Social Security (OASDI)",
+            "ratePct": 6.2,
+            "base": 100000.0,
+            "amount": 6200.0
+          },
+          {
+            "key": "medicare",
+            "label": "Medicare (HI)",
+            "ratePct": 1.45,
+            "base": 100000.0,
+            "amount": 1450.0
+          },
+          {
+            "key": "futa",
+            "label": "Federal unemployment (FUTA, net of max credit)",
+            "ratePct": 0.6,
+            "base": 7000.0,
+            "amount": 42.0
+          }
+        ]
+      },
+      "compare100kUsd": {
+        "salaryLocal": 100000.0,
+        "statutoryLocal": 7692.0,
+        "statutoryUsd": 7692.0,
+        "totalUsd": 107692.0,
+        "burdenPct": 7.69
+      },
+      "compareDefault": {
+        "salaryUsd": 100000.0,
+        "headcount": 10,
+        "months": 24,
+        "eorFeeMonthlyUsd": 599.0,
+        "salaryLocal": 100000.0,
+        "statutoryLocal": 7692.0,
+        "statutoryUsd": 7692.0,
+        "burdenPct": 7.69,
+        "eorTotalLocal": 2297600.0,
+        "eorTotalUsd": 2297600.0,
+        "entityTotalLocal": 2169340.0,
+        "entityTotalUsd": 2169340.0,
+        "differenceUsd": 128260.0,
+        "cheaper": "entity",
+        "breakevenHeadcount": 2,
+        "eorCostPerEmployeeMonthUsd": 9573.33
+      },
+      "change2027": {
+        "changed": true,
+        "status": "changed",
+        "label": "CHANGED",
+        "note": "OASDI cap USD 192,300 (rate 6.2% each)"
+      },
+      "risk": {
+        "maxWeight": 52,
+        "weights": [
+          5,
+          5,
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          2,
+          4,
+          4,
+          4,
+          3,
+          4
+        ]
+      },
+      "keyFacts": [
+        "OASDI 6.2% up to USD 184,500 (2026)",
+        "Medicare 1.45% no cap",
+        "FUTA 0.6% net on first USD 7,000",
+        "IRS common-law test"
+      ],
+      "estimateTags": [
+        "Entity setup/maintenance defaults are ESTIMATE",
+        "State unemployment insurance excluded"
+      ],
+      "sources": [
+        "US_SSA_CBB",
+        "US_SSA_COLA",
+        "US_IRS_759",
+        "US_IRS_I940",
+        "US_IRS_P15A",
+        "US_IRS_IC",
+        "US_IRS_BEH",
+        "US_IRS_FIN",
+        "US_IRS_REL"
+      ],
+      "primarySource": "US_SSA_COLA"
+    },
+    {
+      "code": "UK",
+      "name": "United Kingdom",
+      "currency": "GBP",
+      "region": "Europe",
+      "rateYear": "2026",
+      "fxLocalPerUsd": 0.78236,
+      "defaults": {
+        "salary": 70000,
+        "setupEstimate": 800,
+        "maintenanceEstimate": 3500
+      },
+      "headline": "Employer NIC 15% + pension 3% min.",
+      "statutory": {
+        "total": 11070.9,
+        "burdenPct": 15.82,
+        "items": [
+          {
+            "key": "nic",
+            "label": "Employer National Insurance (secondary)",
+            "ratePct": 15.0,
+            "base": 65000.0,
+            "amount": 9750.0
+          },
+          {
+            "key": "pension",
+            "label": "Workplace pension (auto-enrolment minimum)",
+            "ratePct": 3.0,
+            "base": 44030.0,
+            "amount": 1320.9
+          }
+        ]
+      },
+      "compare100kUsd": {
+        "salaryLocal": 78236.0,
+        "statutoryLocal": 12306.3,
+        "statutoryUsd": 15729.72,
+        "totalUsd": 115729.72,
+        "burdenPct": 15.73
+      },
+      "compareDefault": {
+        "salaryUsd": 100000.0,
+        "headcount": 10,
+        "months": 24,
+        "eorFeeMonthlyUsd": 599.0,
+        "salaryLocal": 78236.0,
+        "statutoryLocal": 12306.3,
+        "statutoryUsd": 15729.72,
+        "burdenPct": 15.73,
+        "eorTotalLocal": 1923318.07,
+        "eorTotalUsd": 2458354.3,
+        "entityTotalLocal": 1797646.0,
+        "entityTotalUsd": 2297722.28,
+        "differenceUsd": 160632.02,
+        "cheaper": "entity",
+        "breakevenHeadcount": 1,
+        "eorCostPerEmployeeMonthUsd": 10243.14
+      },
+      "change2027": {
+        "changed": false,
+        "status": "not_published",
+        "label": "NOT PUBLISHED",
+        "note": "2027/28 figures not published yet"
+      },
+      "risk": {
+        "maxWeight": 51,
+        "weights": [
+          5,
+          5,
+          4,
+          4,
+          4,
+          2,
+          3,
+          5,
+          4,
+          3,
+          3,
+          2,
+          4,
+          3
+        ]
+      },
+      "keyFacts": [
+        "Employer NIC 15% above GBP 5,000",
+        "Pension 3% on GBP 6,240-50,270",
+        "Employment Allowance GBP 10,500 (entity route only)",
+        "IR35 / CEST"
+      ],
+      "estimateTags": [
+        "Entity setup/maintenance defaults are ESTIMATE"
+      ],
+      "sources": [
+        "UK_RATES_2026",
+        "UK_EA",
+        "UK_LEVY",
+        "UK_TPR_PENSION",
+        "UK_AE_REVIEW",
+        "UK_CEST",
+        "UK_IR35"
+      ],
+      "primarySource": "UK_RATES_2026"
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "currency": "EUR",
+      "region": "Europe",
+      "rateYear": "2026",
+      "fxLocalPerUsd": 0.93791,
+      "defaults": {
+        "salary": 76000,
+        "setupEstimate": 2500,
+        "maintenanceEstimate": 6000
+      },
+      "headline": "Social insurance ~21-24% (capped)",
+      "statutory": {
+        "total": 15528.63,
+        "burdenPct": 20.43,
+        "items": [
+          {
+            "key": "pension",
+            "label": "Statutory pension (Rentenversicherung)",
+            "ratePct": 9.3,
+            "base": 76000.0,
+            "amount": 7068.0
+          },
+          {
+            "key": "unemployment",
+            "label": "Unemployment insurance (Arbeitslosenversicherung)",
+            "ratePct": 1.3,
+            "base": 76000.0,
+            "amount": 988.0
+          },
+          {
+            "key": "health",
+            "label": "Statutory health insurance (incl. half of average additional contribution)",
+            "ratePct": 8.75,
+            "base": 69750.0,
+            "amount": 6103.13
+          },
+          {
+            "key": "care",
+            "label": "Long-term care insurance (Pflegeversicherung)",
+            "ratePct": 1.8,
+            "base": 69750.0,
+            "amount": 1255.5
+          },
+          {
+            "key": "insolvency",
+            "label": "Insolvency levy (Insolvenzgeldumlage)",
+            "ratePct": 0.15,
+            "base": 76000.0,
+            "amount": 114.0
+          }
+        ]
+      },
+      "compare100kUsd": {
+        "salaryLocal": 93791.0,
+        "statutoryLocal": 17441.16,
+        "statutoryUsd": 18595.77,
+        "totalUsd": 118595.77,
+        "burdenPct": 18.6
+      },
+      "compareDefault": {
+        "salaryUsd": 100000.0,
+        "headcount": 10,
+        "months": 24,
+        "eorFeeMonthlyUsd": 599.0,
+        "salaryLocal": 93791.0,
+        "statutoryLocal": 17441.16,
+        "statutoryUsd": 18595.77,
+        "burdenPct": 18.6,
+        "eorTotalLocal": 2359477.14,
+        "eorTotalUsd": 2515675.43,
+        "entityTotalLocal": 2239143.2,
+        "entityTotalUsd": 2387375.33,
+        "differenceUsd": 128300.09,
+        "cheaper": "entity",
+        "breakevenHeadcount": 2,
+        "eorCostPerEmployeeMonthUsd": 10481.98
+      },
+      "change2027": {
+        "changed": false,
+        "status": "not_confirmed",
+        "label": "NOT CONFIRMED",
+        "note": "2027 rates not confirmed in an official source on the check date"
+      },
+      "risk": {
+        "maxWeight": 54,
+        "weights": [
+          4,
+          5,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          5,
+          5,
+          4,
+          4,
+          3
+        ]
+      },
+      "keyFacts": [
+        "Pension 9.3% + unemployment 1.3% up to EUR 101,400",
+        "Health 8.75% + care 1.8% up to EUR 69,750",
+        "Insolvency levy 0.15%",
+        "SGB IV section 7"
+      ],
+      "estimateTags": [
+        "Entity setup/maintenance defaults are ESTIMATE",
+        "U1/U2 and accident insurance excluded"
+      ],
+      "sources": [
+        "DE_BMAS_RECHEN",
+        "DE_BMG_GKV",
+        "DE_BMG_PFLEGE",
+        "DE_DRV_KBS",
+        "DE_SGB3_341",
+        "DE_SGB3_360",
+        "DE_DRV_SCHEIN",
+        "DE_SGB4_7",
+        "DE_SGB4_7A"
+      ],
+      "primarySource": "DE_BMAS_RECHEN"
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "currency": "JPY",
+      "region": "APAC",
+      "rateYear": "2026",
+      "fxLocalPerUsd": 162.79,
+      "defaults": {
+        "salary": 7000000,
+        "setupEstimate": 500000,
+        "maintenanceEstimate": 900000
+      },
+      "headline": "Social insurance ~15-16% (capped)",
+      "statutory": {
+        "total": 1099000.0,
+        "burdenPct": 15.7,
+        "items": [
+          {
+            "key": "health",
+            "label": "Health insurance (Kyokai Kenpo, Tokyo rate / 2)",
+            "ratePct": 4.925,
+            "base": 7000000.0,
+            "amount": 344750.0
+          },
+          {
+            "key": "supportLevy",
+            "label": "Child-rearing support levy (from April 2026)",
+            "ratePct": 0.115,
+            "base": 7000000.0,
+            "amount": 8050.0
+          },
+          {
+            "key": "pension",
+            "label": "Employees pension insurance (Kosei Nenkin)",
+            "ratePct": 9.15,
+            "base": 7000000.0,
+            "amount": 640500.0
+          },
+          {
+            "key": "childcare",
+            "label": "Childcare contribution (employer only)",
+            "ratePct": 0.36,
+            "base": 7000000.0,
+            "amount": 25200.0
+          },
+          {
+            "key": "employment",
+            "label": "Employment insurance (general business)",
+            "ratePct": 0.85,
+            "base": 7000000.0,
+            "amount": 59500.0
+          },
+          {
+            "key": "workersComp",
+            "label": "Workers compensation (office / other business)",
+            "ratePct": 0.3,
+            "base": 7000000.0,
+            "amount": 21000.0
+          }
+        ]
+      },
+      "compare100kUsd": {
+        "salaryLocal": 16279000.0,
+        "statutoryLocal": 1749450.1,
+        "statutoryUsd": 10746.67,
+        "totalUsd": 110746.67,
+        "burdenPct": 10.75
+      },
+      "compareDefault": {
+        "salaryUsd": 100000.0,
+        "headcount": 10,
+        "months": 24,
+        "eorFeeMonthlyUsd": 599.0,
+        "salaryLocal": 16279000.0,
+        "statutoryLocal": 1749450.1,
+        "statutoryUsd": 10746.67,
+        "burdenPct": 10.75,
+        "eorTotalLocal": 383971692.4,
+        "eorTotalUsd": 2358693.36,
+        "entityTotalLocal": 362869002.0,
+        "entityTotalUsd": 2229061.99,
+        "differenceUsd": 129631.37,
+        "cheaper": "entity",
+        "breakevenHeadcount": 1,
+        "eorCostPerEmployeeMonthUsd": 9827.89
+      },
+      "change2027": {
+        "changed": true,
+        "status": "changed",
+        "label": "CHANGED",
+        "note": "Pension cap JPY 680,000 from Sept 2027 (then 750,000 by 2029)"
+      },
+      "risk": {
+        "maxWeight": 53,
+        "weights": [
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          2,
+          4,
+          5,
+          4,
+          3,
+          3,
+          4,
+          2
+        ]
+      },
+      "keyFacts": [
+        "Health 4.925% up to JPY 16.68m",
+        "Pension 9.15% up to JPY 7.8m",
+        "Care 0.81% (40-64, optional)",
+        "Labour Standards Act worker test"
+      ],
+      "estimateTags": [
+        "Entity setup/maintenance defaults are ESTIMATE",
+        "Annual ceiling approximation instead of pay-grade tables"
+      ],
+      "sources": [
+        "JP_KYO_R08",
+        "JP_KYO_SUPPORT",
+        "JP_NENKIN",
+        "JP_NENKIN_TABLE",
+        "JP_MHLW_EMPLOY",
+        "JP_MHLW_ROUSAI",
+        "JP_MHLW_ROUMU",
+        "JP_MHLW_CAP",
+        "JP_MHLW_WORKER",
+        "JP_MHLW_REF"
+      ],
+      "primarySource": "JP_KYO_R08"
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "currency": "CAD",
+      "region": "Americas",
+      "rateYear": "2026",
+      "fxLocalPerUsd": 1.43838,
+      "defaults": {
+        "salary": 90000,
+        "setupEstimate": 2000,
+        "maintenanceEstimate": 5000
+      },
+      "headline": "CPP 5.95% + CPP2 4% + EI 2.282%",
+      "statutory": {
+        "total": 6218.75,
+        "burdenPct": 6.91,
+        "items": [
+          {
+            "key": "cpp",
+            "label": "Canada Pension Plan (CPP) base + first additional",
+            "ratePct": 5.95,
+            "base": 71100.0,
+            "amount": 4230.45
+          },
+          {
+            "key": "cpp2",
+            "label": "CPP second additional (CPP2)",
+            "ratePct": 4.0,
+            "base": 10400.0,
+            "amount": 416.0
+          },
+          {
+            "key": "ei",
+            "label": "Employment Insurance (1.4 x employee rate)",
+            "ratePct": 2.282,
+            "base": 68900.0,
+            "amount": 1572.3
+          }
+        ]
+      },
+      "compare100kUsd": {
+        "salaryLocal": 143838.0,
+        "statutoryLocal": 6218.75,
+        "statutoryUsd": 4323.44,
+        "totalUsd": 104323.44,
+        "burdenPct": 4.32
+      },
+      "compareDefault": {
+        "salaryUsd": 100000.0,
+        "headcount": 10,
+        "months": 24,
+        "eorFeeMonthlyUsd": 599.0,
+        "salaryLocal": 143838.0,
+        "statutoryLocal": 6218.75,
+        "statutoryUsd": 4323.44,
+        "burdenPct": 4.32,
+        "eorTotalLocal": 3207916.51,
+        "eorTotalUsd": 2230228.81,
+        "entityTotalLocal": 3013135.0,
+        "entityTotalUsd": 2094811.52,
+        "differenceUsd": 135417.28,
+        "cheaper": "entity",
+        "breakevenHeadcount": 1,
+        "eorCostPerEmployeeMonthUsd": 9292.62
+      },
+      "change2027": {
+        "changed": true,
+        "status": "changed",
+        "label": "CHANGED",
+        "note": "YMPE CAD 76,700; CPP 5.75%; CPP2 to CAD 87,400; EI 1.64% to CAD 70,800"
+      },
+      "risk": {
+        "maxWeight": 57,
+        "weights": [
+          5,
+          5,
+          4,
+          3,
+          4,
+          5,
+          4,
+          4,
+          3,
+          5,
+          4,
+          4,
+          3,
+          4
+        ]
+      },
+      "keyFacts": [
+        "CPP 5.95% on CAD 3,500-74,600",
+        "CPP2 4% to CAD 85,000",
+        "EI 2.282% to CAD 68,900",
+        "CRA common-law test"
+      ],
+      "estimateTags": [
+        "Entity setup/maintenance defaults are ESTIMATE",
+        "Provincial payroll taxes excluded"
+      ],
+      "sources": [
+        "CA_CPP",
+        "CA_EI",
+        "CA_CPP2",
+        "CA_RC4110",
+        "CA_DETERMINE"
+      ],
+      "primarySource": "CA_CPP"
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "currency": "AUD",
+      "region": "APAC",
+      "rateYear": "2026",
+      "fxLocalPerUsd": 1.53677,
+      "defaults": {
+        "salary": 120000,
+        "setupEstimate": 1500,
+        "maintenanceEstimate": 4000
+      },
+      "headline": "Super 12% + workers comp ~1.3% [ESTIMATE]",
+      "statutory": {
+        "total": 15960.0,
+        "burdenPct": 13.3,
+        "items": [
+          {
+            "key": "super",
+            "label": "Superannuation Guarantee",
+            "ratePct": 12.0,
+            "base": 120000.0,
+            "amount": 14400.0
+          },
+          {
+            "key": "workersComp",
+            "label": "Workers' compensation (NSW average rate, ESTIMATE)",
+            "ratePct": 1.3,
+            "base": 120000.0,
+            "amount": 1560.0
+          }
+        ]
+      },
+      "compare100kUsd": {
+        "salaryLocal": 153677.0,
+        "statutoryLocal": 20439.04,
+        "statutoryUsd": 13300.0,
+        "totalUsd": 113300.0,
+        "burdenPct": 13.3
+      },
+      "compareDefault": {
+        "salaryUsd": 100000.0,
+        "headcount": 10,
+        "months": 24,
+        "eorFeeMonthlyUsd": 599.0,
+        "salaryLocal": 153677.0,
+        "statutoryLocal": 20439.04,
+        "statutoryUsd": 13300.0,
+        "burdenPct": 13.3,
+        "eorTotalLocal": 3739954.79,
+        "eorTotalUsd": 2433646.4,
+        "entityTotalLocal": 3528528.73,
+        "entityTotalUsd": 2296068.2,
+        "differenceUsd": 137578.21,
+        "cheaper": "entity",
+        "breakevenHeadcount": 1,
+        "eorCostPerEmployeeMonthUsd": 10140.19
+      },
+      "change2027": {
+        "changed": false,
+        "status": "unchanged",
+        "label": "UNCHANGED",
+        "note": "Super guarantee 12.00% continues from 1 July 2027"
+      },
+      "risk": {
+        "maxWeight": 55,
+        "weights": [
+          5,
+          5,
+          4,
+          3,
+          4,
+          4,
+          3,
+          5,
+          3,
+          5,
+          4,
+          3,
+          4,
+          3
+        ]
+      },
+      "keyFacts": [
+        "Super 12% up to AUD 270,830 (2026-27)",
+        "Workers comp 1.30% NSW average [ESTIMATE]",
+        "Payroll tax NSW 5.45% above AUD 1.2m [ESTIMATE]",
+        "Fair Work Act whole-of-relationship test"
+      ],
+      "estimateTags": [
+        "Workers comp 1.30% NSW average ESTIMATE",
+        "Payroll tax NSW 5.45% / AUD 1.2m ESTIMATE",
+        "Entity setup/maintenance defaults are ESTIMATE"
+      ],
+      "sources": [
+        "AU_ATO_SG",
+        "AU_FWO_IC",
+        "AU_FWO_SHAM",
+        "AU_NSW_PT",
+        "AU_SWA_WC"
+      ],
+      "primarySource": "AU_ATO_SG"
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "currency": "EUR",
+      "region": "Europe",
+      "rateYear": "2026",
+      "fxLocalPerUsd": 0.93791,
+      "defaults": {
+        "salary": 70000,
+        "setupEstimate": 2000,
+        "maintenanceEstimate": 5500
+      },
+      "headline": "Employer social premiums ~17.8% (capped)",
+      "statutory": {
+        "total": 12467.0,
+        "burdenPct": 17.81,
+        "items": [
+          {
+            "key": "aof",
+            "label": "Aof premium - work incapacity insurance (WIA), low rate",
+            "ratePct": 6.27,
+            "base": 70000.0,
+            "amount": 4389.0
+          },
+          {
+            "key": "awf",
+            "label": "Awf premium - unemployment insurance (WW), low rate",
+            "ratePct": 2.74,
+            "base": 70000.0,
+            "amount": 1918.0
+          },
+          {
+            "key": "wko",
+            "label": "Wko surcharge (childcare)",
+            "ratePct": 0.5,
+            "base": 70000.0,
+            "amount": 350.0
+          },
+          {
+            "key": "ufo",
+            "label": "Ufo premium (public sector fund)",
+            "ratePct": 0.68,
+            "base": 70000.0,
+            "amount": 476.0
+          },
+          {
+            "key": "whk",
+            "label": "Whk premium (work disability, sector average, ESTIMATE)",
+            "ratePct": 1.52,
+            "base": 70000.0,
+            "amount": 1064.0
+          },
+          {
+            "key": "zvw",
+            "label": "Werkgeversheffing Zvw (employer health levy)",
+            "ratePct": 6.1,
+            "base": 70000.0,
+            "amount": 4270.0
+          }
+        ]
+      },
+      "compare100kUsd": {
+        "salaryLocal": 93791.0,
+        "statutoryLocal": 14142.74,
+        "statutoryUsd": 15078.99,
+        "totalUsd": 115078.99,
+        "burdenPct": 15.08
+      },
+      "compareDefault": {
+        "salaryUsd": 100000.0,
+        "headcount": 10,
+        "months": 24,
+        "eorFeeMonthlyUsd": 599.0,
+        "salaryLocal": 93791.0,
+        "statutoryLocal": 14142.74,
+        "statutoryUsd": 15078.99,
+        "burdenPct": 15.08,
+        "eorTotalLocal": 2293508.74,
+        "eorTotalUsd": 2445339.9,
+        "entityTotalLocal": 2171674.8,
+        "entityTotalUsd": 2315440.5,
+        "differenceUsd": 129899.39,
+        "cheaper": "entity",
+        "breakevenHeadcount": 1,
+        "eorCostPerEmployeeMonthUsd": 10188.92
+      },
+      "change2027": {
+        "changed": true,
+        "status": "changed",
+        "label": "CHANGED",
+        "note": "Werkgeversheffing Zvw 6.27% (was 6.10%); maximum contribution wage EUR 82,543 (2027); other rates not yet checked"
+      },
+      "risk": {
+        "maxWeight": 55,
+        "weights": [
+          5,
+          5,
+          4,
+          4,
+          4,
+          3,
+          3,
+          4,
+          3,
+          5,
+          5,
+          3,
+          4,
+          3
+        ]
+      },
+      "keyFacts": [
+        "Aof 6.27% + Awf 2.74% (low rates)",
+        "Whk 1.52% [ESTIMATE] + Wko 0.50% + Ufo 0.68%",
+        "Zvw 6.10%",
+        "Cap EUR 79,409",
+        "Wet DBA enforcement"
+      ],
+      "estimateTags": [
+        "Whk 1.52% sector average ESTIMATE",
+        "Entity setup/maintenance defaults are ESTIMATE"
+      ],
+      "sources": [
+        "NL_BD_T9",
+        "NL_BD_T12",
+        "NL_BD_AWF",
+        "NL_BD_ZVW",
+        "NL_MAXLOON",
+        "NL_BD_ZVW_2027",
+        "NL_BD_HANDHAVING"
+      ],
+      "primarySource": "NL_BD_T9"
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "currency": "SGD",
+      "region": "APAC",
+      "rateYear": "2026",
+      "fxLocalPerUsd": 1.30032,
+      "defaults": {
+        "salary": 90000,
+        "setupEstimate": 1200,
+        "maintenanceEstimate": 3500
+      },
+      "headline": "CPF 17% (age band) + SDL",
+      "statutory": {
+        "total": 15435.0,
+        "burdenPct": 17.15,
+        "items": [
+          {
+            "key": "cpf",
+            "label": "CPF employer contribution (age 55 and below)",
+            "ratePct": 17.0,
+            "base": 90000.0,
+            "amount": 15300.0
+          },
+          {
+            "key": "sdl",
+            "label": "Skills Development Levy (SDL: 0.25% of first SGD 4,500 a month, min SGD 2, max SGD 11.25 a month)",
+            "ratePct": 0.25,
+            "base": 54000.0,
+            "amount": 135.0
+          }
+        ]
+      },
+      "compare100kUsd": {
+        "salaryLocal": 130032.0,
+        "statutoryLocal": 16455.0,
+        "statutoryUsd": 12654.58,
+        "totalUsd": 112654.58,
+        "burdenPct": 12.65
+      },
+      "compareDefault": {
+        "salaryUsd": 100000.0,
+        "headcount": 10,
+        "months": 24,
+        "eorFeeMonthlyUsd": 599.0,
+        "salaryLocal": 130032.0,
+        "statutoryLocal": 16455.0,
+        "statutoryUsd": 12654.58,
+        "burdenPct": 12.65,
+        "eorTotalLocal": 3116674.0,
+        "eorTotalUsd": 2396851.55,
+        "entityTotalLocal": 2937940.0,
+        "entityTotalUsd": 2259397.69,
+        "differenceUsd": 137453.86,
+        "cheaper": "entity",
+        "breakevenHeadcount": 1,
+        "eorCostPerEmployeeMonthUsd": 9986.88
+      },
+      "change2027": {
+        "changed": false,
+        "status": "not_announced",
+        "label": "NOT ANNOUNCED",
+        "note": "CPF rates from 1 January 2026 apply; 2027 rates not announced yet"
+      },
+      "risk": {
+        "maxWeight": 56,
+        "weights": [
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          5,
+          4,
+          4,
+          3,
+          4,
+          3
+        ]
+      },
+      "keyFacts": [
+        "CPF 17% at 55 and below (age bands to 7.5%)",
+        "CPF cap SGD 8,000 a month",
+        "SDL 0.25% of first SGD 4,500 (max SGD 11.25)",
+        "MOM contract of service test"
+      ],
+      "estimateTags": [
+        "Entity setup/maintenance defaults are ESTIMATE",
+        "CPF applies to citizens and PRs only"
+      ],
+      "sources": [
+        "SG_CPF_RATES",
+        "SG_CPF_2026",
+        "SG_CPF_SDL",
+        "SG_MOM_FAQ",
+        "SG_MOM_PRESS",
+        "SG_MOM_EA"
+      ],
+      "primarySource": "SG_CPF_RATES"
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "currency": "EUR",
+      "region": "Europe",
+      "rateYear": "2026",
+      "fxLocalPerUsd": 0.93791,
+      "defaults": {
+        "salary": 70000,
+        "setupEstimate": 2500,
+        "maintenanceEstimate": 6000
+      },
+      "headline": "Employer contributions ~41%",
+      "statutory": {
+        "total": 28698.45,
+        "burdenPct": 41.0,
+        "items": [
+          {
+            "key": "maladie",
+            "label": "Health insurance (maladie-maternite)",
+            "ratePct": 13.0,
+            "base": 70000.0,
+            "amount": 9100.0
+          },
+          {
+            "key": "csa",
+            "label": "Contribution solidarite autonomie (CSA)",
+            "ratePct": 0.3,
+            "base": 70000.0,
+            "amount": 210.0
+          },
+          {
+            "key": "vieillesseCapped",
+            "label": "Old-age insurance (capped at PASS)",
+            "ratePct": 8.55,
+            "base": 48060.0,
+            "amount": 4109.13
+          },
+          {
+            "key": "vieillesseUncapped",
+            "label": "Old-age insurance (uncapped)",
+            "ratePct": 2.11,
+            "base": 70000.0,
+            "amount": 1477.0
+          },
+          {
+            "key": "af",
+            "label": "Family allowances (allocations familiales)",
+            "ratePct": 5.25,
+            "base": 70000.0,
+            "amount": 3675.0
+          },
+          {
+            "key": "dialogue",
+            "label": "Social dialogue contribution",
+            "ratePct": 0.016,
+            "base": 70000.0,
+            "amount": 11.2
+          },
+          {
+            "key": "chomage",
+            "label": "Unemployment insurance",
+            "ratePct": 4.0,
+            "base": 70000.0,
+            "amount": 2800.0
+          },
+          {
+            "key": "ags",
+            "label": "AGS wage guarantee",
+            "ratePct": 0.25,
+            "base": 70000.0,
+            "amount": 175.0
+          },
+          {
+            "key": "fnal",
+            "label": "Fnal (employer under 50 employees)",
+            "ratePct": 0.1,
+            "base": 48060.0,
+            "amount": 48.06
+          },
+          {
+            "key": "agircT1",
+            "label": "AGIRC-ARRCO T1 incl. CEG (up to PASS)",
+            "ratePct": 6.01,
+            "base": 48060.0,
+            "amount": 2888.41
+          },
+          {
+            "key": "agircT2",
+            "label": "AGIRC-ARRCO T2 incl. CEG (PASS to 8 PASS)",
+            "ratePct": 14.57,
+            "base": 21940.0,
+            "amount": 3196.66
+          },
+          {
+            "key": "cet",
+            "label": "Contribution d equilibre technique (CET, salary above PASS)",
+            "ratePct": 0.21,
+            "base": 70000.0,
+            "amount": 147.0
+          },
+          {
+            "key": "formation",
+            "label": "Vocational training and apprenticeship contribution",
+            "ratePct": 1.23,
+            "base": 70000.0,
+            "amount": 861.0
+          }
+        ]
+      },
+      "compare100kUsd": {
+        "salaryLocal": 93791.0,
+        "statutoryLocal": 38437.54,
+        "statutoryUsd": 40982.12,
+        "totalUsd": 140982.12,
+        "burdenPct": 40.98
+      },
+      "compareDefault": {
+        "salaryUsd": 100000.0,
+        "headcount": 10,
+        "months": 24,
+        "eorFeeMonthlyUsd": 599.0,
+        "salaryLocal": 93791.0,
+        "statutoryLocal": 38437.54,
+        "statutoryUsd": 40982.12,
+        "burdenPct": 40.98,
+        "eorTotalLocal": 2779404.74,
+        "eorTotalUsd": 2963402.4,
+        "entityTotalLocal": 2659070.8,
+        "entityTotalUsd": 2835102.3,
+        "differenceUsd": 128300.09,
+        "cheaper": "entity",
+        "breakevenHeadcount": 2,
+        "eorCostPerEmployeeMonthUsd": 12347.51
+      },
+      "change2027": {
+        "changed": false,
+        "status": "not_published",
+        "label": "NOT PUBLISHED",
+        "note": "2027 figures not published in an official source on the check date"
+      },
+      "risk": {
+        "maxWeight": 55,
+        "weights": [
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          4,
+          5,
+          4,
+          4,
+          3
+        ]
+      },
+      "keyFacts": [
+        "Maladie 13%, AF 5.25%, CSA 0.30%",
+        "Pension 8.55% (PASS 48,060) + 2.11%",
+        "Chomage 4.00% + AGS 0.25% (up to 4 PASS)",
+        "AGIRC-ARRCO T1 6.01% / T2 14.57%",
+        "Lien de subordination"
+      ],
+      "estimateTags": [
+        "Entity setup/maintenance defaults are ESTIMATE",
+        "RGDU reduction, Carsat accident rate, versement mobilite and APEC excluded"
+      ],
+      "sources": [
+        "FR_URSSAF_RATES",
+        "FR_URSSAF_PASS",
+        "FR_URSSAF_SMIC",
+        "FR_AGIRC_2026",
+        "FR_TRAVAIL_CT",
+        "FR_CODE_TRAVAIL_L8221_6"
+      ],
+      "primarySource": "FR_URSSAF_RATES"
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "currency": "KRW",
+      "region": "APAC",
+      "rateYear": "2027",
+      "fxLocalPerUsd": 1331.27,
+      "defaults": {
+        "salary": 60000000,
+        "setupEstimate": 3000000,
+        "maintenanceEstimate": 8000000
+      },
+      "headline": "Social insurance ~11.8% (2027 rates)",
+      "statutory": {
+        "total": 7088823.0,
+        "burdenPct": 11.81,
+        "items": [
+          {
+            "key": "pension",
+            "label": "National Pension (employer half, 2027 rate)",
+            "ratePct": 5.0,
+            "base": 60000000.0,
+            "amount": 3000000.0
+          },
+          {
+            "key": "health",
+            "label": "National Health Insurance (employer half, 2027 rate)",
+            "ratePct": 3.595,
+            "base": 60000000.0,
+            "amount": 2157000.0
+          },
+          {
+            "key": "ltc",
+            "label": "Long-term care insurance (13.90% of health premium, employer half)",
+            "ratePct": 0.49971,
+            "base": 60000000.0,
+            "amount": 299823.0
+          },
+          {
+            "key": "unemployment",
+            "label": "Employment insurance - unemployment benefit (2027 rate)",
+            "ratePct": 1.0,
+            "base": 60000000.0,
+            "amount": 600000.0
+          },
+          {
+            "key": "stability",
+            "label": "Employment stability and skills development levy (under 150 employees)",
+            "ratePct": 0.25,
+            "base": 60000000.0,
+            "amount": 150000.0
+          },
+          {
+            "key": "wci",
+            "label": "Industrial accident compensation insurance (average rate, ESTIMATE/PENDING)",
+            "ratePct": 1.47,
+            "base": 60000000.0,
+            "amount": 882000.0
+          }
+        ]
+      },
+      "compare100kUsd": {
+        "salaryLocal": 133127000.0,
+        "statutoryLocal": 13026212.33,
+        "statutoryUsd": 9784.8,
+        "totalUsd": 109784.8,
+        "burdenPct": 9.78
+      },
+      "compareDefault": {
+        "salaryUsd": 100000.0,
+        "headcount": 10,
+        "months": 24,
+        "eorFeeMonthlyUsd": 599.0,
+        "salaryLocal": 133127000.0,
+        "statutoryLocal": 13026212.33,
+        "statutoryUsd": 9784.8,
+        "burdenPct": 9.78,
+        "eorTotalLocal": 3114447621.8,
+        "eorTotalUsd": 2339456.02,
+        "entityTotalLocal": 2942064246.6,
+        "entityTotalUsd": 2209968.11,
+        "differenceUsd": 129487.91,
+        "cheaper": "entity",
+        "breakevenHeadcount": 1,
+        "eorCostPerEmployeeMonthUsd": 9747.73
+      },
+      "change2027": {
+        "changed": true,
+        "status": "changed",
+        "label": "CHANGED",
+        "note": "Used by this calculator: pension 10.0% (5.0% each), health 7.19% frozen, long-term care 13.90% of the health premium, unemployment 2.0% (1.0% each), stability levy unchanged; industrial accident 1.47% draft"
+      },
+      "risk": {
+        "maxWeight": 58,
+        "weights": [
+          5,
+          5,
+          5,
+          4,
+          5,
+          4,
+          3,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          2
+        ]
+      },
+      "keyFacts": [
+        "2027 rates",
+        "Pension 5.0% (cap KRW 6,590,000/month)",
+        "Health 3.595% + long-term care 13.90% of health",
+        "Unemployment 1.0% + stability 0.25-0.85%",
+        "Industrial accident 1.47% [ESTIMATE/PENDING]"
+      ],
+      "estimateTags": [
+        "Industrial accident 1.47% is a 2027 draft rate ESTIMATE/PENDING",
+        "July 2027 standard income ceiling not published",
+        "Entity setup/maintenance defaults are ESTIMATE"
+      ],
+      "sources": [
+        "KR_NPSONAIR_2027",
+        "KR_NPS_4INS",
+        "KR_NPS_BASE",
+        "KR_MOEL_EI",
+        "KR_KOREA_HIC",
+        "KR_NHIS_BANNER",
+        "KR_MOHW_LTC",
+        "KR_MOEL_WCI",
+        "KR_MOEL_WCI_HWPX",
+        "KR_MOEL_FASTCOUNSEL",
+        "KR_LAW_LSA2"
+      ],
+      "primarySource": "KR_NPSONAIR_2027"
+    }
+  ]
+}

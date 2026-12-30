@@ -1,0 +1,46 @@
+# BorderPayIndex (FreeToolBay EOR compare and risk tools)
+
+> BorderPayIndex is a free, browser-only research tool from FreeToolBay that compares employer of record (EOR) and local entity hiring costs and screens contractor misclassification risk in ten countries: United States, United Kingdom, Germany, Japan, Canada, Australia, Netherlands, Singapore, France and South Korea. Not legal, tax or accounting advice. Basis date: 2026-12-30.
+
+Live URL: https://ddaa2244-crypto.github.io/borderpayindex/ (hub), https://ddaa2244-crypto.github.io/borderpayindex/compare/ (comparison UI), https://ddaa2244-crypto.github.io/borderpayindex/global-eor-vs-local-entity-calculator/ (calculator), https://ddaa2244-crypto.github.io/borderpayindex/contractor-vs-eor-risk-checklist/ (risk checklist), plus https://ddaa2244-crypto.github.io/borderpayindex/sitemap.xml, https://ddaa2244-crypto.github.io/borderpayindex/robots.txt and https://ddaa2244-crypto.github.io/borderpayindex/llms.txt.
+
+Key facts: cost $0; no signup, login, payment, analytics or network requests; all calculation runs in the browser (localStorage keys ftb_eor_vs_entity_v2, ftb_contractor_risk_v2, ftb_eor_compare_v3). Rate basis: 2026 employer statutory rates for US, UK, DE, JP, CA, AU, NL, SG and FR, and confirmed 2027 rates for South Korea (KR); FX snapshot: ECB euro reference rates of 29 December 2026. State, provincial, sector average and draft rates are tagged [ESTIMATE] or [ESTIMATE/PENDING]. This is a general research tool, not legal, tax or accounting advice.
+
+## Tools
+
+- [BorderPayIndex hub](https://ddaa2244-crypto.github.io/borderpayindex/): overview of all tools, the ten-country summary matrix, how it works, sources checked 2026-12-30 and FAQ.
+- [10-country comparison UI](https://ddaa2244-crypto.github.io/borderpayindex/compare/): interactive comparison table with country chips (at most 10, at least 2), region filter (All, Americas, Europe, APAC), annual salary slider (USD 60,000 to 250,000), team size (1 to 15), EOR monthly fee assumptions (USD 499, 599, 699, editable), six sort options, presets (Lowest Burden, Lowest Breakeven, 2027 Rate Changes, APAC vs EU), lowest and highest diff badges, pure HTML/CSS comparison bars, filtered CSV/JSON export and a one-page A4 print summary.
+- [Global EOR vs Local Entity Cost Calculator](https://ddaa2244-crypto.github.io/borderpayindex/global-eor-vs-local-entity-calculator/): one scenario at a time - employer statutory contributions, EOR total vs local entity total, breakeven headcount, statutory breakdown, ten-country comparison, CSV and A4 print.
+- [Contractor vs EOR Misclassification Risk Checklist](https://ddaa2244-crypto.github.io/borderpayindex/contractor-vs-eor-risk-checklist/): 14 weighted questions based on each country's official employment-status test, risk score 0-100, grade, top risk factors, documentation checklist, CSV and A4 print.
+
+## Data and Markdown summaries
+
+- [10-country matrix (JSON)](https://ddaa2244-crypto.github.io/borderpayindex/data/country-matrix-10.json): defaults, statutory lines, USD 100k comparison, default comparison scenario totals, risk weights, 2027 change status and source ids for all ten countries.
+- [10-country matrix (CSV)](https://ddaa2244-crypto.github.io/borderpayindex/data/country-matrix-10.csv): one row per country with the same numbers as the JSON.
+- [10-country Markdown summary](https://ddaa2244-crypto.github.io/borderpayindex/data/borderpayindex-10-country-summary.md): statutory burden %, 2027 change, breakeven headcount, misclassification max weight and official URLs for all ten countries; numbers match the JSON and CSV.
+- [United States (US) country summary](https://ddaa2244-crypto.github.io/borderpayindex/data/country-summary/us.md): key figures, employer statutory lines, example calculation, 2027 change, official sources and ESTIMATE items for United States.
+- [United Kingdom (UK) country summary](https://ddaa2244-crypto.github.io/borderpayindex/data/country-summary/uk.md): key figures, employer statutory lines, example calculation, 2027 change, official sources and ESTIMATE items for United Kingdom.
+- [Germany (DE) country summary](https://ddaa2244-crypto.github.io/borderpayindex/data/country-summary/de.md): key figures, employer statutory lines, example calculation, 2027 change, official sources and ESTIMATE items for Germany.
+- [Japan (JP) country summary](https://ddaa2244-crypto.github.io/borderpayindex/data/country-summary/jp.md): key figures, employer statutory lines, example calculation, 2027 change, official sources and ESTIMATE items for Japan.
+- [Canada (CA) country summary](https://ddaa2244-crypto.github.io/borderpayindex/data/country-summary/ca.md): key figures, employer statutory lines, example calculation, 2027 change, official sources and ESTIMATE items for Canada.
+- [Australia (AU) country summary](https://ddaa2244-crypto.github.io/borderpayindex/data/country-summary/au.md): key figures, employer statutory lines, example calculation, 2027 change, official sources and ESTIMATE items for Australia.
+- [Netherlands (NL) country summary](https://ddaa2244-crypto.github.io/borderpayindex/data/country-summary/nl.md): key figures, employer statutory lines, example calculation, 2027 change, official sources and ESTIMATE items for Netherlands.
+- [Singapore (SG) country summary](https://ddaa2244-crypto.github.io/borderpayindex/data/country-summary/sg.md): key figures, employer statutory lines, example calculation, 2027 change, official sources and ESTIMATE items for Singapore.
+- [France (FR) country summary](https://ddaa2244-crypto.github.io/borderpayindex/data/country-summary/fr.md): key figures, employer statutory lines, example calculation, 2027 change, official sources and ESTIMATE items for France.
+- [South Korea (KR) country summary](https://ddaa2244-crypto.github.io/borderpayindex/data/country-summary/kr.md): key figures, employer statutory lines, example calculation, 2027 change, official sources and ESTIMATE items for South Korea.
+
+## Sources and basis
+
+- As-of / basis date: 2026-12-30. FX snapshot: ECB euro reference rates of 29 December 2026 (local currency units per USD: EUR 0.93791, GBP 0.78236, JPY 162.79, CAD 1.43838, AUD 1.53677, SGD 1.30032, KRW 1331.27).
+- Every rate and threshold comes from official government sources checked on 2026-12-30; the full URL check log (HTTP status, quoted figure found) is https://ddaa2244-crypto.github.io/borderpayindex/qa/url_http_check.json and https://ddaa2244-crypto.github.io/borderpayindex/qa/url_http_check.md.
+- Official source URLs per country: section 4 of data/borderpayindex-10-country-summary.md and each data/country-summary/{code}.md.
+- 2027 change status: CHANGED - US, CA, JP, NL, KR; UNCHANGED - AU; NOT PUBLISHED - UK, FR; NOT CONFIRMED - DE; NOT ANNOUNCED - SG.
+- EOR fee assumptions: published list prices of Deel, Remote and Oyster start at USD 599 per employee per month (Remote and Oyster state annual contracts; Deel's pricing FAQ says month-to-month terms are available); Remote's support page lists USD 699 per employee per month as its standard monthly price. Rippling does not publish an EOR price on its official pricing page (quote only). Quotes vary by country, contract length and volume. Partner/affiliate program facts are re-checked separately in research/eor-partner-verification.md (no affiliate or referral program has been joined, and no affiliate or referral link is used on the site).
+
+## Notes for agents and developers
+
+- Static HTML, CSS and JavaScript only. Open index.html directly or serve the folder with any static file server; there is no build step at runtime and no external request.
+- Shared pure engine: calc-engine.js (window.FTBEOR), no DOM, storage or network access. The comparison UI is powered by compareAtSalary, filterCompareRows, sortCompareRows, compareHighlights, buildCompareCsv and buildCompareJson.
+- Comparison totals use a fixed 24-month contract and default local-entity setup and maintenance (ESTIMATE). Employer statutory contributions are the same under both routes; the routes differ by the EOR fee versus local-entity setup and maintenance.
+- Sitemap: https://ddaa2244-crypto.github.io/borderpayindex/sitemap.xml.
+- No API keys, no tracking, no upload. Not legal, tax or accounting advice.
