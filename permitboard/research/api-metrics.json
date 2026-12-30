@@ -1,0 +1,184 @@
+[
+  {
+    "label": "nyc_total_rows",
+    "url": "https://data.cityofnewyork.us/resource/rbx6-tga4.json?$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "1051132"
+      }
+    ]
+  },
+  {
+    "label": "nyc_issued_2026",
+    "url": "https://data.cityofnewyork.us/resource/rbx6-tga4.json?$where=permit_status%3D%27Permit%20Issued%27%20AND%20issued_date%20%3E%3D%20%272026-01-01T00%3A00%3A00%27&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "134322"
+      }
+    ]
+  },
+  {
+    "label": "nyc_issued_dec2026",
+    "url": "https://data.cityofnewyork.us/resource/rbx6-tga4.json?$where=permit_status%3D%27Permit%20Issued%27%20AND%20issued_date%20%3E%3D%20%272026-12-01T00%3A00%3A00%27&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "13224"
+      }
+    ]
+  },
+  {
+    "label": "chi_total_rows",
+    "url": "https://data.cityofchicago.org/resource/ydr8-5enu.json?$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "856246"
+      }
+    ]
+  },
+  {
+    "label": "chi_issued_2026",
+    "url": "https://data.cityofchicago.org/resource/ydr8-5enu.json?$where=issue_date%20%3E%3D%20%272026-01-01T00%3A00%3A00%27&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "31276"
+      }
+    ]
+  },
+  {
+    "label": "chi_new_reno_2026",
+    "url": "https://data.cityofchicago.org/resource/ydr8-5enu.json?$where=issue_date%20%3E%3D%20%272026-01-01T00%3A00%3A00%27%20AND%20permit_type%20IN%28%27PERMIT%20-%20NEW%20CONSTRUCTION%27%2C%27PERMIT%20-%20RENOVATION%2FALTERATION%27%29&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "6933"
+      }
+    ]
+  },
+  {
+    "label": "atx_total_rows",
+    "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "2391635"
+      }
+    ]
+  },
+  {
+    "label": "atx_commercial_bp_2026",
+    "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?$where=permit_class_mapped%3D%27Commercial%27%20AND%20permittype%3D%27BP%27%20AND%20issue_date%20%3E%3D%20%272026-01-01T00%3A00%3A00%27&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "4192"
+      }
+    ]
+  },
+  {
+    "label": "atx_commercial_change_of_use_2026",
+    "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?$where=permit_class_mapped%3D%27Commercial%27%20AND%20issue_date%20%3E%3D%20%272026-01-01T00%3A00%3A00%27%20AND%20lower%28description%29%20like%20%27%25change%20of%20use%25%27&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "833"
+      }
+    ]
+  },
+  {
+    "label": "sf_total_rows",
+    "url": "https://data.sfgov.org/resource/i98e-djp9.json?$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "1300129"
+      }
+    ]
+  },
+  {
+    "label": "sf_issued_2026",
+    "url": "https://data.sfgov.org/resource/i98e-djp9.json?$where=issued_date%20%3E%3D%20%272026-01-01T00%3A00%3A00%27&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "19857"
+      }
+    ]
+  },
+  {
+    "label": "sf_use_change_2026",
+    "url": "https://data.sfgov.org/resource/i98e-djp9.json?$where=issued_date%20%3E%3D%20%272026-01-01T00%3A00%3A00%27%20AND%20existing_use%20IS%20NOT%20NULL%20AND%20proposed_use%20IS%20NOT%20NULL%20AND%20existing_use%20%21%3D%20proposed_use&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "876"
+      }
+    ]
+  },
+  {
+    "label": "sea_total_rows",
+    "url": "https://data.seattle.gov/resource/76t5-zqzr.json?$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "195106"
+      }
+    ]
+  },
+  {
+    "label": "sea_nonres_issued_2026",
+    "url": "https://data.seattle.gov/resource/76t5-zqzr.json?$where=permitclassmapped%3D%27Non-Residential%27%20AND%20issueddate%20%3E%3D%20%272026-01-01T00%3A00%3A00%27&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "1342"
+      }
+    ]
+  },
+  {
+    "label": "sea_change_of_use_2026",
+    "url": "https://data.seattle.gov/resource/76t5-zqzr.json?$where=permitclassmapped%3D%27Non-Residential%27%20AND%20issueddate%20%3E%3D%20%272026-01-01T00%3A00%3A00%27%20AND%20%28lower%28description%29%20like%20%27%25change%20of%20use%25%27%20OR%20lower%28description%29%20like%20%27%25change%20use%25%27%20OR%20permittypedesc%3D%27Change%20of%20Use%20Only%20-%20No%20Construction%27%29&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "108"
+      }
+    ]
+  },
+  {
+    "label": "la_total_rows",
+    "url": "https://data.lacity.org/resource/pi9x-tg5x.json?$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "430523"
+      }
+    ]
+  },
+  {
+    "label": "la_commercial_change_of_use_2026",
+    "url": "https://data.lacity.org/resource/pi9x-tg5x.json?$where=permit_sub_type%20like%20%27%25Commercial%25%27%20AND%20issue_date%20%3E%3D%20%272026-01-01T00%3A00%3A00%27%20AND%20lower%28work_desc%29%20like%20%27%25change%20of%20use%25%27&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "711"
+      }
+    ]
+  },
+  {
+    "label": "dal_commercial_2026",
+    "url": "https://www.dallasopendata.com/resource/e7gq-4sah.json?$where=permit_type%20like%20%27Commercial%25%27%20AND%20issued_date%20like%20%27%25%2F26%27&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "19691"
+      }
+    ]
+  },
+  {
+    "label": "la_commercial_q4_2026",
+    "url": "https://data.lacity.org/resource/pi9x-tg5x.json?$where=permit_sub_type%20like%20%27%25Commercial%25%27%20AND%20issue_date%20%3E%3D%20%272026-10-01T00%3A00%3A00%27&$select=count(*)",
+    "result": [
+      {
+        "count": "1411"
+      }
+    ],
+    "note": "2026-10-01~2026-12-30 (quarter) — the annual query timed out, so a quarterly window is used instead"
+  },
+  {
+    "label": "sf_use_change_nonres_2026",
+    "url": "https://data.sfgov.org/resource/i98e-djp9.json?$where=issued_date%20%3E%3D%20%272026-01-01T00%3A00%3A00%27%20AND%20existing_use%20IS%20NOT%20NULL%20AND%20proposed_use%20IS%20NOT%20NULL%20AND%20existing_use%20%21%3D%20proposed_use%20AND%20proposed_occupancy%20IS%20NOT%20NULL%20AND%20proposed_occupancy%20NOT%20LIKE%20%27R%25%27&$select=count%28%2A%29",
+    "result": [
+      {
+        "count": "295"
+      }
+    ],
+    "note": "Of the 876 SF records (including residential conversions), only non-residential rows whose proposed_occupancy does not start with R"
+  }
+]

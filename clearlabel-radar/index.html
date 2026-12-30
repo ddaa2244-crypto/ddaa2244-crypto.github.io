@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/clearlabel-radar/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ClearLabel Radar — FDA, FTC &amp; Prop 65 label-compliance radar for US brands</title>
+<meta name="description" content="ClearLabel Radar: 21 real 2026 label-enforcement records from FDA warning letters, FDA import alerts, FTC actions and California Prop 65 notices, a free 14-rule client-side label scanner and 69 curl-verified official source URLs. Informational only — not legal advice.">
+<meta name="date" content="2026-12-30">
+<meta property="og:title" content="ClearLabel Radar — FDA, FTC &amp; Prop 65 label-compliance radar for US brands">
+<meta property="og:description" content="21 real 2026 FDA / FTC / Prop 65 label-enforcement records · 14-rule client-side label scanner · 69 verified sources · checked 2026-12-30 (KST)">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/clearlabel-radar/">
+<meta property="og:site_name" content="ClearLabel Radar">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "ClearLabel Radar \u2014 FDA, FTC & Prop 65 label-compliance radar for US brands", "description": "Label compliance radar for US food, supplement, cosmetic and OTC drug brands: 21 real 2026 FDA/FTC/Prop 65 label-enforcement records, a 14-rule client-side label scanner, and 69 curl-verified official sources.", "inLanguage": "en", "datePublished": "2026-12-30", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "ClearLabel Radar"}, "keywords": ["FDA warning letter", "import alert", "FTC health claims", "Proposition 65", "label compliance", "dietary supplement labeling"], "url": "https://ddaa2244-crypto.github.io/clearlabel-radar/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Dataset", "name": "ClearLabel Radar Pack 01 \u2014 sample label-enforcement records (2026)", "description": "21 real 2026 label-enforcement records (FDA warning letters, FDA import alerts, FTC actions, California Prop 65 notices) with verbatim quotes, citations and official source URLs, plus a 69-URL curl verification log.", "datePublished": "2026-12-30", "inLanguage": "en", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "ClearLabel Radar"}, "keywords": ["label compliance", "FDA warning letters", "import alerts", "FTC health claims", "Prop 65"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "data/sample-records.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "data/sample-records.csv"}], "url": "https://ddaa2244-crypto.github.io/clearlabel-radar/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ClearLabel Radar?", "acceptedAnswer": {"@type": "Answer", "text": "ClearLabel Radar is a free, browser-based label-compliance radar for US food, dietary supplement, cosmetic and OTC drug brands. It holds 21 real 2026 enforcement records \u2014 FDA warning letters, FDA import alerts, FTC actions and California Prop 65 notices \u2014 a 14-rule client-side label scanner, and the curl verification log for 69 official source URLs."}}, {"@type": "Question", "name": "Is this legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. ClearLabel Radar is an informational tool. Each record quotes a public enforcement document checked on 2026-12-30 (KST) and links the official page; it is not a legal opinion and does not replace reading the current regulation or asking counsel."}}, {"@type": "Question", "name": "How were the sources verified?", "acceptedAnswer": {"@type": "Answer", "text": "Every URL in data/sources-http-status.json was requested with curl -sS -L on 2026-12-30 (KST) with a 45-second timeout. 64 of 69 returned HTTP 200 with the expected document. 5 OEHHA Proposition 65 URLs returned HTTP 200 but an Incapsula bot-protection stub (about 840 bytes (834\u2013843 B)); they are flagged as blocked, not counted as verified, and not replaced with a guessed address."}}, {"@type": "Question", "name": "Are the 21 records real?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each record is a public 2026 FDA warning letter (MARCS-CMS number), FDA import alert number, FTC press release/matter, or California Attorney General Prop 65 60-day notice number, with the issue date, the citation from the document and a verbatim quote. A Prop 65 60-day notice is an allegation, not a finding; every record says so where that applies."}}, {"@type": "Question", "name": "What does the label scan demo do?", "acceptedAnswer": {"@type": "Answer", "text": "You paste label text, choose a category (Food, Supplement, Cosmetic or OTC) and optionally tick the California box. 14 rules run entirely in your browser \u2014 no network call \u2014 and flag the patterns seen in the 2026 records: disease claims, missing Supplement Facts / Drug Facts / Nutrition Facts panels, undeclared allergens, structure/function wording without the DSHEA disclaimer, delisted color additives, new dietary ingredients, missing net quantity and a missing Prop 65 warning. It is a triage demo, not a clearance."}}, {"@type": "Question", "name": "How can I reuse the data?", "acceptedAnswer": {"@type": "Answer", "text": "The records and rules are plain JSON and CSV: data/sample-records.json, data/sample-records.csv, data/scan-rules.json and data/sources-http-status.json. Re-check every source URL against the official page before relying on it; this snapshot was verified on 2026-12-30 (KST)."}}]}
+</script>
+<style>
+:root {
+  --cream: #F5F0E4;
+  --paper: #FFFDF7;
+  --ink: #18212E;
+  --muted: #5B6574;
+  --rule: #D8D0BE;
+  --rule-strong: #A9A08B;
+  --navy: #152C46;
+  --accent: #A8481F;
+  --green: #2F6B4F;
+  --amber: #8A5A00;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans KR", sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Charter", Georgia, "Noto Serif KR", serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--navy); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.88em; background: #EFE8D8; padding: 1px 5px; border-radius: 3px; word-break: break-word; overflow-wrap: anywhere; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+.verify-box, .scan-input-box, .scan-result, .method-box, .inside-item, .rec { min-width: 0; overflow-wrap: anywhere; }
+.mono { font-family: var(--mono); font-size: 0.86em; }
+
+
+/* top bar */
+.topbar { border-bottom: 1px solid var(--rule); background: var(--paper); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-mark { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; background: var(--navy); color: #F7F1E4; padding: 3px 7px; border-radius: 2px; }
+.brand-name { font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: 0.01em; }
+.topbar-meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* hero */
+.hero { padding: 58px 0 40px; border-bottom: 1px solid var(--rule); }
+.hero .eyebrow { margin-bottom: 18px; }
+.hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -0.015em; margin: 0 0 22px; max-width: 17ch; }
+.hero h1 em { font-style: italic; color: var(--navy); }
+.lead { font-family: var(--serif); font-size: clamp(18px, 2vw, 22px); line-height: 1.5; color: #33404F; max-width: 64ch; margin: 0 0 30px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 40px; }
+.btn { display: inline-block; text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 16px; border: 1px solid var(--navy); color: var(--navy); background: transparent; border-radius: 2px; cursor: pointer; }
+.btn-primary { background: var(--navy); color: #F7F1E4; }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: #FFF; }
+.hero-note { font-size: 13px; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid var(--rule-strong); }
+.stat { padding: 18px 18px 4px 0; border-right: 1px solid var(--rule); }
+.stat:last-child { border-right: 0; }
+.stat-num { font-family: var(--serif); font-size: 38px; line-height: 1; font-weight: 700; color: var(--navy); }
+.stat-label { font-size: 12.5px; line-height: 1.4; color: var(--muted); margin-top: 8px; padding-right: 10px; }
+
+/* toc */
+.toc { background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--navy); padding: 22px 26px 20px; margin: 0 0 36px; }
+.toc-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+.toc-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 32px; }
+.toc-list a { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: 17px; padding: 6px 0; border-bottom: 1px dotted var(--rule); }
+.toc-list a:hover { color: var(--accent); }
+.toc-num { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+/* sections */
+section { padding: 58px 0 10px; }
+section.tight-top { padding-top: 42px; }
+.section-head, .section-title { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--rule-strong); padding-bottom: 12px; margin: 0 0 26px; }
+.section-num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--accent); }
+h2 { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; margin: 0; letter-spacing: -0.01em; font-weight: 700; }
+h3 { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.18; margin: 0 0 12px; letter-spacing: -0.008em; }
+h4 { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.section-intro { font-family: var(--serif); font-size: 19px; line-height: 1.55; color: #33404F; max-width: 76ch; margin: 0 0 24px; }
+
+/* whats inside */
+.inside-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.inside-item { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 22px 24px; background: var(--paper); }
+.inside-item .idx { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.12em; }
+.inside-item h3 { font-size: 22px; margin: 6px 0 8px; }
+.inside-item p { margin: 0; font-size: 14px; color: #3B4756; }
+.file-list { list-style: none; margin: 12px 0 0; padding: 0; font-family: var(--mono); font-size: 12px; line-height: 1.9; color: var(--muted); }
+.file-list li::before { content: "→ "; color: var(--accent); }
+
+/* scanner */
+.scanner-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 26px; align-items: start; }
+.scan-input-box, .scan-result { background: var(--paper); border: 1px solid var(--rule); padding: 22px 24px; box-shadow: 0 1px 0 rgba(24,33,46,0.04), 0 10px 24px -18px rgba(24,33,46,0.35); }
+.scan-row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; margin-bottom: 14px; }
+.field .lab, .lab { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.field select { padding: 9px 12px; font: inherit; font-size: 14px; background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 2px; color: var(--ink); }
+.check { font-size: 13.5px; color: #33404F; display: flex; align-items: center; gap: 8px; }
+.check-field { padding-bottom: 6px; }
+#scan-text { width: 100%; font-family: var(--mono); font-size: 13px; line-height: 1.55; padding: 12px; background: #FFFEFB; border: 1px solid var(--rule-strong); border-radius: 2px; color: var(--ink); resize: vertical; }
+#scan-text:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+.scan-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-top: 14px; }
+.scan-examples { font-size: 12px; color: var(--muted); }
+.ex-btn { font: inherit; font-size: 11.5px; padding: 5px 9px; border: 1px solid var(--rule-strong); background: #F8F3E8; border-radius: 999px; cursor: pointer; color: var(--navy); }
+.ex-btn:hover { border-color: var(--accent); color: var(--accent); }
+.score-box { display: flex; align-items: center; gap: 18px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.score-num { font-family: var(--serif); font-size: 58px; line-height: 1; font-weight: 700; color: var(--navy); min-width: 84px; }
+.score-band { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.score-count { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.meter { height: 8px; background: #EDE5D2; border: 1px solid var(--rule); margin: 14px 0 16px; }
+.meter-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.25s ease; }
+.flag { border-left: 3px solid var(--rule-strong); padding: 10px 12px 10px 14px; margin-bottom: 12px; background: #FBF7EC; }
+.flag-high { border-left-color: #A8481F; }
+.flag-medium { border-left-color: #B07A12; }
+.flag-low { border-left-color: #6B7B8C; }
+.flag-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.flag-id { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.flag-title { font-family: var(--serif); font-size: 17px; font-weight: 700; }
+.flag-sev { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 6px; border-radius: 2px; background: #EFE8D8; }
+.flag-cite { font-family: var(--mono); font-size: 11px; color: var(--accent); margin: 3px 0 4px; }
+.flag-detail { font-size: 13px; line-height: 1.5; color: #33404F; margin: 0 0 4px; }
+.flag-match { font-family: var(--mono); font-size: 11.5px; background: #F1E7D2; padding: 2px 5px; display: inline-block; margin: 2px 0 4px; word-break: break-word; }
+.flag-fix { font-size: 13px; line-height: 1.5; color: #2F4B3B; margin: 0; }
+.passes-title { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin: 14px 0 6px; }
+.pass-list { list-style: none; padding: 0; margin: 0; }
+.pass-list li { font-size: 12.5px; color: #2F4B3B; padding: 3px 0; }
+.pass-list li::before { content: "✓ "; }
+.scan-foot { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin: 16px 0 0; }
+.rulebook { margin-top: 28px; border-top: 1px solid var(--rule); }
+.rulebook summary { cursor: pointer; list-style: none; padding: 16px 0; }
+.rulebook summary::-webkit-details-marker { display: none; }
+.rulebook summary::before { content: "+ "; font-family: var(--mono); color: var(--accent); }
+.rulebook[open] summary::before { content: "– "; }
+.rule-table { margin-top: 8px; }
+.sev { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 1px 6px; border-radius: 2px; }
+.sev-high { background: #F3DCD2; color: #7A2E12; }
+.sev-medium { background: #F6E7C8; color: var(--amber); }
+.sev-low { background: #E3E8EE; color: #44566B; }
+
+/* radar board */
+.controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; margin-bottom: 14px; }
+.search-box { flex: 1 1 420px; min-width: 240px; }
+.search-box label { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.search-box input { width: 100%; padding: 10px 12px; font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 2px; }
+.search-box input:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+.cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.cat-chip { font: inherit; font-size: 12.5px; padding: 5px 10px; border: 1px solid var(--rule-strong); background: var(--paper); color: var(--ink); border-radius: 2px; cursor: pointer; }
+.cat-chip span { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.cat-chip:hover { border-color: var(--navy); }
+.cat-chip.is-active { background: var(--navy); border-color: var(--navy); color: #F7F1E4; }
+.cat-chip.is-active span { color: #C9D3DF; }
+.result-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 14px 0 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-family: var(--sans); font-size: 11.5px; letter-spacing: 0; text-transform: none; }
+.rec-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.rec { background: var(--paper); border: 1px solid var(--rule); padding: 20px 22px 16px; box-shadow: 0 1px 0 rgba(24,33,46,0.04), 0 10px 24px -18px rgba(24,33,46,0.35); min-width: 0; }
+.rec-top { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-bottom: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; }
+.rec-id { background: var(--navy); color: #F7F1E4; padding: 1px 6px; border-radius: 2px; }
+.rec-agency, .rec-cat { border: 1px solid var(--rule-strong); padding: 1px 6px; border-radius: 2px; color: #33404F; }
+.rec-date { margin-left: auto; color: var(--muted); }
+.rec-risk { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 6px; border-radius: 2px; }
+.risk-high { background: #F3DCD2; color: #7A2E12; }
+.risk-med { background: #F6E7C8; color: var(--amber); }
+.risk-low { background: #E3E8EE; color: #44566B; }
+.rec-title { font-size: 21px; line-height: 1.22; margin: 0 0 8px; }
+.rec-company { font-size: 13px; color: #465262; margin: 0 0 10px; line-height: 1.5; }
+.rec-datenote { display: inline-block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-left: 4px; }
+.rec-issue { font-size: 13.5px; line-height: 1.55; color: #33404F; margin: 0 0 12px; }
+.rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; border-top: 1px solid var(--rule); padding-top: 10px; margin-bottom: 10px; }
+.rec-grid p { font-size: 12.5px; line-height: 1.5; color: #33404F; margin: 0; }
+.rec-quote { margin: 0 0 10px; padding: 8px 12px; border-left: 2px solid var(--rule-strong); font-family: var(--serif); font-size: 14px; line-height: 1.5; color: #2E3A49; }
+.rec-src { font-family: var(--mono); font-size: 11px; margin: 0 0 8px; line-height: 1.7; word-break: break-word; }
+.rec-srcid { color: var(--muted); }
+.rec-tags { margin: 0 0 0; }
+.tag { display: inline-block; font-family: var(--mono); font-size: 10px; color: var(--muted); margin-right: 6px; }
+.chip { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 2px; vertical-align: 1px; }
+.chip-ok { background: #E3EFE6; color: var(--green); }
+.chip-warn { background: #F6E7C8; color: var(--amber); }
+.empty-state { grid-column: 1 / -1; text-align: center; padding: 30px; color: var(--muted); font-family: var(--mono); font-size: 12px; border: 1px dashed var(--rule-strong); }
+
+/* verification */
+.verify-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: start; }
+.verify-box { background: var(--paper); border: 1px solid var(--rule); padding: 22px 24px; }
+.verify-box h3 { font-size: 20px; margin-bottom: 10px; }
+.verify-box p, .verify-box li { font-size: 13.5px; line-height: 1.6; color: #33404F; }
+.verify-box ul { padding-left: 18px; margin: 8px 0 0; }
+.mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.mini-stats div { text-align: left; }
+.mini-stats span { display: block; font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1; }
+.mini-stats small { font-size: 11px; color: var(--muted); }
+.note-line { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-top: 10px; }
+.small-table, .vendor-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: var(--paper); }
+.small-table { border: 1px solid var(--rule); }
+.small-table th, .vendor-table th { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; text-align: left; color: var(--navy); background: #F3EDDF; padding: 9px 10px; border-bottom: 1px solid var(--rule-strong); }
+.small-table td, .vendor-table td { padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.45; }
+.vendor-table { border: 1px solid var(--rule); }
+.col-idx { font-family: var(--mono); font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.col-kind { font-size: 11.5px; color: #465262; white-space: nowrap; }
+.col-label { min-width: 180px; }
+.col-url { min-width: 220px; word-break: break-word; font-size: 11.5px; }
+.col-url a { color: var(--navy); }
+.col-st { white-space: nowrap; }
+.col-bytes { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: right; white-space: nowrap; }
+.redir { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.blk-url { font-family: var(--mono); font-size: 10.5px; word-break: break-all; }
+.table-scroll { overflow-x: auto; max-width: 100%; }
+
+/* faq */
+.faq-item { border-top: 1px solid var(--rule); padding: 4px 0; }
+.faq-item:last-of-type { border-bottom: 1px solid var(--rule); }
+.faq-item summary { cursor: pointer; list-style: none; padding: 16px 0; display: flex; gap: 14px; align-items: baseline; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before { content: "+"; font-family: var(--mono); color: var(--accent); font-size: 16px; }
+.faq-item[open] summary::before { content: "–"; }
+.faq-q { font-family: var(--serif); font-size: 20px; font-weight: 700; }
+.faq-item p { margin: 0 0 18px 30px; font-size: 14.5px; line-height: 1.6; color: #33404F; max-width: 82ch; }
+
+/* methodology */
+.method-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.method-box { background: var(--paper); border: 1px solid var(--rule); padding: 22px 24px; }
+.method-box p, .method-box li { font-size: 13.5px; line-height: 1.6; color: #33404F; }
+.method-box ul { padding-left: 18px; margin: 8px 0 0; }
+.method-box h3 { font-size: 20px; }
+
+footer { border-top: 1px solid var(--rule-strong); margin-top: 56px; padding: 28px 0 44px; font-size: 12.5px; color: var(--muted); }
+footer .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer strong { color: var(--ink); }
+
+@media (max-width: 1000px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat { border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+  .toc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scanner-grid, .verify-grid, .method-grid, .inside-grid, .rec-board { grid-template-columns: minmax(0, 1fr); }
+  .mini-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .wrap { padding: 0 18px; }
+  .toc-list { grid-template-columns: 1fr; }
+  .rec-grid { grid-template-columns: 1fr; }
+  .topbar-meta { display: none; }
+  .rec-top .rec-date { margin-left: 0; }
+  .score-num { font-size: 44px; min-width: 64px; }
+  .quote-col { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark">CL</span><span class="brand-name">ClearLabel Radar</span></a>
+    <span class="topbar-meta">MVP Pack 01 · checked 2026-12-30 · $0 · offline HTML</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Label compliance radar · Food · Supplement · Cosmetic · OTC · Pack 01</p>
+      <h1 id="hero-title">Label risk, read from <em>the public record</em>.</h1>
+      <p class="lead">21 real 2026 label-enforcement records from FDA warning letters, FDA import alerts, FTC actions and California Prop 65 notices — each quoted verbatim and linked to the official page — with a client-side scanner that flags the same problems on label text you paste in.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#scanner">Try the label scanner</a>
+        <a class="btn" href="#radar">Browse 21 records</a>
+        <span class="hero-note">No signup · no tracking · works 100% in your browser</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num">21</div><div class="stat-label">real 2026 label-enforcement records (FDA · FTC · Prop 65)</div></div>
+        <div class="stat"><div class="stat-num">69</div><div class="stat-label">official source URLs requested with curl -sS -L</div></div>
+        <div class="stat"><div class="stat-num">64/69</div><div class="stat-label">HTTP 200 with the expected document (5 OEHHA URLS blocked — flagged)</div></div>
+        <div class="stat"><div class="stat-num">14</div><div class="stat-label">client-side label scan rules, offline JS</div></div>
+        <div class="stat"><div class="stat-num">0</div><div class="stat-label">invented records, guessed URLs or 404s</div></div>
+      </div>
+      <p class="hero-note" style="margin-top:14px">Informational only — not legal advice. Every record is a single-point snapshot checked 2026-12-30 (KST); a Prop 65 60-day notice is an allegation, not a finding.</p>
+    </div>
+  </section>
+
+  <section id="whats-inside" aria-labelledby="h-whats-inside" class="tight-top">
+    <div class="wrap">
+<nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol class="toc-list">
+    <li><a href="#h-whats-inside"><span class="toc-num">01</span>What’s inside Pack 01</a></li>
+    <li><a href="#h-scanner"><span class="toc-num">02</span>Label scan demo (client-side)</a></li>
+    <li><a href="#h-radar"><span class="toc-num">03</span>Radar board — 21 real 2026 records</a></li>
+    <li><a href="#h-sources"><span class="toc-num">04</span>Sources verified — 69 URLs</a></li>
+    <li><a href="#h-faq"><span class="toc-num">05</span>FAQ</a></li>
+    <li><a href="#h-method"><span class="toc-num">06</span>Method &amp; honesty notes</a></li>
+  </ol>
+</nav>
+    <h2 id="h-whats-inside" class="section-title"><span class="section-num">§ 01</span>What’s inside Pack 01</h2>
+      <p class="section-intro">A self-contained page for a regulatory, quality or brand-operations reviewer: a live label scanner, 21 citation-backed enforcement records, and the curl log for every source.</p>
+      <div class="inside-grid">
+        <div class="inside-item">
+          <span class="idx">A · SCANNER</span>
+          <h3>Client-side label scan demo — 14 rules</h3>
+          <p>Paste label text, pick a category and optionally tick “sold in California”. The scanner runs offline in your browser against the patterns from the 2026 records: disease claims, missing panels, undeclared allergens, DSHEA disclaimer, NDI ingredients, delisted colors, net quantity and Prop 65.</p>
+          <ul class="file-list">
+            <li>data/scan-rules.json</li>
+            <li>index.html § 02</li>
+          </ul>
+        </div>
+        <div class="inside-item">
+          <span class="idx">B · RECORDS</span>
+          <h3>21 real 2026 enforcement records</h3>
+          <p>FDA warning letters (MARCS-CMS numbers), FDA import alerts (45-02, 99-39, 99-21, 66-41), FTC actions (TruHeight, Amare Global) and California Prop 65 60-day notices — each with date, citation, label issue, fix and a verbatim quote.</p>
+          <ul class="file-list">
+            <li>data/sample-records.json</li>
+            <li>data/sample-records.csv</li>
+            <li>docs/sample-records.md</li>
+          </ul>
+        </div>
+        <div class="inside-item">
+          <span class="idx">C · SOURCES</span>
+          <h3>69 official URLs, curl-checked</h3>
+          <p>Every source fetched with <code>curl -sS -L</code> on 2026-12-30 (KST): 64 returned HTTP 200 with the expected page; 5 OEHHA URLs returned an Incapsula bot-protection stub and are flagged as blocked, not hidden.</p>
+          <ul class="file-list">
+            <li>data/sources-http-status.json</li>
+            <li>docs/source-verification.md</li>
+            <li>docs/methodology.md</li>
+          </ul>
+        </div>
+        <div class="inside-item">
+          <span class="idx">D · DATA &amp; MACHINE READERS</span>
+          <h3>Open data downloads &amp; llms.txt</h3>
+          <p>The same 21 records and 14 scan rules as JSON and CSV, plus an <code>llms.txt</code> index so AI search engines and agents can read the dataset accurately.</p>
+          <ul class="file-list">
+            <li>data/sample-records.json · .csv</li>
+            <li>llms.txt · robots.txt · sitemap.xml</li>
+            <li>docs/methodology.md · README.md</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scanner" aria-labelledby="h-scanner">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">§ 02</span><h2 id="h-scanner">Label scan demo — paste a label, see the flags</h2></div>
+      <p class="section-intro">Runs 100% in this page — no network request. The rules are written from the 21 2026 records below and are a triage aid, not a clearance: always confirm against the cited regulation and the official document.</p>
+
+      <div class="scanner-grid">
+        <div class="scan-input-box">
+          <div class="scan-row">
+            <div class="field">
+              <label class="lab" for="scan-cat">Product category</label>
+              <select id="scan-cat">
+                <option value="Supplement">Supplement</option>
+                <option value="Food">Food</option>
+                <option value="Cosmetic">Cosmetic</option>
+                <option value="OTC">OTC drug (e.g. sunscreen)</option>
+              </select>
+            </div>
+            <div class="field check-field">
+              <label class="check"><input type="checkbox" id="scan-ca"> Sold into California (adds Prop 65 check)</label>
+            </div>
+          </div>
+          <label class="lab" for="scan-text">Label text (front panel, Drug Facts / Supplement Facts, claims)</label>
+          <textarea id="scan-text" rows="13" spellcheck="false" placeholder="Paste the label text here — e.g. product name, claims, ingredients, panel headings, net quantity…"></textarea>
+          <div class="scan-actions">
+            <button type="button" id="scan-btn" class="btn btn-primary">Scan label</button>
+            <button type="button" id="scan-clear" class="btn">Clear</button>
+            <span class="scan-examples">Load example:
+              <button type="button" class="ex-btn" data-example="supplement">supplement label</button>
+              <button type="button" class="ex-btn" data-example="sunscreen">SPF sunscreen</button>
+              <button type="button" class="ex-btn" data-example="food">food label</button>
+            </span>
+          </div>
+        </div>
+        <div class="scan-result" id="scan-result" aria-live="polite">
+          <div class="score-box">
+            <div class="score-num" id="scan-score">—</div>
+            <div class="score-meta">
+              <div class="score-band" id="scan-band">No label scanned yet</div>
+              <div class="score-count" id="scan-count">Paste label text and press “Scan label”.</div>
+            </div>
+          </div>
+          <div class="meter"><div class="meter-fill" id="scan-meter"></div></div>
+          <div id="scan-flags"></div>
+          <div id="scan-passes"></div>
+          <p class="scan-foot">Demo rules only · not legal advice · nothing is sent anywhere.</p>
+        </div>
+      </div>
+
+      <details class="rulebook">
+        <summary><span class="faq-q" style="font-size:18px">What the 14 scan rules check (open the rulebook)</span></summary>
+        <div class="table-scroll">
+          <table class="small-table rule-table">
+            <thead><tr><th>Rule</th><th>Severity</th><th>Check</th><th>Citation</th></tr></thead>
+            <tbody>
+<tr><td class="mono">CL-R01</td><td><span class="sev sev-high">high</span></td><td>Disease / drug claim</td><td>FD&amp;C Act §201(g)(1)(B); §505(a); §502(f)(1)</td></tr>
+<tr><td class="mono">CL-R02</td><td><span class="sev sev-high">high</span></td><td>“FDA approved” claim</td><td>FD&amp;C Act §502(a) misleading labeling; FTC Act §5</td></tr>
+<tr><td class="mono">CL-R03</td><td><span class="sev sev-high">high</span></td><td>Ingredient FDA treats as a new dietary ingredient (NDI)</td><td>FD&amp;C Act §402(f)(1)(B); §413(d); 21 U.S.C. §342(f)(1)(B), §350b(d)</td></tr>
+<tr><td class="mono">CL-R04</td><td><span class="sev sev-high">high</span></td><td>Cancelled / delisted color additive</td><td>FD&amp;C Act §501(a)(4)(A); §721; 21 CFR 81.30(d)</td></tr>
+<tr><td class="mono">CL-R05</td><td><span class="sev sev-high">high</span></td><td>“Supplement Facts” panel not found</td><td>FD&amp;C Act §403(s)(2)(A); 21 CFR 101.36</td></tr>
+<tr><td class="mono">CL-R06</td><td><span class="sev sev-high">high</span></td><td>“Drug Facts” panel not found</td><td>FD&amp;C Act §502(a); §505G; 21 CFR 201.66</td></tr>
+<tr><td class="mono">CL-R07</td><td><span class="sev sev-medium">medium</span></td><td>“Nutrition Facts” panel not found</td><td>FD&amp;C Act §403(q); 21 CFR 101.9</td></tr>
+<tr><td class="mono">CL-R08</td><td><span class="sev sev-medium">medium</span></td><td>Allergen named but no §403(w) declaration found</td><td>FD&amp;C Act §403(w); 21 CFR 101.1 (FALCPA)</td></tr>
+<tr><td class="mono">CL-R09</td><td><span class="sev sev-medium">medium</span></td><td>Structure/function wording without the DSHEA disclaimer</td><td>FD&amp;C Act §403(r)(6); 21 CFR 101.93</td></tr>
+<tr><td class="mono">CL-R10</td><td><span class="sev sev-medium">medium</span></td><td>OTC drug label carries a structure/cosmetic claim</td><td>FD&amp;C Act §502(a), §502(ee); §505G; OTC Monograph M020</td></tr>
+<tr><td class="mono">CL-R11</td><td><span class="sev sev-medium">medium</span></td><td>“Clinically proven” / “scientifically proven” without a study</td><td>FTC Act §5; FTC Health Products Compliance Guidance</td></tr>
+<tr><td class="mono">CL-R12</td><td><span class="sev sev-medium">medium</span></td><td>California Prop 65 warning not found</td><td>Cal. Health &amp; Safety Code §25249.6</td></tr>
+<tr><td class="mono">CL-R13</td><td><span class="sev sev-medium">medium</span></td><td>Net quantity statement not found</td><td>FD&amp;C Act §403(e)(2); 21 CFR 101.105 (food); 21 CFR 101.36 (supplements)</td></tr>
+<tr><td class="mono">CL-R14</td><td><span class="sev sev-low">low</span></td><td>“Natural / organic / sugar-free / detox” wording — verify</td><td>FDA labeling; USDA National Organic Program; FTC Act §5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="radar" aria-labelledby="h-radar">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">§ 03</span><h2 id="h-radar">Radar board — 21 real 2026 label-enforcement records</h2></div>
+      <p class="section-intro">Every card below is a public 2026 enforcement record: 6 Food, 9 Supplement, 3 Cosmetic and 3 OTC, from FDA Warning Letters (9), FDA Import Alerts (4), FTC (2) and California Prop 65 (6). Search and filters run locally — no network calls.</p>
+
+      <div class="controls">
+        <div class="search-box">
+          <label for="rec-search">Search companies, products, citations, rules, tags</label>
+          <input id="rec-search" type="search" placeholder="e.g. allergen, wheat, Drug Facts, lead, 403(w), TruHeight…" autocomplete="off">
+        </div>
+      </div>
+      <div class="cat-chips" role="group" aria-label="Filter by category">
+          <button type="button" class="cat-chip is-active" data-cat="all" aria-pressed="true">All <span>21</span></button>
+          <button type="button" class="cat-chip" data-cat="Food" aria-pressed="false">Food <span>6</span></button>
+          <button type="button" class="cat-chip" data-cat="Supplement" aria-pressed="false">Supplement <span>9</span></button>
+          <button type="button" class="cat-chip" data-cat="Cosmetic" aria-pressed="false">Cosmetic <span>3</span></button>
+          <button type="button" class="cat-chip" data-cat="OTC" aria-pressed="false">OTC <span>3</span></button>
+      </div>
+      <div class="cat-chips" role="group" aria-label="Filter by agency">
+          <button type="button" class="cat-chip ag-chip is-active" data-agency="all" aria-pressed="true">All agencies <span>21</span></button>
+          <button type="button" class="cat-chip ag-chip" data-agency="FDA Warning Letter" aria-pressed="false">FDA Warning Letter <span>9</span></button>
+          <button type="button" class="cat-chip ag-chip" data-agency="FDA Import Alert" aria-pressed="false">FDA Import Alert <span>4</span></button>
+          <button type="button" class="cat-chip ag-chip" data-agency="FTC" aria-pressed="false">FTC <span>2</span></button>
+          <button type="button" class="cat-chip ag-chip" data-agency="Prop 65" aria-pressed="false">Prop 65 <span>6</span></button>
+      </div>
+
+      <div class="result-line">
+        <span id="rec-count" aria-live="polite">Showing 21 of 21 records</span>
+        <span class="legend"><span class="rec-risk risk-high">Label risk · High</span> finding that a label, claim or ingredient declaration was unlawful or misleading · <span class="rec-risk risk-med">Medium</span> enforcement policy / allegation · <span class="rec-risk risk-low">Low</span> notice or settlement (no finding)</span>
+      </div>
+
+      <div class="rec-board" id="rec-board">
+      <article class="rec" id="rec-CL-01" data-cat="Food" data-agency="FDA Warning Letter" data-risk="High" data-search="cl-01 cnc noodle corporation egg noodle, thin steam noodle, large steam noodle, pan fried noodle (wheat-flour noodles) undeclared wheat allergen, a false “eggs” ingredient claim, bilingual and ingredient-declaration breaks fd&amp;c act §403(w)(1), §403(a)(1), §403(f), §403(i)(2); 21 cfr 101.15(c)(2), 101.4 egg noodle, thin steam noodle and large steam noodle labels fail to declare the major food allergen “wheat”; bag labels list eggs as an ingredient although the firm makes no product with eggs; two-language labels do not repeat all required information in both languages; “enriched flour” is declared without its component ingredients. the firm recalled steam noodles and chao mian noodles on 2026-03-02 over undeclared wheat. add “contains: wheat” beside the ingredient list (or name wheat inside the ingredient list); delete the “eggs” declaration; repeat ingredients and net weight in both languages; break “enriched flour” into its component ingredients. marcs-cms 732000 fda warning letter food allergen wheat bilingual ingredient declaration recall">
+        <div class="rec-top">
+          <span class="rec-id">CL-01</span>
+          <span class="rec-agency">FDA Warning Letter</span>
+          <span class="rec-cat">Food</span>
+          <span class="rec-risk risk-high">Label risk · High</span>
+          <time class="rec-date" datetime="2026-10-15">2026-10-15</time>
+        </div>
+        <h3 class="rec-title">Undeclared wheat allergen, a false “eggs” ingredient claim, bilingual and ingredient-declaration breaks</h3>
+        <p class="rec-company"><strong>CNC Noodle Corporation</strong> · Egg Noodle, Thin Steam Noodle, Large Steam Noodle, Pan Fried Noodle (wheat-flour noodles) · <span class="mono">MARCS-CMS 732000</span> </p>
+        <p class="rec-issue">Egg Noodle, Thin Steam Noodle and Large Steam Noodle labels fail to declare the major food allergen “wheat”; bag labels list eggs as an ingredient although the firm makes no product with eggs; two-language labels do not repeat all required information in both languages; “Enriched Flour” is declared without its component ingredients. The firm recalled Steam Noodles and Chao Mian Noodles on 2026-03-02 over undeclared wheat.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §403(w)(1), §403(a)(1), §403(f), §403(i)(2); 21 CFR 101.15(c)(2), 101.4</p></div>
+          <div><h4>Fix before print</h4><p>Add “Contains: Wheat” beside the ingredient list (or name wheat inside the ingredient list); delete the “eggs” declaration; repeat ingredients and net weight in both languages; break “Enriched Flour” into its component ingredients.</p></div>
+        </div>
+        <blockquote class="rec-quote">Your Egg Noodle, Thin Steam Noodle, and Large Steam Noodle products are misbranded within the meaning of section 403(w) of the Act [21 U.S.C. § 343(w)] in that the finished product labels fail to declare the major food allergen; “wheat” as required by section 403(w)(1) of the Act.</blockquote>
+        <p class="rec-src"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cnc-noodle-corporation-732000-10152026" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S03 · https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cnc-noodle-corporation-732000-10152026</span></p>
+        <p class="rec-tags"><span class="tag">#allergen</span> <span class="tag">#wheat</span> <span class="tag">#bilingual</span> <span class="tag">#ingredient declaration</span> <span class="tag">#recall</span></p>
+        <p class="rec-hash" hidden>cl-01 cnc noodle corporation egg noodle, thin steam noodle, large steam noodle, pan fried noodle (wheat-flour noodles) undeclared wheat allergen, a false “eggs” ingredient claim, bilingual and ingredient-declaration breaks fd&amp;c act §403(w)(1), §403(a)(1), §403(f), §403(i)(2); 21 cfr 101.15(c)(2), 101.4 egg noodle, thin steam noodle and large steam noodle labels fail to declare the major food allergen “wheat”; bag labels list eggs as an ingredient although the firm makes no product with eggs; two-language labels do not repeat all required information in both languages; “enriched flour” is declared without its component ingredients. the firm recalled steam noodles and chao mian noodles on 2026-03-02 over undeclared wheat. add “contains: wheat” beside the ingredient list (or name wheat inside the ingredient list); delete the “eggs” declaration; repeat ingredients and net weight in both languages; break “enriched flour” into its component ingredients. marcs-cms 732000 fda warning letter food allergen wheat bilingual ingredient declaration recall</p>
+      </article>
+      <article class="rec" id="rec-CL-02" data-cat="Supplement" data-agency="FDA Warning Letter" data-risk="High" data-search="cl-02 nutratech llc dietary supplements manufactured in phoenix, ny supplement label omitted a major food allergen (plus 21 cfr 111 cgmp findings) fd&amp;c act §403(w), §403(s); 21 cfr part 111 fda reviewed the product labels collected during the inspection and found a supplement label that did not declare a major food allergen present in the product. the allergen name is redacted in the published letter as (b)(4). declare the allergen with a “contains” statement next to the ingredient list, or put the food source in parentheses after the ingredient name; add an allergen check to the label-approval step of the cgmp system. marcs-cms 723021 fda warning letter supplement allergen cgmp label review">
+        <div class="rec-top">
+          <span class="rec-id">CL-02</span>
+          <span class="rec-agency">FDA Warning Letter</span>
+          <span class="rec-cat">Supplement</span>
+          <span class="rec-risk risk-high">Label risk · High</span>
+          <time class="rec-date" datetime="2026-06-04">2026-06-04</time>
+        </div>
+        <h3 class="rec-title">Supplement label omitted a major food allergen (plus 21 CFR 111 CGMP findings)</h3>
+        <p class="rec-company"><strong>Nutratech LLC</strong> · Dietary supplements manufactured in Phoenix, NY · <span class="mono">MARCS-CMS 723021</span> </p>
+        <p class="rec-issue">FDA reviewed the product labels collected during the inspection and found a supplement label that did not declare a major food allergen present in the product. The allergen name is redacted in the published letter as (b)(4).</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §403(w), §403(s); 21 CFR Part 111</p></div>
+          <div><h4>Fix before print</h4><p>Declare the allergen with a “Contains” statement next to the ingredient list, or put the food source in parentheses after the ingredient name; add an allergen check to the label-approval step of the CGMP system.</p></div>
+        </div>
+        <blockquote class="rec-quote">the product contains the ingredient (b)(4) and the label fails to declare the major food allergen “(b)(4)” present in the product, as required by section 403(w)(1) of the Act.</blockquote>
+        <p class="rec-src"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/nutratech-llc-723021-06042026" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S04 · https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/nutratech-llc-723021-06042026</span></p>
+        <p class="rec-tags"><span class="tag">#allergen</span> <span class="tag">#CGMP</span> <span class="tag">#label review</span></p>
+        <p class="rec-hash" hidden>cl-02 nutratech llc dietary supplements manufactured in phoenix, ny supplement label omitted a major food allergen (plus 21 cfr 111 cgmp findings) fd&amp;c act §403(w), §403(s); 21 cfr part 111 fda reviewed the product labels collected during the inspection and found a supplement label that did not declare a major food allergen present in the product. the allergen name is redacted in the published letter as (b)(4). declare the allergen with a “contains” statement next to the ingredient list, or put the food source in parentheses after the ingredient name; add an allergen check to the label-approval step of the cgmp system. marcs-cms 723021 fda warning letter supplement allergen cgmp label review</p>
+      </article>
+      <article class="rec" id="rec-CL-03" data-cat="Supplement" data-agency="FDA Warning Letter" data-risk="High" data-search="cl-03 biodrive inc. evolv glp-1 biomimetic dietary supplement label declares “saccharomyces cerevisiae s288c ev-1 peptide” — a new dietary ingredient fd&amp;c act §402(f)(1)(b), §413(d); 21 u.s.c. §342(f)(1)(b), §350b(d) the product labeling declares “saccharomyces cerevisiae s288c ev-1 peptide” (ev1-peptide) as a dietary ingredient; fda treats it as a new dietary ingredient for which there is inadequate safety information. treat the printed ingredient panel as the compliance control point: confirm ndi status before printing labels, and either file an ndi notification or reformulate. marcs-cms 731846 fda warning letter supplement new dietary ingredient ingredient list glp-1">
+        <div class="rec-top">
+          <span class="rec-id">CL-03</span>
+          <span class="rec-agency">FDA Warning Letter</span>
+          <span class="rec-cat">Supplement</span>
+          <span class="rec-risk risk-high">Label risk · High</span>
+          <time class="rec-date" datetime="2026-08-24">2026-08-24</time>
+        </div>
+        <h3 class="rec-title">Label declares “Saccharomyces cerevisiae S288C EV-1 Peptide” — a new dietary ingredient</h3>
+        <p class="rec-company"><strong>BioDrive Inc.</strong> · Evolv GLP-1 Biomimetic dietary supplement · <span class="mono">MARCS-CMS 731846</span> </p>
+        <p class="rec-issue">The product labeling declares “Saccharomyces cerevisiae S288C EV-1 Peptide” (EV1-Peptide) as a dietary ingredient; FDA treats it as a new dietary ingredient for which there is inadequate safety information.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §402(f)(1)(B), §413(d); 21 U.S.C. §342(f)(1)(B), §350b(d)</p></div>
+          <div><h4>Fix before print</h4><p>Treat the printed ingredient panel as the compliance control point: confirm NDI status before printing labels, and either file an NDI notification or reformulate.</p></div>
+        </div>
+        <blockquote class="rec-quote">Your product labeling identifies Saccharomyces cerevisiae S288C EV-1 Peptide as a dietary ingredient.</blockquote>
+        <p class="rec-src"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/biodrive-inc-731846-08242026" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S05 · https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/biodrive-inc-731846-08242026</span></p>
+        <p class="rec-tags"><span class="tag">#new dietary ingredient</span> <span class="tag">#ingredient list</span> <span class="tag">#GLP-1</span></p>
+        <p class="rec-hash" hidden>cl-03 biodrive inc. evolv glp-1 biomimetic dietary supplement label declares “saccharomyces cerevisiae s288c ev-1 peptide” — a new dietary ingredient fd&amp;c act §402(f)(1)(b), §413(d); 21 u.s.c. §342(f)(1)(b), §350b(d) the product labeling declares “saccharomyces cerevisiae s288c ev-1 peptide” (ev1-peptide) as a dietary ingredient; fda treats it as a new dietary ingredient for which there is inadequate safety information. treat the printed ingredient panel as the compliance control point: confirm ndi status before printing labels, and either file an ndi notification or reformulate. marcs-cms 731846 fda warning letter supplement new dietary ingredient ingredient list glp-1</p>
+      </article>
+      <article class="rec" id="rec-CL-04" data-cat="Supplement" data-agency="FDA Warning Letter" data-risk="High" data-search="cl-04 psyched wellness ltd. calm, calmer, santa (labeled with amanita muscaria extract) labels declare amanita muscaria extract — treated as a new dietary ingredient fd&amp;c act §402(f)(1)(b), §413(d); 21 u.s.c. §342(f)(1)(b), §350b(d) the labeling of calm, calmer and santa declares amanita muscaria extract as a dietary ingredient; fda considers a. muscaria, its extract, ibotenic acid, muscarine and muscimol new dietary ingredients. stop distribution and remove the ingredient from the label until an ndi notification is accepted, or reformulate. marcs-cms 730137 fda warning letter supplement new dietary ingredient mushroom ingredient list">
+        <div class="rec-top">
+          <span class="rec-id">CL-04</span>
+          <span class="rec-agency">FDA Warning Letter</span>
+          <span class="rec-cat">Supplement</span>
+          <span class="rec-risk risk-high">Label risk · High</span>
+          <time class="rec-date" datetime="2026-09-29">2026-09-29</time>
+        </div>
+        <h3 class="rec-title">Labels declare Amanita muscaria extract — treated as a new dietary ingredient</h3>
+        <p class="rec-company"><strong>Psyched Wellness Ltd.</strong> · Calm, Calmer, Santa (labeled with Amanita muscaria extract) · <span class="mono">MARCS-CMS 730137</span> </p>
+        <p class="rec-issue">The labeling of Calm, Calmer and Santa declares Amanita muscaria extract as a dietary ingredient; FDA considers A. muscaria, its extract, ibotenic acid, muscarine and muscimol new dietary ingredients.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §402(f)(1)(B), §413(d); 21 U.S.C. §342(f)(1)(B), §350b(d)</p></div>
+          <div><h4>Fix before print</h4><p>Stop distribution and remove the ingredient from the label until an NDI notification is accepted, or reformulate.</p></div>
+        </div>
+        <blockquote class="rec-quote">The labeling of your Calm, Calmer, and Santa products declares Amanita muscaria extract as a dietary ingredient.</blockquote>
+        <p class="rec-src"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/psyched-wellness-ltd-730137-09292026" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S06 · https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/psyched-wellness-ltd-730137-09292026</span></p>
+        <p class="rec-tags"><span class="tag">#new dietary ingredient</span> <span class="tag">#mushroom</span> <span class="tag">#ingredient list</span></p>
+        <p class="rec-hash" hidden>cl-04 psyched wellness ltd. calm, calmer, santa (labeled with amanita muscaria extract) labels declare amanita muscaria extract — treated as a new dietary ingredient fd&amp;c act §402(f)(1)(b), §413(d); 21 u.s.c. §342(f)(1)(b), §350b(d) the labeling of calm, calmer and santa declares amanita muscaria extract as a dietary ingredient; fda considers a. muscaria, its extract, ibotenic acid, muscarine and muscimol new dietary ingredients. stop distribution and remove the ingredient from the label until an ndi notification is accepted, or reformulate. marcs-cms 730137 fda warning letter supplement new dietary ingredient mushroom ingredient list</p>
+      </article>
+      <article class="rec" id="rec-CL-05" data-cat="Supplement" data-agency="FDA Warning Letter" data-risk="High" data-search="cl-05 vasocorp inc. neuropaway – nerve support formula; neuropaway pm – nighttime nerve support formula disease claims on the website and product pages turn a supplement into an unapproved new drug fd&amp;c act §201(g)(1)(b), §505(a), §502(f)(1); 21 u.s.c. §321(g)(1)(b) web and product-page copy carried claims such as “clinically proven to reduce the overall symptoms of occasional burning, tingling, and numbness by ~76%” and “targets the cause of neuropathic pains”; the products are therefore drugs without an approved nda and lack adequate directions for use. pull disease claims from the website, product pages and label; keep only structure/function claims with the dshea disclaimer and competent scientific substantiation. marcs-cms 732724 fda warning letter supplement claims disease claim neuropathy unapproved new drug">
+        <div class="rec-top">
+          <span class="rec-id">CL-05</span>
+          <span class="rec-agency">FDA Warning Letter</span>
+          <span class="rec-cat">Supplement</span>
+          <span class="rec-risk risk-high">Label risk · High</span>
+          <time class="rec-date" datetime="2026-07-09">2026-07-09</time>
+        </div>
+        <h3 class="rec-title">Disease claims on the website and product pages turn a supplement into an unapproved new drug</h3>
+        <p class="rec-company"><strong>VasoCorp Inc.</strong> · NeuropAWAY – Nerve Support Formula; NeuropAWAY pm – Nighttime Nerve Support Formula · <span class="mono">MARCS-CMS 732724</span> </p>
+        <p class="rec-issue">Web and product-page copy carried claims such as “clinically proven to reduce the overall symptoms of occasional burning, tingling, and numbness by ~76%” and “targets the cause of neuropathic pains”; the products are therefore drugs without an approved NDA and lack adequate directions for use.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §201(g)(1)(B), §505(a), §502(f)(1); 21 U.S.C. §321(g)(1)(B)</p></div>
+          <div><h4>Fix before print</h4><p>Pull disease claims from the website, product pages and label; keep only structure/function claims with the DSHEA disclaimer and competent scientific substantiation.</p></div>
+        </div>
+        <blockquote class="rec-quote">NeuropAWAY Nerve Support Formula is a patented formula that is clinically proven to reduce the overall symptoms of occasional burning, tingling, and numbness by ~76%.</blockquote>
+        <p class="rec-src"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vasocorp-inc-732724-07092026" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S07 · https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vasocorp-inc-732724-07092026</span></p>
+        <p class="rec-tags"><span class="tag">#claims</span> <span class="tag">#disease claim</span> <span class="tag">#neuropathy</span> <span class="tag">#unapproved new drug</span></p>
+        <p class="rec-hash" hidden>cl-05 vasocorp inc. neuropaway – nerve support formula; neuropaway pm – nighttime nerve support formula disease claims on the website and product pages turn a supplement into an unapproved new drug fd&amp;c act §201(g)(1)(b), §505(a), §502(f)(1); 21 u.s.c. §321(g)(1)(b) web and product-page copy carried claims such as “clinically proven to reduce the overall symptoms of occasional burning, tingling, and numbness by ~76%” and “targets the cause of neuropathic pains”; the products are therefore drugs without an approved nda and lack adequate directions for use. pull disease claims from the website, product pages and label; keep only structure/function claims with the dshea disclaimer and competent scientific substantiation. marcs-cms 732724 fda warning letter supplement claims disease claim neuropathy unapproved new drug</p>
+      </article>
+      <article class="rec" id="rec-CL-06" data-cat="Food" data-agency="FDA Warning Letter" data-risk="High" data-search="cl-06 good stuff cacao goji berries, green tea, raw cacao powder, crystallized raw honey product label images on the website show “anti-cancer” and “anti-diabetic” claims fd&amp;c act §201(g)(1)(b), §505(a), §502(f)(1) product-label images on the website carried statements such as “anti-cancer”, “anti-diabetic” and “antimicrobial” (goji berries) and “fights alzheimer’s, parkinson’s and more” (green tea). re-shoot the product label images without disease claims; treat the website image as label copy under the same review. marcs-cms 729744 fda warning letter food claims label image cacao goji">
+        <div class="rec-top">
+          <span class="rec-id">CL-06</span>
+          <span class="rec-agency">FDA Warning Letter</span>
+          <span class="rec-cat">Food</span>
+          <span class="rec-risk risk-high">Label risk · High</span>
+          <time class="rec-date" datetime="2026-07-02">2026-07-02</time>
+        </div>
+        <h3 class="rec-title">Product label images on the website show “Anti-Cancer” and “Anti-Diabetic” claims</h3>
+        <p class="rec-company"><strong>Good Stuff Cacao</strong> · Goji Berries, Green Tea, Raw Cacao Powder, Crystallized Raw Honey · <span class="mono">MARCS-CMS 729744</span> </p>
+        <p class="rec-issue">Product-label images on the website carried statements such as “Anti-Cancer”, “Anti-Diabetic” and “Antimicrobial” (Goji Berries) and “Fights Alzheimer’s, Parkinson’s and More” (Green Tea).</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §201(g)(1)(B), §505(a), §502(f)(1)</p></div>
+          <div><h4>Fix before print</h4><p>Re-shoot the product label images without disease claims; treat the website image as label copy under the same review.</p></div>
+        </div>
+        <blockquote class="rec-quote">an image of your product label includes the following statements: &quot;Anti-Cancer&quot; &quot;Anti-Diabetic&quot; &quot;Antimicrobial&quot;</blockquote>
+        <p class="rec-src"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/good-stuff-cacao-729744-07022026" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S08 · https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/good-stuff-cacao-729744-07022026</span></p>
+        <p class="rec-tags"><span class="tag">#claims</span> <span class="tag">#label image</span> <span class="tag">#cacao</span> <span class="tag">#goji</span></p>
+        <p class="rec-hash" hidden>cl-06 good stuff cacao goji berries, green tea, raw cacao powder, crystallized raw honey product label images on the website show “anti-cancer” and “anti-diabetic” claims fd&amp;c act §201(g)(1)(b), §505(a), §502(f)(1) product-label images on the website carried statements such as “anti-cancer”, “anti-diabetic” and “antimicrobial” (goji berries) and “fights alzheimer’s, parkinson’s and more” (green tea). re-shoot the product label images without disease claims; treat the website image as label copy under the same review. marcs-cms 729744 fda warning letter food claims label image cacao goji</p>
+      </article>
+      <article class="rec" id="rec-CL-07" data-cat="OTC" data-agency="FDA Warning Letter" data-risk="High" data-search="cl-07 foshan miwei cosmetics co., ltd. trust md spf 30 stem cell face cream; inblair elevate spf 15 moisturizer (sunscreens) sunscreen labels: drug facts plus structure claims, and vitamin b3 acting as an unpermitted active fd&amp;c act §502(a), §502(f)(1), §502(ee); §505g; otc monograph m020 labels show “spf 30 … drug facts … helps prevent sunburn” next to claims such as “plant-based stem cells: improves texture, fine lines, and skin tone… promotes collagen production” and “vitamin b3 can reduce hyperpigmentation, &amp; inflammation” — fda reads vitamin b3 as an active ingredient not permitted under m020.10. align the drug facts active ingredients and claims with otc monograph m020; drop unpermitted active-ingredient claims; stop featuring inactive ingredients as if active. marcs-cms 722272 fda warning letter otc sunscreen drug facts active ingredient label claim">
+        <div class="rec-top">
+          <span class="rec-id">CL-07</span>
+          <span class="rec-agency">FDA Warning Letter</span>
+          <span class="rec-cat">OTC</span>
+          <span class="rec-risk risk-high">Label risk · High</span>
+          <time class="rec-date" datetime="2026-04-20">2026-04-20</time>
+        </div>
+        <h3 class="rec-title">Sunscreen labels: Drug Facts plus structure claims, and Vitamin B3 acting as an unpermitted active</h3>
+        <p class="rec-company"><strong>Foshan Miwei Cosmetics Co., Ltd.</strong> · Trust MD SPF 30 Stem Cell Face Cream; inBlair Elevate SPF 15 Moisturizer (sunscreens) · <span class="mono">MARCS-CMS 722272</span> </p>
+        <p class="rec-issue">Labels show “SPF 30 … Drug Facts … Helps prevent sunburn” next to claims such as “PLANT-BASED STEM CELLS: Improves texture, fine lines, and skin tone… Promotes collagen production” and “VITAMIN B3 can reduce hyperpigmentation, &amp; inflammation” — FDA reads Vitamin B3 as an active ingredient not permitted under M020.10.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §502(a), §502(f)(1), §502(ee); §505G; OTC Monograph M020</p></div>
+          <div><h4>Fix before print</h4><p>Align the Drug Facts active ingredients and claims with OTC Monograph M020; drop unpermitted active-ingredient claims; stop featuring inactive ingredients as if active.</p></div>
+        </div>
+        <blockquote class="rec-quote">as labeled, &quot;inBlair Elevate SPF 15 Moisturizer&quot; includes the active ingredient VITAMIN B3 that is not a permitted active ingredient under M020.10.</blockquote>
+        <p class="rec-src"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/foshan-miwei-cosmetics-co-ltd-722272-04202026" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S09 · https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/foshan-miwei-cosmetics-co-ltd-722272-04202026</span></p>
+        <p class="rec-tags"><span class="tag">#sunscreen</span> <span class="tag">#Drug Facts</span> <span class="tag">#active ingredient</span> <span class="tag">#label claim</span></p>
+        <p class="rec-hash" hidden>cl-07 foshan miwei cosmetics co., ltd. trust md spf 30 stem cell face cream; inblair elevate spf 15 moisturizer (sunscreens) sunscreen labels: drug facts plus structure claims, and vitamin b3 acting as an unpermitted active fd&amp;c act §502(a), §502(f)(1), §502(ee); §505g; otc monograph m020 labels show “spf 30 … drug facts … helps prevent sunburn” next to claims such as “plant-based stem cells: improves texture, fine lines, and skin tone… promotes collagen production” and “vitamin b3 can reduce hyperpigmentation, &amp; inflammation” — fda reads vitamin b3 as an active ingredient not permitted under m020.10. align the drug facts active ingredients and claims with otc monograph m020; drop unpermitted active-ingredient claims; stop featuring inactive ingredients as if active. marcs-cms 722272 fda warning letter otc sunscreen drug facts active ingredient label claim</p>
+      </article>
+      <article class="rec" id="rec-CL-08" data-cat="OTC" data-agency="FDA Warning Letter" data-risk="High" data-search="cl-08 westwood laboratories, llc chamosyn ointment with manuka honey; welmate lidocaine 5% cream max strength; welmate lidocaine 5% roll-on max strength hemorrhoidal / lidocaine labels: inactive ingredient featured as active, and a missing monograph warning fd&amp;c act §502(a), §502(f)(2), §502(ee); §505g; 21 cfr 201.10(c)(4) chamosyn labeling features manuka honey so as to suggest pharmacological value beyond its role as an inactive ingredient; a required monograph warning is omitted (§502(f)(2)); chamosyn and the two welmate lidocaine products are misbranded under §502(ee) as nonprescription drugs that do not comply with §505g. bring the drug facts table, warnings and active ingredients into a §505g-compliant monograph; stop featuring inactive ingredients as if active. marcs-cms 732544 fda warning letter otc drug facts 505g monograph inactive ingredient">
+        <div class="rec-top">
+          <span class="rec-id">CL-08</span>
+          <span class="rec-agency">FDA Warning Letter</span>
+          <span class="rec-cat">OTC</span>
+          <span class="rec-risk risk-high">Label risk · High</span>
+          <time class="rec-date" datetime="2026-12-03">2026-12-03</time>
+        </div>
+        <h3 class="rec-title">Hemorrhoidal / lidocaine labels: inactive ingredient featured as active, and a missing monograph warning</h3>
+        <p class="rec-company"><strong>Westwood Laboratories, LLC</strong> · CHAMOSYN Ointment with Manuka Honey; Welmate Lidocaine 5% Cream Max Strength; Welmate Lidocaine 5% Roll-On Max Strength · <span class="mono">MARCS-CMS 732544</span> </p>
+        <p class="rec-issue">CHAMOSYN labeling features Manuka Honey so as to suggest pharmacological value beyond its role as an inactive ingredient; a required monograph warning is omitted (§502(f)(2)); CHAMOSYN and the two Welmate lidocaine products are misbranded under §502(ee) as nonprescription drugs that do not comply with §505G.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §502(a), §502(f)(2), §502(ee); §505G; 21 CFR 201.10(c)(4)</p></div>
+          <div><h4>Fix before print</h4><p>Bring the Drug Facts table, warnings and active ingredients into a §505G-compliant monograph; stop featuring inactive ingredients as if active.</p></div>
+        </div>
+        <blockquote class="rec-quote">its labeling is false or misleading in any particular. Specifically, the drug product’s labeling features Manuka Honey in a manner that creates an impression of pharmacological or therapeutic value greater than its designated role as an inactive ingredient warrants.</blockquote>
+        <p class="rec-src"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/westwood-laboratories-llc-732544-12032026" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S10 · https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/westwood-laboratories-llc-732544-12032026</span></p>
+        <p class="rec-tags"><span class="tag">#Drug Facts</span> <span class="tag">#505G</span> <span class="tag">#monograph</span> <span class="tag">#inactive ingredient</span></p>
+        <p class="rec-hash" hidden>cl-08 westwood laboratories, llc chamosyn ointment with manuka honey; welmate lidocaine 5% cream max strength; welmate lidocaine 5% roll-on max strength hemorrhoidal / lidocaine labels: inactive ingredient featured as active, and a missing monograph warning fd&amp;c act §502(a), §502(f)(2), §502(ee); §505g; 21 cfr 201.10(c)(4) chamosyn labeling features manuka honey so as to suggest pharmacological value beyond its role as an inactive ingredient; a required monograph warning is omitted (§502(f)(2)); chamosyn and the two welmate lidocaine products are misbranded under §502(ee) as nonprescription drugs that do not comply with §505g. bring the drug facts table, warnings and active ingredients into a §505g-compliant monograph; stop featuring inactive ingredients as if active. marcs-cms 732544 fda warning letter otc drug facts 505g monograph inactive ingredient</p>
+      </article>
+      <article class="rec" id="rec-CL-09" data-cat="OTC" data-agency="FDA Warning Letter" data-risk="High" data-search="cl-09 guangdong bisutang biotechnology co., ltd. “xueyi skin care” sunscreen; otc sunscreen and cosmetic products sunscreen contains cancelled color additive ci 11680 (ext. d&amp;c yellow no. 5) fd&amp;c act §501(a)(4)(a), §721; 21 cfr 81.30(d); import alert 66-79 (placed 2026-07-31) the “xueyi skin care” sunscreen drug product contains the cancelled color additive ci 11680 (ext. d&amp;c yellow no. 5); the firm also manufactures cosmetics, where mocra requirements apply. check every color additive against the fda color-additive listing before printing the label; reformulate; confirm the drug listing. marcs-cms 733939 fda warning letter otc color additive sunscreen mocra import alert 66-79">
+        <div class="rec-top">
+          <span class="rec-id">CL-09</span>
+          <span class="rec-agency">FDA Warning Letter</span>
+          <span class="rec-cat">OTC</span>
+          <span class="rec-risk risk-high">Label risk · High</span>
+          <time class="rec-date" datetime="2026-10-27">2026-10-27</time>
+        </div>
+        <h3 class="rec-title">Sunscreen contains cancelled color additive CI 11680 (Ext. D&amp;C Yellow No. 5)</h3>
+        <p class="rec-company"><strong>Guangdong Bisutang Biotechnology Co., Ltd.</strong> · “XUEYI SKIN CARE” sunscreen; OTC sunscreen and cosmetic products · <span class="mono">MARCS-CMS 733939</span> </p>
+        <p class="rec-issue">The “XUEYI SKIN CARE” sunscreen drug product contains the cancelled color additive CI 11680 (Ext. D&amp;C Yellow No. 5); the firm also manufactures cosmetics, where MoCRA requirements apply.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §501(a)(4)(A), §721; 21 CFR 81.30(d); Import Alert 66-79 (placed 2026-07-31)</p></div>
+          <div><h4>Fix before print</h4><p>Check every color additive against the FDA color-additive listing before printing the label; reformulate; confirm the drug listing.</p></div>
+        </div>
+        <blockquote class="rec-quote">your “XUEYI SKIN CARE” sunscreen drug product contains the cancelled color additive CI 11680 (also known as Ext. D&amp;C Yellow No. 5).</blockquote>
+        <p class="rec-src"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/guangdong-bisutang-biotechnology-co-ltd-733939-10272026" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S11 · https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/guangdong-bisutang-biotechnology-co-ltd-733939-10272026</span></p>
+        <p class="rec-tags"><span class="tag">#color additive</span> <span class="tag">#sunscreen</span> <span class="tag">#MoCRA</span> <span class="tag">#Import Alert 66-79</span></p>
+        <p class="rec-hash" hidden>cl-09 guangdong bisutang biotechnology co., ltd. “xueyi skin care” sunscreen; otc sunscreen and cosmetic products sunscreen contains cancelled color additive ci 11680 (ext. d&amp;c yellow no. 5) fd&amp;c act §501(a)(4)(a), §721; 21 cfr 81.30(d); import alert 66-79 (placed 2026-07-31) the “xueyi skin care” sunscreen drug product contains the cancelled color additive ci 11680 (ext. d&amp;c yellow no. 5); the firm also manufactures cosmetics, where mocra requirements apply. check every color additive against the fda color-additive listing before printing the label; reformulate; confirm the drug listing. marcs-cms 733939 fda warning letter otc color additive sunscreen mocra import alert 66-79</p>
+      </article>
+      <article class="rec" id="rec-CL-10" data-cat="Food" data-agency="FDA Import Alert" data-risk="Medium" data-search="cl-10 import alert 45-02 — red list firms imported foods with illegal or undeclared color additives foods with illegal or undeclared color additives are detained without physical examination fd&amp;c act §801(a)(3), §721(a) [§402(c)] — charge (1) illegal color; charge (2) undeclared color additive the attachment lists manufacturers and products, by country, with the illegal or undeclared colors found. districts detain with charge (1) if the product contains an illegal color, and charge (2) if it contains an undeclared color additive. declare every color additive by its listed name and use only certified, permitted colors; pre-entry label check for color names. import alert 45-02 · dwpe fda import alert food color additive import dwpe red list">
+        <div class="rec-top">
+          <span class="rec-id">CL-10</span>
+          <span class="rec-agency">FDA Import Alert</span>
+          <span class="rec-cat">Food</span>
+          <span class="rec-risk risk-med">Label risk · Medium</span>
+          <time class="rec-date" datetime="2026-12-28">2026-12-28</time>
+        </div>
+        <h3 class="rec-title">Foods with illegal or undeclared color additives are detained without physical examination</h3>
+        <p class="rec-company"><strong>Import Alert 45-02 — Red List firms</strong> · Imported foods with illegal or undeclared color additives · <span class="mono">Import Alert 45-02 · DWPE</span> </p>
+        <p class="rec-issue">The attachment lists manufacturers and products, by country, with the illegal or undeclared colors found. Districts detain with charge (1) if the product contains an illegal color, and charge (2) if it contains an undeclared color additive.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §801(a)(3), §721(a) [§402(c)] — charge (1) illegal color; charge (2) undeclared color additive</p></div>
+          <div><h4>Fix before print</h4><p>Declare every color additive by its listed name and use only certified, permitted colors; pre-entry label check for color names.</p></div>
+        </div>
+        <blockquote class="rec-quote">If the product is shown as containing an illegal color, detain the product with charge (1). If the product is shown as containing an undeclared color additive, detain the product with charge (2).</blockquote>
+        <p class="rec-src"><a href="https://www.accessdata.fda.gov/cms_ia/importalert_118.html" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S21 · https://www.accessdata.fda.gov/cms_ia/importalert_118.html</span></p>
+        <p class="rec-tags"><span class="tag">#color additive</span> <span class="tag">#import</span> <span class="tag">#DWPE</span> <span class="tag">#Red List</span></p>
+        <p class="rec-hash" hidden>cl-10 import alert 45-02 — red list firms imported foods with illegal or undeclared color additives foods with illegal or undeclared color additives are detained without physical examination fd&amp;c act §801(a)(3), §721(a) [§402(c)] — charge (1) illegal color; charge (2) undeclared color additive the attachment lists manufacturers and products, by country, with the illegal or undeclared colors found. districts detain with charge (1) if the product contains an illegal color, and charge (2) if it contains an undeclared color additive. declare every color additive by its listed name and use only certified, permitted colors; pre-entry label check for color names. import alert 45-02 · dwpe fda import alert food color additive import dwpe red list</p>
+      </article>
+      <article class="rec" id="rec-CL-11" data-cat="Food" data-agency="FDA Import Alert" data-risk="Medium" data-search="cl-11 import alert 99-39 — red list firms imported food products that appear misbranded imported food that appears misbranded (labeling provisions of §403) is detained fd&amp;c act §801(a)(3); §403(a)(1), (e)(1), (e)(2), (f), (g)(1)-(2), (h)(1)-(2), (i)(1)-(2), (k), (q), (r)(1), (s)(2), (y) covers imported foods that appear misbranded under the listed §403 provisions — statement of identity, net quantity, firm name and place of business, nutrition information, ingredient declaration, allergens, and more. foods covered by a more specific alert are excluded. pre-shipment label review against the §403 checklist before the shipment leaves the factory; keep english-language declarations complete. import alert 99-39 · dwpe fda import alert food import misbranding dwpe 403">
+        <div class="rec-top">
+          <span class="rec-id">CL-11</span>
+          <span class="rec-agency">FDA Import Alert</span>
+          <span class="rec-cat">Food</span>
+          <span class="rec-risk risk-med">Label risk · Medium</span>
+          <time class="rec-date" datetime="2026-12-22">2026-12-22</time>
+        </div>
+        <h3 class="rec-title">Imported food that appears misbranded (labeling provisions of §403) is detained</h3>
+        <p class="rec-company"><strong>Import Alert 99-39 — Red List firms</strong> · Imported food products that appear misbranded · <span class="mono">Import Alert 99-39 · DWPE</span> </p>
+        <p class="rec-issue">Covers imported foods that appear misbranded under the listed §403 provisions — statement of identity, net quantity, firm name and place of business, nutrition information, ingredient declaration, allergens, and more. Foods covered by a more specific alert are excluded.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §801(a)(3); §403(a)(1), (e)(1), (e)(2), (f), (g)(1)-(2), (h)(1)-(2), (i)(1)-(2), (k), (q), (r)(1), (s)(2), (y)</p></div>
+          <div><h4>Fix before print</h4><p>Pre-shipment label review against the §403 checklist before the shipment leaves the factory; keep English-language declarations complete.</p></div>
+        </div>
+        <blockquote class="rec-quote">This Import Alert is intended to primarily address imported food products that appear to be misbranded within the meaning of specific provisions of section 403 of the FD&amp;C Act</blockquote>
+        <p class="rec-src"><a href="https://www.accessdata.fda.gov/cms_ia/importalert_1144.html" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S22 · https://www.accessdata.fda.gov/cms_ia/importalert_1144.html</span></p>
+        <p class="rec-tags"><span class="tag">#import</span> <span class="tag">#misbranding</span> <span class="tag">#DWPE</span> <span class="tag">#403</span></p>
+        <p class="rec-hash" hidden>cl-11 import alert 99-39 — red list firms imported food products that appear misbranded imported food that appears misbranded (labeling provisions of §403) is detained fd&amp;c act §801(a)(3); §403(a)(1), (e)(1), (e)(2), (f), (g)(1)-(2), (h)(1)-(2), (i)(1)-(2), (k), (q), (r)(1), (s)(2), (y) covers imported foods that appear misbranded under the listed §403 provisions — statement of identity, net quantity, firm name and place of business, nutrition information, ingredient declaration, allergens, and more. foods covered by a more specific alert are excluded. pre-shipment label review against the §403 checklist before the shipment leaves the factory; keep english-language declarations complete. import alert 99-39 · dwpe fda import alert food import misbranding dwpe 403</p>
+      </article>
+      <article class="rec" id="rec-CL-12" data-cat="Food" data-agency="FDA Import Alert" data-risk="Medium" data-search="cl-12 import alert 99-21 — red list firms food products containing undeclared added sulfiting agents undeclared added sulfiting agents in imported foods — a misbranding issue fixed by relabeling fd&amp;c act §801(a)(3), §403(i)(2); 21 cfr 101.100(a)(3), (a)(4) undeclared added sulfites (sulfur dioxide, sodium sulfite, sodium bisulfite, potassium bisulfite, sodium metabisulfite, potassium metabisulfite) in imported foods; fda calls it a misbranding issue that can be corrected by relabeling to alert sulfite-sensitive individuals. declare sulfiting agents when present at 10 ppm or more, or when they still have a technical or functional effect in the finished food. import alert 99-21 · dwpe fda import alert food sulfites import dwpe allergen-adjacent">
+        <div class="rec-top">
+          <span class="rec-id">CL-12</span>
+          <span class="rec-agency">FDA Import Alert</span>
+          <span class="rec-cat">Food</span>
+          <span class="rec-risk risk-med">Label risk · Medium</span>
+          <time class="rec-date" datetime="2026-12-07">2026-12-07</time>
+        </div>
+        <h3 class="rec-title">Undeclared added sulfiting agents in imported foods — a misbranding issue fixed by relabeling</h3>
+        <p class="rec-company"><strong>Import Alert 99-21 — Red List firms</strong> · Food products containing undeclared added sulfiting agents · <span class="mono">Import Alert 99-21 · DWPE</span> </p>
+        <p class="rec-issue">Undeclared added sulfites (sulfur dioxide, sodium sulfite, sodium bisulfite, potassium bisulfite, sodium metabisulfite, potassium metabisulfite) in imported foods; FDA calls it a misbranding issue that can be corrected by relabeling to alert sulfite-sensitive individuals.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §801(a)(3), §403(i)(2); 21 CFR 101.100(a)(3), (a)(4)</p></div>
+          <div><h4>Fix before print</h4><p>Declare sulfiting agents when present at 10 ppm or more, or when they still have a technical or functional effect in the finished food.</p></div>
+        </div>
+        <blockquote class="rec-quote">There is a continuing problem of undeclared added sulfiting agents … in a wide variety of imported foods. This is a misbranding issue which can be corrected by relabeling to alert sensitive individuals to the presence of added sulfiting agents.</blockquote>
+        <p class="rec-src"><a href="https://www.accessdata.fda.gov/cms_ia/importalert_265.html" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S23 · https://www.accessdata.fda.gov/cms_ia/importalert_265.html</span></p>
+        <p class="rec-tags"><span class="tag">#sulfites</span> <span class="tag">#import</span> <span class="tag">#DWPE</span> <span class="tag">#allergen-adjacent</span></p>
+        <p class="rec-hash" hidden>cl-12 import alert 99-21 — red list firms food products containing undeclared added sulfiting agents undeclared added sulfiting agents in imported foods — a misbranding issue fixed by relabeling fd&amp;c act §801(a)(3), §403(i)(2); 21 cfr 101.100(a)(3), (a)(4) undeclared added sulfites (sulfur dioxide, sodium sulfite, sodium bisulfite, potassium bisulfite, sodium metabisulfite, potassium metabisulfite) in imported foods; fda calls it a misbranding issue that can be corrected by relabeling to alert sulfite-sensitive individuals. declare sulfiting agents when present at 10 ppm or more, or when they still have a technical or functional effect in the finished food. import alert 99-21 · dwpe fda import alert food sulfites import dwpe allergen-adjacent</p>
+      </article>
+      <article class="rec" id="rec-CL-13" data-cat="Supplement" data-agency="FDA Import Alert" data-risk="Medium" data-search="cl-13 import alert 66-41 — red list firms unapproved new drugs promoted in the u.s. (including products labeled as dietary supplements or cosmetics) unapproved new drugs promoted in the u.s. — supplements and cosmetics with drug claims are detained fd&amp;c act §801(a)(3), §201(p), §505(a); §301(d) guidance covers products labeled as dietary supplements (§201(ff)) or conventional foods (§201(f)), and cosmetics (§201(i)) whose claims make them unapproved new drugs; charge is refusal under §801(a)(3) as a new drug without an approved nda. strip drug claims from the label and listing copy before export; keep claim language to structure/function with the dshea disclaimer. import alert 66-41 · dwpe fda import alert supplement import unapproved new drug claims dwpe">
+        <div class="rec-top">
+          <span class="rec-id">CL-13</span>
+          <span class="rec-agency">FDA Import Alert</span>
+          <span class="rec-cat">Supplement</span>
+          <span class="rec-risk risk-med">Label risk · Medium</span>
+          <time class="rec-date" datetime="2026-12-22">2026-12-22</time>
+        </div>
+        <h3 class="rec-title">Unapproved new drugs promoted in the U.S. — supplements and cosmetics with drug claims are detained</h3>
+        <p class="rec-company"><strong>Import Alert 66-41 — Red List firms</strong> · Unapproved new drugs promoted in the U.S. (including products labeled as dietary supplements or cosmetics) · <span class="mono">Import Alert 66-41 · DWPE</span> </p>
+        <p class="rec-issue">Guidance covers products labeled as dietary supplements (§201(ff)) or conventional foods (§201(f)), and cosmetics (§201(i)) whose claims make them unapproved new drugs; charge is refusal under §801(a)(3) as a new drug without an approved NDA.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FD&amp;C Act §801(a)(3), §201(p), §505(a); §301(d)</p></div>
+          <div><h4>Fix before print</h4><p>Strip drug claims from the label and listing copy before export; keep claim language to structure/function with the DSHEA disclaimer.</p></div>
+        </div>
+        <blockquote class="rec-quote">Recommendations for additions to DWPE of products that appear to be labeled as dietary supplements under Section 201(ff) or conventional foods under Section 201(f) … with claims that appear to make the products unapproved new drugs</blockquote>
+        <p class="rec-src"><a href="https://www.accessdata.fda.gov/cms_ia/importalert_190.html" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S24 · https://www.accessdata.fda.gov/cms_ia/importalert_190.html</span></p>
+        <p class="rec-tags"><span class="tag">#import</span> <span class="tag">#unapproved new drug</span> <span class="tag">#claims</span> <span class="tag">#DWPE</span></p>
+        <p class="rec-hash" hidden>cl-13 import alert 66-41 — red list firms unapproved new drugs promoted in the u.s. (including products labeled as dietary supplements or cosmetics) unapproved new drugs promoted in the u.s. — supplements and cosmetics with drug claims are detained fd&amp;c act §801(a)(3), §201(p), §505(a); §301(d) guidance covers products labeled as dietary supplements (§201(ff)) or conventional foods (§201(f)), and cosmetics (§201(i)) whose claims make them unapproved new drugs; charge is refusal under §801(a)(3) as a new drug without an approved nda. strip drug claims from the label and listing copy before export; keep claim language to structure/function with the dshea disclaimer. import alert 66-41 · dwpe fda import alert supplement import unapproved new drug claims dwpe</p>
+      </article>
+      <article class="rec" id="rec-CL-14" data-cat="Supplement" data-agency="FTC" data-risk="High" data-search="cl-14 vanilla chip llc (dba truheight) truheight height-growth supplements for kids and teens height-growth supplement claims were unsubstantiated; fake and incentivized reviews; $750,000 due under final order ftc act §5, §12; reviews and testimonials rule; health products compliance guidance ads and the site claimed “help your child grow taller! pure ingredients, real results” and “the only supplement clinically proven to help height growth” without competent and reliable scientific evidence; thousands of five-star reviews were written by employees, and reviews were bought with free products. hold ad and label claims to competent and reliable scientific evidence; disclose testimonials honestly; no compensation conditioned on sentiment. ftc matter — truheight (vanilla chip llc) ftc supplement claims reviews substantiation children">
+        <div class="rec-top">
+          <span class="rec-id">CL-14</span>
+          <span class="rec-agency">FTC</span>
+          <span class="rec-cat">Supplement</span>
+          <span class="rec-risk risk-high">Label risk · High</span>
+          <time class="rec-date" datetime="2026-04-13">2026-04-13</time>
+        </div>
+        <h3 class="rec-title">Height-growth supplement claims were unsubstantiated; fake and incentivized reviews; $750,000 due under final order</h3>
+        <p class="rec-company"><strong>Vanilla Chip LLC (dba TruHeight)</strong> · TruHeight height-growth supplements for kids and teens · <span class="mono">FTC matter — TruHeight (Vanilla Chip LLC)</span> <span class="rec-datenote">complaint &amp; proposed order 2026-04-13 · final order 2026-07-15</span></p>
+        <p class="rec-issue">Ads and the site claimed “Help your child grow taller! Pure Ingredients, Real Results” and “The Only Supplement Clinically Proven to Help Height Growth” without competent and reliable scientific evidence; thousands of five-star reviews were written by employees, and reviews were bought with free products.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FTC Act §5, §12; Reviews and Testimonials Rule; Health Products Compliance Guidance</p></div>
+          <div><h4>Fix before print</h4><p>Hold ad and label claims to competent and reliable scientific evidence; disclose testimonials honestly; no compensation conditioned on sentiment.</p></div>
+        </div>
+        <blockquote class="rec-quote">Using social media, search engine ads, email campaigns, and the company’s website, TruHeight made claims including “Help your child grow taller! Pure Ingredients, Real Results” and “The Only Supplement Clinically Proven to Help Height Growth,” to promote its products.</blockquote>
+        <p class="rec-src"><a href="https://www.ftc.gov/news-events/news/press-releases/2026/04/ftc-takes-action-against-truheight-deceptive-unsubstantiated-advertising-supposed-height-enhancing" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S45 · https://www.ftc.gov/news-events/news/press-releases/2026/04/ftc-takes-action-against-truheight-deceptive-unsubstantiated-advertising-supposed-height-enhancing</span></p>
+        <p class="rec-tags"><span class="tag">#claims</span> <span class="tag">#reviews</span> <span class="tag">#substantiation</span> <span class="tag">#children</span></p>
+        <p class="rec-hash" hidden>cl-14 vanilla chip llc (dba truheight) truheight height-growth supplements for kids and teens height-growth supplement claims were unsubstantiated; fake and incentivized reviews; $750,000 due under final order ftc act §5, §12; reviews and testimonials rule; health products compliance guidance ads and the site claimed “help your child grow taller! pure ingredients, real results” and “the only supplement clinically proven to help height growth” without competent and reliable scientific evidence; thousands of five-star reviews were written by employees, and reviews were bought with free products. hold ad and label claims to competent and reliable scientific evidence; disclose testimonials honestly; no compensation conditioned on sentiment. ftc matter — truheight (vanilla chip llc) ftc supplement claims reviews substantiation children</p>
+      </article>
+      <article class="rec" id="rec-CL-15" data-cat="Supplement" data-agency="FTC" data-risk="High" data-search="cl-15 amare global holdings inc. kids happy juice, kids mood+, happy juice product pack supplements claimed to treat depression, anxiety and adhd; contempt motion over a 2005 order ftc act §5, §12; 2005 window rock order the ftc alleges amare and its brand partners claimed without substantiation that products will “lower, reduce, or regulate cortisol”, “raise, increase, or normalize serotonin, dopamine and gaba”, and “cure, treat, or mitigate depression, anxiety and adhd” — and called them “scientifically backed” or “clinically proven”. remove disease and neurotransmitter claims from the label and social copy; require competent and reliable scientific evidence before any health claim; police distributor claims. ftc v. amare global holdings (c.d. cal.) ftc supplement claims disease claim social media mlm">
+        <div class="rec-top">
+          <span class="rec-id">CL-15</span>
+          <span class="rec-agency">FTC</span>
+          <span class="rec-cat">Supplement</span>
+          <span class="rec-risk risk-high">Label risk · High</span>
+          <time class="rec-date" datetime="2026-06-02">2026-06-02</time>
+        </div>
+        <h3 class="rec-title">Supplements claimed to treat depression, anxiety and ADHD; contempt motion over a 2005 order</h3>
+        <p class="rec-company"><strong>Amare Global Holdings Inc.</strong> · Kids Happy Juice, Kids Mood+, Happy Juice Product Pack · <span class="mono">FTC v. Amare Global Holdings (C.D. Cal.)</span> <span class="rec-datenote">complaint 2026-06-02 · contempt motion 2026-06-12</span></p>
+        <p class="rec-issue">The FTC alleges Amare and its brand partners claimed without substantiation that products will “Lower, reduce, or regulate cortisol”, “Raise, increase, or normalize serotonin, dopamine and GABA”, and “Cure, treat, or mitigate depression, anxiety and ADHD” — and called them “scientifically backed” or “clinically proven”.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>FTC Act §5, §12; 2005 Window Rock order</p></div>
+          <div><h4>Fix before print</h4><p>Remove disease and neurotransmitter claims from the label and social copy; require competent and reliable scientific evidence before any health claim; police distributor claims.</p></div>
+        </div>
+        <blockquote class="rec-quote">claiming without substantiation that Amare’s products, including Happy Juice, Kids Mood+ and Kids Happy Juice will: Lower, reduce, or regulate cortisol; Raise, increase, or normalize serotonin, dopamine and GABA; and Cure, treat, or mitigate depression, anxiety and ADHD.</blockquote>
+        <p class="rec-src"><a href="https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-sues-stop-amare-global-holdings-misrepresenting-health-benefits-its-dietary-supplements-children" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S47 · https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-sues-stop-amare-global-holdings-misrepresenting-health-benefits-its-dietary-supplements-children</span></p>
+        <p class="rec-tags"><span class="tag">#claims</span> <span class="tag">#disease claim</span> <span class="tag">#social media</span> <span class="tag">#MLM</span></p>
+        <p class="rec-hash" hidden>cl-15 amare global holdings inc. kids happy juice, kids mood+, happy juice product pack supplements claimed to treat depression, anxiety and adhd; contempt motion over a 2005 order ftc act §5, §12; 2005 window rock order the ftc alleges amare and its brand partners claimed without substantiation that products will “lower, reduce, or regulate cortisol”, “raise, increase, or normalize serotonin, dopamine and gaba”, and “cure, treat, or mitigate depression, anxiety and adhd” — and called them “scientifically backed” or “clinically proven”. remove disease and neurotransmitter claims from the label and social copy; require competent and reliable scientific evidence before any health claim; police distributor claims. ftc v. amare global holdings (c.d. cal.) ftc supplement claims disease claim social media mlm</p>
+      </article>
+      <article class="rec" id="rec-CL-16" data-cat="Cosmetic" data-agency="Prop 65" data-risk="Medium" data-search="cl-16 moira cosmetics, inc.; smoov solutions llc moira purifying peach clay mask (clay masks) clay masks alleged to expose users to lead without a prop 65 warning cal. health &amp; safety code §25249.6; §25249.7(d) notice alleges ordinary use of clay masks exposes consumers to lead through dermal absorption and ingestion, without a clear and reasonable warning before exposure. a notice is an allegation, not a finding. test clay-mask formulas for lead; reformulate below the safe-harbor level or add the clear-and-reasonable prop 65 warning on the label and the online listing. 60-day notice 2026-05701 prop 65 cosmetic lead warning allegation clay mask">
+        <div class="rec-top">
+          <span class="rec-id">CL-16</span>
+          <span class="rec-agency">Prop 65</span>
+          <span class="rec-cat">Cosmetic</span>
+          <span class="rec-risk risk-med">Label risk · Medium</span>
+          <time class="rec-date" datetime="2026-12-09">2026-12-09</time>
+        </div>
+        <h3 class="rec-title">Clay masks alleged to expose users to lead without a Prop 65 warning</h3>
+        <p class="rec-company"><strong>Moira Cosmetics, Inc.; Smoov Solutions LLC</strong> · Moira Purifying Peach Clay Mask (clay masks) · <span class="mono">60-Day Notice 2026-05701</span> <span class="rec-datenote">60-day notice filed 2026-12-09</span></p>
+        <p class="rec-issue">Notice alleges ordinary use of clay masks exposes consumers to lead through dermal absorption and ingestion, without a clear and reasonable warning before exposure. A notice is an allegation, not a finding.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>Cal. Health &amp; Safety Code §25249.6; §25249.7(d)</p></div>
+          <div><h4>Fix before print</h4><p>Test clay-mask formulas for lead; reformulate below the safe-harbor level or add the clear-and-reasonable Prop 65 warning on the label and the online listing.</p></div>
+        </div>
+        <blockquote class="rec-quote">Ordinary and reasonably foreseeable use of clay masks exposes consumers to lead through dermal absorption and ingestion. … Consumers are not provided a clear and reasonable Proposition 65 warning before the alleged exposures to lead.</blockquote>
+        <p class="rec-src"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-05701" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S51 · https://oag.ca.gov/prop65/60-day-notice-2026-05701</span></p>
+        <p class="rec-tags"><span class="tag">#lead</span> <span class="tag">#warning</span> <span class="tag">#allegation</span> <span class="tag">#clay mask</span></p>
+        <p class="rec-hash" hidden>cl-16 moira cosmetics, inc.; smoov solutions llc moira purifying peach clay mask (clay masks) clay masks alleged to expose users to lead without a prop 65 warning cal. health &amp; safety code §25249.6; §25249.7(d) notice alleges ordinary use of clay masks exposes consumers to lead through dermal absorption and ingestion, without a clear and reasonable warning before exposure. a notice is an allegation, not a finding. test clay-mask formulas for lead; reformulate below the safe-harbor level or add the clear-and-reasonable prop 65 warning on the label and the online listing. 60-day notice 2026-05701 prop 65 cosmetic lead warning allegation clay mask</p>
+      </article>
+      <article class="rec" id="rec-CL-17" data-cat="Cosmetic" data-agency="Prop 65" data-risk="Low" data-search="cl-17 kifmurase / shenzhen zifei trading co., ltd. kifmurase pvc cosmetic &amp; toiletry bags pvc cosmetic bags — dehp — $21,400 settlement with customer notice, reformulation and warnings cal. health &amp; safety code §25249.6; §25249.7(b) notice alleged dehp exposure from pvc cosmetic and toiletry bags sold online without a warning. the settlement requires customer notification, reformulation and warnings; total payments $21,400 ($1,000 civil penalty + $20,400 fees). for pvc/pvcc accessories sold into california: test for dehp, reformulate, or post the warning on the product page before purchase. 60-day notice 2026-01591 · settlement 2026-01591s8515 prop 65 cosmetic dehp pvc settlement online warning">
+        <div class="rec-top">
+          <span class="rec-id">CL-17</span>
+          <span class="rec-agency">Prop 65</span>
+          <span class="rec-cat">Cosmetic</span>
+          <span class="rec-risk risk-low">Label risk · Low</span>
+          <time class="rec-date" datetime="2026-10-14">2026-10-14</time>
+        </div>
+        <h3 class="rec-title">PVC cosmetic bags — DEHP — $21,400 settlement with customer notice, reformulation and warnings</h3>
+        <p class="rec-company"><strong>Kifmurase / Shenzhen Zifei Trading Co., Ltd.</strong> · Kifmurase PVC Cosmetic &amp; Toiletry Bags · <span class="mono">60-Day Notice 2026-01591 · settlement 2026-01591S8515</span> <span class="rec-datenote">notice filed 2026-04-09 · settled 2026-10-14</span></p>
+        <p class="rec-issue">Notice alleged DEHP exposure from PVC cosmetic and toiletry bags sold online without a warning. The settlement requires customer notification, reformulation and warnings; total payments $21,400 ($1,000 civil penalty + $20,400 fees).</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>Cal. Health &amp; Safety Code §25249.6; §25249.7(b)</p></div>
+          <div><h4>Fix before print</h4><p>For PVC/PVCC accessories sold into California: test for DEHP, reformulate, or post the warning on the product page before purchase.</p></div>
+        </div>
+        <blockquote class="rec-quote">Injunctive Relief: customer notification, reformulation and warnings</blockquote>
+        <p class="rec-src"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-01591" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S52 · https://oag.ca.gov/prop65/60-day-notice-2026-01591</span></p>
+        <p class="rec-tags"><span class="tag">#DEHP</span> <span class="tag">#PVC</span> <span class="tag">#settlement</span> <span class="tag">#online warning</span></p>
+        <p class="rec-hash" hidden>cl-17 kifmurase / shenzhen zifei trading co., ltd. kifmurase pvc cosmetic &amp; toiletry bags pvc cosmetic bags — dehp — $21,400 settlement with customer notice, reformulation and warnings cal. health &amp; safety code §25249.6; §25249.7(b) notice alleged dehp exposure from pvc cosmetic and toiletry bags sold online without a warning. the settlement requires customer notification, reformulation and warnings; total payments $21,400 ($1,000 civil penalty + $20,400 fees). for pvc/pvcc accessories sold into california: test for dehp, reformulate, or post the warning on the product page before purchase. 60-day notice 2026-01591 · settlement 2026-01591s8515 prop 65 cosmetic dehp pvc settlement online warning</p>
+      </article>
+      <article class="rec" id="rec-CL-18" data-cat="Food" data-agency="Prop 65" data-risk="Low" data-search="cl-18 wente bros. wine sold online (wente vineyards / e-commerce) online wine sales without the alcohol warning — $32,600 settlement cal. health &amp; safety code §25249.6; §25249.7(b) notice alleged online wine sales to california omitted the health-hazard warning for ethyl alcohol in alcoholic beverages. settlement requires warnings or delisting; $2,000 civil penalty + $30,600 fees = $32,600. post the alcohol warning on the product page before checkout (or at order confirmation) for california shipments; the standard warning text is fixed. 60-day notice 2026-03193 · settlement 2026-03193s8511 prop 65 food ethyl alcohol warning online settlement">
+        <div class="rec-top">
+          <span class="rec-id">CL-18</span>
+          <span class="rec-agency">Prop 65</span>
+          <span class="rec-cat">Food</span>
+          <span class="rec-risk risk-low">Label risk · Low</span>
+          <time class="rec-date" datetime="2026-09-21">2026-09-21</time>
+        </div>
+        <h3 class="rec-title">Online wine sales without the alcohol warning — $32,600 settlement</h3>
+        <p class="rec-company"><strong>Wente Bros.</strong> · Wine sold online (Wente Vineyards / e-commerce) · <span class="mono">60-Day Notice 2026-03193 · settlement 2026-03193S8511</span> <span class="rec-datenote">notice filed 2026-07-02 · settled 2026-09-21</span></p>
+        <p class="rec-issue">Notice alleged online wine sales to California omitted the health-hazard warning for ethyl alcohol in alcoholic beverages. Settlement requires warnings or delisting; $2,000 civil penalty + $30,600 fees = $32,600.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>Cal. Health &amp; Safety Code §25249.6; §25249.7(b)</p></div>
+          <div><h4>Fix before print</h4><p>Post the alcohol warning on the product page before checkout (or at order confirmation) for California shipments; the standard warning text is fixed.</p></div>
+        </div>
+        <blockquote class="rec-quote">WARNING: Drinking distilled spirits, beer, coolers, wine and other alcoholic beverages may increase cancer risk, and, during pregnancy, can cause birth defects. For more information go to www.P65Warnings.ca.gov/alcohol.</blockquote>
+        <p class="rec-src"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-03193" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S53 · https://oag.ca.gov/prop65/60-day-notice-2026-03193</span></p>
+        <p class="rec-tags"><span class="tag">#ethyl alcohol</span> <span class="tag">#warning</span> <span class="tag">#online</span> <span class="tag">#settlement</span></p>
+        <p class="rec-hash" hidden>cl-18 wente bros. wine sold online (wente vineyards / e-commerce) online wine sales without the alcohol warning — $32,600 settlement cal. health &amp; safety code §25249.6; §25249.7(b) notice alleged online wine sales to california omitted the health-hazard warning for ethyl alcohol in alcoholic beverages. settlement requires warnings or delisting; $2,000 civil penalty + $30,600 fees = $32,600. post the alcohol warning on the product page before checkout (or at order confirmation) for california shipments; the standard warning text is fixed. 60-day notice 2026-03193 · settlement 2026-03193s8511 prop 65 food ethyl alcohol warning online settlement</p>
+      </article>
+      <article class="rec" id="rec-CL-19" data-cat="Supplement" data-agency="Prop 65" data-risk="Low" data-search="cl-19 esupplements, llc / primaforce primaforce turmeric with bioperine turmeric supplement — lead — $25,000 settlement with reformulation and warnings cal. health &amp; safety code §25249.6; §25249.7(b) notice alleged the turmeric supplement exposes consumers to lead without a warning. settlement: reformulation and warnings; $2,000 civil penalty + $23,000 fees = $25,000. test botanical powders for lead; reformulate or add a prop 65 warning on the label. 60-day notice 2026-00448 · settlement 2026-00448s8150 prop 65 supplement lead turmeric settlement supplement">
+        <div class="rec-top">
+          <span class="rec-id">CL-19</span>
+          <span class="rec-agency">Prop 65</span>
+          <span class="rec-cat">Supplement</span>
+          <span class="rec-risk risk-low">Label risk · Low</span>
+          <time class="rec-date" datetime="2026-07-27">2026-07-27</time>
+        </div>
+        <h3 class="rec-title">Turmeric supplement — lead — $25,000 settlement with reformulation and warnings</h3>
+        <p class="rec-company"><strong>eSupplements, LLC / Primaforce</strong> · Primaforce Turmeric with Bioperine · <span class="mono">60-Day Notice 2026-00448 · settlement 2026-00448S8150</span> <span class="rec-datenote">notice filed 2026-01-30 · settled 2026-07-27</span></p>
+        <p class="rec-issue">Notice alleged the turmeric supplement exposes consumers to lead without a warning. Settlement: reformulation and warnings; $2,000 civil penalty + $23,000 fees = $25,000.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>Cal. Health &amp; Safety Code §25249.6; §25249.7(b)</p></div>
+          <div><h4>Fix before print</h4><p>Test botanical powders for lead; reformulate or add a Prop 65 warning on the label.</p></div>
+        </div>
+        <blockquote class="rec-quote">Injunctive Relief: Reformulation, Warnings</blockquote>
+        <p class="rec-src"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-00448" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S56 · https://oag.ca.gov/prop65/60-day-notice-2026-00448</span></p>
+        <p class="rec-tags"><span class="tag">#lead</span> <span class="tag">#turmeric</span> <span class="tag">#settlement</span> <span class="tag">#supplement</span></p>
+        <p class="rec-hash" hidden>cl-19 esupplements, llc / primaforce primaforce turmeric with bioperine turmeric supplement — lead — $25,000 settlement with reformulation and warnings cal. health &amp; safety code §25249.6; §25249.7(b) notice alleged the turmeric supplement exposes consumers to lead without a warning. settlement: reformulation and warnings; $2,000 civil penalty + $23,000 fees = $25,000. test botanical powders for lead; reformulate or add a prop 65 warning on the label. 60-day notice 2026-00448 · settlement 2026-00448s8150 prop 65 supplement lead turmeric settlement supplement</p>
+      </article>
+      <article class="rec" id="rec-CL-20" data-cat="Supplement" data-agency="Prop 65" data-risk="Low" data-search="cl-20 outlier health, inc. (dba complement) complement vanilla organic protein plant-based protein powder plant protein powder — lead — $25,000 settlement with a 0.5 µg/day lead limit cal. health &amp; safety code §25249.6; §25249.7(b) notice alleged the protein powder exposes consumers to lead. settlement enjoins sale in california of any covered product exposing a person to more than 0.5 micrograms of lead per day unless it carries the required warning; $5,000 civil penalty + $20,000 fees = $25,000. set a lead specification (0.5 µg/day exposure) with supplier testing; warn where the limit is exceeded. 60-day notice 2026-02800 · settlement 2026-02800s8217 prop 65 supplement lead protein powder settlement supplement">
+        <div class="rec-top">
+          <span class="rec-id">CL-20</span>
+          <span class="rec-agency">Prop 65</span>
+          <span class="rec-cat">Supplement</span>
+          <span class="rec-risk risk-low">Label risk · Low</span>
+          <time class="rec-date" datetime="2026-08-12">2026-08-12</time>
+        </div>
+        <h3 class="rec-title">Plant protein powder — lead — $25,000 settlement with a 0.5 µg/day lead limit</h3>
+        <p class="rec-company"><strong>Outlier Health, Inc. (dba Complement)</strong> · Complement Vanilla Organic Protein Plant-Based Protein Powder · <span class="mono">60-Day Notice 2026-02800 · settlement 2026-02800S8217</span> <span class="rec-datenote">notice filed 2026-06-12 · settled 2026-08-12</span></p>
+        <p class="rec-issue">Notice alleged the protein powder exposes consumers to lead. Settlement enjoins sale in California of any covered product exposing a person to more than 0.5 micrograms of lead per day unless it carries the required warning; $5,000 civil penalty + $20,000 fees = $25,000.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>Cal. Health &amp; Safety Code §25249.6; §25249.7(b)</p></div>
+          <div><h4>Fix before print</h4><p>Set a lead specification (0.5 µg/day exposure) with supplier testing; warn where the limit is exceeded.</p></div>
+        </div>
+        <blockquote class="rec-quote">Outlier Health shall be permanently enjoined from manufacturing for sale in the State of California … any Covered Product which exposes a person to a “Daily Lead Exposure Level” of more than 0.5 micrograms of lead per day</blockquote>
+        <p class="rec-src"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-02800" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S57 · https://oag.ca.gov/prop65/60-day-notice-2026-02800</span></p>
+        <p class="rec-tags"><span class="tag">#lead</span> <span class="tag">#protein powder</span> <span class="tag">#settlement</span> <span class="tag">#supplement</span></p>
+        <p class="rec-hash" hidden>cl-20 outlier health, inc. (dba complement) complement vanilla organic protein plant-based protein powder plant protein powder — lead — $25,000 settlement with a 0.5 µg/day lead limit cal. health &amp; safety code §25249.6; §25249.7(b) notice alleged the protein powder exposes consumers to lead. settlement enjoins sale in california of any covered product exposing a person to more than 0.5 micrograms of lead per day unless it carries the required warning; $5,000 civil penalty + $20,000 fees = $25,000. set a lead specification (0.5 µg/day exposure) with supplier testing; warn where the limit is exceeded. 60-day notice 2026-02800 · settlement 2026-02800s8217 prop 65 supplement lead protein powder settlement supplement</p>
+      </article>
+      <article class="rec" id="rec-CL-21" data-cat="Cosmetic" data-agency="Prop 65" data-risk="Medium" data-search="cl-21 walmart inc.; amazon.com services llc; target corporation; dashing diva franchise corp.; madam glam llc; and others gel nail polish remover gel nail polish remover alleged to contain methylene chloride (dichloromethane) without a warning cal. health &amp; safety code §25249.6; §25249.7(d) notice names retailers and brands selling gel nail polish remover alleged to contain dichloromethane (methylene chloride), a listed chemical, without a prop 65 warning. a notice is an allegation, not a finding. ask the supplier for a dichloromethane statement; reformulate or add a clear and reasonable warning to the label and listing. 60-day notice 2026-05789 prop 65 cosmetic methylene chloride warning allegation nail">
+        <div class="rec-top">
+          <span class="rec-id">CL-21</span>
+          <span class="rec-agency">Prop 65</span>
+          <span class="rec-cat">Cosmetic</span>
+          <span class="rec-risk risk-med">Label risk · Medium</span>
+          <time class="rec-date" datetime="2026-12-11">2026-12-11</time>
+        </div>
+        <h3 class="rec-title">Gel nail polish remover alleged to contain methylene chloride (dichloromethane) without a warning</h3>
+        <p class="rec-company"><strong>Walmart Inc.; Amazon.com Services LLC; Target Corporation; Dashing Diva Franchise Corp.; Madam Glam LLC; and others</strong> · Gel Nail Polish Remover · <span class="mono">60-Day Notice 2026-05789</span> <span class="rec-datenote">60-day notice filed 2026-12-11</span></p>
+        <p class="rec-issue">Notice names retailers and brands selling gel nail polish remover alleged to contain dichloromethane (methylene chloride), a listed chemical, without a Prop 65 warning. A notice is an allegation, not a finding.</p>
+        <div class="rec-grid">
+          <div><h4>Violation / citation</h4><p>Cal. Health &amp; Safety Code §25249.6; §25249.7(d)</p></div>
+          <div><h4>Fix before print</h4><p>Ask the supplier for a dichloromethane statement; reformulate or add a clear and reasonable warning to the label and listing.</p></div>
+        </div>
+        <blockquote class="rec-quote">Chemical(s) Involved: The name of the listed chemical involved in these violations is Methylene Chloride.</blockquote>
+        <p class="rec-src"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-05789" target="_blank" rel="noopener">Official source ↗</a> <span class="chip chip-ok">HTTP 200</span> <span class="rec-srcid">S55 · https://oag.ca.gov/prop65/60-day-notice-2026-05789</span></p>
+        <p class="rec-tags"><span class="tag">#methylene chloride</span> <span class="tag">#warning</span> <span class="tag">#allegation</span> <span class="tag">#nail</span></p>
+        <p class="rec-hash" hidden>cl-21 walmart inc.; amazon.com services llc; target corporation; dashing diva franchise corp.; madam glam llc; and others gel nail polish remover gel nail polish remover alleged to contain methylene chloride (dichloromethane) without a warning cal. health &amp; safety code §25249.6; §25249.7(d) notice names retailers and brands selling gel nail polish remover alleged to contain dichloromethane (methylene chloride), a listed chemical, without a prop 65 warning. a notice is an allegation, not a finding. ask the supplier for a dichloromethane statement; reformulate or add a clear and reasonable warning to the label and listing. 60-day notice 2026-05789 prop 65 cosmetic methylene chloride warning allegation nail</p>
+      </article>
+        <p class="empty-state" id="rec-empty" hidden>No record matches this search and filter combination.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources" aria-labelledby="h-sources">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">§ 04</span><h2 id="h-sources">Sources verified — 69 official URLs</h2></div>
+      <p class="section-intro">Each URL was requested with <code>curl -sS -L</code> on 2026-12-30 (KST) — redirects followed, 45-second timeout. <strong>64 of 69</strong> returned HTTP 200 with the expected document. <strong>5</strong> OEHHA pages returned HTTP 200 but an Incapsula bot-protection stub (about 840 bytes (834–843 B)): they are flagged as blocked, not counted as verified, and not replaced with a guessed address.</p>
+
+      <div class="verify-grid">
+        <div class="verify-box">
+          <h3>How the sources were checked</h3>
+          <p>On 2026-12-30 (KST) every URL in <code>data/sources-http-status.json</code> was fetched with <code>curl -sS -L</code> using one honest user agent string (<code>Mozilla/5.0 (compatible; ClearLabelResearch/1.0; +https://example.org)</code>). The status code, content type, size, final URL and a hash of the first 64 KB are stored per URL.</p>
+          <ul>
+            <li><strong>64 / 69</strong> returned HTTP 200 with the expected document.</li>
+            <li><strong>5 / 69</strong> returned an Incapsula bot-protection stub (HTTP 200, ≈840 B (834–843 B)) — OEHHA Proposition 65 pages (S60–S64). Flagged, never counted as verified.</li>
+            <li>No URL in this pack is guessed, invented or a 404: a link that failed verification was dropped or flagged, not patched with a look-alike address.</li>
+            <li>Where a page redirected, the requested URL is kept and the final URL is recorded.</li>
+          </ul>
+          <p style="margin-top:14px">Machine-readable log: <a href="data/sources-http-status.json">data/sources-http-status.json</a> · reading copy: <a href="docs/source-verification.md">docs/source-verification.md</a></p>
+          <div class="mini-stats">
+            <div><span>64</span><small>verified 200</small></div>
+            <div><span>5</span><small>blocked (flagged)</small></div>
+            <div><span>1</span><small>redirected</small></div>
+            <div><span>6</span><small>PDF documents</small></div>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-family:var(--serif);font-size:20px;margin:0 0 10px">Blocked (non-200 / challenge) URLs — kept and labelled honestly</h3>
+          <div class="table-scroll">
+            <table class="small-table" id="blocked-table">
+              <thead><tr><th>ID</th><th>Source &amp; URL</th><th>Status</th><th>Bytes</th></tr></thead>
+              <tbody>
+<tr data-status="blocked"><td class="col-idx">S60</td><td><strong>OEHHA — Proposition 65 List (current list, dated 2026-07-31)</strong><br><a class="blk-url" href="https://oehha.ca.gov/proposition-65/proposition-65-list" target="_blank" rel="noopener">https://oehha.ca.gov/proposition-65/proposition-65-list</a></td><td class="col-st"><span class="chip chip-warn">⚠ blocked</span></td><td class="col-bytes">838</td></tr>
+<tr data-status="blocked"><td class="col-idx">S61</td><td><strong>OEHHA — Proposition 65 Law and Regulations</strong><br><a class="blk-url" href="https://oehha.ca.gov/proposition-65/law/proposition-65-law-and-regulations" target="_blank" rel="noopener">https://oehha.ca.gov/proposition-65/law/proposition-65-law-and-regulations</a></td><td class="col-st"><span class="chip chip-warn">⚠ blocked</span></td><td class="col-bytes">839</td></tr>
+<tr data-status="blocked"><td class="col-idx">S62</td><td><strong>OEHHA — Proposition 65 Frequently Asked Questions</strong><br><a class="blk-url" href="https://oehha.ca.gov/proposition-65/general-info/proposition-65-frequently-asked-questions" target="_blank" rel="noopener">https://oehha.ca.gov/proposition-65/general-info/proposition-65-frequently-asked-questions</a></td><td class="col-st"><span class="chip chip-warn">⚠ blocked</span></td><td class="col-bytes">834</td></tr>
+<tr data-status="blocked"><td class="col-idx">S63</td><td><strong>OEHHA — Proposition 65 Warning Information</strong><br><a class="blk-url" href="https://oehha.ca.gov/proposition-65/proposition-65-warning-information" target="_blank" rel="noopener">https://oehha.ca.gov/proposition-65/proposition-65-warning-information</a></td><td class="col-st"><span class="chip chip-warn">⚠ blocked</span></td><td class="col-bytes">843</td></tr>
+<tr data-status="blocked"><td class="col-idx">S64</td><td><strong>OEHHA — Proposition 65 60-Day Notices</strong><br><a class="blk-url" href="https://oehha.ca.gov/proposition-65/proposition-65-60-day-notices" target="_blank" rel="noopener">https://oehha.ca.gov/proposition-65/proposition-65-60-day-notices</a></td><td class="col-st"><span class="chip chip-warn">⚠ blocked</span></td><td class="col-bytes">841</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-line">OEHHA (the California agency that maintains the Prop 65 list) sits behind Incapsula. The five pages above are the official URLs and were confirmed to exist by their rate-payer-facing links; curl cannot read them from this environment. The 2026 Prop 65 records in this pack come from the California Attorney General’s 60-day notice database (oag.ca.gov), which returned HTTP 200.</p>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--serif);font-size:22px;margin:30px 0 10px">Verified sources — 64 URLs (HTTP 200)</h3>
+      <div class="table-scroll">
+        <table class="vendor-table" id="sources-table">
+          <caption class="sr-only" style="position:absolute;left:-9999px">Primary sources fetched with curl -sS -L on 2026-12-30</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Kind</th><th scope="col">Source</th><th scope="col">URL</th><th scope="col">HTTP</th><th scope="col">Bytes</th></tr></thead>
+          <tbody>
+<tr data-status="ok"><td class="col-idx">S01</td><td class="col-kind">FDA · Warning Letters index</td><td class="col-label">FDA Warning Letters — searchable database (landing)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">76,124</td></tr>
+<tr data-status="ok"><td class="col-idx">S02</td><td class="col-kind">FDA · WL explainer</td><td class="col-label">FDA — About Warning and Close-Out Letters</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/about-warning-and-close-out-letters" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/about-warning-and-close-out-letters</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">33,575</td></tr>
+<tr data-status="ok"><td class="col-idx">S03</td><td class="col-kind">FDA · Warning Letter (sample)</td><td class="col-label">Warning Letter — CNC Noodle Corporation (CMS 732000, 2026-10-15)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cnc-noodle-corporation-732000-10152026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cnc-noodle-corporation-732000-10152026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">53,839</td></tr>
+<tr data-status="ok"><td class="col-idx">S04</td><td class="col-kind">FDA · Warning Letter (sample)</td><td class="col-label">Warning Letter — Nutratech LLC (CMS 723021, 2026-06-04)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/nutratech-llc-723021-06042026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/nutratech-llc-723021-06042026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">52,078</td></tr>
+<tr data-status="ok"><td class="col-idx">S05</td><td class="col-kind">FDA · Warning Letter (sample)</td><td class="col-label">Warning Letter — BioDrive Inc. (CMS 731846, 2026-08-24)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/biodrive-inc-731846-08242026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/biodrive-inc-731846-08242026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">35,999</td></tr>
+<tr data-status="ok"><td class="col-idx">S06</td><td class="col-kind">FDA · Warning Letter (sample)</td><td class="col-label">Warning Letter — Psyched Wellness Ltd. (CMS 730137, 2026-09-29)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/psyched-wellness-ltd-730137-09292026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/psyched-wellness-ltd-730137-09292026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">35,908</td></tr>
+<tr data-status="ok"><td class="col-idx">S07</td><td class="col-kind">FDA · Warning Letter (sample)</td><td class="col-label">Warning Letter — VasoCorp Inc. (CMS 732724, 2026-07-09)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vasocorp-inc-732724-07092026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vasocorp-inc-732724-07092026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">37,879</td></tr>
+<tr data-status="ok"><td class="col-idx">S08</td><td class="col-kind">FDA · Warning Letter (sample)</td><td class="col-label">Warning Letter — Good Stuff Cacao (CMS 729744, 2026-07-02)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/good-stuff-cacao-729744-07022026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/good-stuff-cacao-729744-07022026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">37,777</td></tr>
+<tr data-status="ok"><td class="col-idx">S09</td><td class="col-kind">FDA · Warning Letter (sample)</td><td class="col-label">Warning Letter — Foshan Miwei Cosmetics Co., Ltd. (CMS 722272, 2026-04-20)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/foshan-miwei-cosmetics-co-ltd-722272-04202026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/foshan-miwei-cosmetics-co-ltd-722272-04202026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">61,225</td></tr>
+<tr data-status="ok"><td class="col-idx">S10</td><td class="col-kind">FDA · Warning Letter (sample)</td><td class="col-label">Warning Letter — Westwood Laboratories, LLC (CMS 732544, 2026-12-03)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/westwood-laboratories-llc-732544-12032026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/westwood-laboratories-llc-732544-12032026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">74,178</td></tr>
+<tr data-status="ok"><td class="col-idx">S11</td><td class="col-kind">FDA · Warning Letter (sample)</td><td class="col-label">Warning Letter — Guangdong Bisutang Biotechnology Co., Ltd. (CMS 733939, 2026-10-27)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/guangdong-bisutang-biotechnology-co-ltd-733939-10272026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/guangdong-bisutang-biotechnology-co-ltd-733939-10272026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">40,411</td></tr>
+<tr data-status="ok"><td class="col-idx">S12</td><td class="col-kind">FDA · Warning Letter (extra)</td><td class="col-label">Warning Letter — Penn Herb Company Ltd. (CMS 734317, 2026-10-19)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/penn-herb-company-ltd-734317-10192026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/penn-herb-company-ltd-734317-10192026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">43,097</td></tr>
+<tr data-status="ok"><td class="col-idx">S13</td><td class="col-kind">FDA · Warning Letter (extra)</td><td class="col-label">Warning Letter — Mineral Biosciences LLC (CMS 724745, 2026-06-05)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/mineral-biosciences-llc-724745-06052026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/mineral-biosciences-llc-724745-06052026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">45,711</td></tr>
+<tr data-status="ok"><td class="col-idx">S14</td><td class="col-kind">FDA · Warning Letter (extra)</td><td class="col-label">Warning Letter — American Pharma Mfg Inc. (CMS 728227, 2026-08-04)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/american-pharma-mfg-inc-728227-08042026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/american-pharma-mfg-inc-728227-08042026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">43,767</td></tr>
+<tr data-status="ok"><td class="col-idx">S15</td><td class="col-kind">FDA · Warning Letter (extra)</td><td class="col-label">Warning Letter — Flax More Corporation (CMS 722845, 2026-05-12)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/flax-more-corporation-722845-05122026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/flax-more-corporation-722845-05122026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">38,862</td></tr>
+<tr data-status="ok"><td class="col-idx">S16</td><td class="col-kind">FDA · Warning Letter (extra)</td><td class="col-label">Warning Letter — Tipical Latin Food Corp. DBA La Pradera (CMS 730405, 2026-08-28)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tipical-latin-food-corp-dba-la-pradera-730405-08282026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tipical-latin-food-corp-dba-la-pradera-730405-08282026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">47,230</td></tr>
+<tr data-status="ok"><td class="col-idx">S17</td><td class="col-kind">FDA · Warning Letter (extra)</td><td class="col-label">Warning Letter — ABC Food Corp (CMS 730984, 2026-10-05)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abc-food-corp-730984-10052026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abc-food-corp-730984-10052026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">51,791</td></tr>
+<tr data-status="ok"><td class="col-idx">S18</td><td class="col-kind">FDA · Warning Letter (extra)</td><td class="col-label">Warning Letter — TSP Solutions Pte. Ltd. (CMS 735071, 2026-10-22)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tsp-solutions-pte-ltd-735071-10222026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tsp-solutions-pte-ltd-735071-10222026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">44,522</td></tr>
+<tr data-status="ok"><td class="col-idx">S19</td><td class="col-kind">FDA · Warning Letter (extra)</td><td class="col-label">Warning Letter — Medline Inc. (CMS 739630, 2026-12-18)</td><td class="col-url"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medline-inc-739630-12182026" target="_blank" rel="noopener">https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medline-inc-739630-12182026</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">48,259</td></tr>
+<tr data-status="ok"><td class="col-idx">S20</td><td class="col-kind">FDA · Import Alerts index</td><td class="col-label">FDA Import Alerts — full list (published dates)</td><td class="col-url"><a href="https://www.accessdata.fda.gov/cms_ia/ialist.html" target="_blank" rel="noopener">https://www.accessdata.fda.gov/cms_ia/ialist.html</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">66,128</td></tr>
+<tr data-status="ok"><td class="col-idx">S21</td><td class="col-kind">FDA · Import Alert (sample)</td><td class="col-label">Import Alert 45-02 — Illegal and/or Undeclared Colors (DWPE, 2026-12-28)</td><td class="col-url"><a href="https://www.accessdata.fda.gov/cms_ia/importalert_118.html" target="_blank" rel="noopener">https://www.accessdata.fda.gov/cms_ia/importalert_118.html</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">6,812,404</td></tr>
+<tr data-status="ok"><td class="col-idx">S22</td><td class="col-kind">FDA · Import Alert (sample)</td><td class="col-label">Import Alert 99-39 — Imported Food Products That Appear to Be Misbranded (DWPE, 2026-12-22)</td><td class="col-url"><a href="https://www.accessdata.fda.gov/cms_ia/importalert_1144.html" target="_blank" rel="noopener">https://www.accessdata.fda.gov/cms_ia/importalert_1144.html</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">5,023,004</td></tr>
+<tr data-status="ok"><td class="col-idx">S23</td><td class="col-kind">FDA · Import Alert (sample)</td><td class="col-label">Import Alert 99-21 — Undeclared Added Sulfiting Agents (DWPE, 2026-12-07)</td><td class="col-url"><a href="https://www.accessdata.fda.gov/cms_ia/importalert_265.html" target="_blank" rel="noopener">https://www.accessdata.fda.gov/cms_ia/importalert_265.html</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">483,658</td></tr>
+<tr data-status="ok"><td class="col-idx">S24</td><td class="col-kind">FDA · Import Alert (sample)</td><td class="col-label">Import Alert 66-41 — Unapproved New Drugs Promoted in the U.S. (DWPE, 2026-12-22)</td><td class="col-url"><a href="https://www.accessdata.fda.gov/cms_ia/importalert_190.html" target="_blank" rel="noopener">https://www.accessdata.fda.gov/cms_ia/importalert_190.html</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">6,732,673</td></tr>
+<tr data-status="ok"><td class="col-idx">S25</td><td class="col-kind">FDA · Import Alert (sample)</td><td class="col-label">Import Alert 45-06 — Stevia Leaves / Crude Extracts (DWPE, 2026-12-18)</td><td class="col-url"><a href="https://www.accessdata.fda.gov/cms_ia/importalert_119.html" target="_blank" rel="noopener">https://www.accessdata.fda.gov/cms_ia/importalert_119.html</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">65,726</td></tr>
+<tr data-status="ok"><td class="col-idx">S26</td><td class="col-kind">FDA · Import Alert (sample)</td><td class="col-label">Import Alert 99-19 — Food Products Due to the Presence of Salmonella (DWPE, 2026-12-17)</td><td class="col-url"><a href="https://www.accessdata.fda.gov/cms_ia/importalert_263.html" target="_blank" rel="noopener">https://www.accessdata.fda.gov/cms_ia/importalert_263.html</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">1,995,190</td></tr>
+<tr data-status="ok"><td class="col-idx">S27</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Guidance for Industry: Food Labeling Guide (FDA)</td><td class="col-url"><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-food-labeling-guide" target="_blank" rel="noopener">https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-food-labeling-guide</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">39,895</td></tr>
+<tr data-status="ok"><td class="col-idx">S28</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Labeling &amp; Nutrition Guidance Documents (hub)</td><td class="col-url"><a href="https://www.fda.gov/food/guidance-documents-regulatory-information-topic-food-and-dietary-supplements/labeling-nutrition-guidance-documents-regulatory-information" target="_blank" rel="noopener">https://www.fda.gov/food/guidance-documents-regulatory-information-topic-food-and-dietary-supplements/labeling-nutrition-guidance-documents-regulatory-information</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">71,121</td></tr>
+<tr data-status="ok"><td class="col-idx">S29</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Dietary Supplement Labeling Guide (FDA)</td><td class="col-url"><a href="https://www.fda.gov/food/dietary-supplements-guidance-documents-regulatory-information/dietary-supplement-labeling-guide" target="_blank" rel="noopener">https://www.fda.gov/food/dietary-supplements-guidance-documents-regulatory-information/dietary-supplement-labeling-guide</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">44,302</td></tr>
+<tr data-status="ok"><td class="col-idx">S30</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Label Claims for Conventional Foods and Dietary Supplements</td><td class="col-url"><a href="https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/label-claims-food-dietary-supplements" target="_blank" rel="noopener">https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/label-claims-food-dietary-supplements</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">36,535</td></tr>
+<tr data-status="ok"><td class="col-idx">S31</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Structure/Function &amp; Related Claims — Notifications (dietary supplements)</td><td class="col-url"><a href="https://www.fda.gov/food/information-industry-dietary-supplements/notifications-structurefunction-and-related-claims-dietary-supplement-labeling" target="_blank" rel="noopener">https://www.fda.gov/food/information-industry-dietary-supplements/notifications-structurefunction-and-related-claims-dietary-supplement-labeling</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">48,318</td></tr>
+<tr data-status="ok"><td class="col-idx">S32</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Small Business Nutrition Labeling Exemption</td><td class="col-url"><a href="https://www.fda.gov/food/labeling-nutrition-guidance-documents-regulatory-information/small-business-nutrition-labeling-exemption" target="_blank" rel="noopener">https://www.fda.gov/food/labeling-nutrition-guidance-documents-regulatory-information/small-business-nutrition-labeling-exemption</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">32,194</td></tr>
+<tr data-status="ok"><td class="col-idx">S33</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Food Allergies / Allergen Labeling (FDA)</td><td class="col-url"><a href="https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies" target="_blank" rel="noopener">https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">66,515</td></tr>
+<tr data-status="ok"><td class="col-idx">S34</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Nutrition Facts Label (FDA)</td><td class="col-url"><a href="https://www.fda.gov/food/nutrition-education-resources-materials/nutrition-facts-label" target="_blank" rel="noopener">https://www.fda.gov/food/nutrition-education-resources-materials/nutrition-facts-label</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">46,990</td></tr>
+<tr data-status="ok"><td class="col-idx">S35</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Cosmetics Labeling (FDA)</td><td class="col-url"><a href="https://www.fda.gov/cosmetics/cosmetics-labeling" target="_blank" rel="noopener">https://www.fda.gov/cosmetics/cosmetics-labeling</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">31,731</td></tr>
+<tr data-status="ok"><td class="col-idx">S36</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Is It a Cosmetic, a Drug, or Both? (or Is It Soap?)</td><td class="col-url"><a href="https://www.fda.gov/cosmetics/cosmetics-laws-regulations/it-cosmetic-drug-or-both-or-it-soap" target="_blank" rel="noopener">https://www.fda.gov/cosmetics/cosmetics-laws-regulations/it-cosmetic-drug-or-both-or-it-soap</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">49,666</td></tr>
+<tr data-status="ok"><td class="col-idx">S37</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Modernization of Cosmetics Regulation Act of 2022 (MoCRA)</td><td class="col-url"><a href="https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra" target="_blank" rel="noopener">https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">45,797</td></tr>
+<tr data-status="ok"><td class="col-idx">S38</td><td class="col-kind">FDA · Labeling guidance</td><td class="col-label">Use of the Term Healthy on Food Labeling</td><td class="col-url"><a href="https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/use-healthy-claim-food-labeling" target="_blank" rel="noopener">https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/use-healthy-claim-food-labeling</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">55,418</td></tr>
+<tr data-status="ok"><td class="col-idx">S39</td><td class="col-kind">openFDA</td><td class="col-label">openFDA API — Food Enforcement (recalls) endpoint, 1 record</td><td class="col-url"><a href="https://api.fda.gov/food/enforcement.json?limit=1" target="_blank" rel="noopener">https://api.fda.gov/food/enforcement.json?limit=1</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">1,414</td></tr>
+<tr data-status="ok"><td class="col-idx">S40</td><td class="col-kind">openFDA</td><td class="col-label">openFDA API — Drug Label endpoint, 1 record</td><td class="col-url"><a href="https://api.fda.gov/drug/label.json?limit=1" target="_blank" rel="noopener">https://api.fda.gov/drug/label.json?limit=1</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">2,999</td></tr>
+<tr data-status="ok"><td class="col-idx">S41</td><td class="col-kind">openFDA</td><td class="col-label">openFDA — Food Enforcement API documentation</td><td class="col-url"><a href="https://open.fda.gov/apis/food/enforcement/" target="_blank" rel="noopener">https://open.fda.gov/apis/food/enforcement/</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">129,341</td></tr>
+<tr data-status="ok"><td class="col-idx">S42</td><td class="col-kind">openFDA</td><td class="col-label">openFDA — Drug Label API documentation</td><td class="col-url"><a href="https://open.fda.gov/apis/drug/label/" target="_blank" rel="noopener">https://open.fda.gov/apis/drug/label/</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">128,932</td></tr>
+<tr data-status="ok"><td class="col-idx">S43</td><td class="col-kind">FTC</td><td class="col-label">FTC — Health Products Compliance Guidance</td><td class="col-url"><a href="https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance" target="_blank" rel="noopener">https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">1,125,224</td></tr>
+<tr data-status="ok"><td class="col-idx">S44</td><td class="col-kind">FTC</td><td class="col-label">FTC — Endorsement Guides: What People Are Asking</td><td class="col-url"><a href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking" target="_blank" rel="noopener">https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">1,080,596</td></tr>
+<tr data-status="ok"><td class="col-idx">S45</td><td class="col-kind">FTC</td><td class="col-label">FTC press release — TruHeight complaint &amp; proposed order (2026-04-13)</td><td class="col-url"><a href="https://www.ftc.gov/news-events/news/press-releases/2026/04/ftc-takes-action-against-truheight-deceptive-unsubstantiated-advertising-supposed-height-enhancing" target="_blank" rel="noopener">https://www.ftc.gov/news-events/news/press-releases/2026/04/ftc-takes-action-against-truheight-deceptive-unsubstantiated-advertising-supposed-height-enhancing</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">1,001,651</td></tr>
+<tr data-status="ok"><td class="col-idx">S46</td><td class="col-kind">FTC</td><td class="col-label">FTC press release — TruHeight final order (2026-07-15)</td><td class="col-url"><a href="https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-approves-final-order-against-truheight-deceptive-unsubstantiated-advertising-supplements-kids" target="_blank" rel="noopener">https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-approves-final-order-against-truheight-deceptive-unsubstantiated-advertising-supplements-kids</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">997,043</td></tr>
+<tr data-status="ok"><td class="col-idx">S47</td><td class="col-kind">FTC</td><td class="col-label">FTC press release — Amare Global complaint (2026-06-02)</td><td class="col-url"><a href="https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-sues-stop-amare-global-holdings-misrepresenting-health-benefits-its-dietary-supplements-children" target="_blank" rel="noopener">https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-sues-stop-amare-global-holdings-misrepresenting-health-benefits-its-dietary-supplements-children</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">998,763</td></tr>
+<tr data-status="ok"><td class="col-idx">S48</td><td class="col-kind">FTC</td><td class="col-label">FTC press release — Amare Global contempt motion (2026-06-12)</td><td class="col-url"><a href="https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-files-contempt-motion-against-amare-global-three-individuals-over-unsubstantiated-health-claims" target="_blank" rel="noopener">https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-files-contempt-motion-against-amare-global-three-individuals-over-unsubstantiated-health-claims</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">1,001,111</td></tr>
+<tr data-status="ok"><td class="col-idx">S49</td><td class="col-kind">FTC</td><td class="col-label">FTC press release — Golden Sunrise Nutraceutical refunds (2026-02-11)</td><td class="col-url"><a href="https://www.ftc.gov/news-events/news/press-releases/2026/02/ftc-sends-checks-consumers-who-bought-certain-products-golden-sunrise-nutraceutical-between-2017" target="_blank" rel="noopener">https://www.ftc.gov/news-events/news/press-releases/2026/02/ftc-sends-checks-consumers-who-bought-certain-products-golden-sunrise-nutraceutical-between-2017</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">1,001,148</td></tr>
+<tr data-status="ok"><td class="col-idx">S50</td><td class="col-kind">CA AG · Prop 65 notice</td><td class="col-label">CA Attorney General — Proposition 65 home (60-day notices, settlements)</td><td class="col-url"><a href="https://oag.ca.gov/prop65" target="_blank" rel="noopener">https://oag.ca.gov/prop65</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">54,712</td></tr>
+<tr data-status="ok"><td class="col-idx">S51</td><td class="col-kind">CA AG · Prop 65 notice</td><td class="col-label">60-Day Notice 2026-05701 — Clay Masks — Lead (filed 2026-12-09)</td><td class="col-url"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-05701" target="_blank" rel="noopener">https://oag.ca.gov/prop65/60-day-notice-2026-05701</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">48,003</td></tr>
+<tr data-status="ok"><td class="col-idx">S52</td><td class="col-kind">CA AG · Prop 65 notice</td><td class="col-label">60-Day Notice 2026-01591 — PVC Cosmetic &amp; Toiletry Bags — DEHP (settled 2026-10-14, $21,400)</td><td class="col-url"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-01591" target="_blank" rel="noopener">https://oag.ca.gov/prop65/60-day-notice-2026-01591</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">53,570</td></tr>
+<tr data-status="ok"><td class="col-idx">S53</td><td class="col-kind">CA AG · Prop 65 notice</td><td class="col-label">60-Day Notice 2026-03193 — Wine — Ethyl alcohol (settled 2026-09-21, $32,600)</td><td class="col-url"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-03193" target="_blank" rel="noopener">https://oag.ca.gov/prop65/60-day-notice-2026-03193</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">53,139</td></tr>
+<tr data-status="ok"><td class="col-idx">S54</td><td class="col-kind">CA AG · Prop 65 notice</td><td class="col-label">60-Day Notice 2026-00250 — Daily Crunch almonds — Lead (settled 2026-11-05, $21,000)</td><td class="col-url"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-00250" target="_blank" rel="noopener">https://oag.ca.gov/prop65/60-day-notice-2026-00250</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">53,220</td></tr>
+<tr data-status="ok"><td class="col-idx">S55</td><td class="col-kind">CA AG · Prop 65 notice</td><td class="col-label">60-Day Notice 2026-05789 — Gel Nail Polish Remover — Dichloromethane (filed 2026-12-11)</td><td class="col-url"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-05789" target="_blank" rel="noopener">https://oag.ca.gov/prop65/60-day-notice-2026-05789</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">48,437</td></tr>
+<tr data-status="ok"><td class="col-idx">S56</td><td class="col-kind">CA AG · Prop 65 notice</td><td class="col-label">60-Day Notice 2026-00448 — Primaforce Turmeric with Bioperine — Lead (settled 2026-07-27, $25,000)</td><td class="col-url"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-00448" target="_blank" rel="noopener">https://oag.ca.gov/prop65/60-day-notice-2026-00448</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">53,262</td></tr>
+<tr data-status="ok"><td class="col-idx">S57</td><td class="col-kind">CA AG · Prop 65 notice</td><td class="col-label">60-Day Notice 2026-02800 — Complement Vanilla Organic Protein — Lead (settled 2026-08-12, $25,000)</td><td class="col-url"><a href="https://oag.ca.gov/prop65/60-day-notice-2026-02800" target="_blank" rel="noopener">https://oag.ca.gov/prop65/60-day-notice-2026-02800</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">54,754</td></tr>
+<tr data-status="ok"><td class="col-idx">S58</td><td class="col-kind">CA AG · Prop 65 PDF</td><td class="col-label">Settlement PDF — 2026-01591S8515 (Kifmurase)</td><td class="col-url"><a href="https://oag.ca.gov/system/files/prop65/settlements/2026-01591S8515.pdf" target="_blank" rel="noopener">https://oag.ca.gov/system/files/prop65/settlements/2026-01591S8515.pdf</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">742,749</td></tr>
+<tr data-status="ok"><td class="col-idx">S59</td><td class="col-kind">CA AG · Prop 65 PDF</td><td class="col-label">Notice PDF — 2026-05701 (Clay masks, lead)</td><td class="col-url"><a href="https://oag.ca.gov/system/files/prop65/notices/2026-05701.pdf" target="_blank" rel="noopener">https://oag.ca.gov/system/files/prop65/notices/2026-05701.pdf</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">192,799</td></tr>
+<tr data-status="ok"><td class="col-idx">S65</td><td class="col-kind">CA OAL</td><td class="col-label">California Office of Administrative Law (OAL)</td><td class="col-url"><a href="https://www.oal.ca.gov/" target="_blank" rel="noopener">https://www.oal.ca.gov/</a> <span class="redir">→ https://oal.ca.gov/</span></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">190,908</td></tr>
+<tr data-status="ok"><td class="col-idx">S66</td><td class="col-kind">CA AG · Prop 65 PDF</td><td class="col-label">Settlement PDF — 2026-03193S8511 (Wente Bros., wine)</td><td class="col-url"><a href="https://oag.ca.gov/system/files/prop65/settlements/2026-03193S8511.pdf" target="_blank" rel="noopener">https://oag.ca.gov/system/files/prop65/settlements/2026-03193S8511.pdf</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">279,812</td></tr>
+<tr data-status="ok"><td class="col-idx">S67</td><td class="col-kind">CA AG · Prop 65 PDF</td><td class="col-label">Settlement PDF — 2026-00448S8150 (eSupplements, turmeric)</td><td class="col-url"><a href="https://oag.ca.gov/system/files/prop65/settlements/2026-00448S8150.pdf" target="_blank" rel="noopener">https://oag.ca.gov/system/files/prop65/settlements/2026-00448S8150.pdf</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">375,354</td></tr>
+<tr data-status="ok"><td class="col-idx">S68</td><td class="col-kind">CA AG · Prop 65 PDF</td><td class="col-label">Settlement PDF — 2026-02800S8217 (Outlier Health, protein powder)</td><td class="col-url"><a href="https://oag.ca.gov/system/files/prop65/settlements/2026-02800S8217.pdf" target="_blank" rel="noopener">https://oag.ca.gov/system/files/prop65/settlements/2026-02800S8217.pdf</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">765,106</td></tr>
+<tr data-status="ok"><td class="col-idx">S69</td><td class="col-kind">CA AG · Prop 65 PDF</td><td class="col-label">Notice PDF — 2026-05789 (Gel nail polish remover, methylene chloride)</td><td class="col-url"><a href="https://oag.ca.gov/system/files/prop65/notices/2026-05789.pdf" target="_blank" rel="noopener">https://oag.ca.gov/system/files/prop65/notices/2026-05789.pdf</a></td><td class="col-st"><span class="chip chip-ok">200</span></td><td class="col-bytes">351,139</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">§ 05</span><h2 id="h-faq">FAQ</h2></div>
+      <details class="faq-item">
+        <summary><span class="faq-q">What is ClearLabel Radar?</span></summary>
+        <p>ClearLabel Radar is a free, browser-based label-compliance radar for US food, dietary supplement, cosmetic and OTC drug brands. It holds 21 real 2026 enforcement records — FDA warning letters, FDA import alerts, FTC actions and California Prop 65 notices — a 14-rule client-side label scanner, and the curl verification log for 69 official source URLs.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Is this legal advice?</span></summary>
+        <p>No. ClearLabel Radar is an informational tool. Each record quotes a public enforcement document checked on 2026-12-30 (KST) and links the official page; it is not a legal opinion and does not replace reading the current regulation or asking counsel.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">How were the sources verified?</span></summary>
+        <p>Every URL in data/sources-http-status.json was requested with curl -sS -L on 2026-12-30 (KST) with a 45-second timeout. 64 of 69 returned HTTP 200 with the expected document. 5 OEHHA Proposition 65 URLs returned HTTP 200 but an Incapsula bot-protection stub (about 840 bytes (834–843 B)); they are flagged as blocked, not counted as verified, and not replaced with a guessed address.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Are the 21 records real?</span></summary>
+        <p>Yes. Each record is a public 2026 FDA warning letter (MARCS-CMS number), FDA import alert number, FTC press release/matter, or California Attorney General Prop 65 60-day notice number, with the issue date, the citation from the document and a verbatim quote. A Prop 65 60-day notice is an allegation, not a finding; every record says so where that applies.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">What does the label scan demo do?</span></summary>
+        <p>You paste label text, choose a category (Food, Supplement, Cosmetic or OTC) and optionally tick the California box. 14 rules run entirely in your browser — no network call — and flag the patterns seen in the 2026 records: disease claims, missing Supplement Facts / Drug Facts / Nutrition Facts panels, undeclared allergens, structure/function wording without the DSHEA disclaimer, delisted color additives, new dietary ingredients, missing net quantity and a missing Prop 65 warning. It is a triage demo, not a clearance.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">How can I reuse the data?</span></summary>
+        <p>The records and rules are plain JSON and CSV: data/sample-records.json, data/sample-records.csv, data/scan-rules.json and data/sources-http-status.json. Re-check every source URL against the official page before relying on it; this snapshot was verified on 2026-12-30 (KST).</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="h-method">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">§ 06</span><h2 id="h-method">Method &amp; honesty notes</h2></div>
+      <div class="method-grid">
+        <div class="method-box">
+          <h3>Scope &amp; selection</h3>
+          <p>Pack 01 holds 21 public 2026 records that turn on <em>label or claim wording</em>: undeclared allergens (CL-01, CL-02), new dietary ingredients named on the label (CL-03, CL-04), disease claims (CL-05, CL-06, CL-14, CL-15), sunscreen and OTC Drug Facts (CL-07, CL-08, CL-09), import-alert label policy (CL-10 to CL-13) and Prop 65 warnings (CL-16 to CL-21).</p>
+          <p>Eight more 2026 FDA warning letters were verified as sources (S12–S19), plus two import alerts (S25–S26) and one FTC notice (S49); they were not turned into records because they are CGMP, FSVP, Salmonella or facility findings rather than label issues.</p>
+        </div>
+        <div class="method-box">
+          <h3>What this pack does not claim</h3>
+          <ul>
+            <li>No change history, no “what changed” timeline — every record is a single-point snapshot checked 2026-12-30 (KST).</li>
+            <li>No ranking or score of companies. A record reports what an agency said or alleged, not a court finding.</li>
+            <li>A Prop 65 60-day notice (CL-16, CL-21) is an allegation by the noticing party; a settlement is not an admission.</li>
+            <li>No legal advice. Confirm against the linked official page and the current regulation before acting.</li>
+            <li>The scan demo is a triage filter on text you paste; it cannot see layouts, fonts, placement or images.</li>
+          </ul>
+        </div>
+        <div class="method-box">
+          <h3>Risk scale used on the board</h3>
+          <ul>
+            <li><strong>High</strong> — an FDA warning letter or FTC action finding (or alleging) that a label, claim or ingredient declaration was unlawful or misleading.</li>
+            <li><strong>Medium</strong> — an FDA import-alert policy that targets labels, or a Prop 65 60-day notice (allegation).</li>
+            <li><strong>Low</strong> — a Prop 65 settlement recorded on the Attorney General’s site; no admission.</li>
+          </ul>
+        </div>
+        <div class="method-box">
+          <h3>How to re-verify a source</h3>
+          <ul>
+            <li>Every record links the official FDA, FTC or California Attorney General page it was quoted from — open the link and read the current document.</li>
+            <li>The full <code>curl -sS -L</code> log for all 69 source URLs (status, content type, bytes, timestamp) is in <code>data/sources-http-status.json</code> and <code>docs/source-verification.md</code>.</li>
+            <li>This is a single-point snapshot checked 2026-12-30 (KST); agencies can update or remove a page after that date.</li>
+            <li>Keep the “not legal advice / allegation not finding” lines on every page.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span><strong>ClearLabel Radar — MVP Pack 01</strong> · 21 records · 69 URLs checked 2026-12-30 (KST) · $0</span>
+      <span>Informational only · not legal advice · <a href="llms.txt">llms.txt</a> · <a href="robots.txt">robots.txt</a> · <a href="sitemap.xml">sitemap.xml</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var RULES = {"rules": [{"id": "CL-R01", "severity": "high", "title": "Disease / drug claim", "citation": "FD&C Act \u00a7201(g)(1)(B); \u00a7505(a); \u00a7502(f)(1)", "pattern": "(cures?|treats?|treatment for|prevents?|diagnos\\w*|mitigat\\w*|reverses?|heals?|anti[- ]?cancer|anti[- ]?diabetic|anti[- ]?microbial|fights? (cancer|alzheimer\\w*|parkinson\\w*)|lowers? (blood pressure|cholesterol)|reduces? (anxiety|inflammation)|relieves? (pain|inflammation))\\b", "detail": "Phrase reads as a disease claim. A food or supplement that claims to treat, cure, mitigate or prevent disease is a drug under \u00a7201(g)(1)(B), and a drug without an approved application is an unapproved new drug.", "fix": "Delete the disease claim from the label, website and marketplace copy. Use a structure/function claim only when it is substantiated and the DSHEA disclaimer is present."}, {"id": "CL-R02", "severity": "high", "title": "\u201cFDA approved\u201d claim", "citation": "FD&C Act \u00a7502(a) misleading labeling; FTC Act \u00a75", "pattern": "fda[- ]approved|approved by the fda|fda approved", "detail": "FDA does not approve dietary supplements or cosmetics; an \u201cFDA approved\u201d claim is misleading labeling.", "fix": "Remove the claim. State only what FDA actually did (e.g., a facility registration or an NDI acknowledgement) in accurate words."}, {"id": "CL-R03", "severity": "high", "title": "Ingredient FDA treats as a new dietary ingredient (NDI)", "citation": "FD&C Act \u00a7402(f)(1)(B); \u00a7413(d); 21 U.S.C. \u00a7342(f)(1)(B), \u00a7350b(d)", "pattern": "amanita muscaria|extract of amanita|saccharomyces cerevisiae s288c|ev[- ]?1 peptide|glp[- ]?1 biomimetic|tianeptine|phenibut|kratom|bromantane|noopept", "detail": "The 2026 warning letters in this pack (BioDrive, Psyched Wellness) show FDA treating labels that declare an NDI as adulterated when no safety notification backs it.", "fix": "Confirm NDI status of every dietary ingredient before printing the label; file an NDI notification or reformulate."}, {"id": "CL-R04", "severity": "high", "title": "Cancelled / delisted color additive", "citation": "FD&C Act \u00a7501(a)(4)(A); \u00a7721; 21 CFR 81.30(d)", "pattern": "ext\\.? ?d&?c ?yellow ?no\\.? ?5|ext ?d&c ?yellow ?5|ci ?11680", "detail": "CI 11680 (Ext. D&C Yellow No. 5) was delisted in 1966; the Guangdong Bisutang warning letter (CL-09) shows a sunscreen adulterated for containing it.", "fix": "Check every color additive against the FDA color-additive listing; reformulate."}, {"id": "CL-R05", "severity": "high", "title": "\u201cSupplement Facts\u201d panel not found", "kind": "absent", "citation": "FD&C Act \u00a7403(s)(2)(A); 21 CFR 101.36", "applies": ["Supplement"], "absent_pattern": "supplement facts", "detail": "A dietary supplement label must carry a Supplement Facts panel. The Nutratech letter (CL-02) shows \u00a7403 supplement labeling is enforced alongside CGMP.", "fix": "Add a Supplement Facts panel in the 21 CFR 101.36 format with serving size and % Daily Value."}, {"id": "CL-R06", "severity": "high", "title": "\u201cDrug Facts\u201d panel not found", "kind": "absent", "citation": "FD&C Act \u00a7502(a); \u00a7505G; 21 CFR 201.66", "applies": ["OTC"], "absent_pattern": "drug facts", "detail": "OTC drug labeling must use the Drug Facts format; Westwood (CL-08) and Foshan Miwei (CL-07) both turn on Drug Facts content.", "fix": "Add the Drug Facts table with active ingredients, uses, warnings, directions and inactive ingredients."}, {"id": "CL-R07", "severity": "medium", "title": "\u201cNutrition Facts\u201d panel not found", "kind": "absent", "citation": "FD&C Act \u00a7403(q); 21 CFR 101.9", "applies": ["Food"], "absent_pattern": "nutrition facts", "detail": "Most packaged foods need a Nutrition Facts panel (small-business and other exemptions exist \u2014 verify).", "fix": "Add Nutrition Facts or document the exemption that applies."}, {"id": "CL-R08", "severity": "medium", "title": "Allergen named but no \u00a7403(w) declaration found", "kind": "allergen", "citation": "FD&C Act \u00a7403(w); 21 CFR 101.1 (FALCPA)", "applies": ["Food", "Supplement"], "pattern": "\\b(milk|wheat|egg|eggs|soy|soybean|peanut|peanuts|almond|almonds|cashew|walnut|pecan|pistachio|hazelnut|sesame|shrimp|fish|shellfish|tree nuts?)\\b", "decl_pattern": "contains\\s*:|\\(\\s*(milk|wheat|egg|soy|soybean|peanut|almond|cashew|walnut|sesame|fish|shellfish)\\s*\\)", "detail": "CNC Noodle (CL-01) and Nutratech (CL-02) were both cited under \u00a7403(w) for a missing wheat / allergen declaration. A \u201cContains\u201d statement or the food source in the ingredient name is required.", "fix": "Add \u201cContains: \u2026\u201d next to the ingredient list, or put the food source in parentheses after the ingredient name."}, {"id": "CL-R09", "severity": "medium", "title": "Structure/function wording without the DSHEA disclaimer", "kind": "sf_disclaimer", "citation": "FD&C Act \u00a7403(r)(6); 21 CFR 101.93", "applies": ["Supplement"], "pattern": "\\b(supports?|maintains?|promotes?|boosts?|strengthens?|enhances?|helps?|improves?|balances?|calms?|restores?)\\b", "absent_pattern": "not (been )?evaluated by the (u\\.?s\\.? )?(food and drug administration|fda)", "detail": "A structure/function claim on a supplement needs the DSHEA disclaimer and notification within 30 days of first marketing.", "fix": "Add: \u201cThese statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.\u201d"}, {"id": "CL-R10", "severity": "medium", "title": "OTC drug label carries a structure/cosmetic claim", "citation": "FD&C Act \u00a7502(a), \u00a7502(ee); \u00a7505G; OTC Monograph M020", "applies": ["OTC"], "pattern": "promotes? collagen|reduce[sd]? hyperpigmentation|fine lines|anti[- ]?ag(ing|e)|restores? cells|plumps?|firms? the skin|stem cells?", "detail": "The Foshan Miwei letter (CL-07) treats claims such as \u201cVITAMIN B3 can reduce hyperpigmentation, & inflammation\u201d as making the ingredient an unpermitted active under OTC Monograph M020.", "fix": "Keep the Drug Facts active ingredients and claims inside the applicable OTC monograph; move cosmetic claims off drug labels or out of the product."}, {"id": "CL-R11", "severity": "medium", "title": "\u201cClinically proven\u201d / \u201cscientifically proven\u201d without a study", "citation": "FTC Act \u00a75; FTC Health Products Compliance Guidance", "applies": ["Food", "Supplement", "Cosmetic", "OTC"], "pattern": "clinically proven|clinically shown|scientifically proven|science[- ]backed|doctor recommended|#1 (supplement|brand|recommended)|miracle", "detail": "Health claims need competent and reliable scientific evidence. The TruHeight and Amare letters (CL-14, CL-15) turn on exactly this language.", "fix": "Drop the claim or attach the study it rests on: a randomized, controlled study on the same product and population."}, {"id": "CL-R12", "severity": "medium", "title": "California Prop 65 warning not found", "kind": "absent_ca", "citation": "Cal. Health & Safety Code \u00a725249.6", "requires_ca": true, "applies": ["Food", "Supplement", "Cosmetic", "OTC"], "absent_pattern": "warning|p65warnings|prop(osition)? ?65|california", "detail": "When a product is sold into California, a listed chemical (lead, DEHP, ethyl alcohol, methylene chloride, pulegone \u2026) above the safe-harbor level needs a clear and reasonable warning \u2014 see the clay-mask notice CL-16 and the PVC-bag settlement CL-17.", "fix": "Check the formula or supplier tests against the OEHHA Prop 65 list, then reformulate or add the standard warning to the label and the online listing."}, {"id": "CL-R13", "severity": "medium", "title": "Net quantity statement not found", "kind": "absent", "citation": "FD&C Act \u00a7403(e)(2); 21 CFR 101.105 (food); 21 CFR 101.36 (supplements)", "applies": ["Food", "Supplement", "Cosmetic", "OTC"], "absent_pattern": "net ?(wt|weight|contents)|\\(?\\d+(\\.\\d+)?\\s?(oz|fl\\.? ?oz|g|kg|mg|ml|l|lb|count|ct|capsules|tablets|softgels)\\b", "detail": "The net quantity of contents must appear on the principal display panel, in both metric and US customary units for food.", "fix": "Add the net quantity statement in the required units and position."}, {"id": "CL-R14", "severity": "low", "title": "\u201cNatural / organic / sugar-free / detox\u201d wording \u2014 verify", "citation": "FDA labeling; USDA National Organic Program; FTC Act \u00a75", "applies": ["Food", "Supplement", "Cosmetic", "OTC"], "pattern": "100% natural|all natural|organic|sugar[- ]?free|non[- ]?gmo|detox|superfood", "detail": "These words are not self-certifying: \u201corganic\u201d implies USDA NOP certification, \u201csugar-free\u201d has a nutrient-content definition, and \u201cdetox\u201d reads as a health claim.", "fix": "Keep the claim only if a definition, test or certificate supports it; otherwise reword."}], "passes": [{"id": "P-SF", "label": "Supplement Facts panel found", "category": "Supplement", "pattern": "supplement facts"}, {"id": "P-DF", "label": "Drug Facts panel found", "category": "OTC", "pattern": "drug facts"}, {"id": "P-NF", "label": "Nutrition Facts panel found", "category": "Food", "pattern": "nutrition facts"}, {"id": "P-CONTAINS", "label": "Allergen declaration (\u201cContains \u2026\u201d or food source in parentheses)", "category": "all", "pattern": "contains\\s*:|\\(\\s*(milk|wheat|egg|soy|soybean|peanut|almond|cashew|walnut|sesame|fish|shellfish|tree nuts?)\\s*\\)"}, {"id": "P-DSHEA", "label": "DSHEA disclaimer found (\u201cnot evaluated by the FDA\u201d)", "category": "Supplement", "pattern": "not (been )?evaluated by the (u\\.?s\\.? )?(food and drug administration|fda)"}, {"id": "P-P65", "label": "Prop 65 warning text found", "category": "all", "pattern": "p65warnings|prop(osition)? ?65|california.*warning|warning.*california"}]};
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function re(pattern) { return new RegExp(pattern, 'i'); }
+
+  var EXAMPLES = {
+    supplement: { cat: 'Supplement', ca: true, text: 'NeuroCalm REST — Dietary Supplement\nPromotes calm focus and supports healthy sleep\nCures insomnia and reduces anxiety\nClinically proven to boost serotonin by 200%\nServing size 2 capsules · 60 capsules\nIngredients: wheat, milk\nDistributed by NeuroCalm Labs, Reno NV' },
+    sunscreen: { cat: 'OTC', ca: true, text: 'GlowShield SPF 30 Face Cream\nDrug Facts: Active ingredient Titanium dioxide 5% · Helps prevent sunburn\nPromotes collagen production and reduces fine lines\nVITAMIN B3 reduces hyperpigmentation and inflammation\nPLANT-BASED STEM CELLS restore skin balance\n2 fl oz' },
+    food: { cat: 'Food', ca: false, text: "Abuelita's Hot Chocolate Mix\nIngredients: sugar, cocoa, milk powder, wheat flour\nNet wt 12 oz\nAnti-Cancer — Fights Alzheimer's\nLowers blood pressure" }
+  };
+
+  var selCat = document.getElementById('scan-cat');
+  var chkCa = document.getElementById('scan-ca');
+  var ta = document.getElementById('scan-text');
+  var scoreEl = document.getElementById('scan-score');
+  var bandEl = document.getElementById('scan-band');
+  var countEl = document.getElementById('scan-count');
+  var meterEl = document.getElementById('scan-meter');
+  var flagsEl = document.getElementById('scan-flags');
+  var passesEl = document.getElementById('scan-passes');
+
+  function scan() {
+    var text = (ta.value || '');
+    var cat = selCat.value;
+    var ca = chkCa.checked;
+    var flags = [];
+    var passes = [];
+    if (!text.trim()) {
+      scoreEl.textContent = '—';
+      bandEl.textContent = 'No label text';
+      countEl.textContent = 'Paste label text or load an example, then press “Scan label”.';
+      meterEl.style.width = '0%';
+      flagsEl.innerHTML = '';
+      passesEl.innerHTML = '';
+      return;
+    }
+    RULES.rules.forEach(function (r) {
+      if (r.applies && r.applies.indexOf(cat) === -1) return;
+      if (r.requires_ca && !ca) return;
+      var kind = r.kind || 'pattern';
+      var matched = null;
+      if (kind === 'pattern') {
+        var m = re(r.pattern).exec(text);
+        if (m) matched = m[0];
+      } else if (kind === 'absent') {
+        if (!re(r.absent_pattern).test(text)) matched = 'not found: ' + r.absent_pattern.split('|')[0];
+      } else if (kind === 'absent_ca') {
+        if (ca && !re(r.absent_pattern).test(text)) matched = 'no warning text found';
+      } else if (kind === 'allergen') {
+        var ma = re(r.pattern).exec(text);
+        if (ma && !re(r.decl_pattern).test(text)) matched = ma[0];
+      } else if (kind === 'sf_disclaimer') {
+        var ms = re(r.pattern).exec(text);
+        if (ms && !re(r.absent_pattern).test(text)) matched = ms[0];
+      }
+      if (matched !== null) flags.push({ rule: r, matched: matched });
+    });
+    RULES.passes.forEach(function (p) {
+      if (p.category !== 'all' && p.category !== cat) return;
+      if (re(p.pattern).test(text)) passes.push(p.label);
+    });
+
+    var weights = { high: 30, medium: 12, low: 5 };
+    var score = 0;
+    var cnt = { high: 0, medium: 0, low: 0 };
+    flags.forEach(function (f) { score += weights[f.rule.severity] || 0; cnt[f.rule.severity] += 1; });
+    if (score > 100) score = 100;
+    var band, color;
+    if (flags.length === 0) { band = 'No flag — still verify'; color = '#2F6B4F'; }
+    else if (score < 30) { band = 'Low flag load'; color = '#2F6B4F'; }
+    else if (score < 65) { band = 'Elevated — review before print'; color = '#B07A12'; }
+    else { band = 'High — do not print as-is'; color = '#A8481F'; }
+    scoreEl.textContent = String(score);
+    bandEl.textContent = band;
+    countEl.textContent = flags.length + ' flags · ' + cnt.high + ' high · ' + cnt.medium + ' medium · ' + cnt.low + ' low · ' + passes.length + ' panel checks passed';
+    meterEl.style.width = Math.max(flags.length ? 8 : 0, score) + '%';
+    meterEl.style.background = color;
+
+    var html = '';
+    flags.forEach(function (f) {
+      var r = f.rule;
+      html += '<div class="flag flag-' + r.severity + '">' +
+        '<div class="flag-head"><span class="flag-id">' + esc(r.id) + '</span>' +
+        '<span class="flag-title">' + esc(r.title) + '</span>' +
+        '<span class="flag-sev">' + esc(r.severity) + '</span></div>' +
+        '<div class="flag-cite">' + esc(r.citation) + '</div>' +
+        '<div class="flag-match">matched: ' + esc(f.matched) + '</div>' +
+        '<p class="flag-detail">' + esc(r.detail) + '</p>' +
+        '<p class="flag-fix"><strong>Fix:</strong> ' + esc(r.fix) + '</p>' +
+        '</div>';
+    });
+    if (!flags.length) {
+      html = '<p class="flag-detail" style="padding:10px 0">No rule in this demo fired. That is not a clearance — check the layout, fonts and placement against the official guidance.</p>';
+    }
+    flagsEl.innerHTML = html;
+    if (passes.length) {
+      passesEl.innerHTML = '<p class="passes-title">Checks passed (' + passes.length + ')</p><ul class="pass-list">' +
+        passes.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
+    } else {
+      passesEl.innerHTML = '';
+    }
+    window.__clearLabelLastScan = { flags: flags.length, score: score, band: band, passes: passes.length };
+  }
+
+  document.getElementById('scan-btn').addEventListener('click', scan);
+  document.getElementById('scan-clear').addEventListener('click', function () {
+    ta.value = ''; flagsEl.innerHTML = ''; passesEl.innerHTML = '';
+    scoreEl.textContent = '—'; bandEl.textContent = 'No label scanned yet';
+    countEl.textContent = 'Paste label text and press “Scan label”.'; meterEl.style.width = '0%';
+    window.__clearLabelLastScan = null;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.ex-btn'), function (b) {
+    b.addEventListener('click', function () {
+      var ex = EXAMPLES[b.getAttribute('data-example')];
+      if (!ex) return;
+      ta.value = ex.text; selCat.value = ex.cat; chkCa.checked = ex.ca;
+      scan();
+    });
+  });
+
+  // ---------- radar board filters ----------
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#rec-board .rec'));
+  var search = document.getElementById('rec-search');
+  var countRec = document.getElementById('rec-count');
+  var empty = document.getElementById('rec-empty');
+  var catBtns = Array.prototype.slice.call(document.querySelectorAll('.cat-chip:not(.ag-chip)'));
+  var agBtns = Array.prototype.slice.call(document.querySelectorAll('.ag-chip'));
+  var activeCat = 'all', activeAg = 'all';
+
+  function apply() {
+    var term = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = true;
+      if (activeCat !== 'all' && c.getAttribute('data-cat') !== activeCat) ok = false;
+      if (ok && activeAg !== 'all' && c.getAttribute('data-agency') !== activeAg) ok = false;
+      if (ok && term && (c.getAttribute('data-search') || '').indexOf(term) === -1) ok = false;
+      c.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    countRec.textContent = 'Showing ' + shown + ' of ' + cards.length + ' records';
+    if (empty) empty.hidden = shown !== 0;
+    window.__clearLabelLastFilter = { shown: shown, cat: activeCat, agency: activeAg, term: term };
+  }
+  catBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      catBtns.forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('is-active'); b.setAttribute('aria-pressed', 'true');
+      activeCat = b.getAttribute('data-cat'); apply();
+    });
+  });
+  agBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      agBtns.forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('is-active'); b.setAttribute('aria-pressed', 'true');
+      activeAg = b.getAttribute('data-agency'); apply();
+    });
+  });
+  search.addEventListener('input', apply);
+  apply();
+})();
+</script>
+</body>
+</html>

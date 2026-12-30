@@ -1,0 +1,80 @@
+RecallWatch Legal — source HTTP verification log
+Measured: 2026-12-30 14:28 KST  |  method: curl -sS -L --max-time 45 -A 'Mozilla/5.0 (compatible; RecallWatchResearch/1.0)'
+TOTAL 70 URLs  |  HTTP 200 verified: 60  |  non-200 (recorded, not counted): 10
+
+=== VERIFIED — HTTP 200 (60) ===
+[01] 200  api    CPSC Recalls API — December 2026 window (39 recalls)  126293B  https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=12/01/2026&RecallDateEnd=12/30/2026
+[02] 200  api    CPSC Recalls API — full-year 2026 window (576 recalls)  1761282B  https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=01/01/2026&RecallDateEnd=12/30/2026
+[03] 200  api    CPSC Recalls API — by RecallID=11101  3384B  https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallID=11101
+[04] 200  api    CPSC Recalls API — XML format, RecallID=11101  3949B  https://www.saferproducts.gov/RestWebServices/Recall?format=xml&RecallID=11101
+[05] 200  api    CPSC Recalls API — RecallNumber=27141  4518B  https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallNumber=27141
+[06] 200  api    CPSC Recalls API — RecallNumber=27122  3954B  https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallNumber=27122
+[07] 200  api    CPSC Recalls API — RecallNumber=27137  3384B  https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallNumber=27137
+[08] 200  api    CPSC Recalls API — RecallNumber=27139  2438B  https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallNumber=27139
+[09] 200  api    CPSC Recalls API — RecallNumber=27146  2468B  https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallNumber=27146
+[10] 200  api    CPSC Recalls API — RecallNumber=27125  3370B  https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallNumber=27125
+[11] 200  api    CPSC Recalls API — RecallNumber=27152  3199B  https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallNumber=27152
+[12] 200  api    openFDA Food Enforcement API — latest 1 (sort report_date desc)  1415B  https://api.fda.gov/food/enforcement.json?limit=1&sort=report_date:desc
+[13] 200  api    openFDA Drug Enforcement API — latest 1  1319B  https://api.fda.gov/drug/enforcement.json?limit=1&sort=report_date:desc
+[14] 200  api    openFDA Device Enforcement API — latest 1  2137B  https://api.fda.gov/device/enforcement.json?limit=1&sort=report_date:desc
+[15] 200  api    openFDA Food Enforcement — report_date 2026 window, limit 1  1580B  https://api.fda.gov/food/enforcement.json?search=report_date:%5B20260101+TO+20261231%5D&limit=1
+[16] 200  api    openFDA Drug Enforcement — report_date 2026 window, limit 1  1294B  https://api.fda.gov/drug/enforcement.json?search=report_date:%5B20260101+TO+20261231%5D&limit=1
+[17] 200  api    openFDA Device Enforcement — report_date 2026 window, limit 1  1573B  https://api.fda.gov/device/enforcement.json?search=report_date:%5B20260101+TO+20261231%5D&limit=1
+[18] 200  api    openFDA Food enforcement — recall_number H-0273-2027  1454B  https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0273-2027%22
+[19] 200  api    openFDA Food enforcement — recall_number H-0276-2027  1468B  https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0276-2027%22
+[20] 200  api    openFDA Food enforcement — recall_number H-0285-2027  1257B  https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0285-2027%22
+[21] 200  api    openFDA Food enforcement — recall_number H-0289-2027  1919B  https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0289-2027%22
+[22] 200  api    openFDA Drug enforcement — recall_number D-0202-2027  3028B  https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0202-2027%22
+[23] 200  api    openFDA Drug enforcement — recall_number D-0199-2027  2458B  https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0199-2027%22
+[24] 200  api    openFDA Drug enforcement — recall_number D-0225-2027  1315B  https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0225-2027%22
+[25] 200  api    openFDA Device enforcement — recall_number Z-0635-2027  2133B  https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0635-2027%22
+[26] 200  api    openFDA Device enforcement — recall_number Z-0611-2027  115738B  https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0611-2027%22
+[27] 200  api    openFDA Device enforcement — recall_number Z-0596-2027  1568B  https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0596-2027%22
+[28] 200  api    NHTSA recallsByVehicle — 2025 Ram 1500  10912B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&model=1500&modelYear=2025
+[29] 200  api    NHTSA recallsByVehicle — 2025 Ford Explorer  23762B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=explorer&modelYear=2025
+[30] 200  api    NHTSA recallsByVehicle — 2026 Ford F-150  9044B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=f-150&modelYear=2026
+[31] 200  api    NHTSA recallsByVehicle — 2026 Ram 1500  11507B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&model=1500&modelYear=2026
+[32] 200  api    NHTSA recallsByVehicle — 2025 Chrysler Pacifica  9715B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=chrysler&model=pacifica&modelYear=2025
+[33] 200  api    NHTSA recallsByVehicle — 2025 Toyota Tacoma  6011B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=tacoma&modelYear=2025
+[34] 200  api    NHTSA recallsByVehicle — 2025 Ford Bronco  20491B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=bronco&modelYear=2025
+[35] 200  api    NHTSA recallsByVehicle — 2025 Jeep Wrangler  4963B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=jeep&model=wrangler&modelYear=2025
+[36] 200  api    NHTSA recallsByVehicle — 2024 Ford F-150 (coverage check)  13472B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=f-150&modelYear=2024
+[37] 200  api    NHTSA recallsByVehicle — 2024 Honda Accord (coverage check)  3612B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=honda&model=accord&modelYear=2024
+[38] 200  api    NHTSA recallsByVehicle — 2025 Kia Telluride (coverage check)  3080B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=kia&model=telluride&modelYear=2025
+[39] 200  api    NHTSA recallsByVehicle — 2025 Toyota RAV4 (coverage check)  3678B  https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=rav4&modelYear=2025
+[40] 200  api    NHTSA API root  2693B  https://api.nhtsa.gov/
+[41] 200  docs   openFDA — Food enforcement API docs  129341B  https://open.fda.gov/apis/food/enforcement/
+[42] 200  docs   openFDA — Drug enforcement API docs  130945B  https://open.fda.gov/apis/drug/enforcement/
+[43] 200  docs   openFDA — Device enforcement API docs  129029B  https://open.fda.gov/apis/device/enforcement/
+[44] 200  docs   openFDA — APIs overview  118716B  https://open.fda.gov/apis/
+[45] 200  docs   openFDA — License (public domain / CC0)  123044B  https://open.fda.gov/license/
+[46] 200  docs   openFDA — Terms of service  130936B  https://open.fda.gov/terms/
+[47] 200  docs   openFDA — Home  120525B  https://open.fda.gov/
+[48] 200  docs   openFDA — Data downloads  125043B  https://open.fda.gov/data/downloads/
+[49] 200  legal  FDA Recall Enforcement Reports search (iRES)  52382B  https://www.accessdata.fda.gov/scripts/ires/
+[50] 200  legal  CFPB Enforcement Actions  180785B  https://www.consumerfinance.gov/enforcement/actions/
+[51] 200  legal  CFPB Enforcement overview  146015B  https://www.consumerfinance.gov/enforcement/
+[52] 200  legal  U.S. Courts (uscourts.gov)  227223B  https://www.uscourts.gov/
+[53] 200  legal  PACER (federal court records portal)  48206B  https://pacer.uscourts.gov/
+[54] 200  legal  U.S. Department of Justice  104701B  https://www.justice.gov/
+[55] 200  legal  FTC Do Not Call registry (donotcall.gov)  6252B  https://www.donotcall.gov/
+[56] 200  legal  CourtListener — home  56135B  https://www.courtlistener.com/
+[57] 200  legal  CourtListener — REST API root (v4)  3756B  https://www.courtlistener.com/api/rest/v4/
+[58] 200  legal  CourtListener — public opinion search for 'class action'  197557B  https://www.courtlistener.com/?q=class+action&type=r
+[59] 200  legal  ClassAction.org — home  86050B  https://www.classaction.org/
+[60] 200  legal  ClassAction.org — news  75748B  https://www.classaction.org/news
+
+=== NON-200 — bot-blocked / auth-required (recorded honestly, excluded from verified count) ===
+[61] 403  blocked_bot  cpsc.gov — Recalls page (HTML)  — HTTP 403 from bot protection (curl blocked)  — https://www.cpsc.gov/Recalls  -> https://www.cpsc.gov/Recalls
+[62] 403  blocked_bot  cpsc.gov — CPSC Recalls API documentation page  — HTTP 403 from bot protection (curl blocked)  — https://www.cpsc.gov/Recalls/CPSC-Recalls-API  -> https://www.cpsc.gov/Recalls/CPSC-Recalls-API
+[63] 403  blocked_bot  saferproducts.gov — home  — HTTP 403 from bot protection (curl blocked)  — https://www.saferproducts.gov/  -> https://www.saferproducts.gov/
+[64] 403  blocked_bot  nhtsa.gov — Recalls page  — HTTP 403 from bot protection (curl blocked)  — https://www.nhtsa.gov/recalls  -> https://www.nhtsa.gov/recalls
+[65] 403  blocked_bot  nhtsa.gov — Datasets and APIs page  — HTTP 403 from bot protection (curl blocked)  — https://www.nhtsa.gov/nhtsa-datasets-and-apis  -> https://www.nhtsa.gov/nhtsa-datasets-and-apis
+[66] 403  blocked_bot  nhtsa.gov — recall detail (nhtsaId=26V807000)  — HTTP 403 from bot protection (curl blocked)  — https://www.nhtsa.gov/recalls?nhtsaId=26V807000  -> https://www.nhtsa.gov/recalls?nhtsaId=26V807000
+[67] 404  blocked_bot  fda.gov — Recalls, Market Withdrawals & Safety Alerts page  — anti-bot apology page (HTTP 404)  — https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts  -> https://www.fda.gov/apology_objects/abuse-detection-apology.html
+[68] 401  auth_required  CourtListener API v4 full-text search (needs token)  — API token required  — https://www.courtlistener.com/api/rest/v4/search/?q=class%20action%20recall&type=r  -> https://www.courtlistener.com/api/rest/v4/search/?q=class%20action%20recall&type=r
+[69] 403  blocked_bot  topclassactions.com — home  — HTTP 403 from bot protection (curl blocked)  — https://topclassactions.com/  -> https://topclassactions.com/
+[70] 403  blocked_bot  classactions.justia.com — home  — HTTP 403 from bot protection (curl blocked)  — https://classactions.justia.com/  -> https://www.justia.com/
+
+Note: the non-200 pages are the human HTML front-ends of the same agencies whose JSON APIs above return 200.
+      They are listed for transparency only and are not counted toward the 20+ verified sources.

@@ -1,0 +1,224 @@
+{
+  "pack": "ClearLabel Radar — MVP Pack 01",
+  "generated_at_kst": "2026-12-31 08:26 KST",
+  "note": "Client-side demo rules written from the 2026 records in this pack and the FDA/FTC/Prop 65 pages in data/sources-http-status.json. Not legal advice.",
+  "rules": [
+    {
+      "id": "CL-R01",
+      "severity": "high",
+      "title": "Disease / drug claim",
+      "citation": "FD&C Act §201(g)(1)(B); §505(a); §502(f)(1)",
+      "pattern": "(cures?|treats?|treatment for|prevents?|diagnos\\w*|mitigat\\w*|reverses?|heals?|anti[- ]?cancer|anti[- ]?diabetic|anti[- ]?microbial|fights? (cancer|alzheimer\\w*|parkinson\\w*)|lowers? (blood pressure|cholesterol)|reduces? (anxiety|inflammation)|relieves? (pain|inflammation))\\b",
+      "detail": "Phrase reads as a disease claim. A food or supplement that claims to treat, cure, mitigate or prevent disease is a drug under §201(g)(1)(B), and a drug without an approved application is an unapproved new drug.",
+      "fix": "Delete the disease claim from the label, website and marketplace copy. Use a structure/function claim only when it is substantiated and the DSHEA disclaimer is present."
+    },
+    {
+      "id": "CL-R02",
+      "severity": "high",
+      "title": "“FDA approved” claim",
+      "citation": "FD&C Act §502(a) misleading labeling; FTC Act §5",
+      "pattern": "fda[- ]approved|approved by the fda|fda approved",
+      "detail": "FDA does not approve dietary supplements or cosmetics; an “FDA approved” claim is misleading labeling.",
+      "fix": "Remove the claim. State only what FDA actually did (e.g., a facility registration or an NDI acknowledgement) in accurate words."
+    },
+    {
+      "id": "CL-R03",
+      "severity": "high",
+      "title": "Ingredient FDA treats as a new dietary ingredient (NDI)",
+      "citation": "FD&C Act §402(f)(1)(B); §413(d); 21 U.S.C. §342(f)(1)(B), §350b(d)",
+      "pattern": "amanita muscaria|extract of amanita|saccharomyces cerevisiae s288c|ev[- ]?1 peptide|glp[- ]?1 biomimetic|tianeptine|phenibut|kratom|bromantane|noopept",
+      "detail": "The 2026 warning letters in this pack (BioDrive, Psyched Wellness) show FDA treating labels that declare an NDI as adulterated when no safety notification backs it.",
+      "fix": "Confirm NDI status of every dietary ingredient before printing the label; file an NDI notification or reformulate."
+    },
+    {
+      "id": "CL-R04",
+      "severity": "high",
+      "title": "Cancelled / delisted color additive",
+      "citation": "FD&C Act §501(a)(4)(A); §721; 21 CFR 81.30(d)",
+      "pattern": "ext\\.? ?d&?c ?yellow ?no\\.? ?5|ext ?d&c ?yellow ?5|ci ?11680",
+      "detail": "CI 11680 (Ext. D&C Yellow No. 5) was delisted in 1966; the Guangdong Bisutang warning letter (CL-09) shows a sunscreen adulterated for containing it.",
+      "fix": "Check every color additive against the FDA color-additive listing; reformulate."
+    },
+    {
+      "id": "CL-R05",
+      "severity": "high",
+      "title": "“Supplement Facts” panel not found",
+      "kind": "absent",
+      "citation": "FD&C Act §403(s)(2)(A); 21 CFR 101.36",
+      "applies": [
+        "Supplement"
+      ],
+      "absent_pattern": "supplement facts",
+      "detail": "A dietary supplement label must carry a Supplement Facts panel. The Nutratech letter (CL-02) shows §403 supplement labeling is enforced alongside CGMP.",
+      "fix": "Add a Supplement Facts panel in the 21 CFR 101.36 format with serving size and % Daily Value."
+    },
+    {
+      "id": "CL-R06",
+      "severity": "high",
+      "title": "“Drug Facts” panel not found",
+      "kind": "absent",
+      "citation": "FD&C Act §502(a); §505G; 21 CFR 201.66",
+      "applies": [
+        "OTC"
+      ],
+      "absent_pattern": "drug facts",
+      "detail": "OTC drug labeling must use the Drug Facts format; Westwood (CL-08) and Foshan Miwei (CL-07) both turn on Drug Facts content.",
+      "fix": "Add the Drug Facts table with active ingredients, uses, warnings, directions and inactive ingredients."
+    },
+    {
+      "id": "CL-R07",
+      "severity": "medium",
+      "title": "“Nutrition Facts” panel not found",
+      "kind": "absent",
+      "citation": "FD&C Act §403(q); 21 CFR 101.9",
+      "applies": [
+        "Food"
+      ],
+      "absent_pattern": "nutrition facts",
+      "detail": "Most packaged foods need a Nutrition Facts panel (small-business and other exemptions exist — verify).",
+      "fix": "Add Nutrition Facts or document the exemption that applies."
+    },
+    {
+      "id": "CL-R08",
+      "severity": "medium",
+      "title": "Allergen named but no §403(w) declaration found",
+      "kind": "allergen",
+      "citation": "FD&C Act §403(w); 21 CFR 101.1 (FALCPA)",
+      "applies": [
+        "Food",
+        "Supplement"
+      ],
+      "pattern": "\\b(milk|wheat|egg|eggs|soy|soybean|peanut|peanuts|almond|almonds|cashew|walnut|pecan|pistachio|hazelnut|sesame|shrimp|fish|shellfish|tree nuts?)\\b",
+      "decl_pattern": "contains\\s*:|\\(\\s*(milk|wheat|egg|soy|soybean|peanut|almond|cashew|walnut|sesame|fish|shellfish)\\s*\\)",
+      "detail": "CNC Noodle (CL-01) and Nutratech (CL-02) were both cited under §403(w) for a missing wheat / allergen declaration. A “Contains” statement or the food source in the ingredient name is required.",
+      "fix": "Add “Contains: …” next to the ingredient list, or put the food source in parentheses after the ingredient name."
+    },
+    {
+      "id": "CL-R09",
+      "severity": "medium",
+      "title": "Structure/function wording without the DSHEA disclaimer",
+      "kind": "sf_disclaimer",
+      "citation": "FD&C Act §403(r)(6); 21 CFR 101.93",
+      "applies": [
+        "Supplement"
+      ],
+      "pattern": "\\b(supports?|maintains?|promotes?|boosts?|strengthens?|enhances?|helps?|improves?|balances?|calms?|restores?)\\b",
+      "absent_pattern": "not (been )?evaluated by the (u\\.?s\\.? )?(food and drug administration|fda)",
+      "detail": "A structure/function claim on a supplement needs the DSHEA disclaimer and notification within 30 days of first marketing.",
+      "fix": "Add: “These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.”"
+    },
+    {
+      "id": "CL-R10",
+      "severity": "medium",
+      "title": "OTC drug label carries a structure/cosmetic claim",
+      "citation": "FD&C Act §502(a), §502(ee); §505G; OTC Monograph M020",
+      "applies": [
+        "OTC"
+      ],
+      "pattern": "promotes? collagen|reduce[sd]? hyperpigmentation|fine lines|anti[- ]?ag(ing|e)|restores? cells|plumps?|firms? the skin|stem cells?",
+      "detail": "The Foshan Miwei letter (CL-07) treats claims such as “VITAMIN B3 can reduce hyperpigmentation, & inflammation” as making the ingredient an unpermitted active under OTC Monograph M020.",
+      "fix": "Keep the Drug Facts active ingredients and claims inside the applicable OTC monograph; move cosmetic claims off drug labels or out of the product."
+    },
+    {
+      "id": "CL-R11",
+      "severity": "medium",
+      "title": "“Clinically proven” / “scientifically proven” without a study",
+      "citation": "FTC Act §5; FTC Health Products Compliance Guidance",
+      "applies": [
+        "Food",
+        "Supplement",
+        "Cosmetic",
+        "OTC"
+      ],
+      "pattern": "clinically proven|clinically shown|scientifically proven|science[- ]backed|doctor recommended|#1 (supplement|brand|recommended)|miracle",
+      "detail": "Health claims need competent and reliable scientific evidence. The TruHeight and Amare letters (CL-14, CL-15) turn on exactly this language.",
+      "fix": "Drop the claim or attach the study it rests on: a randomized, controlled study on the same product and population."
+    },
+    {
+      "id": "CL-R12",
+      "severity": "medium",
+      "title": "California Prop 65 warning not found",
+      "kind": "absent_ca",
+      "citation": "Cal. Health & Safety Code §25249.6",
+      "requires_ca": true,
+      "applies": [
+        "Food",
+        "Supplement",
+        "Cosmetic",
+        "OTC"
+      ],
+      "absent_pattern": "warning|p65warnings|prop(osition)? ?65|california",
+      "detail": "When a product is sold into California, a listed chemical (lead, DEHP, ethyl alcohol, methylene chloride, pulegone …) above the safe-harbor level needs a clear and reasonable warning — see the clay-mask notice CL-16 and the PVC-bag settlement CL-17.",
+      "fix": "Check the formula or supplier tests against the OEHHA Prop 65 list, then reformulate or add the standard warning to the label and the online listing."
+    },
+    {
+      "id": "CL-R13",
+      "severity": "medium",
+      "title": "Net quantity statement not found",
+      "kind": "absent",
+      "citation": "FD&C Act §403(e)(2); 21 CFR 101.105 (food); 21 CFR 101.36 (supplements)",
+      "applies": [
+        "Food",
+        "Supplement",
+        "Cosmetic",
+        "OTC"
+      ],
+      "absent_pattern": "net ?(wt|weight|contents)|\\(?\\d+(\\.\\d+)?\\s?(oz|fl\\.? ?oz|g|kg|mg|ml|l|lb|count|ct|capsules|tablets|softgels)\\b",
+      "detail": "The net quantity of contents must appear on the principal display panel, in both metric and US customary units for food.",
+      "fix": "Add the net quantity statement in the required units and position."
+    },
+    {
+      "id": "CL-R14",
+      "severity": "low",
+      "title": "“Natural / organic / sugar-free / detox” wording — verify",
+      "citation": "FDA labeling; USDA National Organic Program; FTC Act §5",
+      "applies": [
+        "Food",
+        "Supplement",
+        "Cosmetic",
+        "OTC"
+      ],
+      "pattern": "100% natural|all natural|organic|sugar[- ]?free|non[- ]?gmo|detox|superfood",
+      "detail": "These words are not self-certifying: “organic” implies USDA NOP certification, “sugar-free” has a nutrient-content definition, and “detox” reads as a health claim.",
+      "fix": "Keep the claim only if a definition, test or certificate supports it; otherwise reword."
+    }
+  ],
+  "passes": [
+    {
+      "id": "P-SF",
+      "label": "Supplement Facts panel found",
+      "category": "Supplement",
+      "pattern": "supplement facts"
+    },
+    {
+      "id": "P-DF",
+      "label": "Drug Facts panel found",
+      "category": "OTC",
+      "pattern": "drug facts"
+    },
+    {
+      "id": "P-NF",
+      "label": "Nutrition Facts panel found",
+      "category": "Food",
+      "pattern": "nutrition facts"
+    },
+    {
+      "id": "P-CONTAINS",
+      "label": "Allergen declaration (“Contains …” or food source in parentheses)",
+      "category": "all",
+      "pattern": "contains\\s*:|\\(\\s*(milk|wheat|egg|soy|soybean|peanut|almond|cashew|walnut|sesame|fish|shellfish|tree nuts?)\\s*\\)"
+    },
+    {
+      "id": "P-DSHEA",
+      "label": "DSHEA disclaimer found (“not evaluated by the FDA”)",
+      "category": "Supplement",
+      "pattern": "not (been )?evaluated by the (u\\.?s\\.? )?(food and drug administration|fda)"
+    },
+    {
+      "id": "P-P65",
+      "label": "Prop 65 warning text found",
+      "category": "all",
+      "pattern": "p65warnings|prop(osition)? ?65|california.*warning|warning.*california"
+    }
+  ]
+}

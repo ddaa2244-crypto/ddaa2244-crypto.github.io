@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PermitBoard — Commercial permit &amp; change-of-use signals · Sample tracking board</title>
+<meta name="description" content="PermitBoard is a weekly commercial building permit and change-of-use feed for U.S. cities, built from official municipal Open Data. Sample board: 15 live records from 7 cities, retrieved 2026-12-30 KST.">
+<meta property="og:title" content="PermitBoard — Commercial permit &amp; change-of-use signals">
+<meta property="og:description" content="Sample tracking board: 15 real commercial permit records from 7 U.S. cities, retrieved 2026-12-30 KST, each with the exact API query URL.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/permitboard/">
+<meta property="og:site_name" content="PermitBoard">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/permitboard/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "#webpage",
+      "name": "PermitBoard \u2014 commercial permit & change-of-use signals (Sample tracking board)",
+      "description": "Sample tracking board of 15 commercial building permit records from 7 U.S. city Open Data APIs, retrieved 2026-12-30 KST.",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-30",
+      "about": {
+        "@id": "#dataset"
+      },
+      "url": "https://ddaa2244-crypto.github.io/permitboard/"
+    },
+    {
+      "@type": "Dataset",
+      "@id": "#dataset",
+      "name": "PermitBoard sample tracking board \u2014 15 commercial permit records",
+      "description": "15 commercial building permit and change-of-use records (New York, Chicago, Austin, San Francisco, Seattle, Los Angeles, Dallas) retrieved from official municipal Socrata Open Data APIs on 2026-12-30 KST.",
+      "temporalCoverage": "2026-12-17/2026-12-28",
+      "spatialCoverage": [
+        "New York, NY",
+        "Chicago, IL",
+        "Austin, TX",
+        "San Francisco, CA",
+        "Seattle, WA",
+        "Los Angeles, CA",
+        "Dallas, TX"
+      ],
+      "datePublished": "2026-12-30",
+      "creator": {
+        "@type": "Organization",
+        "name": "PermitBoard"
+      },
+      "isBasedOn": [
+        {
+          "@type": "Dataset",
+          "name": "DOB NOW: Build \u2013 Approved Permits",
+          "url": "https://data.cityofnewyork.us/d/rbx6-tga4"
+        },
+        {
+          "@type": "Dataset",
+          "name": "Building Permits \u2014 Chicago",
+          "url": "https://data.cityofchicago.org/d/ydr8-5enu"
+        },
+        {
+          "@type": "Dataset",
+          "name": "Issued Construction Permits \u2014 Austin",
+          "url": "https://data.austintexas.gov/d/3syk-w9eu"
+        },
+        {
+          "@type": "Dataset",
+          "name": "Building Permits \u2014 San Francisco",
+          "url": "https://data.sfgov.org/d/i98e-djp9"
+        },
+        {
+          "@type": "Dataset",
+          "name": "Building Permits \u2014 Seattle",
+          "url": "https://data.seattle.gov/d/76t5-zqzr"
+        },
+        {
+          "@type": "Dataset",
+          "name": "Building and Safety \u2013 Building Permits Issued from 2020 to Present \u2014 Los Angeles",
+          "url": "https://data.lacity.org/d/pi9x-tg5x"
+        },
+        {
+          "@type": "Dataset",
+          "name": "Building Permits \u2014 Dallas",
+          "url": "https://www.dallasopendata.com/d/e7gq-4sah"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where do these records come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each record is pulled from the official municipal Open Data API (Socrata/SODA) of its city: New York, Chicago, Austin, San Francisco, Seattle, Los Angeles or Dallas. The dataset name, dataset ID and the exact API query URL are printed on every row of the board."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this a contact list with owner phone numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. PermitBoard is a public-record signal feed. Personal contact fields that some datasets contain (owner names, applicant names, permittee phone numbers, contact names) are excluded from this pack. You work from the permit, the address and the stated scope."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fresh is the data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When this sample was retrieved on 2026-12-30 KST, six of the seven permit datasets reported a rows-updated timestamp within the previous 24 hours; Los Angeles was about 33 hours old. Freshness follows each agency's publication schedule and is not an SLA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the declared value the real construction cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Values shown are the owner-filed estimate (New York estimated_job_costs, San Francisco estimated_cost, Seattle estprojectcost) or reported cost (Chicago reported_cost) or valuation (Los Angeles). Austin and Dallas rows in this sample carry no value field."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this legal, zoning or investment advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a research aid built from public records. Verify every record against the agency portal before you rely on it for a transaction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I cancel the pilot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 3-week pilot is free and has nothing to cancel. After it, the planned price is $950 per month per team, billed monthly, with no annual lock-in."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --paper:#f4f1ea; --ink:#13171e; --muted:#5d6470; --line:#d8d2c4; --card:#fffdf8;
+  --night:#101722; --night-2:#182231; --accent:#d9480f; --accent-soft:#ffedd5;
+  --blue:#1d4ed8; --blue-soft:#dbeafe; --teal:#0f766e; --teal-soft:#ccfbf1;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.55; font-size:16px; }
+a { color:#1a4fa0; }
+code { font-family:var(--mono); font-size:.86em; background:#ece7da; padding:1px 5px; border-radius:4px; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 28px; }
+
+/* hero */
+.hero { background:var(--night); color:#f3efe4; padding:56px 0 46px; border-bottom:4px solid var(--accent); }
+.hero .kicker { font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#f0a97a; margin:0 0 16px; }
+.hero h1 { font-family:var(--serif); font-weight:600; font-size:54px; line-height:1.06; letter-spacing:-.01em; margin:0 0 18px; max-width:860px; }
+.hero p.lede { font-size:19px; color:#c7cdd6; max-width:760px; margin:0 0 28px; }
+.hero .cta { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:32px; }
+.btn { display:inline-block; text-decoration:none; font-weight:650; font-size:15px; padding:12px 18px; border-radius:8px; border:1px solid transparent; }
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-primary:hover { background:#b83a0a; }
+.btn-ghost { border-color:#3a4759; color:#e9edf3; }
+.btn-ghost:hover { border-color:#7b8aa0; }
+.stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; border-top:1px solid #2a3546; }
+.stat { padding:16px 18px 4px 0; }
+.stat .n { font-family:var(--mono); font-size:26px; color:#fff; display:block; }
+.stat .l { font-size:12px; color:#93a0b3; text-transform:uppercase; letter-spacing:.08em; }
+
+/* toc */
+nav.toc { position:sticky; top:0; z-index:20; background:rgba(244,241,234,.96); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+nav.toc ol { list-style:none; margin:0 auto; padding:10px 28px; max-width:1180px; display:flex; flex-wrap:wrap; gap:6px 4px; align-items:center; }
+nav.toc .toc-label { font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-right:8px; }
+nav.toc a { display:inline-block; text-decoration:none; color:var(--ink); font-size:13.5px; padding:6px 10px; border-radius:999px; border:1px solid transparent; }
+nav.toc a:hover { border-color:var(--line); background:var(--card); }
+nav.toc a .num { font-family:var(--mono); font-size:11px; color:var(--accent); margin-right:5px; }
+
+/* sections */
+main { padding:8px 0 40px; }
+section { padding:46px 0 8px; border-bottom:1px solid var(--line); }
+section:last-of-type { border-bottom:0; }
+h2 { font-family:var(--serif); font-weight:600; font-size:34px; line-height:1.15; margin:0 0 10px; letter-spacing:-.005em; scroll-margin-top:76px; }
+h2 .idx { font-family:var(--mono); font-size:13px; color:var(--accent); vertical-align:middle; margin-right:10px; letter-spacing:.08em; }
+p.dek { font-size:18px; color:#3d434d; max-width:820px; margin:0 0 22px; }
+h3 { font-size:17px; margin:0 0 6px; }
+.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:22px 0 18px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 20px 18px; }
+.card p { margin:0; color:#3d434d; font-size:15px; }
+.card .tag { display:inline-block; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:999px; margin-bottom:10px; }
+.tag-change_of_use { background:var(--accent-soft); color:#9a3412; }
+.tag-alteration_ti { background:var(--blue-soft); color:#1e40af; }
+.tag-enlargement { background:var(--teal-soft); color:#115e59; }
+
+/* board */
+.board { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 1px 0 rgba(0,0,0,.03); }
+.toolbar { display:flex; flex-wrap:wrap; gap:10px; padding:16px; border-bottom:1px solid var(--line); background:#f9f6ee; align-items:center; }
+.toolbar label { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+.toolbar input[type=search], .toolbar select { font:inherit; font-size:14px; padding:8px 10px; border:1px solid #c9c2b2; border-radius:8px; background:#fff; color:var(--ink); min-height:38px; }
+.toolbar input[type=search] { width:260px; }
+.toolbar .grow { flex:1 1 260px; }
+.toolbar .reset { font:inherit; font-size:13px; padding:9px 12px; border-radius:8px; border:1px solid #c9c2b2; background:#fff; cursor:pointer; }
+.board-summary { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 16px; border-bottom:1px solid var(--line); font-size:13px; color:var(--muted); }
+.board-summary strong { color:var(--ink); }
+.records { display:block; }
+details.rec { border-bottom:1px solid #e7e2d6; }
+details.rec:last-child { border-bottom:0; }
+details.rec > summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:104px minmax(0,1fr) 168px 116px 20px; gap:14px; align-items:start; padding:14px 16px; }
+details.rec > summary::-webkit-details-marker { display:none; }
+details.rec > summary:hover { background:#f8f4e9; }
+details.rec[open] > summary { background:#f8f4e9; }
+.c-city { display:flex; flex-direction:column; gap:5px; }
+.badge { display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.05em; padding:3px 7px; border-radius:5px; white-space:nowrap; }
+.badge-city { background:var(--night); color:#f6f1e5; align-self:flex-start; }
+.badge-change_of_use { background:var(--accent-soft); color:#9a3412; border:1px solid #fdba74; }
+.badge-alteration_ti { background:var(--blue-soft); color:#1e40af; border:1px solid #93c5fd; }
+.badge-enlargement { background:var(--teal-soft); color:#115e59; border:1px solid #5eead4; }
+.date { font-family:var(--mono); font-size:12px; color:var(--muted); }
+.c-main { min-width:0; display:flex; flex-direction:column; gap:2px; }
+.addr { font-weight:700; font-size:15.5px; }
+.pno { font-family:var(--mono); font-size:12px; color:var(--muted); }
+.snippet { font-size:13.5px; color:#4a505b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.c-tags { display:flex; flex-direction:column; gap:5px; align-items:flex-start; }
+.sector { font-size:12.5px; color:var(--muted); }
+.c-value { text-align:right; display:flex; flex-direction:column; }
+.c-value .v { font-family:var(--mono); font-size:14px; font-weight:700; }
+.c-value .vlabel { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+.c-more { position:relative; width:20px; height:20px; }
+.c-more::before, .c-more::after { content:""; position:absolute; background:#8a8f99; top:9px; left:3px; width:14px; height:2px; border-radius:2px; }
+.c-more::after { transform:rotate(90deg); }
+details.rec[open] .c-more::after { display:none; }
+.rec-body { padding:2px 16px 18px 134px; background:#f8f4e9; }
+.rec-body .desc { margin:0 0 10px; font-size:14.5px; }
+.cou { margin:0 0 10px; font-size:14px; }
+.cou .k { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-right:6px; }
+.cou .arrow { color:var(--accent); font-weight:700; }
+.cou .basis { color:var(--muted); font-size:12px; }
+.meta { list-style:none; margin:0 0 10px; padding:0; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12.5px; color:#4a505b; }
+.src { margin:0; font-size:12.5px; color:var(--muted); }
+.empty { display:none; padding:26px 16px; text-align:center; color:var(--muted); }
+.board-note { font-size:13px; color:var(--muted); margin:12px 2px 0; }
+
+/* tables */
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:13.5px; }
+th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #e7e2d6; vertical-align:top; }
+th { background:#efeadd; font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; color:#4d535d; }
+tr:last-child td { border-bottom:0; }
+td.num, th.num { text-align:right; white-space:nowrap; font-family:var(--mono); }
+td.fld { font-family:var(--mono); font-size:11.5px; color:#3f454f; }
+.table-wrap { overflow-x:auto; }
+.tbl-cap { font-size:13px; color:var(--muted); margin:10px 2px 0; }
+
+/* lists, steps */
+.steps { list-style:none; counter-reset:step; padding:0; margin:22px 0 8px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+.steps li { counter-increment:step; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 16px 14px; font-size:14px; color:#3d434d; }
+.steps li::before { content:counter(step,decimal-leading-zero); display:block; font-family:var(--mono); font-size:12px; color:var(--accent); margin-bottom:8px; }
+.steps li strong { display:block; color:var(--ink); font-size:15px; margin-bottom:4px; }
+ul.plain { margin:12px 0 8px; padding-left:20px; }
+ul.plain li { margin-bottom:8px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+.callout { background:#fff4e6; border:1px solid #f3c79b; border-left:4px solid var(--accent); border-radius:8px; padding:14px 16px; font-size:14.5px; margin:16px 0; }
+.pill-row { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
+.pill { font-family:var(--mono); font-size:12px; background:#e9e4d6; padding:4px 9px; border-radius:999px; }
+.pilot-box { display:grid; grid-template-columns:1.25fr .75fr; gap:22px; margin-top:20px; }
+.pilot-price { background:var(--night); color:#f1ede1; border-radius:14px; padding:24px; align-self:start; }
+.pilot-price .big { font-family:var(--serif); font-size:46px; display:block; line-height:1; }
+.pilot-price .sm { color:#aab4c3; font-size:13.5px; }
+.faq-item { border-top:1px solid var(--line); padding:16px 0 4px; }
+.faq-item h3 { font-size:16.5px; }
+.faq-item p { margin:0 0 10px; color:#3d434d; }
+footer { padding:26px 0 44px; color:var(--muted); font-size:13px; }
+footer .foot-rule { border-top:1px solid var(--line); padding-top:16px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+@media (max-width: 980px) {
+  .hero h1 { font-size:40px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .three, .steps, .two, .pilot-box { grid-template-columns:1fr; }
+  details.rec > summary { grid-template-columns:84px minmax(0,1fr) 20px; }
+  .c-tags { grid-column:2; }
+  .c-value { grid-column:2; text-align:left; }
+  .c-more { grid-column:3; grid-row:1; }
+  .rec-body { padding-left:16px; }
+}
+@media (max-width: 620px) {
+  .wrap { padding:0 16px; }
+  .hero h1 { font-size:32px; }
+  .toolbar input[type=search] { width:100%; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">PermitBoard · MVP Pack 01 · Sample tracking board</p>
+    <h1>The permit is filed weeks before the sign goes up.</h1>
+    <p class="lede">PermitBoard is a weekly commercial building-permit and change-of-use feed for U.S. cities. Every record is pulled from official municipal Open Data, costs $0 to collect, and links back to the exact API query it came from.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#sample-board">Open the sample board</a>
+      <a class="btn btn-ghost" href="#pilot">See the 3-week pilot</a>
+    </div>
+    <div class="stats" aria-label="Sample board statistics">
+      <div class="stat"><span class="n">15</span><span class="l">live records</span></div>
+      <div class="stat"><span class="n">7</span><span class="l">cities</span></div>
+      <div class="stat"><span class="n">8</span><span class="l">change-of-use signals</span></div>
+      <div class="stat"><span class="n">$3.99M</span><span class="l">declared value · 11 rows</span></div>
+      <div class="stat"><span class="n">12-30</span><span class="l">retrieved 2026 (KST)</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Table of contents">
+  <ol>
+    <li class="toc-label" aria-hidden="true">On this page</li>
+    <li><a href="#overview"><span class="num">01</span>Overview</a></li>
+    <li><a href="#sample-board"><span class="num">02</span>Sample board</a></li>
+    <li><a href="#how-it-works"><span class="num">03</span>How it works</a></li>
+    <li><a href="#sources"><span class="num">04</span>Sources</a></li>
+    <li><a href="#limits"><span class="num">05</span>Limits</a></li>
+    <li><a href="#pilot"><span class="num">06</span>Pilot</a></li>
+    <li><a href="#faq"><span class="num">07</span>FAQ</a></li>
+    <li><a href="#provenance"><span class="num">08</span>Provenance</a></li>
+  </ol>
+</nav>
+
+<main class="wrap">
+
+<section aria-labelledby="overview">
+  <h2 id="overview"><span class="idx">01</span>What PermitBoard tracks</h2>
+  <p class="dek">A building permit is a public filing that lands before the lease announcement, the hiring notice or the “now open” sign. PermitBoard reads commercial permit records from city Open Data portals and sorts them into the three signals an expansion or leasing team can act on.</p>
+  <div class="three">
+    <div class="card"><span class="tag tag-change_of_use">Change of use</span><h3>A new use for an existing space</h3><p>A restaurant takes over a retail bay, a gym takes an office floor, a tattoo studio takes a storefront. Occupancy codes or the permit description name the new use — 8 of the 15 records in this sample.</p></div>
+    <div class="card"><span class="tag tag-alteration_ti">Alteration / TI</span><h3>A build-out is starting</h3><p>Tenant-improvement and alteration permits name the address, the scope and often the declared value of the build-out. They are the earliest public trace of a new concept moving in.</p></div>
+    <div class="card"><span class="tag tag-enlargement">Enlargement</span><h3>Capacity is being added</h3><p>Additions and new commercial buildings show where a landlord is betting on more space — useful for brokers who canvass the block and contractors who quote the next job.</p></div>
+  </div>
+  <p class="board-note">This is the Pack 01 sample: <strong>15 real records</strong> pulled on 2026-12-30 (KST) between 11:56 and 11:57 from 7 city Open Data APIs. Descriptions are verbatim; nothing on this page is invented.</p>
+</section>
+
+<section aria-labelledby="sample-board">
+  <h2 id="sample-board"><span class="idx">02</span>Sample tracking board — 15 live records, 7 cities</h2>
+  <p class="dek">Filter by city, signal or sector, or search an address and a permit number. Click any row to see the full scope, the permit metadata and the exact API query that returned it. Works offline — no network calls after this page loads.</p>
+  <div class="board">
+    <div class="toolbar" role="search" aria-label="Filter sample records">
+      <label class="grow">Search address, permit #, scope
+        <input type="search" id="q" placeholder="e.g. retail, office, WACKER, 7159303" autocomplete="off">
+      </label>
+      <label>City
+        <select id="f-city"><option value="">All 7 cities</option><option value="nyc">New York, NY</option><option value="chi">Chicago, IL</option><option value="atx">Austin, TX</option><option value="sf">San Francisco, CA</option><option value="sea">Seattle, WA</option><option value="la">Los Angeles, CA</option><option value="dal">Dallas, TX</option></select>
+      </label>
+      <label>Signal
+        <select id="f-cat"><option value="">All signals</option><option value="change_of_use">Change of use</option><option value="alteration_ti">Alteration / TI</option><option value="enlargement">Enlargement</option></select>
+      </label>
+      <label>Sector
+        <select id="f-sector"><option value="">All sectors</option><option value="Commercial (other)">Commercial (other)</option><option value="Community facility">Community facility</option><option value="Fitness &amp; wellness">Fitness &amp; wellness</option><option value="Food &amp; beverage">Food &amp; beverage</option><option value="Food production">Food production</option><option value="Office">Office</option><option value="Personal services">Personal services</option><option value="Retail">Retail</option></select>
+      </label>
+      <label>Sort
+        <select id="f-sort"><option value="newest">Newest first</option><option value="value">Highest declared value</option></select>
+      </label>
+      <button type="button" class="reset" id="reset">Reset</button>
+    </div>
+    <div class="board-summary" aria-live="polite">
+      <span id="count-line">Showing <strong>15</strong> of <strong>15</strong> records · declared value <strong id="val-line">$3,992,310</strong></span>
+      <span>Issued 2026-12-17 → 2026-12-28 · retrieved 2026-12-30 KST</span>
+    </div>
+    <div class="records" id="records">
+<details class="rec" id="rec-PB-01" data-id="PB-01" data-order="1" data-city="nyc" data-cat="alteration_ti" data-sector="Retail" data-value="980000" data-date="2026-12-28" data-search="pb-01 new york, ny m01465416-i1 m01465416-i1-gc · seq 1 · initial permit general construction 125 west 125 street, manhattan, ny 10027 9002 - buildout of existing retail store &amp; painting/cleaning of exterior install non bearing partions ,fixtures ,floor covering as per plan. no change to egress use group or occupancy. procert requested. retail alteration / ti dob now: build – approved permits rbx6-tga4">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">NYC</span><span class="date">2026-12-28</span></span>
+    <span class="c-main"><span class="addr">125 WEST 125 STREET, Manhattan, NY 10027</span><span class="pno">M01465416-I1</span><span class="snippet">9002 - buildout of existing retail store &amp; painting/cleaning of exterior install non bearing partions ,fixtures ,floor covering as per plan. No change to egress use group or occupancy. Procert requested.</span></span>
+    <span class="c-tags"><span class="badge badge-alteration_ti">Alteration / TI</span><span class="sector">Retail</span></span>
+    <span class="c-value"><span class="v">$980,000</span><span class="vlabel">declared</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">9002 - buildout of existing retail store &amp; painting/cleaning of exterior install non bearing partions ,fixtures ,floor covering as per plan. No change to egress use group or occupancy. Procert requested.</p>
+    
+    <ul class="meta"><li>Valid until 2027-03-11</li><li>M01465416-I1-GC · seq 1 · Initial Permit</li><li>Status: Permit Issued</li><li>Value field: estimated_job_costs</li></ul>
+    <p class="src">Source: <a href="https://data.cityofnewyork.us/d/rbx6-tga4" rel="noopener">DOB NOW: Build – Approved Permits</a> (<code>rbx6-tga4</code>) · <a href="https://data.cityofnewyork.us/resource/rbx6-tga4.json?job_filing_number=M01465416-I1&amp;work_type=General%20Construction" rel="noopener">API record query</a> · retrieved 2026-12-30T11:56:11+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-02" data-id="PB-02" data-order="2" data-city="nyc" data-cat="change_of_use" data-sector="Community facility" data-value="1055340" data-date="2026-12-28" data-search="pb-02 new york, ny q00499601-i1 q00499601-i1-gc · seq 4 · renewal permit with changes general construction 79-06 51 avenue, queens, ny 11373 proposed convert existing building from commercialuse to community facility use with partition work asper plan. obtain new certificate of occupancy. community facility change of use dob now: build – approved permits rbx6-tga4">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">NYC</span><span class="date">2026-12-28</span></span>
+    <span class="c-main"><span class="addr">79-06 51 AVENUE, Queens, NY 11373</span><span class="pno">Q00499601-I1</span><span class="snippet">PROPOSED CONVERT EXISTING BUILDING FROM COMMERCIALUSE TO COMMUNITY FACILITY USE WITH PARTITION WORK ASPER PLAN. OBTAIN NEW CERTIFICATE OF OCCUPANCY.</span></span>
+    <span class="c-tags"><span class="badge badge-change_of_use">Change of use</span><span class="sector">Community facility</span></span>
+    <span class="c-value"><span class="v">$1,055,340</span><span class="vlabel">declared</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">PROPOSED CONVERT EXISTING BUILDING FROM COMMERCIALUSE TO COMMUNITY FACILITY USE WITH PARTITION WORK ASPER PLAN. OBTAIN NEW CERTIFICATE OF OCCUPANCY.</p>
+    <p class="cou"><span class="k">Use change</span> Commercial use <span class="arrow">→</span> Community facility use <span class="basis">(description)</span></p>
+    <ul class="meta"><li>Valid until 2027-05-20</li><li>Q00499601-I1-GC · seq 4 · Renewal Permit with Changes</li><li>Status: Permit Issued</li><li>Value field: estimated_job_costs</li></ul>
+    <p class="src">Source: <a href="https://data.cityofnewyork.us/d/rbx6-tga4" rel="noopener">DOB NOW: Build – Approved Permits</a> (<code>rbx6-tga4</code>) · <a href="https://data.cityofnewyork.us/resource/rbx6-tga4.json?job_filing_number=Q00499601-I1&amp;work_type=General%20Construction&amp;sequence_number=4" rel="noopener">API record query</a> · retrieved 2026-12-30T11:57:24+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-03" data-id="PB-03" data-order="3" data-city="nyc" data-cat="enlargement" data-sector="Commercial (other)" data-value="310720" data-date="2026-12-28" data-search="pb-03 new york, ny s01022536-i1 s01022536-i1-gc-cx · seq 1 · initial permit structural 700 post avenue, staten island, ny 10310 application is filed a horizontal enlargement to an existing one story masonry commercial block building to create new commercial use. new co to be filed under this application. commercial (other) enlargement dob now: build – approved permits rbx6-tga4">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">NYC</span><span class="date">2026-12-28</span></span>
+    <span class="c-main"><span class="addr">700 POST AVENUE, Staten Island, NY 10310</span><span class="pno">S01022536-I1</span><span class="snippet">APPLICATION IS FILED A HORIZONTAL ENLARGEMENT TO AN EXISTING ONE STORY MASONRY COMMERCIAL BLOCK BUILDING TO CREATE NEW COMMERCIAL USE. NEW CO TO BE FILED UNDER THIS APPLICATION.</span></span>
+    <span class="c-tags"><span class="badge badge-enlargement">Enlargement</span><span class="sector">Commercial (other)</span></span>
+    <span class="c-value"><span class="v">$310,720</span><span class="vlabel">declared</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">APPLICATION IS FILED A HORIZONTAL ENLARGEMENT TO AN EXISTING ONE STORY MASONRY COMMERCIAL BLOCK BUILDING TO CREATE NEW COMMERCIAL USE. NEW CO TO BE FILED UNDER THIS APPLICATION.</p>
+    
+    <ul class="meta"><li>Valid until 2027-08-03</li><li>S01022536-I1-GC-CX · seq 1 · Initial Permit</li><li>Status: Permit Issued</li><li>Value field: estimated_job_costs</li></ul>
+    <p class="src">Source: <a href="https://data.cityofnewyork.us/d/rbx6-tga4" rel="noopener">DOB NOW: Build – Approved Permits</a> (<code>rbx6-tga4</code>) · <a href="https://data.cityofnewyork.us/resource/rbx6-tga4.json?job_filing_number=S01022536-I1&amp;work_type=Structural" rel="noopener">API record query</a> · retrieved 2026-12-30T11:56:13+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-07" data-id="PB-07" data-order="7" data-city="atx" data-cat="change_of_use" data-sector="Retail" data-value="" data-date="2026-12-28" data-search="pb-07 austin, tx 2026-165103 bp building permit · remodel · class commercial building permit 211 e alpine rd unit 300, austin, tx 78704 change of use to retail only. no work proposed. space will be used to sell fabrics and sewing supplies. retail change of use issued construction permits 3syk-w9eu">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">ATX</span><span class="date">2026-12-28</span></span>
+    <span class="c-main"><span class="addr">211 E ALPINE RD UNIT 300, Austin, TX 78704</span><span class="pno">2026-165103 BP</span><span class="snippet">Change of use to retail only. No work proposed. Space will be used to sell fabrics and sewing supplies.</span></span>
+    <span class="c-tags"><span class="badge badge-change_of_use">Change of use</span><span class="sector">Retail</span></span>
+    <span class="c-value"><span class="v">—</span><span class="vlabel"></span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">Change of use to retail only. No work proposed. Space will be used to sell fabrics and sewing supplies.</p>
+    <p class="cou"><span class="k">Use change</span> (not stated) <span class="arrow">→</span> Retail only <span class="basis">(description)</span></p>
+    <ul class="meta"><li>Valid until 2027-06-27</li><li>Building Permit · Remodel · class Commercial</li><li>Status: Active</li></ul>
+    <p class="src">Source: <a href="https://data.austintexas.gov/d/3syk-w9eu" rel="noopener">Issued Construction Permits</a> (<code>3syk-w9eu</code>) · <a href="https://data.austintexas.gov/resource/3syk-w9eu.json?permit_number=2026-165103%20BP" rel="noopener">API record query</a> · retrieved 2026-12-30T11:56:35+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-09" data-id="PB-09" data-order="9" data-city="atx" data-cat="alteration_ti" data-sector="Food production" data-value="" data-date="2026-12-28" data-search="pb-09 austin, tx 2026-161629 bp building permit · remodel · class commercial building permit 3500 s sh 130 svrd sb bldg 2, austin, tx 78617 (phase 2) (g-102) - food production ti (f-1/b): 41804 sf airline catering flight kitchen in existing shell bldg 2 - hot and cold kitchen. walk-in coolers/freezers dish/pot/cart wash water treatment offices lockers restrooms all mep lighting fa sprinkler mods. food production alteration / ti issued construction permits 3syk-w9eu">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">ATX</span><span class="date">2026-12-28</span></span>
+    <span class="c-main"><span class="addr">3500 S SH 130 SVRD SB BLDG 2, Austin, TX 78617</span><span class="pno">2026-161629 BP</span><span class="snippet">(Phase 2) (G-102) - Food production TI (F-1/B): 41804 sf airline catering flight kitchen in existing shell bldg 2 - Hot and cold kitchen. Walk-in coolers/freezers dish/pot/cart wash water treatment offices lockers restrooms all MEP Lighting FA Sprinkler mods.</span></span>
+    <span class="c-tags"><span class="badge badge-alteration_ti">Alteration / TI</span><span class="sector">Food production</span></span>
+    <span class="c-value"><span class="v">—</span><span class="vlabel"></span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">(Phase 2) (G-102) - Food production TI (F-1/B): 41804 sf airline catering flight kitchen in existing shell bldg 2 - Hot and cold kitchen. Walk-in coolers/freezers dish/pot/cart wash water treatment offices lockers restrooms all MEP Lighting FA Sprinkler mods.</p>
+    
+    <ul class="meta"><li>Valid until 2027-06-26</li><li>Building Permit · Remodel · class Commercial</li><li>Status: Active</li></ul>
+    <p class="src">Source: <a href="https://data.austintexas.gov/d/3syk-w9eu" rel="noopener">Issued Construction Permits</a> (<code>3syk-w9eu</code>) · <a href="https://data.austintexas.gov/resource/3syk-w9eu.json?permit_number=2026-161629%20BP" rel="noopener">API record query</a> · retrieved 2026-12-30T11:56:55+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-10" data-id="PB-10" data-order="10" data-city="sf" data-cat="change_of_use" data-sector="Fitness &amp; wellness" data-value="75000" data-date="2026-12-28" data-search="pb-10 san francisco, ca 202612071581 8 · otc alterations permit otc alterations permit 1931 irving st, san francisco, ca 94122 (n) tenant improvement within (e) 3,104 sqft. retail space for a proposed wellness &amp; gym fitness facility @ main level floor. fitness &amp; wellness change of use building permits i98e-djp9">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">SF</span><span class="date">2026-12-28</span></span>
+    <span class="c-main"><span class="addr">1931 Irving St, San Francisco, CA 94122</span><span class="pno">202612071581</span><span class="snippet">(n) tenant improvement within (e) 3,104 sqft. retail space for a proposed wellness &amp; gym fitness facility @ main level floor.</span></span>
+    <span class="c-tags"><span class="badge badge-change_of_use">Change of use</span><span class="sector">Fitness &amp; wellness</span></span>
+    <span class="c-value"><span class="v">$75,000</span><span class="vlabel">declared</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">(n) tenant improvement within (e) 3,104 sqft. retail space for a proposed wellness &amp; gym fitness facility @ main level floor.</p>
+    <p class="cou"><span class="k">Use change</span> Retail sales <span class="arrow">→</span> Health studios &amp; gym <span class="basis">(structured: existing_use -&gt; proposed_use)</span></p>
+    <ul class="meta"><li>8 · otc alterations permit</li><li>Status: issued</li><li>Value field: estimated_cost</li><li>Neighborhood: Sunset/Parkside</li><li>Occupancy: M,R-2,B → M,R-2,B</li></ul>
+    <p class="src">Source: <a href="https://data.sfgov.org/d/i98e-djp9" rel="noopener">Building Permits</a> (<code>i98e-djp9</code>) · <a href="https://data.sfgov.org/resource/i98e-djp9.json?permit_number=202612071581" rel="noopener">API record query</a> · retrieved 2026-12-30T11:56:56+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-12" data-id="PB-12" data-order="12" data-city="sea" data-cat="change_of_use" data-sector="Food &amp; beverage" data-value="75000" data-date="2026-12-28" data-search="pb-12 seattle, wa 7159303-cn commercial · building · addition/alteration addition/alteration 2448 nw market st, seattle, wa 98107 change of use from office to drinking establishment and construct tenant improvement to existing commercial building and combine tenant spaces occupy per plan. food &amp; beverage change of use building permits 76t5-zqzr">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">SEA</span><span class="date">2026-12-28</span></span>
+    <span class="c-main"><span class="addr">2448 NW MARKET ST, Seattle, WA 98107</span><span class="pno">7159303-CN</span><span class="snippet">Change of use from office to drinking establishment and construct tenant improvement to existing commercial building and combine tenant spaces occupy per plan.</span></span>
+    <span class="c-tags"><span class="badge badge-change_of_use">Change of use</span><span class="sector">Food &amp; beverage</span></span>
+    <span class="c-value"><span class="v">$75,000</span><span class="vlabel">declared</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">Change of use from office to drinking establishment and construct tenant improvement to existing commercial building and combine tenant spaces occupy per plan.</p>
+    <p class="cou"><span class="k">Use change</span> Office <span class="arrow">→</span> Drinking establishment <span class="basis">(description)</span></p>
+    <ul class="meta"><li>Valid until 2028-06-28</li><li>Commercial · Building · Addition/Alteration</li><li>Status: Issued</li><li>Value field: estprojectcost</li></ul>
+    <p class="src">Source: <a href="https://data.seattle.gov/d/76t5-zqzr" rel="noopener">Building Permits</a> (<code>76t5-zqzr</code>) · <a href="https://data.seattle.gov/resource/76t5-zqzr.json?permitnum=7159303-CN" rel="noopener">API record query</a> · retrieved 2026-12-30T11:56:59+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-05" data-id="PB-05" data-order="5" data-city="chi" data-cat="alteration_ti" data-sector="Food &amp; beverage" data-value="150000" data-date="2026-12-23" data-search="pb-05 chicago, il 101083633 permit - renovation/alteration · standard plan review · active permit - renovation/alteration 4804 n broadway, chicago, il spr 2019 cbrc: interior &amp; exterior renovations to existing ground level bar/restaurant for new [marina&#x27;s supper club] (iii-a cons./ occupancy a-2) food &amp; beverage alteration / ti building permits ydr8-5enu">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">CHI</span><span class="date">2026-12-23</span></span>
+    <span class="c-main"><span class="addr">4804 N BROADWAY, Chicago, IL</span><span class="pno">101083633</span><span class="snippet">SPR 2019 CBRC: INTERIOR &amp; EXTERIOR RENOVATIONS TO EXISTING GROUND LEVEL BAR/RESTAURANT FOR NEW [MARINA&#x27;S SUPPER CLUB] (III-A CONS./ OCCUPANCY A-2)</span></span>
+    <span class="c-tags"><span class="badge badge-alteration_ti">Alteration / TI</span><span class="sector">Food &amp; beverage</span></span>
+    <span class="c-value"><span class="v">$150,000</span><span class="vlabel">declared</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">SPR 2019 CBRC: INTERIOR &amp; EXTERIOR RENOVATIONS TO EXISTING GROUND LEVEL BAR/RESTAURANT FOR NEW [MARINA&#x27;S SUPPER CLUB] (III-A CONS./ OCCUPANCY A-2)</p>
+    
+    <ul class="meta"><li>PERMIT - RENOVATION/ALTERATION · STANDARD PLAN REVIEW · ACTIVE</li><li>Status: ACTIVE / PERMIT ISSUED (FEE DUE)</li><li>Value field: reported_cost</li></ul>
+    <p class="src">Source: <a href="https://data.cityofchicago.org/d/ydr8-5enu" rel="noopener">Building Permits</a> (<code>ydr8-5enu</code>) · <a href="https://data.cityofchicago.org/resource/ydr8-5enu.json?permit_=101083633" rel="noopener">API record query</a> · retrieved 2026-12-30T11:56:15+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-08" data-id="PB-08" data-order="8" data-city="atx" data-cat="change_of_use" data-sector="Food &amp; beverage" data-value="" data-date="2026-12-23" data-search="pb-08 austin, tx 2026-154804 bp building permit · remodel · class commercial building permit 3637 far west blvd unit b, austin, tx 78731 interior remodel w/ change of use from retail to restaurant. 2026-118131 da. food &amp; beverage change of use issued construction permits 3syk-w9eu">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">ATX</span><span class="date">2026-12-23</span></span>
+    <span class="c-main"><span class="addr">3637 FAR WEST BLVD UNIT B, Austin, TX 78731</span><span class="pno">2026-154804 BP</span><span class="snippet">Interior remodel w/ change of use from retail to restaurant. 2026-118131 DA.</span></span>
+    <span class="c-tags"><span class="badge badge-change_of_use">Change of use</span><span class="sector">Food &amp; beverage</span></span>
+    <span class="c-value"><span class="v">—</span><span class="vlabel"></span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">Interior remodel w/ change of use from retail to restaurant. 2026-118131 DA.</p>
+    <p class="cou"><span class="k">Use change</span> Retail <span class="arrow">→</span> Restaurant <span class="basis">(description)</span></p>
+    <ul class="meta"><li>Valid until 2027-06-22</li><li>Building Permit · Remodel · class Commercial</li><li>Status: Active</li></ul>
+    <p class="src">Source: <a href="https://data.austintexas.gov/d/3syk-w9eu" rel="noopener">Issued Construction Permits</a> (<code>3syk-w9eu</code>) · <a href="https://data.austintexas.gov/resource/3syk-w9eu.json?permit_number=2026-154804%20BP" rel="noopener">API record query</a> · retrieved 2026-12-30T11:56:36+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-13" data-id="PB-13" data-order="13" data-city="sea" data-cat="change_of_use" data-sector="Food &amp; beverage" data-value="675000" data-date="2026-12-23" data-search="pb-13 seattle, wa 7129975-cn commercial · building · addition/alteration addition/alteration 808 howell st, seattle, wa 98101 change use from sales and service to eating and drinking per land use code. construct tenant improvements in commercial building for a restaurant (chipotle) at northeast corner of ground floor occupy per plan. mechanical included. food &amp; beverage change of use building permits 76t5-zqzr">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">SEA</span><span class="date">2026-12-23</span></span>
+    <span class="c-main"><span class="addr">808 HOWELL ST, Seattle, WA 98101</span><span class="pno">7129975-CN</span><span class="snippet">Change use from sales and service to eating and drinking per land use code. Construct tenant improvements in commercial building for a restaurant (Chipotle) at northeast corner of ground floor occupy per plan. Mechanical included.</span></span>
+    <span class="c-tags"><span class="badge badge-change_of_use">Change of use</span><span class="sector">Food &amp; beverage</span></span>
+    <span class="c-value"><span class="v">$675,000</span><span class="vlabel">declared</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">Change use from sales and service to eating and drinking per land use code. Construct tenant improvements in commercial building for a restaurant (Chipotle) at northeast corner of ground floor occupy per plan. Mechanical included.</p>
+    <p class="cou"><span class="k">Use change</span> Sales and service <span class="arrow">→</span> Eating and drinking <span class="basis">(description)</span></p>
+    <ul class="meta"><li>Valid until 2028-06-23</li><li>Commercial · Building · Addition/Alteration</li><li>Status: Issued</li><li>Value field: estprojectcost</li></ul>
+    <p class="src">Source: <a href="https://data.seattle.gov/d/76t5-zqzr" rel="noopener">Building Permits</a> (<code>76t5-zqzr</code>) · <a href="https://data.seattle.gov/resource/76t5-zqzr.json?permitnum=7129975-CN" rel="noopener">API record query</a> · retrieved 2026-12-30T11:57:00+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-14" data-id="PB-14" data-order="14" data-city="la" data-cat="change_of_use" data-sector="Personal services" data-value="63000" data-date="2026-12-23" data-search="pb-14 los angeles, ca 26016-10000-10742 building · bldg-alter/repair · commercial bldg-alter/repair / commercial 11314 w ventura blvd, los angeles, ca 91604 eplan proposed change of use and interior tentant improvement from existing retail to proposed tatoo studio. personal services change of use building and safety - building permits issued from 2020 to present (n) pi9x-tg5x">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">LA</span><span class="date">2026-12-23</span></span>
+    <span class="c-main"><span class="addr">11314 W VENTURA BLVD, Los Angeles, CA 91604</span><span class="pno">26016-10000-10742</span><span class="snippet">EPLAN PROPOSED CHANGE OF USE AND INTERIOR TENTANT IMPROVEMENT FROM EXISTING RETAIL TO PROPOSED TATOO STUDIO.</span></span>
+    <span class="c-tags"><span class="badge badge-change_of_use">Change of use</span><span class="sector">Personal services</span></span>
+    <span class="c-value"><span class="v">$63,000</span><span class="vlabel">declared</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">EPLAN PROPOSED CHANGE OF USE AND INTERIOR TENTANT IMPROVEMENT FROM EXISTING RETAIL TO PROPOSED TATOO STUDIO.</p>
+    <p class="cou"><span class="k">Use change</span> Retail <span class="arrow">→</span> Tattoo studio <span class="basis">(work_desc + use_desc)</span></p>
+    <ul class="meta"><li>Building · Bldg-Alter/Repair · Commercial</li><li>Status: Issued</li><li>Value field: valuation</li><li>Zone: C2-1VL-RIO</li></ul>
+    <p class="src">Source: <a href="https://data.lacity.org/d/pi9x-tg5x" rel="noopener">Building and Safety - Building Permits Issued from 2020 to Present (N)</a> (<code>pi9x-tg5x</code>) · <a href="https://data.lacity.org/resource/pi9x-tg5x.json?permit_nbr=26016-10000-10742" rel="noopener">API record query</a> · retrieved 2026-12-30T11:57:02+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-15" data-id="PB-15" data-order="15" data-city="dal" data-cat="alteration_ti" data-sector="Retail" data-value="" data-date="2026-12-23" data-search="pb-15 dallas, tx com-alt-add-26-002958 commercial alteration addition permit commercial alteration addition permit 8687 n central expy, dallas, tx 75225 qteam inhouse - 1,055 sq ft interior retail tenant space build-out for new tenant retail alteration / ti building permits e7gq-4sah">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">DAL</span><span class="date">2026-12-23</span></span>
+    <span class="c-main"><span class="addr">8687 N CENTRAL EXPY, Dallas, TX 75225</span><span class="pno">COM-ALT-ADD-26-002958</span><span class="snippet">QTEAM INHOUSE - 1,055 sq ft Interior retail tenant space build-out for new tenant</span></span>
+    <span class="c-tags"><span class="badge badge-alteration_ti">Alteration / TI</span><span class="sector">Retail</span></span>
+    <span class="c-value"><span class="v">—</span><span class="vlabel"></span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">QTEAM INHOUSE - 1,055 sq ft Interior retail tenant space build-out for new tenant</p>
+    
+    <ul class="meta"><li>Commercial Alteration Addition Permit</li><li>Status: Issued (issued_date field)</li><li>Area: 1,055 sq ft</li></ul>
+    <p class="src">Source: <a href="https://www.dallasopendata.com/d/e7gq-4sah" rel="noopener">Building Permits</a> (<code>e7gq-4sah</code>) · <a href="https://www.dallasopendata.com/resource/e7gq-4sah.json?permit_number=COM-ALT-ADD-26-002958" rel="noopener">API record query</a> · retrieved 2026-12-30T11:57:03+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-11" data-id="PB-11" data-order="11" data-city="sf" data-cat="change_of_use" data-sector="Retail" data-value="130000" data-date="2026-12-21" data-search="pb-11 san francisco, ca 202612101740 8 · otc alterations permit otc alterations permit 2325 ocean av, san francisco, ca 94127 t.i. of existing 560 sf ground floor commercial space. remove non bearing interior partitions, new ada single user restroom, office and hall, new interior doors, entry doors replacement per engineer s1. interior corridor stock room with ceililng and floor. retail change of use building permits i98e-djp9">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">SF</span><span class="date">2026-12-21</span></span>
+    <span class="c-main"><span class="addr">2325 Ocean Av, San Francisco, CA 94127</span><span class="pno">202612101740</span><span class="snippet">t.i. of existing 560 sf ground floor commercial space. remove non bearing interior partitions, new ada single user restroom, office and hall, new interior doors, entry doors replacement per engineer s1. interior corridor stock room with ceililng and floor.</span></span>
+    <span class="c-tags"><span class="badge badge-change_of_use">Change of use</span><span class="sector">Retail</span></span>
+    <span class="c-value"><span class="v">$130,000</span><span class="vlabel">declared</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">t.i. of existing 560 sf ground floor commercial space. remove non bearing interior partitions, new ada single user restroom, office and hall, new interior doors, entry doors replacement per engineer s1. interior corridor stock room with ceililng and floor.</p>
+    <p class="cou"><span class="k">Use change</span> Office <span class="arrow">→</span> Retail sales <span class="basis">(structured: existing_use -&gt; proposed_use)</span></p>
+    <ul class="meta"><li>8 · otc alterations permit</li><li>Status: issued</li><li>Value field: estimated_cost</li><li>Neighborhood: West of Twin Peaks</li><li>Occupancy: B → M</li></ul>
+    <p class="src">Source: <a href="https://data.sfgov.org/d/i98e-djp9" rel="noopener">Building Permits</a> (<code>i98e-djp9</code>) · <a href="https://data.sfgov.org/resource/i98e-djp9.json?permit_number=202612101740" rel="noopener">API record query</a> · retrieved 2026-12-30T11:56:59+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-04" data-id="PB-04" data-order="4" data-city="chi" data-cat="alteration_ti" data-sector="Food &amp; beverage" data-value="277210" data-date="2026-12-18" data-search="pb-04 chicago, il 101085905 permit - renovation/alteration · standard plan review · active permit - renovation/alteration 10 s wacker dr, chicago, il dds 2019 cbrc: interior and exterior alterations for new restaurant in existing restaurant space on ground floor of an existing 40 story building. occupancy group a2 / type 1a construction. demo under permit #101080406 consultant reviewer: v3 companies of il food &amp; beverage alteration / ti building permits ydr8-5enu">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">CHI</span><span class="date">2026-12-18</span></span>
+    <span class="c-main"><span class="addr">10 S WACKER DR, Chicago, IL</span><span class="pno">101085905</span><span class="snippet">DDS 2019 CBRC: INTERIOR AND EXTERIOR ALTERATIONS FOR NEW RESTAURANT IN EXISTING RESTAURANT SPACE ON GROUND FLOOR OF AN EXISTING 40 STORY BUILDING. OCCUPANCY GROUP A2 / TYPE 1A CONSTRUCTION. DEMO UNDER PERMIT #101080406 CONSULTANT REVIEWER: V3 COMPANIES OF IL</span></span>
+    <span class="c-tags"><span class="badge badge-alteration_ti">Alteration / TI</span><span class="sector">Food &amp; beverage</span></span>
+    <span class="c-value"><span class="v">$277,210</span><span class="vlabel">declared</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">DDS 2019 CBRC: INTERIOR AND EXTERIOR ALTERATIONS FOR NEW RESTAURANT IN EXISTING RESTAURANT SPACE ON GROUND FLOOR OF AN EXISTING 40 STORY BUILDING. OCCUPANCY GROUP A2 / TYPE 1A CONSTRUCTION. DEMO UNDER PERMIT #101080406 CONSULTANT REVIEWER: V3 COMPANIES OF IL</p>
+    
+    <ul class="meta"><li>PERMIT - RENOVATION/ALTERATION · STANDARD PLAN REVIEW · ACTIVE</li><li>Status: ACTIVE / INSPECTIONS (CERTIFICATE OF OCCUPANCY REQUIRED)</li><li>Value field: reported_cost</li></ul>
+    <p class="src">Source: <a href="https://data.cityofchicago.org/d/ydr8-5enu" rel="noopener">Building Permits</a> (<code>ydr8-5enu</code>) · <a href="https://data.cityofchicago.org/resource/ydr8-5enu.json?permit_=101085905" rel="noopener">API record query</a> · retrieved 2026-12-30T11:56:14+09:00</p>
+  </div>
+</details>
+<details class="rec" id="rec-PB-06" data-id="PB-06" data-order="6" data-city="chi" data-cat="alteration_ti" data-sector="Office" data-value="201040" data-date="2026-12-17" data-search="pb-06 chicago, il 101089462 permit - renovation/alteration · self cert · active permit - renovation/alteration 1045 w fulton market, chicago, il self-cert 2019 cbrc: tenant buildout of a 5744 sqft office space on the fifth floor, in an existing twelve story commercial building. suite 550. occupancy group b, construction type 1b. no change in use and no change in occupancy. office alteration / ti building permits ydr8-5enu">
+  <summary>
+    <span class="c-city"><span class="badge badge-city">CHI</span><span class="date">2026-12-17</span></span>
+    <span class="c-main"><span class="addr">1045 W FULTON MARKET, Chicago, IL</span><span class="pno">101089462</span><span class="snippet">SELF-CERT 2019 CBRC: TENANT BUILDOUT OF A 5744 SQFT OFFICE SPACE ON THE FIFTH FLOOR, IN AN EXISTING TWELVE STORY COMMERCIAL BUILDING. SUITE 550. OCCUPANCY GROUP B, CONSTRUCTION TYPE 1B. NO CHANGE IN USE AND NO CHANGE IN OCCUPANCY.</span></span>
+    <span class="c-tags"><span class="badge badge-alteration_ti">Alteration / TI</span><span class="sector">Office</span></span>
+    <span class="c-value"><span class="v">$201,040</span><span class="vlabel">declared</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc">SELF-CERT 2019 CBRC: TENANT BUILDOUT OF A 5744 SQFT OFFICE SPACE ON THE FIFTH FLOOR, IN AN EXISTING TWELVE STORY COMMERCIAL BUILDING. SUITE 550. OCCUPANCY GROUP B, CONSTRUCTION TYPE 1B. NO CHANGE IN USE AND NO CHANGE IN OCCUPANCY.</p>
+    
+    <ul class="meta"><li>PERMIT - RENOVATION/ALTERATION · SELF CERT · ACTIVE</li><li>Status: ACTIVE / PERMIT ISSUED (FEE DUE)</li><li>Value field: reported_cost</li></ul>
+    <p class="src">Source: <a href="https://data.cityofchicago.org/d/ydr8-5enu" rel="noopener">Building Permits</a> (<code>ydr8-5enu</code>) · <a href="https://data.cityofchicago.org/resource/ydr8-5enu.json?permit_=101089462" rel="noopener">API record query</a> · retrieved 2026-12-30T11:56:16+09:00</p>
+  </div>
+</details>
+    </div>
+    <div class="empty" id="empty">No records match these filters. Try clearing the search box or choosing “All”.</div>
+  </div>
+  <p class="board-note">Declared value is the owner-filed estimate or reported cost as published by the agency — not a verified contract amount. Austin and Dallas rows carry no value field. Values above add up for the 11 rows that report one.</p>
+</section>
+
+<section aria-labelledby="how-it-works">
+  <h2 id="how-it-works"><span class="idx">03</span>How the weekly feed works</h2>
+  <p class="dek">The stack is deliberately boring: public Socrata SODA endpoints, a cost-free API application token, a classifier that reads occupancy codes and permit text, and a static HTML/CSV digest. No paid data, no scraping of login-gated portals.</p>
+  <ol class="steps">
+    <li><strong>Pull</strong>Each city's permit dataset through its Open Data JSON API, filtered to new records since the last run.</li>
+    <li><strong>Classify</strong>Sort into change of use, alteration / TI and enlargement — using structured occupancy fields where the city has them (SF, Seattle, Austin, LA) and the permit description where it does not (NYC, Chicago, Dallas).</li>
+    <li><strong>De-duplicate</strong>One filing can appear under several work types or sequences (e.g. a NYC job filing with separate GC, mechanical and foundation rows). Keep the latest meaningful row per filing.</li>
+    <li><strong>Link</strong>Attach the dataset name, dataset ID, record query URL and retrieval time to every record so a reader can verify it in one click.</li>
+    <li><strong>Send</strong>Monday-morning digest: HTML brief + CSV for your CRM, filtered to your cities and sectors.</li>
+  </ol>
+  <div class="callout"><strong>Cost to run this sample: $0.</strong> All 50 verification requests and all 15 record queries in this pack were made without a paid plan or API key. Socrata throttles unfurnished IPs from a shared pool; a free application token moves requests to your own pool (see <a href="https://dev.socrata.com/docs/app-tokens.html" rel="noopener">Socrata app tokens</a>).</div>
+</section>
+
+<section aria-labelledby="sources">
+  <h2 id="sources"><span class="idx">04</span>Primary sources &amp; freshness — 7 permit datasets</h2>
+  <p class="dek">Every endpoint below answered HTTP 200 when checked on 2026-12-30 (KST). “Rows updated” is the <code>rowsUpdatedAt</code> timestamp the platform returned for each dataset at that moment — a snapshot, not a promised SLA.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>City</th><th>Dataset · ID</th><th>Fields this board reads</th><th class="num">Rows updated (KST, observed)</th><th class="num">Rows</th><th>License in metadata</th></tr></thead>
+    <tbody>
+<tr><td><strong>New York, NY</strong></td><td>DOB NOW: Build – Approved Permits<br><code>rbx6-tga4</code> · <a href="https://data.cityofnewyork.us/d/rbx6-tga4" rel="noopener">dataset page</a></td><td class="fld">job_filing_number, work_type, issued_date, permit_status, job_description, estimated_job_costs, borough, zip_code</td><td class="num">2026-12-30 04:50 KST</td><td class="num">1,051,132</td><td>Not stated in metadata (NYC Open Data terms)</td></tr>
+<tr><td><strong>Chicago, IL</strong></td><td>Building Permits<br><code>ydr8-5enu</code> · <a href="https://data.cityofchicago.org/d/ydr8-5enu" rel="noopener">dataset page</a></td><td class="fld">permit_, permit_type, review_type, issue_date, work_description, reported_cost, permit_status, permit_milestone</td><td class="num">2026-12-29 22:23 KST</td><td class="num">856,246</td><td>See Terms of Use</td></tr>
+<tr><td><strong>Austin, TX</strong></td><td>Issued Construction Permits<br><code>3syk-w9eu</code> · <a href="https://data.austintexas.gov/d/3syk-w9eu" rel="noopener">dataset page</a></td><td class="fld">permit_number, permit_type_desc, permit_class_mapped, work_class, permit_location, description, issue_date, status_current</td><td class="num">2026-12-29 23:44 KST</td><td class="num">2,391,635</td><td>Public Domain (U.S. Gov)</td></tr>
+<tr><td><strong>San Francisco, CA</strong></td><td>Building Permits<br><code>i98e-djp9</code> · <a href="https://data.sfgov.org/d/i98e-djp9" rel="noopener">dataset page</a></td><td class="fld">permit_number, permit_type_definition, description, issued_date, existing_use → proposed_use, existing_occupancy → proposed_occupancy, estimated_cost, status</td><td class="num">2026-12-29 22:59 KST</td><td class="num">1,300,129</td><td>ODC Public Domain Dedication</td></tr>
+<tr><td><strong>Seattle, WA</strong></td><td>Building Permits<br><code>76t5-zqzr</code> · <a href="https://data.seattle.gov/d/76t5-zqzr" rel="noopener">dataset page</a></td><td class="fld">permitnum, permitclassmapped, permittypemapped, permittypedesc, description, issueddate, estprojectcost, statuscurrent, originaladdress1</td><td class="num">2026-12-30 11:23 KST</td><td class="num">195,106</td><td>Public Domain</td></tr>
+<tr><td><strong>Los Angeles, CA</strong></td><td>Building and Safety - Building Permits Issued from 2020 to Present (N)<br><code>pi9x-tg5x</code> · <a href="https://data.lacity.org/d/pi9x-tg5x" rel="noopener">dataset page</a></td><td class="fld">permit_nbr, permit_type, permit_sub_type, use_desc, work_desc, issue_date, status_desc, valuation, zone</td><td class="num">2026-12-29 02:54 KST</td><td class="num">430,523</td><td>CC BY 4.0</td></tr>
+<tr><td><strong>Dallas, TX</strong></td><td>Building Permits<br><code>e7gq-4sah</code> · <a href="https://www.dallasopendata.com/d/e7gq-4sah" rel="noopener">dataset page</a></td><td class="fld">permit_number, permit_type, issued_date, work_description, street_address, area (value field present in schema but empty on sample row)</td><td class="num">2026-12-29 21:08 KST</td><td class="num">403,178</td><td>ODC Attribution</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tbl-cap">Verification log: <strong>47 of 50 URLs returned HTTP 200</strong>; 3 agency portals blocked automated requests (NYC DOB NOW public portal → 403, Chicago building permits portal → 403, Dallas Building Inspection → 401). Full log with timestamps: <code>research/sources_http_status.txt</code>.</p>
+
+  <h3 style="margin-top:26px">Certificate of occupancy, zoning and the legacy datasets we checked</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>City</th><th>Dataset · ID</th><th class="num">Columns</th><th>Rows updated (KST, observed)</th><th>Status</th></tr></thead>
+    <tbody>
+<tr><td>New York, NY</td><td>DOB Certificate Of Occupancy (legacy) <code>bs8b-p36w</code></td><td class="num">30</td><td>2026-12-30 06:42 KST</td><td>active — latest issue date 2026-12-28 observed</td></tr>
+<tr><td>New York, NY</td><td>DOB NOW: Certificate of Occupancy <code>pkdm-hqz6</code></td><td class="num">24</td><td>2026-12-30 06:01 KST</td><td>active metadata; mixed date text formats</td></tr>
+<tr><td>Los Angeles, CA</td><td>Building and Safety Certificate of Occupancy <code>3f9m-afei</code></td><td class="num">62</td><td>2026-12-28 23:08 KST</td><td>active — latest issue date 2026-12-24 observed</td></tr>
+<tr><td>Dallas, TX</td><td>Building Inspection Certificates Of Occupancy <code>9qet-qt9e</code></td><td class="num">16</td><td>2022-11-16 20:00 KST</td><td>STALE — rowsUpdatedAt 2022-11-16 · not usable as a feed</td></tr>
+<tr><td>Chicago, IL</td><td>Boundaries – Zoning Districts (current) <code>dj47-wfun</code></td><td class="num">25</td><td>2026-12-11 06:06 KST</td><td>static boundary layer (not a change feed)</td></tr>
+<tr><td>New York, NY</td><td>NYC Zoning Tax Lot Database <code>fdkv-4t4z</code></td><td class="num">16</td><td>2026-11-06 02:27 KST</td><td>snapshot (rowsUpdatedAt 2026-11-06)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tbl-cap">Also checked: NYC DOB Permit Issuance (<code>ipu4-2q9a</code>) loads rows daily but its issuance dates are a legacy backfill (latest rows served by load date carry 1990–2004 issuance dates), so it is not used as a live feed.</p>
+
+  <h3 style="margin-top:26px">What the 2026 records actually contain (counts run against the live APIs on 2026-12-30)</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Filter</th><th class="num">Records</th></tr></thead>
+    <tbody>
+<tr><td>Permit Issued rows dated 2026 (NYC)</td><td class="num">134,322</td></tr>
+<tr><td>Commercial building permits 2026 (Austin)</td><td class="num">4,192</td></tr>
+<tr><td>Commercial permits mentioning “change of use” 2026 (Austin)</td><td class="num">833</td></tr>
+<tr><td>Non-residential use-change permits 2026 (SF, proposed_occupancy not R*)</td><td class="num">295</td></tr>
+<tr><td>Non-residential permits with a change-of-use signal 2026 (Seattle)</td><td class="num">108</td></tr>
+<tr><td>Commercial permits mentioning “change of use” 2026 (LA)</td><td class="num">711</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tbl-cap">Across the four cities with explicit use-change signals (Austin, San Francisco, Seattle, Los Angeles), 1,947 non-residential permit records in 2026 state a change signal — roughly 37 a week before keyword inference on NYC, Chicago and Dallas. San Francisco's total is 876 when residential conversions are included; the row above counts only proposed occupancy outside R*. Exact query URLs: <code>research/api-metrics.json</code>.</p>
+</section>
+
+<section aria-labelledby="limits">
+  <h2 id="limits"><span class="idx">05</span>What the open data does not tell you</h2>
+  <p class="dek">The honest limits of a $0 public-data product, stated before anyone pays for it.</p>
+  <ul class="plain">
+    <li><strong>No owner phone or email.</strong> Most datasets carry no contact details at all. Where they do — NYC DOB NOW approved permits include owner and applicant names and a permittee phone; Chicago carries up to 15 contact-name slots (owner, architect, contractors) — they are named people or businesses, not a lead list. This pack strips personal contact fields from the board and the JSON.</li>
+    <li><strong>“Commercial” is not a uniform flag.</strong> Austin (<code>permit_class_mapped</code>), Seattle (<code>permitclassmapped</code>), Los Angeles (<code>permit_sub_type</code>) and Dallas (<code>permit_type</code>) label it; San Francisco exposes use and occupancy codes; New York and Chicago have no commercial flag, so this board infers commercial scope from the permit description — expect misses.</li>
+    <li><strong>Declared value is self-reported.</strong> It is the owner's estimate on the application, not the contract. Austin and Dallas rows in this sample have no value field at all.</li>
+    <li><strong>Change-of-use detection mixes structured and text signals.</strong> San Francisco has <code>existing_use → proposed_use</code>; Austin, Seattle, Los Angeles and New York state it in text; a silent use change is invisible.</li>
+    <li><strong>Freshness varies by agency.</strong> At retrieval, 6 of 7 permit datasets had updated within 24 hours; Los Angeles was ~33 hours old. Nothing guarantees an hourly feed.</li>
+    <li><strong>Zoning is mostly static.</strong> Chicago's zoning layer is a boundary snapshot and NYC's Zoning Tax Lot Database is a periodic snapshot; these catalogs offered no live rezoning feed.</li>
+    <li><strong>Stale or duplicate rows exist.</strong> Dallas's certificate-of-occupancy dataset has not been updated since November 2022; NYC's legacy permit-issuance dataset is a backfill; the same NYC filing can appear under several work types.</li>
+    <li><strong>No certificate of occupancy is joined to these 15 records.</strong> CO datasets were verified as available (NYC, Los Angeles) but linking them to permits is the next build step.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="pilot">
+  <h2 id="pilot"><span class="idx">06</span>Free 3-week pilot for expansion and leasing teams</h2>
+  <p class="dek">We open the pilot to one city cluster and two sectors per team, so the Monday digest stays short enough to read with coffee.</p>
+  <div class="pilot-box">
+    <div>
+      <h3>What you get every Monday</h3>
+      <ul class="plain">
+        <li>A one-screen HTML brief: new commercial permits, change-of-use signals and tenant improvements in your cities and sectors.</li>
+        <li>The same records as CSV for your CRM or spreadsheet.</li>
+        <li>For every row: address, permit number, issued date, stated scope, declared value where published, dataset name and a link to the exact API record.</li>
+        <li>One custom watch list (e.g. “retail → food &amp; beverage in Austin and Dallas”).</li>
+      </ul>
+      <div class="pill-row"><span class="pill">retail &amp; F&amp;B tenant-rep brokers</span><span class="pill">franchise development teams</span><span class="pill">commercial solar &amp; HVAC contractors</span></div>
+      <p class="board-note">How to start: reply to the pilot invitation you received. There is no form and no tracking pixel on this page.</p>
+    </div>
+    <div class="pilot-price">
+      <span class="sm">Pilot · 3 weeks</span>
+      <span class="big">$0</span>
+      <p class="sm" style="margin:14px 0 0">After the pilot: <strong style="color:#fff">$950 / month per team</strong>, billed monthly, no annual lock-in. Planned pricing — no payment is collected on this page.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq"><span class="idx">07</span>Questions buyers ask</h2>
+  <div class="faq-item"><h3>Where do these records come from?</h3><p>Each record is pulled from the official municipal Open Data API (Socrata/SODA) of its city: New York, Chicago, Austin, San Francisco, Seattle, Los Angeles or Dallas. The dataset name, dataset ID and the exact API query URL are printed on every row of the board.</p></div>
+<div class="faq-item"><h3>Is this a contact list with owner phone numbers?</h3><p>No. PermitBoard is a public-record signal feed. Personal contact fields that some datasets contain (owner names, applicant names, permittee phone numbers, contact names) are excluded from this pack. You work from the permit, the address and the stated scope.</p></div>
+<div class="faq-item"><h3>How fresh is the data?</h3><p>When this sample was retrieved on 2026-12-30 KST, six of the seven permit datasets reported a rows-updated timestamp within the previous 24 hours; Los Angeles was about 33 hours old. Freshness follows each agency&#x27;s publication schedule and is not an SLA.</p></div>
+<div class="faq-item"><h3>Is the declared value the real construction cost?</h3><p>No. Values shown are the owner-filed estimate (New York estimated_job_costs, San Francisco estimated_cost, Seattle estprojectcost) or reported cost (Chicago reported_cost) or valuation (Los Angeles). Austin and Dallas rows in this sample carry no value field.</p></div>
+<div class="faq-item"><h3>Is this legal, zoning or investment advice?</h3><p>No. It is a research aid built from public records. Verify every record against the agency portal before you rely on it for a transaction.</p></div>
+<div class="faq-item"><h3>Can I cancel the pilot?</h3><p>The 3-week pilot is free and has nothing to cancel. After it, the planned price is $950 per month per team, billed monthly, with no annual lock-in.</p></div>
+</section>
+
+<section aria-labelledby="provenance">
+  <h2 id="provenance"><span class="idx">08</span>Provenance, licenses &amp; disclaimer</h2>
+  <p class="dek">This page is a static snapshot (MVP Pack 01), retrieved 2026-12-30 KST, and makes no network requests after loading.</p>
+  <ul class="plain">
+    <li><strong>Retrieval:</strong> all 15 records were fetched 2026-12-30T11:56:11+09:00 → 2026-12-30T11:57:24+09:00 (KST), one API query per record, stored verbatim in <code>data/sample-permits.json</code> (plus <code>data/sample-permits.csv</code>).</li>
+    <li><strong>Source licenses:</strong> see the “License in metadata” column above. Where the metadata states no license (NYC), the city's Open Data terms apply — check them before redistribution.</li>
+    <li><strong>Not advice:</strong> PermitBoard is a research aid, not legal, zoning, engineering or investment advice, and is not affiliated with any city or agency. Verify any record on the agency portal before acting on it.</li>
+    <li><strong>Corrections:</strong> if an agency corrects a record, the API record query on that row will show the corrected version; this page is a snapshot dated 2026-12-30 KST.</li>
+  </ul>
+  <footer>
+    <div class="foot-rule">
+      <span>PermitBoard · MVP Pack 01 · 15 records · 7 cities · retrieved 2026-12-30 KST</span>
+      <span><a href="llms.txt">llms.txt</a> · <a href="robots.txt">robots.txt</a> · <a href="sitemap.xml">sitemap.xml</a></span>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var list = document.getElementById('records');
+  var rows = Array.prototype.slice.call(list.querySelectorAll('details.rec'));
+  var q = document.getElementById('q');
+  var fCity = document.getElementById('f-city');
+  var fCat = document.getElementById('f-cat');
+  var fSector = document.getElementById('f-sector');
+  var fSort = document.getElementById('f-sort');
+  var reset = document.getElementById('reset');
+  var countLine = document.getElementById('count-line');
+  var valLine = document.getElementById('val-line');
+  var empty = document.getElementById('empty');
+  var TOTAL = rows.length;
+  function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function apply() {
+    var term = (q.value || '').trim().toLowerCase();
+    var city = fCity.value, cat = fCat.value, sector = fSector.value;
+    var shown = 0, value = 0;
+    rows.forEach(function (el) {
+      var ok = true;
+      if (term && el.getAttribute('data-search').indexOf(term) === -1) ok = false;
+      if (city && el.getAttribute('data-city') !== city) ok = false;
+      if (cat && el.getAttribute('data-cat') !== cat) ok = false;
+      if (sector && el.getAttribute('data-sector') !== sector) ok = false;
+      el.style.display = ok ? '' : 'none';
+      if (ok) { shown += 1; value += parseInt(el.getAttribute('data-value') || '0', 10); }
+    });
+    var mode = fSort.value;
+    rows.slice().sort(function (a, b) {
+      if (mode === 'value') {
+        var va = parseInt(a.getAttribute('data-value') || '-1', 10);
+        var vb = parseInt(b.getAttribute('data-value') || '-1', 10);
+        if (va !== vb) return vb - va;
+      }
+      var da = a.getAttribute('data-date'), db = b.getAttribute('data-date');
+      if (da !== db) return da < db ? 1 : -1;
+      return parseInt(a.getAttribute('data-order'), 10) - parseInt(b.getAttribute('data-order'), 10);
+    }).forEach(function (el) { list.appendChild(el); });
+    countLine.innerHTML = 'Showing <strong>' + shown + '</strong> of <strong>' + TOTAL + '</strong> records · declared value <strong>' + fmt(value) + '</strong>';
+    empty.style.display = shown === 0 ? 'block' : 'none';
+  }
+  [q, fCity, fCat, fSector, fSort].forEach(function (el) { el.addEventListener('input', apply); el.addEventListener('change', apply); });
+  reset.addEventListener('click', function () { q.value = ''; fCity.value = ''; fCat.value = ''; fSector.value = ''; fSort.value = 'newest'; apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>

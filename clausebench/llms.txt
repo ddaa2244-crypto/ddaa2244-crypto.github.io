@@ -1,0 +1,20 @@
+# ClauseBench — Pack 01
+
+> ClauseBench is a public, quote-backed clause benchmark for B2B SaaS procurement, security and legal teams. Pack 01 covers 50 B2B SaaS, AI and cloud vendors: homepage, Terms of Service, DPA, subprocessor list and AI data-training policy URLs (250 URLs, checked with curl -L on 2026-12-30: 248 × HTTP 200, 2 × HTTP 403 bot-protection flagged), plus 3 sample clause cards with verbatim quotes and practical checkpoints. Informational only — not legal advice. Single-point snapshot: no change history is asserted or fabricated.
+
+## Data
+- [Vendor master list (JSON)](data/vendors-50.json): 50 vendors × 5 verified URLs (home, tos, dpa, sub, ai) with status codes, final URLs, notes and AI-policy kind.
+- [Vendor master list (CSV)](data/vendors-50.csv): the same list in spreadsheet form.
+- [Vendor master list (Markdown)](data/vendors-50.md): the same list as readable tables.
+- [Sample clause cards (JSON)](data/clause-cards.json): 3 cards — AI training clause, subprocessor change control, AI addendum training posture — with verbatim quotes, source URLs and procurement/security/legal checkpoints.
+- [Verification log (JSON)](data/verification-log.json): 250 curl -L results (status, final_url, content_type, bytes, checked_at).
+
+## Docs
+- [Landing hub](index.html): self-contained HTML — table of contents, 3 clause cards, searchable/filterable 50-vendor table, verification summary, FAQ, method. Includes JSON-LD (SoftwareApplication, WebSite, FAQPage).
+- [Clause cards (Markdown)](docs/clause-cards.md): readable version of the 3 cards.
+- [Methodology & exclusions](docs/methodology.md): how the 50 vendors were selected, the 10 excluded candidates and why, verification method, honesty notes.
+
+## Notes
+- Checked on 2026-12-30 (KST). Re-verify before relying on any clause; vendor documents change.
+- 2 of 250 URLs returned HTTP 403 to curl (bot protection) — Vercel Trust Center subprocessors and Zendesk's support-hosted sub-processor policy. Both are official links cited by the vendor's own DPA/Trust Center and are flagged, not hidden.
+- Where a vendor publishes no standalone AI-training policy, the `ai.kind` field says so (`in_terms`, `fallback_aup`, `fallback_trust`, `governance_docs`) instead of inventing a policy page.

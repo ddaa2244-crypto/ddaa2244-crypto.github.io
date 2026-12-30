@@ -1,0 +1,33 @@
+# PermitBoard — Pack 01
+
+> PermitBoard is a weekly commercial building-permit and change-of-use feed for U.S. cities, built from official municipal Open Data. Pack 01 is a public sample board of 15 real records from 7 cities (retrieved 2026-12-30 KST), primary-source verification, and honest coverage limits.
+
+## Sample tracking board and landing page
+
+- [PermitBoard landing page + sample tracking board](./index.html): 8 sections with a table-of-contents nav; filter/search/sort over 15 records; JSON-LD (WebPage, Dataset, FAQPage); no external requests.
+- [Sample records — JSON](data/sample-permits.json): 15 normalized records with dataset ID, permit number, address, issued date, verbatim description, declared value, category, and the exact API query URL per record.
+- [Sample records — CSV](data/sample-permits.csv): the same 15 records in a spreadsheet-friendly flat file.
+
+## Research files
+
+- [HTTP verification log (50 URLs, 47 × HTTP 200)](research/sources_http_status.txt): curl status, content type, final URL and UTC time for every source checked on 2026-12-30.
+- [HTTP verification log — JSON](research/sources_http_status.json)
+- [Dataset metadata snapshot](research/dataset-metadata.json): rowsUpdatedAt, column counts, attribution and license per dataset.
+- [2026 record-count metrics + query URLs](research/api-metrics.json): real counts run against the live APIs on 2026-12-30.
+
+## Primary datasets (official municipal Open Data, verified HTTP 200 on 2026-12-30 KST)
+
+- [NYC DOB NOW: Build – Approved Permits](https://data.cityofnewyork.us/d/rbx6-tga4): dataset `rbx6-tga4`, 46 columns; no explicit commercial flag; includes owner/applicant contact fields that this pack excludes.
+- [Chicago Building Permits](https://data.cityofchicago.org/d/ydr8-5enu): dataset `ydr8-5enu`, 123 columns; no explicit commercial flag.
+- [Austin Issued Construction Permits](https://data.austintexas.gov/d/3syk-w9eu): dataset `3syk-w9eu`, 78 columns; `permit_class_mapped='Commercial'`.
+- [San Francisco Building Permits](https://data.sfgov.org/d/i98e-djp9): dataset `i98e-djp9`, 55 columns; structured existing_use → proposed_use.
+- [Seattle Building Permits](https://data.seattle.gov/d/76t5-zqzr): dataset `76t5-zqzr`, 41 columns; `permitclassmapped='Non-Residential'`.
+- [Los Angeles Building and Safety — Building Permits Issued 2020 to Present (N)](https://data.lacity.org/d/pi9x-tg5x): dataset `pi9x-tg5x`, 38 columns; `permit_sub_type` contains Commercial; CC BY 4.0.
+- [Dallas Building Permits](https://www.dallasopendata.com/d/e7gq-4sah): dataset `e7gq-4sah`, 11 columns; `permit_type` starts with Commercial; issued_date is MM/DD/YY text.
+
+## Notes
+
+- Not legal, zoning, engineering or investment advice. Verify any record on the agency portal before acting on it.
+- Declared value is the owner-filed estimate, not the contract. Austin and Dallas rows carry no value field.
+- Personal contact fields that some source datasets contain (owner names, applicant names, phone numbers) are excluded from this pack.
+- Snapshot date: 2026-12-30 KST.

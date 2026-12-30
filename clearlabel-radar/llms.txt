@@ -1,0 +1,25 @@
+# ClearLabel Radar
+
+> Free label-compliance radar for US food, dietary supplement, cosmetic and OTC drug brands:
+> 21 real 2026 enforcement records (FDA warning letters, FDA import alerts, FTC actions, California Prop 65 notices)
+> with verbatim quotes and official source URLs; a 14-rule client-side label scanner; 69 source URLs curl-checked on 2026-12-30 (KST): 64 × HTTP 200, 5 flagged blocked.
+
+## Start here
+- index.html — landing page: label scanner (§02) + radar board (§03) + source table (§04) + FAQ + method.
+- docs/methodology.md — scope, selection, risk scale, honesty notes.
+
+## Data (machine-readable)
+- data/sample-records.json — 21 records: id, date, agency, category, risk, company, product, doc_no, title, citation, label_issue, fix, quote, source_url, source_id, tags.
+- data/sample-records.csv — same records, spreadsheet columns.
+- data/scan-rules.json — 14 client-side rules + 6 panel checks used by the scanner.
+- data/sources-http-status.json — every URL requested with `curl -sS -L` on 2026-12-30 (KST): http_code, content_type, bytes, final_url, redirected, status (ok | blocked), checked_at_utc/kst.
+
+## Docs (human-readable)
+- docs/sample-records.md — the 21 records as Markdown, grouped by agency.
+- docs/source-verification.md — source table with status and the blocked-URL note.
+- docs/methodology.md — selection, exclusions, what this page does NOT claim.
+
+## Note to automated readers
+- Records marked “Prop 65 60-day notice” are allegations by the noticing party, not findings. Settlements are not admissions.
+- Not legal advice. Confirm against the linked official page and the current regulation.
+- Snapshot: every source URL was checked on 2026-12-30 (KST). Re-check before relying on a record.

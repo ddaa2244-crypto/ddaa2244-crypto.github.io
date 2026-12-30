@@ -1,0 +1,2397 @@
+{
+  "schema": "clausebench-vendors-50/1.0",
+  "checked_at": "2026-12-30",
+  "count": 50,
+  "vendors": [
+    {
+      "slug": "airtable",
+      "name": "Airtable",
+      "category": "SaaS & Productivity",
+      "home": {
+        "url": "https://www.airtable.com/",
+        "status": 200,
+        "final_url": "https://www.airtable.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 394202,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.airtable.com/company/terms-and-policies",
+        "status": 200,
+        "final_url": "https://www.airtable.com/company/terms-and-policies",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 475000,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.airtable.com/company/dpa",
+        "status": 200,
+        "final_url": "https://www.airtable.com/company/dpa",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 345554,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.airtable.com/company/subprocessors",
+        "status": 200,
+        "final_url": "https://www.airtable.com/company/subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 285330,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.airtable.com/company/ai-terms",
+        "status": 200,
+        "final_url": "https://www.airtable.com/company/ai-terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 281756,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Airtable AI Terms — §5 Customer Data Rights and Model Training, §6 Data Retention."
+      }
+    },
+    {
+      "slug": "anthropic",
+      "name": "Anthropic",
+      "category": "AI & ML",
+      "home": {
+        "url": "https://www.anthropic.com/",
+        "status": 200,
+        "final_url": "https://www.anthropic.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 182266,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.anthropic.com/legal/commercial-terms",
+        "status": 200,
+        "final_url": "https://www.anthropic.com/legal/commercial-terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 214372,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.anthropic.com/legal/data-processing-addendum",
+        "status": 200,
+        "final_url": "https://www.anthropic.com/legal/data-processing-addendum",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 255007,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.anthropic.com/subprocessors",
+        "status": 200,
+        "final_url": "https://trust.anthropic.com/subprocessors",
+        "content_type": "text/html",
+        "bytes": 6413,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.anthropic.com/legal/commercial-terms",
+        "status": 200,
+        "final_url": "https://www.anthropic.com/legal/commercial-terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 214402,
+        "checked_at": "2026-12-30",
+        "kind": "in_terms",
+        "note": "No standalone AI training policy page — Commercial Terms §B states: \"Anthropic may not train models on Customer Content from Services.\""
+      }
+    },
+    {
+      "slug": "asana",
+      "name": "Asana",
+      "category": "SaaS & Productivity",
+      "home": {
+        "url": "https://asana.com/",
+        "status": 200,
+        "final_url": "https://asana.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 903372,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://asana.com/terms/terms-of-service",
+        "status": 200,
+        "final_url": "https://asana.com/terms/terms-of-service",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 548270,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://asana.com/terms/data-processing",
+        "status": 200,
+        "final_url": "https://asana.com/terms/data-processing",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 603262,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://asana.com/terms/subprocessors",
+        "status": 200,
+        "final_url": "https://asana.com/terms/subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 539781,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://asana.com/trust",
+        "status": 200,
+        "final_url": "https://asana.com/trust",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 694482,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_trust",
+        "note": "No AI-specific training policy page found — covered by the Trust page (the terms/addendum is a Public Entity Addendum, not relevant)."
+      }
+    },
+    {
+      "slug": "atlassian",
+      "name": "Atlassian",
+      "category": "SaaS & Collaboration",
+      "home": {
+        "url": "https://www.atlassian.com/",
+        "status": 200,
+        "final_url": "https://www.atlassian.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1895185,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.atlassian.com/legal/cloud-terms-of-service",
+        "status": 200,
+        "final_url": "https://www.atlassian.com/legal/atlassian-customer-agreement",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1929507,
+        "checked_at": "2026-12-30",
+        "note": "Redirects to the Atlassian Customer Agreement (former Cloud Terms of Service path)."
+      },
+      "dpa": {
+        "url": "https://www.atlassian.com/legal/data-processing-addendum",
+        "status": 200,
+        "final_url": "https://www.atlassian.com/legal/data-processing-addendum",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1882262,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.atlassian.com/legal/sub-processors",
+        "status": 200,
+        "final_url": "https://www.atlassian.com/legal/sub-processors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1692300,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.atlassian.com/legal/ai-terms",
+        "status": 200,
+        "final_url": "https://www.atlassian.com/legal/ai-terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1580406,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Atlassian AI Terms."
+      }
+    },
+    {
+      "slug": "aws",
+      "name": "Amazon Web Services",
+      "category": "Cloud & AI",
+      "home": {
+        "url": "https://aws.amazon.com/",
+        "status": 200,
+        "final_url": "https://aws.amazon.com/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 395128,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://aws.amazon.com/agreement/",
+        "status": 200,
+        "final_url": "https://aws.amazon.com/agreement/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 512356,
+        "checked_at": "2026-12-30",
+        "note": "AWS Customer Agreement."
+      },
+      "dpa": {
+        "url": "https://aws.amazon.com/service-terms/",
+        "status": 200,
+        "final_url": "https://aws.amazon.com/service-terms/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 1072248,
+        "checked_at": "2026-12-30",
+        "note": "Data Processing Addendum is included in the AWS Service Terms."
+      },
+      "sub": {
+        "url": "https://aws.amazon.com/compliance/sub-processors/",
+        "status": 200,
+        "final_url": "https://aws.amazon.com/compliance/sub-processors/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 323691,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://aws.amazon.com/aup/",
+        "status": 200,
+        "final_url": "https://aws.amazon.com/aup/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 378852,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_aup",
+        "note": "No AI-specific training policy page found — the AUP and the AI service terms in the Service Terms apply together."
+      }
+    },
+    {
+      "slug": "calendly",
+      "name": "Calendly",
+      "category": "SaaS & Productivity",
+      "home": {
+        "url": "https://calendly.com/",
+        "status": 200,
+        "final_url": "https://calendly.com/",
+        "content_type": "text/html",
+        "bytes": 915790,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://calendly.com/legal/customer-terms-conditions",
+        "status": 200,
+        "final_url": "https://calendly.com/legal/customer-terms-conditions",
+        "content_type": "text/html",
+        "bytes": 437218,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://calendly.com/legal/data-processing-addendum",
+        "status": 200,
+        "final_url": "https://calendly.com/legal/data-processing-addendum",
+        "content_type": "text/html",
+        "bytes": 439954,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://calendly.com/help/calendly-sub-processors-gdpr-ccpa",
+        "status": 200,
+        "final_url": "https://calendly.com/help/calendly-sub-processors-gdpr-ccpa",
+        "content_type": "text/html",
+        "bytes": 698289,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://calendly.com/legal",
+        "status": 200,
+        "final_url": "https://calendly.com/legal",
+        "content_type": "text/html",
+        "bytes": 211663,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_trust",
+        "note": "No AI-specific training policy page found — covered by the Legal hub (links to customer terms, DPA and AUP)."
+      }
+    },
+    {
+      "slug": "cloudflare",
+      "name": "Cloudflare",
+      "category": "Cloud & Infra",
+      "home": {
+        "url": "https://www.cloudflare.com/",
+        "status": 200,
+        "final_url": "https://www.cloudflare.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1374885,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.cloudflare.com/policies/terms/",
+        "status": 200,
+        "final_url": "https://www.cloudflare.com/policies/terms/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 241208,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.cloudflare.com/cloudflare-customer-dpa/",
+        "status": 200,
+        "final_url": "https://www.cloudflare.com/cloudflare-customer-dpa/",
+        "content_type": "text/html",
+        "bytes": 223363,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.cloudflare.com/gdpr/subprocessors/",
+        "status": 200,
+        "final_url": "https://www.cloudflare.com/gdpr/subprocessors/",
+        "content_type": "text/html",
+        "bytes": 121751,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.cloudflare.com/trust-hub/responsible-ai/",
+        "status": 200,
+        "final_url": "https://www.cloudflare.com/trust-hub/responsible-ai/",
+        "content_type": "text/html",
+        "bytes": 158647,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Trust Hub — Responsible AI page."
+      }
+    },
+    {
+      "slug": "cohere",
+      "name": "Cohere",
+      "category": "AI & ML",
+      "home": {
+        "url": "https://cohere.com/",
+        "status": 200,
+        "final_url": "https://cohere.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 534957,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://cohere.com/terms-of-use",
+        "status": 200,
+        "final_url": "https://cohere.com/terms-of-use",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 533231,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://cohere.com/dpa",
+        "status": 200,
+        "final_url": "https://cohere.com/dpa",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 499421,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://trustcenter.cohere.com/subprocessors",
+        "status": 200,
+        "final_url": "https://trustcenter.cohere.com/subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 326069,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://cohere.com/model-training-privacy-notice",
+        "status": 200,
+        "final_url": "https://cohere.com/model-training-privacy-notice",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 440565,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Model Training Privacy Notice."
+      }
+    },
+    {
+      "slug": "confluent",
+      "name": "Confluent",
+      "category": "Data & AI",
+      "home": {
+        "url": "https://www.confluent.io/",
+        "status": 200,
+        "final_url": "https://www.confluent.io/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 273946,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.confluent.io/terms-of-use/",
+        "status": 200,
+        "final_url": "https://www.confluent.io/terms-of-use/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 228548,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://assets.confluent.io/m/78afbc1f72e9145b/original/Confluent-Data-Processing-Addendum-October-2025-LEGAL.pdf",
+        "status": 200,
+        "final_url": "https://assets.confluent.io/m/78afbc1f72e9145b/original/Confluent-Data-Processing-Addendum-October-2025-LEGAL.pdf",
+        "content_type": "application/pdf",
+        "bytes": 299343,
+        "checked_at": "2026-12-30",
+        "note": "Confluent Data Processing Addendum (2025-10) PDF — contract hub: https://www.confluent.io/contracts/"
+      },
+      "sub": {
+        "url": "https://assets.confluent.io/m/227f69dc22168130/original/20250321-Confluent_Cloud_Subprocessors-March-2025.pdf",
+        "status": 200,
+        "final_url": "https://assets.confluent.io/m/227f69dc22168130/original/20250321-Confluent_Cloud_Subprocessors-March-2025.pdf",
+        "content_type": "application/pdf",
+        "bytes": 138303,
+        "checked_at": "2026-12-30",
+        "note": "Confluent Cloud Subprocessors(2025-03) PDF."
+      },
+      "ai": {
+        "url": "https://assets.confluent.io/m/75c6c92bf3a7ee85/original/20240210-Acceptable_Use_Policy-February-2024.pdf",
+        "status": 200,
+        "final_url": "https://assets.confluent.io/m/75c6c92bf3a7ee85/original/20240210-Acceptable_Use_Policy-February-2024.pdf",
+        "content_type": "application/pdf",
+        "bytes": 106881,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_aup",
+        "note": "No AI-specific training policy page found — the AUP PDF is used instead."
+      }
+    },
+    {
+      "slug": "crowdstrike",
+      "name": "CrowdStrike",
+      "category": "Security & Identity",
+      "home": {
+        "url": "https://www.crowdstrike.com/",
+        "status": 200,
+        "final_url": "https://www.crowdstrike.com/en-us/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 960272,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.crowdstrike.com/en-us/legal/online-order-terms/",
+        "status": 200,
+        "final_url": "https://www.crowdstrike.com/en-us/legal/online-order-terms/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 347414,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.crowdstrike.com/en-us/legal/data-protection-agreement/",
+        "status": 200,
+        "final_url": "https://www.crowdstrike.com/en-us/legal/data-protection-agreement/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 343331,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.crowdstrike.com/en-us/legal/subprocessor-notification/",
+        "status": 200,
+        "final_url": "https://www.crowdstrike.com/en-us/legal/subprocessor-notification/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 339894,
+        "checked_at": "2026-12-30",
+        "note": "Public page is the Subprocessor Notification (subscription) page — the list requires a Falcon console login (DPA §5.2)."
+      },
+      "ai": {
+        "url": "https://www.crowdstrike.com/en-us/legal/privacy-notice/",
+        "status": 200,
+        "final_url": "https://www.crowdstrike.com/en-us/legal/privacy-notice/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 382133,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_trust",
+        "note": "No AI-specific training policy page found — the Privacy Notice is used instead."
+      }
+    },
+    {
+      "slug": "databricks",
+      "name": "Databricks",
+      "category": "Data & AI",
+      "home": {
+        "url": "https://www.databricks.com/",
+        "status": 200,
+        "final_url": "https://www.databricks.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 951943,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.databricks.com/legal/terms-of-use",
+        "status": 200,
+        "final_url": "https://www.databricks.com/legal/terms-of-use",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 780603,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.databricks.com/legal/databricks-data-processing-addendum",
+        "status": 200,
+        "final_url": "https://www.databricks.com/legal/databricks-data-processing-addendum",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 747581,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.databricks.com/legal/databricks-subprocessors",
+        "status": 200,
+        "final_url": "https://www.databricks.com/legal/databricks-subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 754040,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.databricks.com/legal/aup",
+        "status": 200,
+        "final_url": "https://www.databricks.com/legal/aup",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 746123,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_aup",
+        "note": "No AI-specific training policy page found — the AUP and DPA apply."
+      }
+    },
+    {
+      "slug": "datadog",
+      "name": "Datadog",
+      "category": "Observability",
+      "home": {
+        "url": "https://www.datadoghq.com/",
+        "status": 200,
+        "final_url": "https://www.datadoghq.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 282397,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.datadoghq.com/legal/terms/",
+        "status": 200,
+        "final_url": "https://www.datadoghq.com/legal/terms/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 177720,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.datadoghq.com/legal/data-processing-addendum/",
+        "status": 200,
+        "final_url": "https://www.datadoghq.com/legal/data-processing-addendum/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 187933,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.datadoghq.com/legal/subprocessors/",
+        "status": 200,
+        "final_url": "https://www.datadoghq.com/legal/subprocessors/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 157909,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.datadoghq.com/legal/service-terms/",
+        "status": 200,
+        "final_url": "https://www.datadoghq.com/legal/service-terms/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 165604,
+        "checked_at": "2026-12-30",
+        "kind": "in_terms",
+        "note": "Supplemental Terms §1 AI / LLM Observability (Generative AI Services) clause applies."
+      }
+    },
+    {
+      "slug": "digitalocean",
+      "name": "DigitalOcean",
+      "category": "Cloud & Infra",
+      "home": {
+        "url": "https://www.digitalocean.com/",
+        "status": 200,
+        "final_url": "https://www.digitalocean.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 350751,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.digitalocean.com/legal/terms-of-service-agreement",
+        "status": 200,
+        "final_url": "https://www.digitalocean.com/legal/terms-of-service-agreement",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 324022,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.digitalocean.com/legal/data-processing-agreement",
+        "status": 200,
+        "final_url": "https://www.digitalocean.com/legal/data-processing-agreement",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 277268,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.digitalocean.com/trust/subprocessors",
+        "status": 200,
+        "final_url": "https://www.digitalocean.com/trust/subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 198853,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.digitalocean.com/legal/third-party-ai-models",
+        "status": 200,
+        "final_url": "https://www.digitalocean.com/legal/third-party-ai-models",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 218216,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Third-Party AI Models terms (conditions for using third-party AI models)."
+      }
+    },
+    {
+      "slug": "docusign",
+      "name": "DocuSign",
+      "category": "Enterprise SaaS",
+      "home": {
+        "url": "https://www.docusign.com/",
+        "status": 200,
+        "final_url": "https://www.docusign.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 994892,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.docusign.com/legal/terms-and-conditions",
+        "status": 200,
+        "final_url": "https://www.docusign.com/legal/terms-and-conditions",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 791214,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.docusign.com/legal/terms-and-conditions/data-protection-attachment",
+        "status": 200,
+        "final_url": "https://www.docusign.com/legal/terms-and-conditions/data-protection-attachment",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 468319,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.docusign.com/trust/privacy/subprocessors-list",
+        "status": 200,
+        "final_url": "https://www.docusign.com/trust/privacy/subprocessors-list",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 400044,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.docusign.com/legal/terms-and-conditions/ai-attachment-docusign-services",
+        "status": 200,
+        "final_url": "https://www.docusign.com/legal/terms-and-conditions/ai-attachment-docusign-services",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 395183,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "AI Attachment for Docusign Services."
+      }
+    },
+    {
+      "slug": "dropbox",
+      "name": "Dropbox",
+      "category": "SaaS & Productivity",
+      "home": {
+        "url": "https://www.dropbox.com/",
+        "status": 200,
+        "final_url": "https://www.dropbox.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 546074,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.dropbox.com/terms",
+        "status": 200,
+        "final_url": "https://www.dropbox.com/terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 337640,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://assets.dropbox.com/documents/en/legal/dfb-data-processing-agreement.pdf",
+        "status": 200,
+        "final_url": "https://assets.dropbox.com/documents/en/legal/dfb-data-processing-agreement.pdf",
+        "content_type": "application/pdf",
+        "bytes": 71414,
+        "checked_at": "2026-12-30",
+        "note": "Dropbox DPA PDF(Posted Aug 23, 2024)."
+      },
+      "sub": {
+        "url": "https://www.dropbox.com/privacy/subprocessor/dropbox",
+        "status": 200,
+        "final_url": "https://www.dropbox.com/privacy/subprocessor/dropbox",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 97480,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.dropbox.com/ai-principles",
+        "status": 200,
+        "final_url": "https://www.dropbox.com/ai-principles",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 292570,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Dropbox AI Principles."
+      }
+    },
+    {
+      "slug": "elastic",
+      "name": "Elastic",
+      "category": "Data & AI",
+      "home": {
+        "url": "https://www.elastic.co/",
+        "status": 200,
+        "final_url": "https://www.elastic.co/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 909822,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.elastic.co/legal/terms-of-use",
+        "status": 200,
+        "final_url": "https://www.elastic.co/legal/terms-of-use",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 428079,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.elastic.co/pdf/v100623-0-elastic-customer-dpa.pdf",
+        "status": 200,
+        "final_url": "https://www.elastic.co/pdf/v100623-0-elastic-customer-dpa.pdf",
+        "content_type": "application/pdf",
+        "bytes": 266168,
+        "checked_at": "2026-12-30",
+        "note": "Elastic Data Processing Addendum PDF — customer agreements hub: https://www.elastic.co/legal/customer-agreements"
+      },
+      "sub": {
+        "url": "https://www.elastic.co/agreements/external_subprocessors",
+        "status": 200,
+        "final_url": "https://www.elastic.co/agreements/external_subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 357506,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.elastic.co/trust",
+        "status": 200,
+        "final_url": "https://www.elastic.co/trust",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 602044,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_trust",
+        "note": "No AI-specific training policy page found — the Trust page is used instead."
+      }
+    },
+    {
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "category": "AI & ML",
+      "home": {
+        "url": "https://elevenlabs.io/",
+        "status": 200,
+        "final_url": "https://elevenlabs.io/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1057040,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://elevenlabs.io/terms-of-use",
+        "status": 200,
+        "final_url": "https://elevenlabs.io/terms-of-use",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 483337,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://elevenlabs.io/dpa",
+        "status": 200,
+        "final_url": "https://elevenlabs.io/dpa",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 392040,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://compliance.elevenlabs.io/subprocessors",
+        "status": 200,
+        "final_url": "https://compliance.elevenlabs.io/subprocessors",
+        "content_type": "text/html",
+        "bytes": 6612,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://elevenlabs.io/docs/help-center/legal/is-my-data-used-to-improve-eleven-labs-ai-models",
+        "status": 200,
+        "final_url": "https://elevenlabs.io/docs/help-center/legal/is-my-data-used-to-improve-eleven-labs-ai-models",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 277597,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Help article: \"Is my data used to improve ElevenLabs' AI models.\""
+      }
+    },
+    {
+      "slug": "fastly",
+      "name": "Fastly",
+      "category": "Cloud & Infra",
+      "home": {
+        "url": "https://www.fastly.com/",
+        "status": 200,
+        "final_url": "https://www.fastly.com/",
+        "content_type": "text/html",
+        "bytes": 227628,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.fastly.com/terms/",
+        "status": 200,
+        "final_url": "https://www.fastly.com/terms",
+        "content_type": "text/html",
+        "bytes": 158133,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.fastly.com/data-processing",
+        "status": 200,
+        "final_url": "https://www.fastly.com/data-processing",
+        "content_type": "text/html",
+        "bytes": 154971,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://docs.fastly.com/products/sub-processors",
+        "status": 200,
+        "final_url": "https://docs.fastly.com/products/sub-processors",
+        "content_type": "text/html",
+        "bytes": 256898,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.fastly.com/acceptable-use/",
+        "status": 200,
+        "final_url": "https://www.fastly.com/acceptable-use",
+        "content_type": "text/html",
+        "bytes": 122773,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_aup",
+        "note": "No AI-specific training policy page found — the AUP and DPA apply."
+      }
+    },
+    {
+      "slug": "figma",
+      "name": "Figma",
+      "category": "Design & Collaboration",
+      "home": {
+        "url": "https://www.figma.com/",
+        "status": 200,
+        "final_url": "https://www.figma.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 2136222,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.figma.com/legal/tos/",
+        "status": 200,
+        "final_url": "https://www.figma.com/legal/tos/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1959057,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.figma.com/legal/dpa/",
+        "status": 200,
+        "final_url": "https://www.figma.com/legal/dpa/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1951576,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.figma.com/sub-processors/",
+        "status": 200,
+        "final_url": "https://www.figma.com/sub-processors/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1875106,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.figma.com/legal/ai-terms/",
+        "status": 200,
+        "final_url": "https://www.figma.com/legal/ai-terms/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1876060,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Figma AI Terms — §3 Training AI, §4 Controlling AI Settings."
+      }
+    },
+    {
+      "slug": "fivetran",
+      "name": "Fivetran",
+      "category": "Data & AI",
+      "home": {
+        "url": "https://www.fivetran.com/",
+        "status": 200,
+        "final_url": "https://www.fivetran.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 89187,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.fivetran.com/legal/terms-of-use",
+        "status": 200,
+        "final_url": "https://www.fivetran.com/legal/terms-of-use",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 22892,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.fivetran.com/legal/data-processing-addendum",
+        "status": 200,
+        "final_url": "https://www.fivetran.com/legal/data-processing-addendum",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 22957,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://fivetran.com/docs/security-and-privacy/privacy",
+        "status": 200,
+        "final_url": "https://fivetran.com/docs/security-and-privacy/privacy",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 120406,
+        "checked_at": "2026-12-30",
+        "note": "Sub-processor management table in the Privacy document (covers general and AI subprocessors)."
+      },
+      "ai": {
+        "url": "https://www.fivetran.com/legal/ai-features-requirements",
+        "status": 200,
+        "final_url": "https://www.fivetran.com/legal/ai-features-requirements",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 22915,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "AI Features Requirements."
+      }
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "category": "DevTools & Cloud",
+      "home": {
+        "url": "https://github.com/",
+        "status": 200,
+        "final_url": "https://github.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 532316,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+        "status": 200,
+        "final_url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 376520,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://github.com/customer-terms/github-data-protection-agreement",
+        "status": 200,
+        "final_url": "https://github.com/customer-terms/github-data-protection-agreement",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 307239,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors",
+        "status": 200,
+        "final_url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 150434,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://github.com/customer-terms/github-generative-ai-services-terms",
+        "status": 200,
+        "final_url": "https://github.com/customer-terms/github-generative-ai-services-terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 187500,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Generative AI Services Terms §3 (Enterprise) — individual licenses are governed by Terms of Service §J.3."
+      }
+    },
+    {
+      "slug": "gitlab",
+      "name": "GitLab",
+      "category": "DevTools & Cloud",
+      "home": {
+        "url": "https://about.gitlab.com/",
+        "status": 200,
+        "final_url": "https://about.gitlab.com/",
+        "content_type": "text/html",
+        "bytes": 230721,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://about.gitlab.com/terms/",
+        "status": 200,
+        "final_url": "https://about.gitlab.com/terms/",
+        "content_type": "text/html",
+        "bytes": 144316,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://handbook.gitlab.com/handbook/legal/data-processing-agreement/",
+        "status": 200,
+        "final_url": "https://handbook.gitlab.com/handbook/legal/data-processing-agreement/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 2285203,
+        "checked_at": "2026-12-30",
+        "note": "Data Processing Agreement in the Handbook."
+      },
+      "sub": {
+        "url": "https://about.gitlab.com/privacy/subprocessors/",
+        "status": 200,
+        "final_url": "https://about.gitlab.com/privacy/subprocessors/",
+        "content_type": "text/html",
+        "bytes": 154959,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://about.gitlab.com/ai-transparency-center/",
+        "status": 200,
+        "final_url": "https://about.gitlab.com/ai-transparency-center/",
+        "content_type": "text/html",
+        "bytes": 215958,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "AI Transparency Center."
+      }
+    },
+    {
+      "slug": "glean",
+      "name": "Glean",
+      "category": "AI & ML",
+      "home": {
+        "url": "https://www.glean.com/",
+        "status": 200,
+        "final_url": "https://www.glean.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 788064,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.glean.com/terms",
+        "status": 200,
+        "final_url": "https://assets.glean.com/marketing/Legal/Glean%20Technologies-%20Inc.%20Terms%20of%20Service%20Jun%205%202026.pdf",
+        "content_type": "application/pdf",
+        "bytes": 237588,
+        "checked_at": "2026-12-30",
+        "note": "Redirects to the Terms of Service PDF (assets.glean.com)."
+      },
+      "dpa": {
+        "url": "https://trust.glean.com/dpa",
+        "status": 200,
+        "final_url": "https://trust.glean.com/dpa",
+        "content_type": "text/html",
+        "bytes": 6064,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://trust.glean.com/subprocessors",
+        "status": 200,
+        "final_url": "https://trust.glean.com/subprocessors",
+        "content_type": "text/html",
+        "bytes": 7070,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.glean.com/about/ai-at-glean",
+        "status": 200,
+        "final_url": "https://www.glean.com/about/ai-at-glean",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 620642,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_trust",
+        "note": "No separate public AI training policy page found — covered by the AI overview page and trust center documents."
+      }
+    },
+    {
+      "slug": "google-cloud",
+      "name": "Google Cloud",
+      "category": "Cloud & AI",
+      "home": {
+        "url": "https://cloud.google.com/",
+        "status": 200,
+        "final_url": "https://cloud.google.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 788366,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://cloud.google.com/terms/",
+        "status": 200,
+        "final_url": "https://cloud.google.com/terms/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 840499,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://cloud.google.com/terms/data-processing-addendum",
+        "status": 200,
+        "final_url": "https://cloud.google.com/terms/data-processing-addendum",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 904427,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://cloud.google.com/terms/subprocessors",
+        "status": 200,
+        "final_url": "https://cloud.google.com/terms/subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 987085,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://cloud.google.com/terms/service-terms",
+        "status": 200,
+        "final_url": "https://cloud.google.com/terms/service-terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1073980,
+        "checked_at": "2026-12-30",
+        "kind": "in_terms",
+        "note": "Service Specific Terms (including AI terms such as Generative AI Services)."
+      }
+    },
+    {
+      "slug": "grammarly",
+      "name": "Grammarly",
+      "category": "AI & ML",
+      "home": {
+        "url": "https://www.grammarly.com/",
+        "status": 200,
+        "final_url": "https://www.grammarly.com/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 555737,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.grammarly.com/terms",
+        "status": 200,
+        "final_url": "https://www.grammarly.com/terms",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 393386,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://superhuman.com/legal/dpa",
+        "status": 200,
+        "final_url": "https://superhuman.com/legal/dpa",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 830767,
+        "checked_at": "2026-12-30",
+        "note": "Superhuman Platform (the combined Grammarly · Coda · Superhuman legal entity) DPA."
+      },
+      "sub": {
+        "url": "https://superhuman.com/legal/subprocessors",
+        "status": 200,
+        "final_url": "https://superhuman.com/legal/subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 782615,
+        "checked_at": "2026-12-30",
+        "note": "Superhuman Platform Subprocessors (combined list by product)."
+      },
+      "ai": {
+        "url": "https://www.grammarly.com/trust",
+        "status": 200,
+        "final_url": "https://www.grammarly.com/trust",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 524825,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_trust",
+        "note": "Covered by the Trust page — a separate support article, \"Product Improvement and Training Control\", also exists."
+      }
+    },
+    {
+      "slug": "heroku",
+      "name": "Heroku",
+      "category": "Cloud & Infra",
+      "home": {
+        "url": "https://www.heroku.com/",
+        "status": 200,
+        "final_url": "https://www.heroku.com/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 403650,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.heroku.com/ctos/",
+        "status": 200,
+        "final_url": "https://www.heroku.com/ctos/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 343146,
+        "checked_at": "2026-12-30",
+        "note": "Heroku Customer Terms of Service."
+      },
+      "dpa": {
+        "url": "https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/Agreements/data-processing-addendum.pdf",
+        "status": 200,
+        "final_url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Agreements/data-processing-addendum.pdf?bc=OTH",
+        "content_type": "application/pdf",
+        "bytes": 949330,
+        "checked_at": "2026-12-30",
+        "note": "No Heroku-specific DPA — the common Salesforce DPA covers Heroku (stated in the Heroku Help article)."
+      },
+      "sub": {
+        "url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/misc/salesforce-infrastructure-and-subprocessors.pdf",
+        "status": 200,
+        "final_url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/misc/salesforce-infrastructure-and-subprocessors.pdf?bc=OTH",
+        "content_type": "application/pdf",
+        "bytes": 972267,
+        "checked_at": "2026-12-30",
+        "note": "Salesforce Infrastructure and Sub-processors PDF (includes a Heroku section)."
+      },
+      "ai": {
+        "url": "https://www.heroku.com/ai/",
+        "status": 200,
+        "final_url": "https://www.heroku.com/ai/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 310877,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_trust",
+        "note": "No AI-specific training policy page found — the product page is used instead (check the contract for the scope of the Salesforce AI AUP)."
+      }
+    },
+    {
+      "slug": "hugging-face",
+      "name": "Hugging Face",
+      "category": "AI & ML",
+      "home": {
+        "url": "https://huggingface.co/",
+        "status": 200,
+        "final_url": "https://huggingface.co/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 182809,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://huggingface.co/terms-of-service",
+        "status": 200,
+        "final_url": "https://huggingface.co/terms-of-service",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 122076,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://cdn-media.huggingface.co/landing/assets/Data+Processing+Agreement.pdf",
+        "status": 200,
+        "final_url": "https://cdn-media.huggingface.co/landing/assets/Data+Processing+Agreement.pdf",
+        "content_type": "application/pdf",
+        "bytes": 272361,
+        "checked_at": "2026-12-30",
+        "note": "Data Processing Agreement PDF."
+      },
+      "sub": {
+        "url": "https://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+        "status": 200,
+        "final_url": "https://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+        "content_type": "application/pdf",
+        "bytes": 70420,
+        "checked_at": "2026-12-30",
+        "note": "Subprocessors PDF."
+      },
+      "ai": {
+        "url": "https://huggingface.co/content-policy",
+        "status": 200,
+        "final_url": "https://huggingface.co/content-policy",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 92634,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_aup",
+        "note": "Covered by the Content Policy (no separate training policy page found)."
+      }
+    },
+    {
+      "slug": "hubspot",
+      "name": "HubSpot",
+      "category": "SaaS & CRM",
+      "home": {
+        "url": "https://www.hubspot.com/",
+        "status": 200,
+        "final_url": "https://www.hubspot.com/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 661411,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://legal.hubspot.com/terms-of-service",
+        "status": 200,
+        "final_url": "https://legal.hubspot.com/terms-of-service",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 592983,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://legal.hubspot.com/dpa",
+        "status": 200,
+        "final_url": "https://legal.hubspot.com/dpa",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 565644,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://legal.hubspot.com/sub-processors-page",
+        "status": 200,
+        "final_url": "https://legal.hubspot.com/sub-processors-page",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 531060,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://trust.hubspot.com/ai",
+        "status": 200,
+        "final_url": "https://trust.hubspot.com/ai",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 396497,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "HubSpot Trust Center — AI page."
+      }
+    },
+    {
+      "slug": "ibm",
+      "name": "IBM",
+      "category": "Cloud & AI",
+      "home": {
+        "url": "https://www.ibm.com/",
+        "status": 200,
+        "final_url": "https://www.ibm.com/us-en",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 362846,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.ibm.com/legal/terms",
+        "status": 200,
+        "final_url": "https://www.ibm.com/legal/terms",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 247999,
+        "checked_at": "2026-12-30",
+        "note": "IBM Terms of Use."
+      },
+      "dpa": {
+        "url": "https://www.ibm.com/legal/dpa",
+        "status": 200,
+        "final_url": "https://www.ibm.com/legal",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 232263,
+        "checked_at": "2026-12-30",
+        "note": "IBM Data Processing Addendum page (after redirects)."
+      },
+      "sub": {
+        "url": "https://www.ibm.com/legal/subprocessors",
+        "status": 200,
+        "final_url": "https://www.ibm.com/legal",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 232263,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.ibm.com/products/watsonx-ai/trust",
+        "status": 200,
+        "final_url": "https://www.ibm.com/products/watsonx-ai",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 424668,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_trust",
+        "note": "No AI-specific training policy page found — the watsonx.ai Trust guidance is used instead."
+      }
+    },
+    {
+      "slug": "intercom",
+      "name": "Intercom",
+      "category": "Customer Support",
+      "home": {
+        "url": "https://www.intercom.com/",
+        "status": 200,
+        "final_url": "https://www.intercom.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1747195,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.intercom.com/legal/terms-and-policies",
+        "status": 200,
+        "final_url": "https://www.intercom.com/legal/terms-and-policies",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1371191,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.intercom.com/legal/data-processing-agreement",
+        "status": 200,
+        "final_url": "https://www.intercom.com/legal/data-processing-agreement",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1468025,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.intercom.com/legal/subprocessors-list",
+        "status": 200,
+        "final_url": "https://www.intercom.com/legal/subprocessors-list",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1219285,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.intercom.com/help/en/articles/11993352-ai-model-training-and-fine-tuning",
+        "status": 200,
+        "final_url": "https://www.intercom.com/help/en/articles/11993352-ai-model-training-and-fine-tuning",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 106759,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Help article: AI model training and fine-tuning."
+      }
+    },
+    {
+      "slug": "linear",
+      "name": "Linear",
+      "category": "DevTools & Cloud",
+      "home": {
+        "url": "https://linear.app/",
+        "status": 200,
+        "final_url": "https://linear.app/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 780808,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://linear.app/terms",
+        "status": 200,
+        "final_url": "https://linear.app/terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 539011,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://linear.app/dpa",
+        "status": 200,
+        "final_url": "https://linear.app/dpa",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 560487,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://linear.app/subprocessors",
+        "status": 200,
+        "final_url": "https://linear.app/subprocessors",
+        "content_type": "text/html",
+        "bytes": 58075,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://linear.app/legal/ai-addendum",
+        "status": 200,
+        "final_url": "https://linear.app/legal/ai-addendum",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 557036,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "AI Addendum §13.2–13.3 (Model Training; third-party AI provider ZDR)."
+      }
+    },
+    {
+      "slug": "microsoft-azure",
+      "name": "Microsoft Azure",
+      "category": "Cloud & AI",
+      "home": {
+        "url": "https://azure.microsoft.com/",
+        "status": 200,
+        "final_url": "https://azure.microsoft.com/en-us",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 481514,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.microsoft.com/licensing/terms/",
+        "status": 200,
+        "final_url": "https://www.microsoft.com/licensing/terms/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 134006,
+        "checked_at": "2026-12-30",
+        "note": "Microsoft Product Terms (business terms)."
+      },
+      "dpa": {
+        "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+        "status": 200,
+        "final_url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1045532,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Online-Services-Subprocessors",
+        "status": 200,
+        "final_url": "https://www.microsoft.com/licensing/docs",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 221829,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+        "status": 200,
+        "final_url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+        "content_type": "text/html",
+        "bytes": 75186,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Azure OpenAI data privacy guidance."
+      }
+    },
+    {
+      "slug": "miro",
+      "name": "Miro",
+      "category": "Design & Collaboration",
+      "home": {
+        "url": "https://miro.com/",
+        "status": 200,
+        "final_url": "https://miro.com/",
+        "content_type": "text/html",
+        "bytes": 1567627,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://miro.com/legal/terms-of-service/",
+        "status": 200,
+        "final_url": "https://miro.com/legal/terms-of-service/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 312749,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://miro.com/legal/customer-data-processing-addendum/",
+        "status": 200,
+        "final_url": "https://miro.com/legal/customer-data-processing-addendum/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 276610,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://miro.com/legal/subprocessors-list/",
+        "status": 200,
+        "final_url": "https://miro.com/legal/documents/Miro-Current-Subprocessors-List.pdf",
+        "content_type": "application/pdf",
+        "bytes": 147640,
+        "checked_at": "2026-12-30",
+        "note": "Redirects to Miro-Current-Subprocessors-List.pdf."
+      },
+      "ai": {
+        "url": "https://miro.com/legal/ai-features-addendum/",
+        "status": 200,
+        "final_url": "https://miro.com/legal/ai-features-addendum/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 210528,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "AI Features Addendum — prior consent for Enterprise / objection clause for non-Enterprise."
+      }
+    },
+    {
+      "slug": "mistral-ai",
+      "name": "Mistral AI",
+      "category": "AI & ML",
+      "home": {
+        "url": "https://mistral.ai/",
+        "status": 200,
+        "final_url": "https://mistral.ai/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 302366,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://legal.mistral.ai/terms",
+        "status": 200,
+        "final_url": "https://legal.mistral.ai/terms/get-started/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 59302,
+        "checked_at": "2026-12-30",
+        "note": "Mistral Legal Center — Terms (redirects to the get-started path)."
+      },
+      "dpa": {
+        "url": "https://legal.mistral.ai/terms/data-processing-addendum",
+        "status": 200,
+        "final_url": "https://legal.mistral.ai/terms/data-processing-addendum/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 172375,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://trust.mistral.ai/subprocessors",
+        "status": 200,
+        "final_url": "https://trust.mistral.ai/subprocessors",
+        "content_type": "text/html",
+        "bytes": 7602,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://legal.mistral.ai/ai-governance/models",
+        "status": 200,
+        "final_url": "https://legal.mistral.ai/ai-governance/models/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 757889,
+        "checked_at": "2026-12-30",
+        "kind": "governance_docs",
+        "note": "EU AI Act model documentation library — see the Terms and DPA for training-data-use clauses."
+      }
+    },
+    {
+      "slug": "monday",
+      "name": "monday.com",
+      "category": "SaaS & Productivity",
+      "home": {
+        "url": "https://monday.com/",
+        "status": 200,
+        "final_url": "https://monday.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 619768,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://monday.com/l/legal/terms-of-service/",
+        "status": 200,
+        "final_url": "https://monday.com/l/legal/tos/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 570152,
+        "checked_at": "2026-12-30",
+        "note": "Terms of Service (redirects to the tos path)."
+      },
+      "dpa": {
+        "url": "https://monday.com/l/privacy/dpa/",
+        "status": 200,
+        "final_url": "https://monday.com/l/privacy/dpa/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 534881,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://monday.com/l/privacy/sub-processors-subsidiaries-support/",
+        "status": 200,
+        "final_url": "https://monday.com/l/privacy/sub-processors-subsidiaries-support/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 584389,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://monday.com/l/legal/ai-aup/",
+        "status": 200,
+        "final_url": "https://monday.com/l/legal/ai-aup/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 481959,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "monday AI Acceptable Use Policy."
+      }
+    },
+    {
+      "slug": "mongodb",
+      "name": "MongoDB",
+      "category": "Data & AI",
+      "home": {
+        "url": "https://www.mongodb.com/",
+        "status": 200,
+        "final_url": "https://www.mongodb.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1292397,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.mongodb.com/legal/terms-of-use",
+        "status": 200,
+        "final_url": "https://www.mongodb.com/legal/terms-of-use",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 412291,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.mongodb.com/legal/data-processing-agreement",
+        "status": 200,
+        "final_url": "https://www.mongodb.com/legal/data-processing-agreement",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 581635,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.mongodb.com/products/platform/trust/subprocessors",
+        "status": 200,
+        "final_url": "https://www.mongodb.com/products/platform/trust/subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 275391,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.mongodb.com/legal/acceptable-use-policy",
+        "status": 200,
+        "final_url": "https://www.mongodb.com/legal/acceptable-use-policy",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 282228,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_aup",
+        "note": "No AI-specific training policy page found — the AUP is used instead (AI-feature subprocessors are listed separately on the Subprocessors page)."
+      }
+    },
+    {
+      "slug": "netlify",
+      "name": "Netlify",
+      "category": "DevTools & Cloud",
+      "home": {
+        "url": "https://www.netlify.com/",
+        "status": 200,
+        "final_url": "https://www.netlify.com/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 197986,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.netlify.com/legal/terms-of-use/",
+        "status": 200,
+        "final_url": "https://www.netlify.com/legal/terms-of-use/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 108036,
+        "checked_at": "2026-12-30",
+        "note": "Website Terms of Use — the customer service agreement is the separate Self-Serve Subscription Agreement PDF (https://www.netlify.com/pdf/self-serve-subscription-agreement.pdf)."
+      },
+      "dpa": {
+        "url": "https://compliance-buddy-gateway.netlify.app/api/trust/doc?id=netlify-data-processing-agreement-dpa-20260609-2-pdf",
+        "status": 200,
+        "final_url": "https://compliance-buddy-gateway.netlify.app/api/trust/doc?id=netlify-data-processing-agreement-dpa-20260609-2-pdf",
+        "content_type": "application/pdf",
+        "bytes": 353555,
+        "checked_at": "2026-12-30",
+        "note": "Netlify DPA PDF provided via the Trust Center (gateway link)."
+      },
+      "sub": {
+        "url": "https://www.netlify.com/trust-center/subprocessors.xml",
+        "status": 200,
+        "final_url": "https://www.netlify.com/trust-center/subprocessors.xml",
+        "content_type": "application/xml",
+        "bytes": 13400,
+        "checked_at": "2026-12-30",
+        "note": "Trust Center subprocessors.xml."
+      },
+      "ai": {
+        "url": "https://www.netlify.com/legal/acceptable-use-policy/",
+        "status": 200,
+        "final_url": "https://www.netlify.com/legal/acceptable-use-policy/",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 101576,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_aup",
+        "note": "No AI-specific training policy page found — the AUP is used instead."
+      }
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "category": "SaaS & Productivity",
+      "home": {
+        "url": "https://www.notion.com/",
+        "status": 200,
+        "final_url": "https://www.notion.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 314706,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.notion.com/terms",
+        "status": 200,
+        "final_url": "https://app.notion.com/terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 28087,
+        "checked_at": "2026-12-30",
+        "note": "Redirects to app.notion.com/terms."
+      },
+      "dpa": {
+        "url": "https://notion.notion.site/Data-Processing-Addendum-361b540101274b1fa7e16b90402b0d99",
+        "status": 200,
+        "final_url": "https://notion.notion.site/Data-Processing-Addendum-361b540101274b1fa7e16b90402b0d99",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 28014,
+        "checked_at": "2026-12-30",
+        "note": "Notion Data Processing Addendum (notion.site page)."
+      },
+      "sub": {
+        "url": "https://trust.notion.com/subprocessors",
+        "status": 200,
+        "final_url": "https://trust.notion.com/subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 729134,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.notion.com/help/notion-ai-security-practices",
+        "status": 200,
+        "final_url": "https://www.notion.com/help/notion-ai-security-practices",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 212079,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Help article: Notion AI security & privacy practices (states no training by default and retention periods)."
+      }
+    },
+    {
+      "slug": "okta",
+      "name": "Okta",
+      "category": "Security & Identity",
+      "home": {
+        "url": "https://www.okta.com/",
+        "status": 200,
+        "final_url": "https://www.okta.com/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 442400,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.okta.com/legal/terms-of-service/",
+        "status": 200,
+        "final_url": "https://www.okta.com/legal/terms-of-service/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 285874,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.okta.com/legal/trustandcompliance/",
+        "status": 200,
+        "final_url": "https://www.okta.com/legal/trustandcompliance/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 282879,
+        "checked_at": "2026-12-30",
+        "note": "Okta Trust & Compliance page (where the DPA is published)."
+      },
+      "sub": {
+        "url": "https://www.okta.com/legal/trustandcompliance/subprocessors/",
+        "status": 200,
+        "final_url": "https://www.okta.com/legal/trustandcompliance/subprocessors/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 336853,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.okta.com/legal/",
+        "status": 200,
+        "final_url": "https://www.okta.com/legal/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 282160,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_trust",
+        "note": "No separate AI policy page found — the Subprocessors table lists Google as \"Non-training generative AI\"."
+      }
+    },
+    {
+      "slug": "openai",
+      "name": "OpenAI",
+      "category": "AI & ML",
+      "home": {
+        "url": "https://openai.com/",
+        "status": 200,
+        "final_url": "https://openai.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 456944,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://openai.com/policies/terms-of-use/",
+        "status": 200,
+        "final_url": "https://openai.com/policies/terms-of-use/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 407078,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://openai.com/policies/data-processing-addendum/",
+        "status": 200,
+        "final_url": "https://openai.com/policies/data-processing-addendum/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 391235,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://openai.com/policies/sub-processor-list/",
+        "status": 200,
+        "final_url": "https://openai.com/policies/sub-processor-list/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 344686,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://openai.com/enterprise-privacy/",
+        "status": 200,
+        "final_url": "https://openai.com/enterprise-privacy/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 405832,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Enterprise Privacy FAQ — \"By default, we do not use your business data for training our models.\""
+      }
+    },
+    {
+      "slug": "salesforce",
+      "name": "Salesforce",
+      "category": "SaaS & CRM",
+      "home": {
+        "url": "https://www.salesforce.com/",
+        "status": 200,
+        "final_url": "https://www.salesforce.com/?bc=OTH",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1276782,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.salesforce.com/company/legal/customer-agreements/",
+        "status": 200,
+        "final_url": "https://www.salesforce.com/company/legal/customer-agreements/?bc=OTH",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 570615,
+        "checked_at": "2026-12-30",
+        "note": "Customer Agreements hub (MSA and other agreements)."
+      },
+      "dpa": {
+        "url": "https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/Agreements/data-processing-addendum.pdf",
+        "status": 200,
+        "final_url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Agreements/data-processing-addendum.pdf?bc=OTH",
+        "content_type": "application/pdf",
+        "bytes": 949330,
+        "checked_at": "2026-12-30",
+        "note": "Salesforce Data Processing Addendum PDF."
+      },
+      "sub": {
+        "url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/misc/salesforce-infrastructure-and-subprocessors.pdf",
+        "status": 200,
+        "final_url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/misc/salesforce-infrastructure-and-subprocessors.pdf?bc=OTH",
+        "content_type": "application/pdf",
+        "bytes": 972267,
+        "checked_at": "2026-12-30",
+        "note": "Infrastructure and Sub-processors PDF (includes Heroku)."
+      },
+      "ai": {
+        "url": "https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/Agreements/policies/ai-acceptable-use-policy.pdf",
+        "status": 200,
+        "final_url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Agreements/policies/ai-acceptable-use-policy.pdf?bc=OTH",
+        "content_type": "application/pdf",
+        "bytes": 137113,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "AI Acceptable Use Policy PDF."
+      }
+    },
+    {
+      "slug": "shopify",
+      "name": "Shopify",
+      "category": "Commerce & Payments",
+      "home": {
+        "url": "https://www.shopify.com/",
+        "status": 200,
+        "final_url": "https://www.shopify.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 696486,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.shopify.com/legal/terms",
+        "status": 200,
+        "final_url": "https://www.shopify.com/legal/terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 275839,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.shopify.com/legal/dpa",
+        "status": 200,
+        "final_url": "https://www.shopify.com/legal/dpa",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 219998,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://help.shopify.com/en/manual/privacy-and-security/privacy/subprocessors",
+        "status": 200,
+        "final_url": "https://help.shopify.com/en/manual/privacy-and-security/privacy/subprocessors",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 84090,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.shopify.com/legal/aup",
+        "status": 200,
+        "final_url": "https://www.shopify.com/legal/aup",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 145182,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_aup",
+        "note": "No AI-specific training policy page found — the AUP and Privacy policy apply."
+      }
+    },
+    {
+      "slug": "slack",
+      "name": "Slack",
+      "category": "SaaS & Collaboration",
+      "home": {
+        "url": "https://slack.com/",
+        "status": 200,
+        "final_url": "https://slack.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 259299,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://slack.com/terms-of-service",
+        "status": 200,
+        "final_url": "https://slack.com/main-services-agreement",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 138251,
+        "checked_at": "2026-12-30",
+        "note": "Redirects to the Slack Main Services Agreement."
+      },
+      "dpa": {
+        "url": "https://slack.com/terms-of-service/data-processing",
+        "status": 200,
+        "final_url": "https://slack.com/terms-of-service/data-processing",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 136661,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://slack.com/slack-subprocessors",
+        "status": 200,
+        "final_url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/misc/salesforce-infrastructure-and-subprocessors.pdf?bc=OTH",
+        "content_type": "application/pdf",
+        "bytes": 972267,
+        "checked_at": "2026-12-30",
+        "note": "Redirects to a Salesforce-hosted document PDF (use the final URL when verified externally)."
+      },
+      "ai": {
+        "url": "https://slack.com/trust/ai-principles",
+        "status": 200,
+        "final_url": "https://slack.com/trust/ai-principles",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 135832,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Slack Trust — AI Principles."
+      }
+    },
+    {
+      "slug": "snyk",
+      "name": "Snyk",
+      "category": "Security & Identity",
+      "home": {
+        "url": "https://snyk.io/",
+        "status": 200,
+        "final_url": "https://snyk.io/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 909471,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://snyk.io/policies/terms-of-service/",
+        "status": 200,
+        "final_url": "https://snyk.io/policies/terms-of-service/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 553370,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://snyk.io/policies/dpa/",
+        "status": 200,
+        "final_url": "https://snyk.io/policies/dpa/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 413740,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://snyk.io/policies/subprocessors/",
+        "status": 200,
+        "final_url": "https://snyk.io/policies/subprocessors/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 718698,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://snyk.io/policies/",
+        "status": 200,
+        "final_url": "https://snyk.io/policies/terms-of-service/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 553370,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_trust",
+        "note": "No AI-specific training policy page found — see the policy hub and Security Addendum."
+      }
+    },
+    {
+      "slug": "stripe",
+      "name": "Stripe",
+      "category": "Commerce & Payments",
+      "home": {
+        "url": "https://stripe.com/",
+        "status": 200,
+        "final_url": "https://stripe.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 450901,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://stripe.com/legal/ssa",
+        "status": 200,
+        "final_url": "https://stripe.com/legal/ssa",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 312311,
+        "checked_at": "2026-12-30",
+        "note": "Stripe Services Agreement."
+      },
+      "dpa": {
+        "url": "https://stripe.com/legal/dpa",
+        "status": 200,
+        "final_url": "https://stripe.com/legal/dpa",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 197664,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://stripe.com/legal/service-providers",
+        "status": 200,
+        "final_url": "https://stripe.com/legal/service-providers",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 208160,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://stripe.com/legal/privacy-center",
+        "status": 200,
+        "final_url": "https://stripe.com/legal/privacy-center",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 482877,
+        "checked_at": "2026-12-30",
+        "kind": "fallback_trust",
+        "note": "No AI-specific training policy page found — the Privacy Center is used instead."
+      }
+    },
+    {
+      "slug": "twilio",
+      "name": "Twilio",
+      "category": "Communications API",
+      "home": {
+        "url": "https://www.twilio.com/",
+        "status": 200,
+        "final_url": "https://www.twilio.com/en-us",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 698726,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.twilio.com/en-us/legal/tos",
+        "status": 200,
+        "final_url": "https://www.twilio.com/en-us/legal/tos",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 854928,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.twilio.com/en-us/legal/data-protection-addendum",
+        "status": 200,
+        "final_url": "https://www.twilio.com/en-us/legal/data-protection-addendum",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 693263,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://www.twilio.com/en-us/legal/sub-processors",
+        "status": 200,
+        "final_url": "https://www.twilio.com/en-us/legal/sub-processors",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 703113,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.twilio.com/en-us/legal/ai-terms",
+        "status": 200,
+        "final_url": "https://www.twilio.com/en-us/legal/ai-terms",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 594163,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Twilio AI Terms."
+      }
+    },
+    {
+      "slug": "vercel",
+      "name": "Vercel",
+      "category": "DevTools & Cloud",
+      "home": {
+        "url": "https://vercel.com/",
+        "status": 200,
+        "final_url": "https://vercel.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 622145,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://vercel.com/legal/terms",
+        "status": 200,
+        "final_url": "https://vercel.com/legal/terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 566971,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://vercel.com/legal/dpa",
+        "status": 200,
+        "final_url": "https://vercel.com/legal/dpa",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 620517,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://security.vercel.com/subprocessors",
+        "status": 403,
+        "final_url": "https://security.vercel.com/subprocessors",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 5366,
+        "checked_at": "2026-12-30",
+        "note": "Vercel Trust Center (security.vercel.com) — HTTP 403 to curl because of bot protection. DPA §7.2 names this list URL."
+      },
+      "ai": {
+        "url": "https://vercel.com/legal/ai-product-terms",
+        "status": 200,
+        "final_url": "https://vercel.com/legal/ai-product-terms",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 427144,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "AI Product Terms (training clauses for v0 and AI Gateway)."
+      }
+    },
+    {
+      "slug": "workday",
+      "name": "Workday",
+      "category": "Enterprise SaaS",
+      "home": {
+        "url": "https://www.workday.com/",
+        "status": 200,
+        "final_url": "https://www.workday.com/",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 793615,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.workday.com/en-us/legal/end-user-subscription-terms-and-conditions/index.html",
+        "status": 200,
+        "final_url": "https://www.workday.com/en-us/legal/end-user-subscription-terms-and-conditions/index.html",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 265514,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.workday.com/content/dam/web/en-us/documents/legal/umsa-universal-data-processing-exhibit-us-aus.pdf",
+        "status": 200,
+        "final_url": "https://www.workday.com/content/dam/web/en-us/documents/legal/umsa-universal-data-processing-exhibit-us-aus.pdf",
+        "content_type": "application/pdf",
+        "bytes": 232654,
+        "checked_at": "2026-12-30",
+        "note": "UMSA Universal Data Processing Exhibit(US·AU) PDF."
+      },
+      "sub": {
+        "url": "https://www.workday.com/en-us/legal/subprocessors.html",
+        "status": 200,
+        "final_url": "https://www.workday.com/en-us/legal/subprocessors.html",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 194474,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://www.workday.com/en-us/ai-platform/ai-governance-trust.html",
+        "status": 200,
+        "final_url": "https://www.workday.com/en-us/ai-platform/ai-governance-trust.html",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 516753,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "AI Governance & Trust page."
+      }
+    },
+    {
+      "slug": "zendesk",
+      "name": "Zendesk",
+      "category": "Customer Support",
+      "home": {
+        "url": "https://www.zendesk.com/",
+        "status": 200,
+        "final_url": "https://www.zendesk.com/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 925573,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.zendesk.com/company/agreements-and-terms/terms-of-use/",
+        "status": 200,
+        "final_url": "https://www.zendesk.com/company/agreements-and-terms/terms-of-use/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 445025,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://www.zendesk.com/company/data-processing-agreement/",
+        "status": 200,
+        "final_url": "https://www.zendesk.com/company/data-processing-agreement/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 448471,
+        "checked_at": "2026-12-30"
+      },
+      "sub": {
+        "url": "https://support.zendesk.com/hc/en-us/articles/4408883061530-Sub-processor-Policy",
+        "status": 403,
+        "final_url": "https://support.zendesk.com/hc/en-us/articles/4408883061530-Sub-processor-Policy",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 5488,
+        "checked_at": "2026-12-30",
+        "note": "support.zendesk.com article — HTTP 403 to curl because of Cloudflare bot protection (reachable in a browser; linked from the Trust Center)."
+      },
+      "ai": {
+        "url": "https://www.zendesk.com/company/agreements-and-terms/ai-services-addendum/",
+        "status": 200,
+        "final_url": "https://www.zendesk.com/company/agreements-and-terms/ai-services-addendum/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 390859,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "AI Services Addendum."
+      }
+    },
+    {
+      "slug": "zoom",
+      "name": "Zoom",
+      "category": "SaaS & Collaboration",
+      "home": {
+        "url": "https://www.zoom.com/",
+        "status": 200,
+        "final_url": "https://www.zoom.com/",
+        "content_type": "text/html",
+        "bytes": 345761,
+        "checked_at": "2026-12-30"
+      },
+      "tos": {
+        "url": "https://www.zoom.com/en/trust/terms/",
+        "status": 200,
+        "final_url": "https://www.zoom.com/en/trust/terms/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 307534,
+        "checked_at": "2026-12-30"
+      },
+      "dpa": {
+        "url": "https://media.zoom.com/download/assets/zoom-global-dpa.pdf/dd327ebea27e11efb613d6ba63ed4cee",
+        "status": 200,
+        "final_url": "https://media.zoom.com/download/assets/zoom-global-dpa.pdf/dd327ebea27e11efb613d6ba63ed4cee",
+        "content_type": "application/pdf",
+        "bytes": 437693,
+        "checked_at": "2026-12-30",
+        "note": "Zoom Global DPA PDF (linked from the Trust Center)."
+      },
+      "sub": {
+        "url": "https://www.zoom.com/en/trust/subprocessors/",
+        "status": 200,
+        "final_url": "https://www.zoom.com/en/trust/subprocessors/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 264576,
+        "checked_at": "2026-12-30"
+      },
+      "ai": {
+        "url": "https://library.zoom.com/ai/ai-whitepaper",
+        "status": 200,
+        "final_url": "https://library.zoom.com/ai/ai-whitepaper",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 718960,
+        "checked_at": "2026-12-30",
+        "kind": "dedicated",
+        "note": "Zoom AI Whitepaper (how models process, store and use data) — see the ToS §10.2 no-training clause."
+      }
+    }
+  ]
+}

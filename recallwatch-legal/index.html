@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecallWatch Legal — CPSC / FDA / NHTSA recall &amp; class-action radar · Sample board</title>
+<meta name="description" content="RecallWatch Legal is a weekly CPSC / FDA / NHTSA recall radar for product-liability and consumer class-action teams. Sample board: 26 live records retrieved 2026-12-30 KST, each with its official API query URL.">
+<meta property="og:title" content="RecallWatch Legal — CPSC / FDA / NHTSA recall &amp; class-action radar">
+<meta property="og:description" content="Sample board: 26 live recall records from CPSC, FDA and NHTSA, retrieved 2026-12-30 KST — every row carries its official API query URL.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/recallwatch-legal/">
+<meta property="og:site_name" content="RecallWatch Legal">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/recallwatch-legal/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "#webpage",
+      "name": "RecallWatch Legal \u2014 CPSC / FDA / NHTSA recall radar (sample board)",
+      "description": "Sample board of 26 recall and enforcement records from the CPSC Recalls API, openFDA enforcement APIs and NHTSA Recalls API, retrieved 2026-12-30 KST.",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-30",
+      "about": {
+        "@id": "#dataset"
+      },
+      "url": "https://ddaa2244-crypto.github.io/recallwatch-legal/"
+    },
+    {
+      "@type": "Dataset",
+      "@id": "#dataset",
+      "name": "RecallWatch Legal sample recall radar \u2014 26 records (CPSC, FDA, NHTSA)",
+      "description": "26 recall records (7 CPSC, 10 FDA enforcement reports, 9 NHTSA safety campaigns) retrieved 2026-12-30 KST from official federal APIs. Each record carries its recall number, product, firm, official reason text, grade, official URL, API query URL and retrieval time.",
+      "temporalCoverage": "2026-06-04/2026-12-17",
+      "spatialCoverage": "United States",
+      "datePublished": "2026-12-30",
+      "creator": {
+        "@type": "Organization",
+        "name": "RecallWatch Legal"
+      },
+      "license": "https://open.fda.gov/license/",
+      "isBasedOn": [
+        {
+          "@type": "Dataset",
+          "name": "CPSC Recalls API (RestWebServices)",
+          "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json"
+        },
+        {
+          "@type": "Dataset",
+          "name": "openFDA Food Enforcement",
+          "url": "https://open.fda.gov/apis/food/enforcement/"
+        },
+        {
+          "@type": "Dataset",
+          "name": "openFDA Drug Enforcement",
+          "url": "https://open.fda.gov/apis/drug/enforcement/"
+        },
+        {
+          "@type": "Dataset",
+          "name": "openFDA Device Enforcement",
+          "url": "https://open.fda.gov/apis/device/enforcement/"
+        },
+        {
+          "@type": "Dataset",
+          "name": "NHTSA Recalls API (recallsByVehicle)",
+          "url": "https://api.nhtsa.gov/recalls/recallsByVehicle"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where do these records come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every record in the sample board is returned by an official U.S. federal API: the CPSC Recalls API (saferproducts.gov RestWebServices), the openFDA Food, Drug or Device Enforcement API, or the NHTSA Recalls API (recallsByVehicle). The exact API query URL and the retrieval time (2026-12-30 KST) are printed inside every row."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the derived band an official grade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. FDA rows show the official enforcement classification (Class I, Class II, Class III). CPSC and NHTSA publish no equivalent class, so those rows carry a derived band (Critical, High, Moderate) computed from the agency's own hazard, summary and consequence text, and the exact phrase used is quoted in the row. The band is marked with a dagger (\u2020)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does RecallWatch Legal include class-action dockets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not in Pack 01. The 26 records are recalls and enforcement reports only. CourtListener and PACER are listed as checked public sources for the next layer; the CourtListener full-text search API requires a token (HTTP 401) and PACER is fee-based, so no litigation record is claimed here."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fresh is the data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Measured on 2026-12-30 KST: openFDA enforcement files were last updated 2026-12-16, and the CPSC recall dates in the December window were 2026-12-03, 12-10 and 12-17. NHTSA campaign report dates run to 2026-12-10 for the vehicles queried. Freshness follows each agency's publishing schedule and is not an SLA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this legal advice or a solicitation of clients?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a research aid built from public government records. It does not create an attorney-client relationship, does not evaluate or rank claims, and must not be relied on for a filing without checking the agency record linked on each row."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the pilot cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 3-week pilot is free. After it, the planned price is $1,200 per month per firm, billed monthly, with no annual lock-in. No payment is taken on this page and nothing is charged during the pilot."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --paper:#f4f1ea; --ink:#13171e; --muted:#5d6470; --line:#d8d2c4; --card:#fffdf8;
+  --night:#101722; --night-2:#182231; --accent:#b4342a; --accent-soft:#fbe4de;
+  --blue:#1d4ed8; --blue-soft:#dbeafe; --teal:#0f766e; --teal-soft:#ccfbf1;
+  --amber:#92400e; --amber-soft:#fef3c7;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.55; font-size:16px; }
+a { color:#1a4fa0; }
+code { font-family:var(--mono); font-size:.86em; background:#ece7da; padding:1px 5px; border-radius:4px; word-break:break-all; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 28px; }
+
+/* hero */
+.hero { background:var(--night); color:#f3efe4; padding:52px 0 44px; border-bottom:4px solid var(--accent); }
+.hero .kicker { font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#f0a39a; margin:0 0 16px; }
+.hero h1 { font-family:var(--serif); font-weight:600; font-size:52px; line-height:1.07; letter-spacing:-.01em; margin:0 0 18px; max-width:880px; }
+.hero p.lede { font-size:19px; color:#c7cdd6; max-width:780px; margin:0 0 26px; }
+.hero .cta { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:30px; }
+.btn { display:inline-block; text-decoration:none; font-weight:650; font-size:15px; padding:12px 18px; border-radius:8px; border:1px solid transparent; }
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-primary:hover { background:#932a21; }
+.btn-ghost { border-color:#3a4759; color:#e9edf3; }
+.btn-ghost:hover { border-color:#7b8aa0; }
+.stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; border-top:1px solid #2a3546; }
+.stat { padding:16px 18px 4px 0; }
+.stat .n { font-family:var(--mono); font-size:25px; color:#fff; display:block; }
+.stat .l { font-size:11.5px; color:#93a0b3; text-transform:uppercase; letter-spacing:.07em; }
+
+/* toc */
+nav.toc { position:sticky; top:0; z-index:20; background:rgba(244,241,234,.96); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+nav.toc ol { list-style:none; margin:0 auto; padding:10px 28px; max-width:1180px; display:flex; flex-wrap:wrap; gap:6px 4px; align-items:center; }
+nav.toc .toc-label { font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-right:8px; }
+nav.toc a { display:inline-block; text-decoration:none; color:var(--ink); font-size:13.5px; padding:6px 10px; border-radius:999px; border:1px solid transparent; }
+nav.toc a:hover { border-color:var(--line); background:var(--card); }
+nav.toc a .num { font-family:var(--mono); font-size:11px; color:var(--accent); margin-right:5px; }
+
+/* sections */
+main { padding:8px 0 40px; }
+section { padding:46px 0 8px; border-bottom:1px solid var(--line); }
+section:last-of-type { border-bottom:0; }
+h2 { font-family:var(--serif); font-weight:600; font-size:34px; line-height:1.15; margin:0 0 10px; letter-spacing:-.005em; scroll-margin-top:76px; }
+h2 .idx { font-family:var(--mono); font-size:13px; color:var(--accent); vertical-align:middle; margin-right:10px; letter-spacing:.08em; }
+p.dek { font-size:18px; color:#3d434d; max-width:840px; margin:0 0 22px; }
+h3 { font-size:17px; margin:0 0 6px; }
+.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:22px 0 18px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 20px 18px; }
+.card p { margin:0; color:#3d434d; font-size:15px; }
+.card .tag { display:inline-block; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:999px; margin-bottom:10px; }
+.tag-cpsc { background:#e2e8f0; color:#1e293b; }
+.tag-fda { background:var(--teal-soft); color:#115e59; }
+.tag-nhtsa { background:var(--blue-soft); color:#1e40af; }
+.callout { background:#fff4e6; border:1px solid #f3c79b; border-left:4px solid var(--accent); border-radius:8px; padding:14px 16px; font-size:14.5px; margin:16px 0; }
+
+/* board */
+.board { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 1px 0 rgba(0,0,0,.03); }
+.toolbar { display:flex; flex-wrap:wrap; gap:10px; padding:16px; border-bottom:1px solid var(--line); background:#f9f6ee; align-items:flex-end; }
+.toolbar label { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+.toolbar input[type=search], .toolbar select { font:inherit; font-size:14px; padding:8px 10px; border:1px solid #c9c2b2; border-radius:8px; background:#fff; color:var(--ink); min-height:38px; }
+.toolbar input[type=search] { width:250px; }
+.toolbar .grow { flex:1 1 240px; }
+.toolbar .reset { font:inherit; font-size:13px; padding:9px 12px; border-radius:8px; border:1px solid #c9c2b2; background:#fff; cursor:pointer; }
+.board-summary { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 16px; border-bottom:1px solid var(--line); font-size:13px; color:var(--muted); }
+.board-summary strong { color:var(--ink); }
+.records { display:block; }
+details.rec { border-bottom:1px solid #e7e2d6; }
+details.rec:last-child { border-bottom:0; }
+details.rec > summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:98px minmax(0,1fr) 128px 108px 20px; gap:14px; align-items:start; padding:14px 16px; }
+details.rec > summary::-webkit-details-marker { display:none; }
+details.rec > summary:hover { background:#f8f4e9; }
+details.rec[open] > summary { background:#f8f4e9; }
+.c-agency { display:flex; flex-direction:column; gap:5px; }
+.badge { display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.05em; padding:3px 7px; border-radius:5px; white-space:nowrap; }
+.badge-agency { align-self:flex-start; color:#f6f1e5; }
+.badge-cpsc { background:var(--night); }
+.badge-fda { background:var(--teal); }
+.badge-nhtsa { background:var(--blue); }
+.badge-class-1 { background:var(--accent-soft); color:#8a2318; border:1px solid #f0a79c; }
+.badge-class-2 { background:var(--amber-soft); color:var(--amber); border:1px solid #f2cf7a; }
+.badge-class-3 { background:#e7e4da; color:#4b5260; border:1px solid #c9c4b5; }
+.badge-band-critical { background:var(--accent-soft); color:#8a2318; border:1px solid #f0a79c; }
+.badge-band-high { background:var(--amber-soft); color:var(--amber); border:1px solid #f2cf7a; }
+.badge-band-moderate { background:#e7e4da; color:#4b5260; border:1px solid #c9c4b5; }
+.dag { font-size:10px; vertical-align:super; margin-left:1px; }
+.date { font-family:var(--mono); font-size:12px; color:var(--muted); }
+.c-main { min-width:0; display:flex; flex-direction:column; gap:2px; }
+.headline { font-weight:700; font-size:15.5px; }
+.sub { font-family:var(--mono); font-size:12px; color:var(--muted); }
+.snippet { font-size:13.5px; color:#4a505b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.c-grade { display:flex; flex-direction:column; gap:5px; align-items:flex-start; }
+.grade-note { font-size:11.5px; color:var(--muted); }
+.c-extra { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.extra { font-size:12.5px; color:#4a505b; }
+.extra-label { font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+.c-more { position:relative; width:20px; height:20px; }
+.c-more::before, .c-more::after { content:""; position:absolute; background:#8a8f99; top:9px; left:3px; width:14px; height:2px; border-radius:2px; }
+.c-more::after { transform:rotate(90deg); }
+details.rec[open] .c-more::after { display:none; }
+.rec-body { padding:2px 16px 18px 128px; background:#f8f4e9; }
+.rec-body .desc { margin:0 0 10px; font-size:14.5px; }
+.rec-body .k { display:block; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:2px; }
+.grade-line { margin:0 0 10px; font-size:13.5px; color:#3d434d; }
+.grade-line .k { font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-right:6px; }
+.meta { list-style:none; margin:0 0 10px; padding:0; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12.5px; color:#4a505b; }
+.src { margin:0; font-size:12.5px; color:var(--muted); }
+.url-line { margin-top:4px; }
+.url-line code { white-space:normal; }
+.empty { display:none; padding:26px 16px; text-align:center; color:var(--muted); }
+.board-note { font-size:13px; color:var(--muted); margin:12px 2px 0; }
+.fn { font-size:13px; color:var(--muted); margin:10px 2px 0; }
+
+/* tables */
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:13.5px; }
+th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #e7e2d6; vertical-align:top; }
+th { background:#efeadd; font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; color:#4d535d; }
+tr:last-child td { border-bottom:0; }
+td.num, th.num { text-align:right; white-space:nowrap; font-family:var(--mono); }
+td.fld { font-family:var(--mono); font-size:11.5px; color:#3f454f; }
+.table-wrap { overflow-x:auto; margin:16px 0 6px; }
+.tbl-cap { font-size:13px; color:var(--muted); margin:10px 2px 0; }
+.lit-list { list-style:none; padding:0; margin:14px 0 4px; display:grid; grid-template-columns:1fr 1fr; gap:8px 22px; font-size:14px; }
+.lit-url { color:var(--muted); font-size:12px; word-break:break-all; }
+details.more-block { margin:14px 0 0; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+details.more-block > summary { cursor:pointer; font-size:14px; font-weight:600; }
+details.more-block .table-wrap { margin-top:12px; }
+
+/* lists, steps */
+.steps { list-style:none; counter-reset:step; padding:0; margin:22px 0 8px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+.steps li { counter-increment:step; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 16px 14px; font-size:14px; color:#3d434d; }
+.steps li::before { content:counter(step,decimal-leading-zero); display:block; font-family:var(--mono); font-size:12px; color:var(--accent); margin-bottom:8px; }
+.steps li strong { display:block; color:var(--ink); font-size:15px; margin-bottom:4px; }
+ul.plain { margin:12px 0 8px; padding-left:20px; }
+ul.plain li { margin-bottom:8px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+.pilot-box { display:grid; grid-template-columns:1.25fr .75fr; gap:22px; margin-top:20px; }
+.pilot-price { background:var(--night); color:#f1ede1; border-radius:14px; padding:24px; align-self:start; }
+.pilot-price .big { font-family:var(--serif); font-size:40px; display:block; line-height:1.05; }
+.pilot-price .sm { color:#aab4c3; font-size:13.5px; }
+.faq-item { border-top:1px solid var(--line); padding:16px 0 4px; }
+.faq-item h3 { font-size:16.5px; }
+.faq-item p { margin:0 0 10px; color:#3d434d; }
+footer { padding:26px 0 44px; color:var(--muted); font-size:13px; }
+footer .foot-rule { border-top:1px solid var(--line); padding-top:16px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+@media (max-width: 980px) {
+  .hero h1 { font-size:40px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .three, .steps, .two, .pilot-box, .lit-list { grid-template-columns:1fr; }
+  details.rec > summary { grid-template-columns:84px minmax(0,1fr) 20px; }
+  .c-grade { grid-column:2; }
+  .c-extra { grid-column:2; }
+  .c-more { grid-column:3; grid-row:1; }
+  .rec-body { padding-left:16px; }
+}
+@media (max-width: 620px) {
+  .wrap { padding:0 16px; }
+  .hero h1 { font-size:31px; }
+  .toolbar input[type=search] { width:100%; }
+  h2 { font-size:27px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">RecallWatch Legal · MVP Pack 01 · Sample recall radar</p>
+    <h1>The recall notice is the first page of the complaint.</h1>
+    <p class="lede">RecallWatch Legal turns the public CPSC, FDA and NHTSA feeds into one weekly radar for product-liability and consumer class-action teams: every row carries the recall record, its hazard grade and the exact API query behind it. Collected for $0 from federal APIs. Nothing on this page is invented.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#radar-board">Open the sample radar</a>
+      <a class="btn btn-ghost" href="#pilot">See the 3-week pilot</a>
+    </div>
+    <div class="stats" aria-label="Sample board statistics">
+      <div class="stat"><span class="n">26</span><span class="l">live records</span></div>
+      <div class="stat"><span class="n">3</span><span class="l">federal agencies</span></div>
+      <div class="stat"><span class="n">7</span><span class="l">critical-band rows</span></div>
+      <div class="stat"><span class="n">60/70</span><span class="l">source URLs HTTP 200</span></div>
+      <div class="stat"><span class="n">12-30</span><span class="l">retrieved 2026 (KST)</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Table of contents">
+  <ol>
+    <li class="toc-label" aria-hidden="true">On this page</li>
+    <li><a href="#overview"><span class="num">01</span>Overview</a></li>
+    <li><a href="#radar-board"><span class="num">02</span>Sample radar</a></li>
+    <li><a href="#how-it-works"><span class="num">03</span>How it works</a></li>
+    <li><a href="#sources"><span class="num">04</span>Sources</a></li>
+    <li><a href="#limits"><span class="num">05</span>Limits</a></li>
+    <li><a href="#pilot"><span class="num">06</span>Pilot</a></li>
+    <li><a href="#faq"><span class="num">07</span>FAQ</a></li>
+    <li><a href="#provenance"><span class="num">08</span>Provenance</a></li>
+  </ol>
+</nav>
+
+<main class="wrap">
+
+<section aria-labelledby="overview">
+  <h2 id="overview"><span class="idx">01</span>What RecallWatch Legal tracks</h2>
+  <p class="dek">A recall, an enforcement report and a safety campaign are public documents that land before the first complaint is filed. RecallWatch Legal reads the three federal feeds and sorts them into the signals a product-liability, mass-tort or consumer class-action practice screens every week.</p>
+  <div class="three">
+    <div class="card"><span class="tag tag-cpsc">CPSC · consumer products</span><h3>Consumer product recalls</h3><p>Hazards, injury counts, units and remedies from the CPSC Recalls API. 576 recalls carried a 2026 recall date in our measurement, 39 of them in the December window. Every row links to the cpsc.gov recall page.</p></div>
+    <div class="card"><span class="tag tag-fda">FDA · food, drug, device</span><h3>Enforcement reports with an official class</h3><p>openFDA enforcement records arrive with FDA's own Class I–III classification, the recalling firm, distribution and the verbatim reason. 5,086 reports carry a 2026 report date (food 1,261 · drug 865 · device 2,960).</p></div>
+    <div class="card"><span class="tag tag-nhtsa">NHTSA · motor vehicles</span><h3>Safety campaigns by vehicle</h3><p>Campaigns from the NHTSA Recalls API by make, model and model year: component, consequence, remedy, plus the park-it and park-outside flags that signal a fire or loss-of-control risk.</p></div>
+  </div>
+  <div class="callout"><b>Where a legal team uses it:</b> intake screening and conflict checking. A Class I enforcement report or a &ldquo;park outside&rdquo; campaign on a product the firm is already screening is a dated, verifiable trigger — and every line links back to the agency record so counsel can check it before anything is filed.</div>
+  <p class="board-note">This is the Pack 01 sample: <strong>26 real records</strong> pulled on 2026-12-30 KST (14:25–14:26) from the CPSC, openFDA and NHTSA APIs. Text is verbatim; nothing on this page is invented.</p>
+</section>
+
+<section aria-labelledby="radar-board">
+  <h2 id="radar-board"><span class="idx">02</span>Sample radar board — 26 live records, 3 agencies</h2>
+  <p class="dek">Filter by agency, risk band or category, or search a product, firm, recall number or hazard. Click any row to read the official reason, remedy and metadata, and the exact API query that returned it. Works offline — no network calls after this page loads.</p>
+  <div class="board">
+    <div class="toolbar" role="search" aria-label="Filter sample records">
+      <label class="grow">Search product, firm, recall #, hazard
+        <input type="search" id="q" placeholder="e.g. listeria, battery, Ram 1500, Class I" autocomplete="off">
+      </label>
+      <label>Agency
+        <select id="f-agency"><option value="">All 3 agencies</option><option value="CPSC">CPSC</option><option value="FDA">FDA</option><option value="NHTSA">NHTSA</option></select>
+      </label>
+      <label>Risk band
+        <select id="f-band"><option value="">All bands</option><option value="Critical">Critical</option><option value="High">High</option><option value="Moderate">Moderate</option></select>
+      </label>
+      <label>Category
+        <select id="f-category"><option value="">All categories</option><option value="consumer">Consumer product</option><option value="food">Food</option><option value="drug">Drug</option><option value="device">Device</option><option value="vehicle">Vehicle</option></select>
+      </label>
+      <label>Sort
+        <select id="f-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="grade">Highest band first</option><option value="agency">Agency A–Z</option><option value="number">Recall number</option></select>
+      </label>
+      <button type="button" class="reset" id="reset">Reset</button>
+    </div>
+    <div class="board-summary" aria-live="polite">
+      <span id="count-line">Showing <strong>26</strong> of <strong>26</strong> records · critical band <strong>7</strong> · high band <strong>18</strong></span>
+      <span>Records dated 2026-06-04 → 2026-12-17 · retrieved 2026-12-30 KST</span>
+    </div>
+    <div class="records" id="records">
+<details class="rec" id="rec-RW-01" data-id="RW-01" data-order="1" data-agency="CPSC" data-band="High" data-category="consumer" data-date="2026-12-17" data-number="27141" data-search="rw-01 cpsc 27141 consumer product dewalt dwa11060 and dwa11080 10” circular saw blades black &amp; decker the saw blade teeth can detach during use, posing a risk of puncture and laceration hazards from impacts by detached pieces. black &amp; decker recalls over one million of certain dewalt 10” circular saw blades due to risk of serious injury from puncture and laceration hazards    high  about 1,132,410 (in addition, about 115,580 in canada)  circular saws">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-cpsc">CPSC</span><span class="date">2026-12-17</span></span>
+    <span class="c-main"><span class="headline">DEWALT DWA11060 and DWA11080 10” Circular Saw Blades</span><span class="sub">CPSC · Recall 27141</span><span class="snippet">The saw blade teeth can detach during use, posing a risk of puncture and laceration hazards from impacts by detached pie…</span></span>
+    <span class="c-grade"><span class="badge badge-band-high">High<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">About 1,132,410</span><span class="extra-label">units</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Hazard (CPSC, verbatim)</span>The saw blade teeth can detach during use, posing a risk of puncture and laceration hazards from impacts by detached pieces.</p>
+    <p class="desc"><span class="k">Injuries / reports</span>Black &amp; Decker has received 35 reports of detached teeth on the recalled saw blades, including seven consumers hit by detached saw blade teeth. Four consumers received medical treatment for injuries to their head, face or eye, including two consumers whose wounds required stitches and one consumer who experienced permanent vision loss.</p>
+    <p class="desc"><span class="k">Remedy</span>Consumers should stop using the recalled saw blades immediately and call or email Black &amp; Decker for a prepaid shipping label to return the recalled product for a full refund. Consumers will be asked to provide their full name, email address, mailing address, model and quantity of recalled saw blade(s) and a receipt photo (if available). A receipt is not required to participate in the recall.</p>
+    <ul class="meta"><li>Recall number: 27141</li><li>CPSC RecallID: 11116</li><li>Recall date: 2026-12-17</li><li>Product type: Circular Saws</li><li>Units: About 1,132,410 (In addition, about 115,580 in Canada)</li><li>Firm: Black &amp; Decker</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>High †</b> — derived band; no official CPSC/NHTSA class exists. official text: “The saw blade teeth can detach during use, posing a risk of puncture and laceration hazards from impacts by detached pieces.”</p>
+    <p class="src">Source: <b>CPSC Recalls API (RestWebServices)</b> · <a href="https://www.cpsc.gov/Recalls/2027/Black-Decker-Recalls-Over-One-Million-of-Certain-DEWALT-10-Circular-Saw-Blades-Due-to-Risk-of-Serious-Injury-from-Puncture-and-Laceration-Hazards" rel="noopener">official record</a> · <a href="https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27141" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:57+09:00</p>
+    <p class="src url-line"><code>https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27141</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-03" data-id="RW-03" data-order="2" data-agency="CPSC" data-band="High" data-category="consumer" data-date="2026-12-17" data-number="27137" data-search="rw-03 cpsc 27137 consumer product vuly play max 2.1 swing sets and quest 2.1 monkey bar playsets american play the swing’s seats in the playground equipment can detach, posing a risk of serious injury from fall hazard. american play recalls vuly play children’s playground equipment due to risk of serious injury from fall hazard    high  about 9,236 (in addition, about 1,278 were sold in canada)  swings or swing sets">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-cpsc">CPSC</span><span class="date">2026-12-17</span></span>
+    <span class="c-main"><span class="headline">Vuly Play Max 2.1 Swing Sets and Quest 2.1 Monkey Bar Playsets</span><span class="sub">CPSC · Recall 27137</span><span class="snippet">The swing’s seats in the playground equipment can detach, posing a risk of serious injury from fall hazard.</span></span>
+    <span class="c-grade"><span class="badge badge-band-high">High<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">About 9,236</span><span class="extra-label">units</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Hazard (CPSC, verbatim)</span>The swing’s seats in the playground equipment can detach, posing a risk of serious injury from fall hazard.</p>
+    <p class="desc"><span class="k">Injuries / reports</span>American Play has received 381 reports worldwide, including 230 in the United States, of the swing’s seat detaching from the playground. The incidents resulted in seven worldwide injuries, including one in the United States, to the neck, arms, legs and back; bruises and a broken wrist.</p>
+    <p class="desc"><span class="k">Remedy</span>Consumers should stop using the swing’s seats immediately and contact Vuly Play for a free replacement swing seat, including shipping and swing removal instructions.</p>
+    <ul class="meta"><li>Recall number: 27137</li><li>CPSC RecallID: 11101</li><li>Recall date: 2026-12-17</li><li>Product type: Swings or Swing Sets</li><li>Units: About 9,236 (In addition, about 1,278 were sold in Canada)</li><li>Firm: American Play</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>High †</b> — derived band; no official CPSC/NHTSA class exists. official text: “The swing’s seats in the playground equipment can detach, posing a risk of serious injury from fall hazard.”</p>
+    <p class="src">Source: <b>CPSC Recalls API (RestWebServices)</b> · <a href="https://www.cpsc.gov/Recalls/2027/American-Play-Recalls-Vuly-Play-Childrens-Playground-Equipment-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard" rel="noopener">official record</a> · <a href="https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27137" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:58+09:00</p>
+    <p class="src url-line"><code>https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27137</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-04" data-id="RW-04" data-order="3" data-agency="CPSC" data-band="Critical" data-category="consumer" data-date="2026-12-17" data-number="27139" data-search="rw-04 cpsc 27139 consumer product bayue roll-up bamboo blinds bayue-ac the recalled blinds have long operating cords and accessible inner cords that pose a risk of serious injury or death to children from strangulation and entanglement hazards, which present a substantial product hazard to consumers. the blinds are in violation of the federal regulations for window coverings bayue-ac recalls roll-up blinds due to risk of serious injury or death from strangulation and entanglement hazards; violate federal regulations for window coverings    critical  about 890  blinds, shades &amp; cords">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-cpsc">CPSC</span><span class="date">2026-12-17</span></span>
+    <span class="c-main"><span class="headline">Bayue Roll-up Bamboo Blinds</span><span class="sub">CPSC · Recall 27139</span><span class="snippet">The recalled blinds have long operating cords and accessible inner cords that pose a risk of serious injury or death to…</span></span>
+    <span class="c-grade"><span class="badge badge-band-critical">Critical<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">About 890</span><span class="extra-label">units</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Hazard (CPSC, verbatim)</span>The recalled blinds have long operating cords and accessible inner cords that pose a risk of serious injury or death to children from strangulation and entanglement hazards, which present a substantial product hazard to consumers. The blinds are in violation of the federal regulations for window coverings</p>
+    <p class="desc"><span class="k">Injuries / reports</span>None reported</p>
+    <p class="desc"><span class="k">Remedy</span>Consumers should stop using the recalled blinds immediately and contact BAYUE-AC for a full refund. Consumers will be asked to destroy the blinds by cutting the cords and writing “RECALLED” on the blinds’ headrail in permanent marker. A photo of the destroyed product should be sent to bayueproductrecall@163.com. Consumers should then dispose of the product.</p>
+    <ul class="meta"><li>Recall number: 27139</li><li>CPSC RecallID: 11112</li><li>Recall date: 2026-12-17</li><li>Product type: Blinds, Shades &amp; Cords</li><li>Units: About 890</li><li>Firm: BAYUE-AC</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Critical †</b> — derived band; no official CPSC/NHTSA class exists. official text: “The recalled blinds have long operating cords and accessible inner cords that pose a risk of serious injury or death to children from strangulation…”</p>
+    <p class="src">Source: <b>CPSC Recalls API (RestWebServices)</b> · <a href="https://www.cpsc.gov/Recalls/2027/BAYUE-AC-Recalls-Roll-up-Blinds-Due-to-Risk-of-Serious-Injury-or-Death-from-Strangulation-and-Entanglement-Hazards-Violate-Federal-Regulations-for-Window-Coverings" rel="noopener">official record</a> · <a href="https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27139" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:58+09:00</p>
+    <p class="src url-line"><code>https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27139</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-05" data-id="RW-05" data-order="4" data-agency="CPSC" data-band="Critical" data-category="consumer" data-date="2026-12-17" data-number="27146" data-search="rw-05 cpsc 27146 consumer product nioiikit rocking chairs nioiikit the chairs can collapse during use, posing a risk of serious injury or death from a fall. nioiikit recalls rocking chairs due to risk of serious injury or death from fall hazard    critical  about 4,471  rocking chair">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-cpsc">CPSC</span><span class="date">2026-12-17</span></span>
+    <span class="c-main"><span class="headline">NIOIIKIT Rocking Chairs</span><span class="sub">CPSC · Recall 27146</span><span class="snippet">The chairs can collapse during use, posing a risk of serious injury or death from a fall.</span></span>
+    <span class="c-grade"><span class="badge badge-band-critical">Critical<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">About 4,471</span><span class="extra-label">units</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Hazard (CPSC, verbatim)</span>The chairs can collapse during use, posing a risk of serious injury or death from a fall.</p>
+    <p class="desc"><span class="k">Injuries / reports</span>Twenty-seven reports of the rocking chairs collapsing while in use. Four injuries have been reported including contusions to the head.</p>
+    <p class="desc"><span class="k">Remedy</span>Consumers should stop using the recalled rocking chairs immediately, dispose of them and contact NIOIIKIT for a full refund.</p>
+    <ul class="meta"><li>Recall number: 27146</li><li>CPSC RecallID: 11111</li><li>Recall date: 2026-12-17</li><li>Product type: Rocking Chair</li><li>Units: About 4,471</li><li>Firm: NIOIIKIT</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Critical †</b> — derived band; no official CPSC/NHTSA class exists. official text: “The chairs can collapse during use, posing a risk of serious injury or death from a fall.”</p>
+    <p class="src">Source: <b>CPSC Recalls API (RestWebServices)</b> · <a href="https://www.cpsc.gov/Recalls/2027/NIOIIKIT-Recalls-Rocking-Chairs-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard" rel="noopener">official record</a> · <a href="https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27146" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:58+09:00</p>
+    <p class="src url-line"><code>https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27146</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-07" data-id="RW-07" data-order="5" data-agency="CPSC" data-band="Critical" data-category="consumer" data-date="2026-12-17" data-number="27152" data-search="rw-07 cpsc 27152 consumer product igarden p-series swim jets igarden the swim jets violate the entrapment protection standards of the virginia graeme baker pool and spa safety act (vgba), posing an entrapment hazard to swimmers and bathers. the swim jets also do not bear the required product markings, statements regarding the service life of the swim jets, and do not include installation and maintenance instructions. igarden recalls swim jets due to entrapment and drowning hazards; violate virginia graeme baker pool &amp; spa safety act    critical  about 1,789  swimming pool equipment">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-cpsc">CPSC</span><span class="date">2026-12-17</span></span>
+    <span class="c-main"><span class="headline">iGarden P-Series Swim Jets</span><span class="sub">CPSC · Recall 27152</span><span class="snippet">The swim jets violate the entrapment protection standards of the Virginia Graeme Baker Pool and Spa Safety Act (VGBA), p…</span></span>
+    <span class="c-grade"><span class="badge badge-band-critical">Critical<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">About 1,789</span><span class="extra-label">units</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Hazard (CPSC, verbatim)</span>The swim jets violate the entrapment protection standards of the Virginia Graeme Baker Pool and Spa Safety Act (VGBA), posing an entrapment hazard to swimmers and bathers. The swim jets also do not bear the required product markings, statements regarding the service life of the swim jets, and do not include installation and maintenance instructions.</p>
+    <p class="desc"><span class="k">Injuries / reports</span>iGarden has received one report of hair getting caught in the swim jet. No injuries have been reported.</p>
+    <p class="desc"><span class="k">Remedy</span>Consumers should immediately unplug and stop using the iGarden P-series swim jets and contact iGarden for a full refund. To receive a refund, consumers will be asked to contact iGarden to request a prepaid package label to ship the product to iGarden for destruction. Once the return is processed, consumers will receive a full refund.</p>
+    <ul class="meta"><li>Recall number: 27152</li><li>CPSC RecallID: 11108</li><li>Recall date: 2026-12-17</li><li>Product type: Swimming Pool Equipment</li><li>Units: About 1,789</li><li>Firm: iGarden</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Critical †</b> — derived band; no official CPSC/NHTSA class exists. official text: “The swim jets violate the entrapment protection standards of the Virginia Graeme Baker Pool and Spa Safety Act (VGBA), posing an entrapment hazard to…”</p>
+    <p class="src">Source: <b>CPSC Recalls API (RestWebServices)</b> · <a href="https://www.cpsc.gov/Recalls/2027/iGarden-Recalls-Swim-Jets-Due-to-Entrapment-and-Drowning-Hazards-Violate-Virginia-Graeme-Baker-Pool-Spa-Safety-Act" rel="noopener">official record</a> · <a href="https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27152" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:58+09:00</p>
+    <p class="src url-line"><code>https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27152</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-08" data-id="RW-08" data-order="6" data-agency="FDA" data-band="Critical" data-category="food" data-date="2026-12-16" data-number="H-0273-2027" data-search="rw-08 fda h-0273-2027 food item # 010851, 1/40 ct created fresh, bulk 40 ct breakfast sandwich sausage egg	best by date 03/25 freshpoint central florida, inc. breakfast sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with listeria monocytogenes)    class i critical ongoing 319 units total voluntary: firm initiated food">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-fda">FDA</span><span class="date">2026-12-16</span></span>
+    <span class="c-main"><span class="headline">Item # 010851, 1/40 CT Created Fresh, Bulk 40 CT Breakfast Sandwich Sausage Eg…</span><span class="sub">FDA · H-0273-2027 · Food</span><span class="snippet">Breakfast Sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with Lis…</span></span>
+    <span class="c-grade"><span class="badge badge-class-i">Class I</span><span class="grade-note">FDA classification</span></span>
+    <span class="c-extra"><span class="extra">Ongoing</span><span class="extra-label">status</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Product (openFDA, verbatim)</span>Item # 010851, 1/40 CT Created Fresh, Bulk 40 CT Breakfast Sandwich Sausage Egg	Best by Date 03/25</p>
+    <p class="desc"><span class="k">Reason for recall (openFDA, verbatim)</span>Breakfast Sandwiches were produced using recalled biscuits from biscuits recalled due to possible contamination with Listeria monocytogenes)</p>
+    <ul class="meta"><li>Recall number: H-0273-2027</li><li>Event ID: 100424</li><li>Report date: 2026-12-16</li><li>Recall initiated: 2026-11-19</li><li>Classification: Class I</li><li>Status: Ongoing</li><li>Distribution: Florida, Tennessee and Georgia</li><li>Quantity: 319 units total</li><li>Firm: FRESHPOINT CENTRAL FLORIDA, INC.</li><li>Voluntary/mandated: Voluntary: Firm initiated</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Class I</b> — official FDA enforcement classification field (<code>classification</code>).</p>
+    <p class="src">Source: <b>openFDA Food Enforcement API</b> · <a href="https://www.accessdata.fda.gov/scripts/ires/" rel="noopener">official record</a> · <a href="https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0273-2027%22" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:58+09:00</p>
+    <p class="src url-line"><code>https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0273-2027%22</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-09" data-id="RW-09" data-order="7" data-agency="FDA" data-band="Critical" data-category="food" data-date="2026-12-16" data-number="H-0276-2027" data-search="rw-09 fda h-0276-2027 food original rhino choco vip 10x sexual enhancement chocolate for men, net weight 10g, 12 pc packages. product is packed into black cardboard box, upc 724087947668. usa less inc. presence of undeclared drug ingredient tadalafil.    class i critical ongoing unknown voluntary: firm initiated food">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-fda">FDA</span><span class="date">2026-12-16</span></span>
+    <span class="c-main"><span class="headline">Original Rhino Choco VIP 10X Sexual Enhancement Chocolate for Men, NET WEIGHT…</span><span class="sub">FDA · H-0276-2027 · Food</span><span class="snippet">Presence of undeclared drug ingredient Tadalafil.</span></span>
+    <span class="c-grade"><span class="badge badge-class-i">Class I</span><span class="grade-note">FDA classification</span></span>
+    <span class="c-extra"><span class="extra">Ongoing</span><span class="extra-label">status</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Product (openFDA, verbatim)</span>Original Rhino Choco VIP 10X Sexual Enhancement Chocolate for Men, NET WEIGHT 10g, 12 pc packages. Product is packed into black cardboard box, UPC 724087947668.</p>
+    <p class="desc"><span class="k">Reason for recall (openFDA, verbatim)</span>Presence of undeclared drug ingredient Tadalafil.</p>
+    <ul class="meta"><li>Recall number: H-0276-2027</li><li>Event ID: 98511</li><li>Report date: 2026-12-16</li><li>Recall initiated: 2026-02-19</li><li>Classification: Class I</li><li>Status: Ongoing</li><li>Distribution: The product is promoted and sold for sexual enhancement on the website usaless.com and possibly other websites.</li><li>Quantity: Unknown</li><li>Firm: USA LESS Inc.</li><li>Voluntary/mandated: Voluntary: Firm initiated</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Class I</b> — official FDA enforcement classification field (<code>classification</code>).</p>
+    <p class="src">Source: <b>openFDA Food Enforcement API</b> · <a href="https://www.accessdata.fda.gov/scripts/ires/" rel="noopener">official record</a> · <a href="https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0276-2027%22" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:58+09:00</p>
+    <p class="src url-line"><code>https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0276-2027%22</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-10" data-id="RW-10" data-order="8" data-agency="FDA" data-band="High" data-category="food" data-date="2026-12-16" data-number="H-0285-2027" data-search="rw-10 fda h-0285-2027 food huel unflavored and unsweetened nutritionally complete powdered food, 60oz bag containing 17 servings, upc 5060925298123 huel inc wheat cross-contact contamination    class ii high ongoing 246 bags voluntary: firm initiated food">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-fda">FDA</span><span class="date">2026-12-16</span></span>
+    <span class="c-main"><span class="headline">Huel Unflavored and Unsweetened nutritionally complete powdered food, 60oz bag…</span><span class="sub">FDA · H-0285-2027 · Food</span><span class="snippet">wheat cross-contact contamination</span></span>
+    <span class="c-grade"><span class="badge badge-class-ii">Class II</span><span class="grade-note">FDA classification</span></span>
+    <span class="c-extra"><span class="extra">Ongoing</span><span class="extra-label">status</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Product (openFDA, verbatim)</span>Huel Unflavored and Unsweetened nutritionally complete powdered food, 60oz bag containing 17 servings, UPC 5060925298123</p>
+    <p class="desc"><span class="k">Reason for recall (openFDA, verbatim)</span>wheat cross-contact contamination</p>
+    <ul class="meta"><li>Recall number: H-0285-2027</li><li>Event ID: 100482</li><li>Report date: 2026-12-16</li><li>Recall initiated: 2026-11-26</li><li>Classification: Class II</li><li>Status: Ongoing</li><li>Distribution: US only via website</li><li>Quantity: 246 bags</li><li>Firm: HUEL INC</li><li>Voluntary/mandated: Voluntary: Firm initiated</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Class II</b> — official FDA enforcement classification field (<code>classification</code>).</p>
+    <p class="src">Source: <b>openFDA Food Enforcement API</b> · <a href="https://www.accessdata.fda.gov/scripts/ires/" rel="noopener">official record</a> · <a href="https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0285-2027%22" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:59+09:00</p>
+    <p class="src url-line"><code>https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0285-2027%22</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-11" data-id="RW-11" data-order="9" data-agency="FDA" data-band="High" data-category="drug" data-date="2026-12-16" data-number="D-0202-2027" data-search="rw-11 fda d-0202-2027 drug prazosin hydrochloride capsules, usp, 2 mg, a) 100 capsules (ndc 76282-722-01) and b) 1000 capsules (ndc 76282-722-10) per bottle, rx only, manufactured by: granules pharmaceuticals inc., chantilly, va 20151; manufactured for: exelan pharmaceuticals inc., boca raton, fl 33432. granules pharmaceuticals inc. cgmp deviations; presence of nitrosamine drug substance related impurity (ndsri), n-nitroso-prazosin impurity c, above the fda acceptable intake limit.    class ii high ongoing 21,744 bottles voluntary: firm initiated drugs">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-fda">FDA</span><span class="date">2026-12-16</span></span>
+    <span class="c-main"><span class="headline">Prazosin Hydrochloride Capsules, USP, 2 mg, a) 100 capsules (NDC 76282-722-01)…</span><span class="sub">FDA · D-0202-2027 · Drug</span><span class="snippet">CGMP Deviations; presence of Nitrosamine Drug Substance Related Impurity (NDSRI), N-nitroso-prazosin Impurity C, above t…</span></span>
+    <span class="c-grade"><span class="badge badge-class-ii">Class II</span><span class="grade-note">FDA classification</span></span>
+    <span class="c-extra"><span class="extra">Ongoing</span><span class="extra-label">status</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Product (openFDA, verbatim)</span>Prazosin Hydrochloride Capsules, USP, 2 mg, a) 100 capsules (NDC 76282-722-01) and b) 1000 capsules (NDC 76282-722-10) per bottle, Rx only, manufactured by: Granules Pharmaceuticals Inc., Chantilly, VA 20151; Manufactured for: Exelan Pharmaceuticals Inc., Boca Raton, FL 33432.</p>
+    <p class="desc"><span class="k">Reason for recall (openFDA, verbatim)</span>CGMP Deviations; presence of Nitrosamine Drug Substance Related Impurity (NDSRI), N-nitroso-prazosin Impurity C, above the FDA acceptable intake limit.</p>
+    <ul class="meta"><li>Recall number: D-0202-2027</li><li>Event ID: 100417</li><li>Report date: 2026-12-16</li><li>Recall initiated: 2026-11-19</li><li>Classification: Class II</li><li>Status: Ongoing</li><li>Distribution: Nationwide within the U.S.A.</li><li>Quantity: 21,744 bottles</li><li>Firm: Granules Pharmaceuticals Inc.</li><li>Voluntary/mandated: Voluntary: Firm initiated</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Class II</b> — official FDA enforcement classification field (<code>classification</code>).</p>
+    <p class="src">Source: <b>openFDA Drug Enforcement API</b> · <a href="https://www.accessdata.fda.gov/scripts/ires/" rel="noopener">official record</a> · <a href="https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0202-2027%22" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:59+09:00</p>
+    <p class="src url-line"><code>https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0202-2027%22</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-12" data-id="RW-12" data-order="10" data-agency="FDA" data-band="High" data-category="drug" data-date="2026-12-16" data-number="D-0199-2027" data-search="rw-12 fda d-0199-2027 drug delflex peritoneal dialysis solution with 2.5% dextrose, low magnesium/ low calcium and attached stay&quot;safe exchange set, 2,500 ml single dose bag, sterile and non-pyrogenic, rx only, cat. no. 054-25322. fresenius medical care, renal therapies group, llc, lawrence, ma 01843. ndc 46163-209-94 nxstage medical lack of assurance of sterility: complaints have been received related to potential leaks from small perforations in the print area on the primary bag in the affected lots.    class ii high ongoing 868 cases (5 bags per case) voluntary: firm initiated drugs">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-fda">FDA</span><span class="date">2026-12-16</span></span>
+    <span class="c-main"><span class="headline">DELFLEX Peritoneal Dialysis Solution with 2.5% Dextrose, Low Magnesium/ Low Ca…</span><span class="sub">FDA · D-0199-2027 · Drug</span><span class="snippet">Lack of Assurance of Sterility: complaints have been received related to potential leaks from small perforations in the…</span></span>
+    <span class="c-grade"><span class="badge badge-class-ii">Class II</span><span class="grade-note">FDA classification</span></span>
+    <span class="c-extra"><span class="extra">Ongoing</span><span class="extra-label">status</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Product (openFDA, verbatim)</span>DELFLEX Peritoneal Dialysis Solution with 2.5% Dextrose, Low Magnesium/ Low Calcium and Attached stay&quot;safe Exchange Set, 2,500 mL Single dose bag, Sterile and Non-Pyrogenic, Rx only, CAT. NO. 054-25322. Fresenius Medical Care, Renal Therapies Group, LLC, Lawrence, MA 01843. NDC 46163-209-94</p>
+    <p class="desc"><span class="k">Reason for recall (openFDA, verbatim)</span>Lack of Assurance of Sterility: complaints have been received related to potential leaks from small perforations in the print area on the primary bag in the affected lots.</p>
+    <ul class="meta"><li>Recall number: D-0199-2027</li><li>Event ID: 100471</li><li>Report date: 2026-12-16</li><li>Recall initiated: 2026-11-13</li><li>Classification: Class II</li><li>Status: Ongoing</li><li>Distribution: Nationwide in the USA.</li><li>Quantity: 868 cases (5 bags per case)</li><li>Firm: NxStage Medical</li><li>Voluntary/mandated: Voluntary: Firm initiated</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Class II</b> — official FDA enforcement classification field (<code>classification</code>).</p>
+    <p class="src">Source: <b>openFDA Drug Enforcement API</b> · <a href="https://www.accessdata.fda.gov/scripts/ires/" rel="noopener">official record</a> · <a href="https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0199-2027%22" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:59+09:00</p>
+    <p class="src url-line"><code>https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0199-2027%22</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-13" data-id="RW-13" data-order="11" data-agency="FDA" data-band="High" data-category="drug" data-date="2026-12-16" data-number="D-0225-2027" data-search="rw-13 fda d-0225-2027 drug cefdinir 300mg, capsules, 20-count bottle (ndc 67296-1216-2), rx only, manufactured by: rising health llc, saddlebrook nj, 07663; distributed by: redpharm drug, eden prairie, mn 55344. epm packaging, inc. cgmp deviations    class ii high ongoing  voluntary: firm initiated drugs">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-fda">FDA</span><span class="date">2026-12-16</span></span>
+    <span class="c-main"><span class="headline">Cefdinir 300MG, capsules, 20-count bottle (NDC 67296-1216-2), Rx only, Manufac…</span><span class="sub">FDA · D-0225-2027 · Drug</span><span class="snippet">CGMP Deviations</span></span>
+    <span class="c-grade"><span class="badge badge-class-ii">Class II</span><span class="grade-note">FDA classification</span></span>
+    <span class="c-extra"><span class="extra">Ongoing</span><span class="extra-label">status</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Product (openFDA, verbatim)</span>Cefdinir 300MG, capsules, 20-count bottle (NDC 67296-1216-2), Rx only, Manufactured by: Rising Health LLC, Saddlebrook NJ, 07663; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.</p>
+    <p class="desc"><span class="k">Reason for recall (openFDA, verbatim)</span>CGMP Deviations</p>
+    <ul class="meta"><li>Recall number: D-0225-2027</li><li>Event ID: 100335</li><li>Report date: 2026-12-16</li><li>Recall initiated: 2026-11-10</li><li>Classification: Class II</li><li>Status: Ongoing</li><li>Distribution: US Nationwide</li><li>Quantity: —</li><li>Firm: EPM Packaging, Inc.</li><li>Voluntary/mandated: Voluntary: Firm initiated</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Class II</b> — official FDA enforcement classification field (<code>classification</code>).</p>
+    <p class="src">Source: <b>openFDA Drug Enforcement API</b> · <a href="https://www.accessdata.fda.gov/scripts/ires/" rel="noopener">official record</a> · <a href="https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0225-2027%22" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:59+09:00</p>
+    <p class="src url-line"><code>https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0225-2027%22</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-14" data-id="RW-14" data-order="12" data-agency="FDA" data-band="High" data-category="device" data-date="2026-12-16" data-number="Z-0635-2027" data-search="rw-14 fda z-0635-2027 device generic name: braided polyglycolic acid polymers - pga sutures 3/8 circle reverse cut;  model/catalog number: 62513;  software version: n/a;  product description: integraâ¿ miltexâ¿ pga suture is a synthetic absorbable braided sterile, surgical suture composed of homopolymers of glycolide (100%). pga sutures are dyed with d&amp;c violet # 2 and coated. pga sutures are also available un-dyed (white). pga meets all requirements established by the united states pharmacopeia (usp) for synthetic absorbable surgical sutures.  component: n/a integra lifesciences corp. (neurosciences) the devices do not meet the endotoxin limits required by ansi/aami st72 and iso 11737-3. the possible harms can include mild transient localized inflammation and transient low-grade fever.    class ii high ongoing 96 voluntary: firm initiated devices">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-fda">FDA</span><span class="date">2026-12-16</span></span>
+    <span class="c-main"><span class="headline">Generic Name: Braided Polyglycolic Acid Polymers - PGA Sutures 3/8 Circle Reve…</span><span class="sub">FDA · Z-0635-2027 · Device</span><span class="snippet">The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include…</span></span>
+    <span class="c-grade"><span class="badge badge-class-ii">Class II</span><span class="grade-note">FDA classification</span></span>
+    <span class="c-extra"><span class="extra">Ongoing</span><span class="extra-label">status</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Product (openFDA, verbatim)</span>Generic Name: Braided Polyglycolic Acid Polymers - PGA Sutures 3/8 Circle Reverse Cut;  Model/Catalog Number: 62513;  Software Version: N/A;  Product Description: IntegraÂ¿ MiltexÂ¿ PGA suture is a synthetic absorbable braided sterile, surgical suture composed of homopolymers of glycolide (100%). PGA sutures are dyed with D&amp;C violet # 2 and coated. PGA sutures are also available un-dyed (white). PGA meets all requirements established by the United States Pharmacopeia (USP) for Synthetic Absorbable Surgical Sutures.  Component: N/A</p>
+    <p class="desc"><span class="k">Reason for recall (openFDA, verbatim)</span>The devices do not meet the endotoxin limits required by ANSI/AAMI ST72 and ISO 11737-3. The possible harms can include mild transient localized inflammation and transient low-grade fever.</p>
+    <ul class="meta"><li>Recall number: Z-0635-2027</li><li>Event ID: 100119</li><li>Report date: 2026-12-16</li><li>Recall initiated: 2026-11-05</li><li>Classification: Class II</li><li>Status: Ongoing</li><li>Distribution: US Nationwide distribution including in the states of California, Colorado, Florida, Georgia, Illinois, Indiana, Kentucky, Maryland, Massachusetts, Missouri, Nevada, New Jersey, New York, Ohio, Pennsylvania, Tennessee, Texas, Utah, Virginia, Washington, Wisconsin.</li><li>Quantity: 96</li><li>Firm: Integra LifeSciences Corp. (NeuroSciences)</li><li>Voluntary/mandated: Voluntary: Firm initiated</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Class II</b> — official FDA enforcement classification field (<code>classification</code>).</p>
+    <p class="src">Source: <b>openFDA Device Enforcement API</b> · <a href="https://www.accessdata.fda.gov/scripts/ires/" rel="noopener">official record</a> · <a href="https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0635-2027%22" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:59+09:00</p>
+    <p class="src url-line"><code>https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0635-2027%22</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-15" data-id="RW-15" data-order="13" data-agency="FDA" data-band="High" data-category="device" data-date="2026-12-16" data-number="Z-0611-2027" data-search="rw-15 fda z-0611-2027 device generic name: treoâ¿  generic name: treoâ¿ abdominal stent-graft system  software version: n/a  product description: modular endovascular aortic stent-graft system used for the treatment of infrarenal abdominal aortic aneurysms (aaa) and aorto-iliac aneurysms. the system includes a bifurcated main body, iliac limb extensions, and proximal cuff extensions delivered via catheter-based delivery systems.  component: no bolton medical inc. due to elevated endotoxin levels on the delivery system    class ii high ongoing pending voluntary: firm initiated devices">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-fda">FDA</span><span class="date">2026-12-16</span></span>
+    <span class="c-main"><span class="headline">Generic Name: TREOÂ¿ Generic Name: TREOÂ¿ Abdominal Stent-Graft System Softwar…</span><span class="sub">FDA · Z-0611-2027 · Device</span><span class="snippet">Due to elevated endotoxin levels on the delivery system</span></span>
+    <span class="c-grade"><span class="badge badge-class-ii">Class II</span><span class="grade-note">FDA classification</span></span>
+    <span class="c-extra"><span class="extra">Ongoing</span><span class="extra-label">status</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Product (openFDA, verbatim)</span>Generic Name: TREOÂ¿  Generic Name: TREOÂ¿ Abdominal Stent-Graft System  Software Version: N/A  Product Description: Modular endovascular aortic stent-graft system used for the treatment of infrarenal abdominal aortic aneurysms (AAA) and aorto-iliac aneurysms. The system includes a bifurcated main body, iliac limb extensions, and proximal cuff extensions delivered via catheter-based delivery systems.  Component: No</p>
+    <p class="desc"><span class="k">Reason for recall (openFDA, verbatim)</span>Due to elevated endotoxin levels on the delivery system</p>
+    <ul class="meta"><li>Recall number: Z-0611-2027</li><li>Event ID: 100260</li><li>Report date: 2026-12-16</li><li>Recall initiated: 2026-11-03</li><li>Classification: Class II</li><li>Status: Ongoing</li><li>Distribution: Worldwide - U.S. Nationwide distribution in the states of AL, AR, AZ, CA, CO, CT, FL, IL, IN, KY, MA, ME, MI, MN, NC, NY, OH, PA, TN, TX, UT, VA, WA, and WY. The countries of Austria, Belgium, Canada, France, Germany, Italy, Netherlands, Poland, Switzerland, and United Kingdom.</li><li>Quantity: Pending</li><li>Firm: Bolton Medical Inc.</li><li>Voluntary/mandated: Voluntary: Firm initiated</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Class II</b> — official FDA enforcement classification field (<code>classification</code>).</p>
+    <p class="src">Source: <b>openFDA Device Enforcement API</b> · <a href="https://www.accessdata.fda.gov/scripts/ires/" rel="noopener">official record</a> · <a href="https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0611-2027%22" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:59+09:00</p>
+    <p class="src url-line"><code>https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0611-2027%22</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-16" data-id="RW-16" data-order="14" data-agency="FDA" data-band="High" data-category="device" data-date="2026-12-16" data-number="Z-0596-2027" data-search="rw-16 fda z-0596-2027 device bv endura 2.2 model 718074,   bv endura 2.3 model 718075,  bv pulsera 2.2 model 718094,  bv pulsera 2.3 model 718095. philips medical systems nederland b.v. philips has become aware of a potential safety issue with the hand switch used with the zenition 90,  zenition 70, zenition 50, zenition 30, veradius, veradius neo, veradius unity, bv pulsera and bv endura  systems where there is a possibility of temporary unintended radiation exposure.    class ii high ongoing  fda mandated devices">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-fda">FDA</span><span class="date">2026-12-16</span></span>
+    <span class="c-main"><span class="headline">BV Endura 2.2 Model 718074, BV Endura 2.3 Model 718075, BV Pulsera 2.2 Model 7…</span><span class="sub">FDA · Z-0596-2027 · Device</span><span class="snippet">Philips has become aware of a potential safety issue with the hand switch used with the Zenition 90, Zenition 70, Zeniti…</span></span>
+    <span class="c-grade"><span class="badge badge-class-ii">Class II</span><span class="grade-note">FDA classification</span></span>
+    <span class="c-extra"><span class="extra">Ongoing</span><span class="extra-label">status</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Product (openFDA, verbatim)</span>BV Endura 2.2 Model 718074,   BV Endura 2.3 Model 718075,  BV Pulsera 2.2 Model 718094,  BV Pulsera 2.3 Model 718095.</p>
+    <p class="desc"><span class="k">Reason for recall (openFDA, verbatim)</span>Philips has become aware of a potential safety issue with the hand switch used with the Zenition 90,  Zenition 70, Zenition 50, Zenition 30, Veradius, Veradius Neo, Veradius Unity, BV Pulsera and BV Endura  systems where there is a possibility of temporary unintended radiation exposure.</p>
+    <ul class="meta"><li>Recall number: Z-0596-2027</li><li>Event ID: 100348</li><li>Report date: 2026-12-16</li><li>Recall initiated: 2026-10-08</li><li>Classification: Class II</li><li>Status: Ongoing</li><li>Distribution: U.S.</li><li>Quantity: —</li><li>Firm: PHILIPS MEDICAL SYSTEMS NEDERLAND B.V.</li><li>Voluntary/mandated: FDA Mandated</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Class II</b> — official FDA enforcement classification field (<code>classification</code>).</p>
+    <p class="src">Source: <b>openFDA Device Enforcement API</b> · <a href="https://www.accessdata.fda.gov/scripts/ires/" rel="noopener">official record</a> · <a href="https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0596-2027%22" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:59+09:00</p>
+    <p class="src url-line"><code>https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0596-2027%22</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-26" data-id="RW-26" data-order="15" data-agency="FDA" data-band="Moderate" data-category="food" data-date="2026-12-16" data-number="H-0289-2027" data-search="rw-26 fda h-0289-2027 food energy &amp; focus peppermint mints, 90-count pouch (item code nm_ef_mtb90).  caffeinated peppermint mint labeled as a dietary supplement, containing natural caffeine (green coffee bean extract), l-theanine, vitamin b6 and vitamin b12. shelf stable. other ingredients: sorbitol, natural flavors, magnesium stearate, spirulina extract for blue color flakes, monk fruit, steviol glycosides, gum arabic.   flexible plastic stand-up pouch, 90 pieces per pouch. serving size 1 piece. 117 grams. upc: 8 50008 16079 0 neurogum, inc. calcium stearate and sucralose are not listed in the ingredients statement.    class iii moderate ongoing 17,212   (90 count pouches) voluntary: firm initiated food">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-fda">FDA</span><span class="date">2026-12-16</span></span>
+    <span class="c-main"><span class="headline">Energy &amp; Focus Peppermint Mints, 90-count pouch (Item code NM_EF_MTB90). Caffe…</span><span class="sub">FDA · H-0289-2027 · Food</span><span class="snippet">Calcium stearate and sucralose are not listed in the ingredients statement.</span></span>
+    <span class="c-grade"><span class="badge badge-class-iii">Class III</span><span class="grade-note">FDA classification</span></span>
+    <span class="c-extra"><span class="extra">Ongoing</span><span class="extra-label">status</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Product (openFDA, verbatim)</span>Energy &amp; Focus Peppermint Mints, 90-count pouch (Item code NM_EF_MTB90).  Caffeinated peppermint mint labeled as a dietary supplement, containing natural caffeine (green coffee bean extract), L-theanine, vitamin B6 and vitamin B12. Shelf stable. OTHER INGREDIENTS: Sorbitol, Natural Flavors, Magnesium Stearate, Spirulina Extract for Blue Color Flakes, Monk Fruit, Steviol Glycosides, Gum Arabic.   Flexible plastic stand-up pouch, 90 pieces per pouch. serving size 1 piece. 117 grams. UPC: 8 50008 16079 0</p>
+    <p class="desc"><span class="k">Reason for recall (openFDA, verbatim)</span>Calcium stearate and sucralose are not listed in the ingredients statement.</p>
+    <ul class="meta"><li>Recall number: H-0289-2027</li><li>Event ID: 100368</li><li>Report date: 2026-12-16</li><li>Recall initiated: 2026-11-02</li><li>Classification: Class III</li><li>Status: Ongoing</li><li>Distribution: Recalled product was shipped nationwide and in the following countries: Canada, Australia, United Kingdom, South Korea, Italy, Norway, Switzerland, and Saudi Arabia</li><li>Quantity: 17,212   (90 count pouches)</li><li>Firm: Neurogum, Inc.</li><li>Voluntary/mandated: Voluntary: Firm initiated</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Class III</b> — official FDA enforcement classification field (<code>classification</code>).</p>
+    <p class="src">Source: <b>openFDA Food Enforcement API</b> · <a href="https://www.accessdata.fda.gov/scripts/ires/" rel="noopener">official record</a> · <a href="https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0289-2027%22" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:59+09:00</p>
+    <p class="src url-line"><code>https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0289-2027%22</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-02" data-id="RW-02" data-order="16" data-agency="CPSC" data-band="High" data-category="consumer" data-date="2026-12-10" data-number="27122" data-search="rw-02 cpsc 27122 consumer product nutribullet 600 and 900 series personal blenders capital brands the recalled blenders can over-pressurize and forcibly separate, posing burn and laceration hazards when the rim of the cup is damaged. capital brands recalls about 31.5 million nutribullet 600 and 900 series blenders due to laceration and burn hazards    high  about 31.5 million (in addition, about 782,914 were sold in canada)  blenders">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-cpsc">CPSC</span><span class="date">2026-12-10</span></span>
+    <span class="c-main"><span class="headline">Nutribullet 600 and 900 series personal blenders</span><span class="sub">CPSC · Recall 27122</span><span class="snippet">The recalled blenders can over-pressurize and forcibly separate, posing burn and laceration hazards when the rim of the…</span></span>
+    <span class="c-grade"><span class="badge badge-band-high">High<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">About 31.5 million</span><span class="extra-label">units</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Hazard (CPSC, verbatim)</span>The recalled blenders can over-pressurize and forcibly separate, posing burn and laceration hazards when the rim of the cup is damaged.</p>
+    <p class="desc"><span class="k">Injuries / reports</span>Capital Brands has received over 1,350 reports of incidents involving the 600 and 900 series blenders since 2012. This includes over 330 incidents resulting in laceration and/or burn injuries to consumers’ hands, arms, face and body, many of which resulted in first- or second-degree burns.</p>
+    <p class="desc"><span class="k">Remedy</span>Consumers should inspect the blender’s cup for damage along the rim of the cup for any visible indentations or notches. If such damage is present, consumers will be instructed to photograph this damage, register on the recall website www.600-900w-blenderrecall.expertinquiry.com and upload the photograph to receive a free replacement cup. Consumers should not dispose of cups until the photograph has been approved. Consumers should stop using their Nutribullet blender immediately with any cups that show damage along the rim: damage to this area can allow pressurized gas or liquid to escape and cause the cup and blade assembly to forcibly separate.  
+
+Consumers will also receive an updated instructions and warnings package that includes an updated instruction sheet and a warning sticker label that emphasize only blending in one-minute increments and never blending hot or carbonated ingredients.</p>
+    <ul class="meta"><li>Recall number: 27122</li><li>CPSC RecallID: 11089</li><li>Recall date: 2026-12-10</li><li>Product type: Blenders</li><li>Units: About 31.5 million (In addition, about 782,914 were sold in Canada)</li><li>Firm: Capital Brands</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>High †</b> — derived band; no official CPSC/NHTSA class exists. official text: “The recalled blenders can over-pressurize and forcibly separate, posing burn and laceration hazards when the rim of the cup is damaged.”</p>
+    <p class="src">Source: <b>CPSC Recalls API (RestWebServices)</b> · <a href="https://cpsc.gov/Recalls/2027/Capital-Brands-Recalls-About-31-5-Million-Nutribullet-600-and-900-Series-Blenders-Due-to-Laceration-and-Burn-Hazards" rel="noopener">official record</a> · <a href="https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27122" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:58+09:00</p>
+    <p class="src url-line"><code>https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27122</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-06" data-id="RW-06" data-order="17" data-agency="CPSC" data-band="Critical" data-category="consumer" data-date="2026-12-10" data-number="27125" data-search="rw-06 cpsc 27125 consumer product coleman 424 dual fuel and 425 single fuel 2 burner camping stoves coleman the valve assembly within the fuel tank on the recalled stoves can fail to operate properly and enable excess fuel around the stove burners, posing a risk of serious injury or death from fire and burn hazards. coleman recalls camping stoves due to risk of serious injury or death from fire and burn hazards    critical  about 2,122 (in addition, about 3,704 were sold in canada)  portable gasoline cooking stoves/grills">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-cpsc">CPSC</span><span class="date">2026-12-10</span></span>
+    <span class="c-main"><span class="headline">Coleman 424 Dual Fuel and 425 Single Fuel 2 Burner Camping Stoves</span><span class="sub">CPSC · Recall 27125</span><span class="snippet">The valve assembly within the fuel tank on the recalled stoves can fail to operate properly and enable excess fuel aroun…</span></span>
+    <span class="c-grade"><span class="badge badge-band-critical">Critical<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">About 2,122</span><span class="extra-label">units</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Hazard (CPSC, verbatim)</span>The valve assembly within the fuel tank on the recalled stoves can fail to operate properly and enable excess fuel around the stove burners, posing a risk of serious injury or death from fire and burn hazards.</p>
+    <p class="desc"><span class="k">Injuries / reports</span>The firm received 69 reports of fuel leaks, including 32 fires. No injuries were reported.</p>
+    <p class="desc"><span class="k">Remedy</span>Consumers should stop using the recalled Coleman 2 Burner Camping Stoves immediately and register at https://recall.coleman.com/ to participate in the recall. Consumers can either request a free repair kit with instructions to repair the stove themselves or receive a prepaid shipping label to ship the recalled stove tank and valve assembly to the firm for a free repair.</p>
+    <ul class="meta"><li>Recall number: 27125</li><li>CPSC RecallID: 11090</li><li>Recall date: 2026-12-10</li><li>Product type: Portable Gasoline Cooking Stoves/grills</li><li>Units: About 2,122 (In addition, about 3,704 were sold in Canada)</li><li>Firm: Coleman</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Critical †</b> — derived band; no official CPSC/NHTSA class exists. official text: “The valve assembly within the fuel tank on the recalled stoves can fail to operate properly and enable excess fuel around the stove burners, posing a…”</p>
+    <p class="src">Source: <b>CPSC Recalls API (RestWebServices)</b> · <a href="https://cpsc.gov/Recalls/2027/Coleman-Recalls-Camping-Stoves-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-and-Burn-Hazards" rel="noopener">official record</a> · <a href="https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27125" rel="noopener">API record query</a> · retrieved 2026-12-30T14:25:58+09:00</p>
+    <p class="src url-line"><code>https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallNumber=27125</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-17" data-id="RW-17" data-order="18" data-agency="NHTSA" data-band="High" data-category="vehicle" data-date="2026-12-10" data-number="26V807000" data-search="rw-17 nhtsa 26v807000 vehicle 2025 ram 1500 chrysler (fca us, llc) chrysler (fca us, llc) is recalling certain 2025 ram 1500 vehicles. the electronic brake booster spindle arm may break, which can cause a loss of electronic stability control. as such, these vehicles fail to comply with the requirements of federal motor vehicle safety standard number 126, &quot;electronic stability control systems.&quot;  electronic stability control (esc) 2025 ram 1500  high    motor vehicle">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-nhtsa">NHTSA</span><span class="date">2026-12-10</span></span>
+    <span class="c-main"><span class="headline">2025 RAM 1500</span><span class="sub">NHTSA · 26V807000 · ELECTRONIC STABILITY CONTROL (ESC)</span><span class="snippet">Chrysler (FCA US, LLC) is recalling certain 2025 Ram 1500 vehicles. The electronic brake booster spindle arm may break,…</span></span>
+    <span class="c-grade"><span class="badge badge-band-high">High<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">ELECTRONIC STABILITY CONTROL (…</span><span class="extra-label">component</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Summary (NHTSA, verbatim)</span>Chrysler (FCA US, LLC) is recalling certain 2025 Ram 1500 vehicles. The electronic brake booster spindle arm may break, which can cause a loss of electronic stability control. As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard number 126, &quot;Electronic Stability Control Systems.&quot;</p>
+    <p class="desc"><span class="k">Consequence</span>A loss of electronic stability control increases the risk of a crash.</p>
+    <p class="desc"><span class="k">Remedy</span>The remedy is currently under development. Interim owner notification letters, notifying owners of the safety risk, are expected to be mailed January 28, 2027. Additional letters will be sent once the final remedy is available. Owners may contact Chrysler customer service at 800-853-1403. Chrysler&#x27;s number for this recall is C2D. Vehicle Identification Numbers (VINs) involved in this recall became searchable on NHTSA.gov December 17, 2026.</p>
+    <ul class="meta"><li>Campaign: 26V807000</li><li>Vehicle: 2025 RAM 1500</li><li>Report received: 2026-12-10</li><li>Component: ELECTRONIC STABILITY CONTROL (ESC)</li><li>Manufacturer: Chrysler (FCA US, LLC)</li><li>NHTSA flags: none (parkIt=false, parkOutSide=false, OTA=false)</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>High †</b> — derived band; no official CPSC/NHTSA class exists. official text: “A loss of electronic stability control increases the risk of a crash.”</p>
+    <p class="src">Source: <b>NHTSA Recalls API — recallsByVehicle</b> · <a href="https://www.nhtsa.gov/recalls?nhtsaId=26V807000" rel="noopener">official record</a> · <a href="https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&amp;model=1500&amp;modelYear=2025" rel="noopener">API record query</a> · retrieved 2026-12-30T14:26:00+09:00</p>
+    <p class="src url-line"><code>https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&amp;model=1500&amp;modelYear=2025</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-18" data-id="RW-18" data-order="19" data-agency="NHTSA" data-band="High" data-category="vehicle" data-date="2026-11-24" data-number="26V781000" data-search="rw-18 nhtsa 26v781000 vehicle 2025 ford explorer ford motor company ford motor company (ford) is recalling certain 2020-2027 explorer and 2023-2027 transit vehicles. a connecting rod may fracture and breach the engine block, allowing engine oil to leak onto hot engine surfaces.  engine and engine cooling:engine:hard parts internal/mechanical 2025 ford explorer  high    motor vehicle">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-nhtsa">NHTSA</span><span class="date">2026-11-24</span></span>
+    <span class="c-main"><span class="headline">2025 FORD EXPLORER</span><span class="sub">NHTSA · 26V781000 · ENGINE AND ENGINE COOLING:ENGINE:HARD PARTS INTERNAL/MECHANICAL</span><span class="snippet">Ford Motor Company (Ford) is recalling certain 2020-2027 Explorer and 2023-2027 Transit vehicles. A connecting rod may f…</span></span>
+    <span class="c-grade"><span class="badge badge-band-high">High<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">ENGINE AND ENGINE COOLING:ENGI…</span><span class="extra-label">component</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Summary (NHTSA, verbatim)</span>Ford Motor Company (Ford) is recalling certain 2020-2027 Explorer and 2023-2027 Transit vehicles. A connecting rod may fracture and breach the engine block, allowing engine oil to leak onto hot engine surfaces.</p>
+    <p class="desc"><span class="k">Consequence</span>Engine oil leaking onto hot engine surfaces can increase the risk of an engine underhood fire. Additionally, a broken connecting rod can cause a loss of drive power, increasing the risk of a crash.</p>
+    <p class="desc"><span class="k">Remedy</span>For 2025-2027 model year vehicles, dealers will update the powertrain control module (PCM) software and replace the engine long block, if necessary, free of charge. For 2020-2024 model year vehicles, the remedy is currently under development, and dealers will inspect for suspect service parts and replace the engine long block, if necessary, free of charge. Interim letters, notifying owners of the safety risk, were mailed December 16, 2026. Final remedy letters are anticipated to be mailed in April 2027. Owners may contact Ford customer service at 1-866-436-7332. Ford&#x27;s number for this recall is 26S86. Vehicle Identification Numbers (VINs) involved in this recall became searchable on NHTSA.gov on December 2, 2026.</p>
+    <ul class="meta"><li>Campaign: 26V781000</li><li>Vehicle: 2025 FORD EXPLORER</li><li>Report received: 2026-11-24</li><li>Component: ENGINE AND ENGINE COOLING:ENGINE:HARD PARTS INTERNAL/MECHANICAL</li><li>Manufacturer: Ford Motor Company</li><li>NHTSA flags: none (parkIt=false, parkOutSide=false, OTA=false)</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>High †</b> — derived band; no official CPSC/NHTSA class exists. official text: “Engine oil leaking onto hot engine surfaces can increase the risk of an engine underhood fire.”</p>
+    <p class="src">Source: <b>NHTSA Recalls API — recallsByVehicle</b> · <a href="https://www.nhtsa.gov/recalls?nhtsaId=26V781000" rel="noopener">official record</a> · <a href="https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&amp;model=explorer&amp;modelYear=2025" rel="noopener">API record query</a> · retrieved 2026-12-30T14:26:01+09:00</p>
+    <p class="src url-line"><code>https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&amp;model=explorer&amp;modelYear=2025</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-19" data-id="RW-19" data-order="20" data-agency="NHTSA" data-band="High" data-category="vehicle" data-date="2026-10-20" data-number="26V689000" data-search="rw-19 nhtsa 26v689000 vehicle 2026 ford f-150 ford motor company ford motor company (ford) is recalling certain 2026-2027 f-150, 2026 f-250 sd, f-350 sd, and f-450 sd vehicles. the left-side tailgate cable may fail under certain heavy load conditions.  structure:body:tailgate:hinge and attachments 2026 ford f-150  high    motor vehicle">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-nhtsa">NHTSA</span><span class="date">2026-10-20</span></span>
+    <span class="c-main"><span class="headline">2026 FORD F-150</span><span class="sub">NHTSA · 26V689000 · STRUCTURE:BODY:TAILGATE:HINGE AND ATTACHMENTS</span><span class="snippet">Ford Motor Company (Ford) is recalling certain 2026-2027 F-150, 2026 F-250 SD, F-350 SD, and F-450 SD vehicles. The left…</span></span>
+    <span class="c-grade"><span class="badge badge-band-high">High<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">STRUCTURE:BODY:TAILGATE:HINGE…</span><span class="extra-label">component</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Summary (NHTSA, verbatim)</span>Ford Motor Company (Ford) is recalling certain 2026-2027 F-150, 2026 F-250 SD, F-350 SD, and F-450 SD vehicles. The left-side tailgate cable may fail under certain heavy load conditions.</p>
+    <p class="desc"><span class="k">Consequence</span>Tailgate cable failure may allow the tailgate to drop onto the rear bumper, increasing the risk of injury.</p>
+    <p class="desc"><span class="k">Remedy</span>Dealers will replace the left-side tailgate cable, free of charge.Owner notification letters were mailed December 17, 2027. Owners may contact Ford customer service at 1-866-436-7332. Ford&#x27;s number for this recall is 26S78. Vehicle Identification Numbers (VINs) involved in this recall will be searchable on NHTSA.gov beginning December 7, 2026.</p>
+    <ul class="meta"><li>Campaign: 26V689000</li><li>Vehicle: 2026 FORD F-150</li><li>Report received: 2026-10-20</li><li>Component: STRUCTURE:BODY:TAILGATE:HINGE AND ATTACHMENTS</li><li>Manufacturer: Ford Motor Company</li><li>NHTSA flags: none (parkIt=false, parkOutSide=false, OTA=false)</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>High †</b> — derived band; no official CPSC/NHTSA class exists. official text: “Tailgate cable failure may allow the tailgate to drop onto the rear bumper, increasing the risk of injury.”</p>
+    <p class="src">Source: <b>NHTSA Recalls API — recallsByVehicle</b> · <a href="https://www.nhtsa.gov/recalls?nhtsaId=26V689000" rel="noopener">official record</a> · <a href="https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&amp;model=f-150&amp;modelYear=2026" rel="noopener">API record query</a> · retrieved 2026-12-30T14:26:01+09:00</p>
+    <p class="src url-line"><code>https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&amp;model=f-150&amp;modelYear=2026</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-20" data-id="RW-20" data-order="21" data-agency="NHTSA" data-band="High" data-category="vehicle" data-date="2026-10-06" data-number="26V655000" data-search="rw-20 nhtsa 26v655000 vehicle 2026 ford f-150 ford motor company ford motor company (ford) is recalling certain 2025-2027 f-150 vehicles. the front seats may have been improperly secured to the vehicle.  seats 2026 ford f-150  high    motor vehicle">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-nhtsa">NHTSA</span><span class="date">2026-10-06</span></span>
+    <span class="c-main"><span class="headline">2026 FORD F-150</span><span class="sub">NHTSA · 26V655000 · SEATS</span><span class="snippet">Ford Motor Company (Ford) is recalling certain 2025-2027 F-150 vehicles. The front seats may have been improperly secure…</span></span>
+    <span class="c-grade"><span class="badge badge-band-high">High<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">SEATS</span><span class="extra-label">component</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Summary (NHTSA, verbatim)</span>Ford Motor Company (Ford) is recalling certain 2025-2027 F-150 vehicles. The front seats may have been improperly secured to the vehicle.</p>
+    <p class="desc"><span class="k">Consequence</span>An improperly secured seat may not adequately restrain the seat occupant, increasing the risk of injury during a crash.</p>
+    <p class="desc"><span class="k">Remedy</span>Dealers will inspect and tighten, or replace the front seat bolts as necessary, free of charge. Owner notification letters were mailed October 16, 2026. Owners may contact Ford customer service at 1-866-436-7332. Ford&#x27;s number for this recall is 26S74. Vehicle Identification Numbers (VINs) involved in this recall became searchable on NHTSA.gov on October 9, 2026.</p>
+    <ul class="meta"><li>Campaign: 26V655000</li><li>Vehicle: 2026 FORD F-150</li><li>Report received: 2026-10-06</li><li>Component: SEATS</li><li>Manufacturer: Ford Motor Company</li><li>NHTSA flags: none (parkIt=false, parkOutSide=false, OTA=false)</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>High †</b> — derived band; no official CPSC/NHTSA class exists. official text: “An improperly secured seat may not adequately restrain the seat occupant, increasing the risk of injury during a crash.”</p>
+    <p class="src">Source: <b>NHTSA Recalls API — recallsByVehicle</b> · <a href="https://www.nhtsa.gov/recalls?nhtsaId=26V655000" rel="noopener">official record</a> · <a href="https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&amp;model=f-150&amp;modelYear=2026" rel="noopener">API record query</a> · retrieved 2026-12-30T14:26:01+09:00</p>
+    <p class="src url-line"><code>https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&amp;model=f-150&amp;modelYear=2026</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-21" data-id="RW-21" data-order="22" data-agency="NHTSA" data-band="High" data-category="vehicle" data-date="2026-09-29" data-number="26V622000" data-search="rw-21 nhtsa 26v622000 vehicle 2026 ram 1500 chrysler (fca us, llc) chrysler (fca us, llc) is recalling certain 2026 ram 1500 vehicles. a connector for the driver and front passenger side air bags may not be secured properly, which can cause the air bags not to deploy as intended. as such, these vehicles fail to comply with the requirements of federal motor vehicle safety standard number 208, &quot;occupant crash protection&quot; and 214, &quot;side impact protection.&quot;  air bags:side/window 2026 ram 1500  high    motor vehicle">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-nhtsa">NHTSA</span><span class="date">2026-09-29</span></span>
+    <span class="c-main"><span class="headline">2026 RAM 1500</span><span class="sub">NHTSA · 26V622000 · AIR BAGS:SIDE/WINDOW</span><span class="snippet">Chrysler (FCA US, LLC) is recalling certain 2026 Ram 1500 vehicles. A connector for the driver and front passenger side…</span></span>
+    <span class="c-grade"><span class="badge badge-band-high">High<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">AIR BAGS:SIDE/WINDOW</span><span class="extra-label">component</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Summary (NHTSA, verbatim)</span>Chrysler (FCA US, LLC) is recalling certain 2026 Ram 1500 vehicles. A connector for the driver and front passenger side air bags may not be secured properly, which can cause the air bags not to deploy as intended. As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard number 208, &quot;Occupant Crash Protection&quot; and 214, &quot;Side Impact Protection.&quot;</p>
+    <p class="desc"><span class="k">Consequence</span>A side air bag that does not deploy as intended increases the risk of injury in a crash.</p>
+    <p class="desc"><span class="k">Remedy</span>Dealers will inspect and repair the sensor connections, as necessary, free of charge. Owner notification letters were mailed October 27, 2026. Owners may contact Chrysler customer service at 800-853-1403. Chrysler&#x27;s number for this recall is 94D. Vehicle Identification Numbers (VINs) involved in this recall became searchable on NHTSA.gov on October 6, 2026.</p>
+    <ul class="meta"><li>Campaign: 26V622000</li><li>Vehicle: 2026 RAM 1500</li><li>Report received: 2026-09-29</li><li>Component: AIR BAGS:SIDE/WINDOW</li><li>Manufacturer: Chrysler (FCA US, LLC)</li><li>NHTSA flags: none (parkIt=false, parkOutSide=false, OTA=false)</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>High †</b> — derived band; no official CPSC/NHTSA class exists. official text: “A side air bag that does not deploy as intended increases the risk of injury in a crash.”</p>
+    <p class="src">Source: <b>NHTSA Recalls API — recallsByVehicle</b> · <a href="https://www.nhtsa.gov/recalls?nhtsaId=26V622000" rel="noopener">official record</a> · <a href="https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&amp;model=1500&amp;modelYear=2026" rel="noopener">API record query</a> · retrieved 2026-12-30T14:26:01+09:00</p>
+    <p class="src url-line"><code>https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&amp;model=1500&amp;modelYear=2026</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-22" data-id="RW-22" data-order="23" data-agency="NHTSA" data-band="High" data-category="vehicle" data-date="2026-09-01" data-number="26V561000" data-search="rw-22 nhtsa 26v561000 vehicle 2025 chrysler pacifica chrysler (fca us, llc) chrysler (fca us, llc) is recalling certain 2025-2026 chrysler voyager, chrysler pacifica, and 2026 chrysler voyager plug-in hybrid electric (phev) vehicles. the brake pedal position sensor capacitor may be cracked, which can cause a loss of electronic stability control. as such, these vehicles fail to comply with the requirements of federal motor vehicle safety standard number 126, &quot;electronic stability control systems.&quot;  electronic stability control (esc) 2025 chrysler pacifica  high    motor vehicle">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-nhtsa">NHTSA</span><span class="date">2026-09-01</span></span>
+    <span class="c-main"><span class="headline">2025 CHRYSLER PACIFICA</span><span class="sub">NHTSA · 26V561000 · ELECTRONIC STABILITY CONTROL (ESC)</span><span class="snippet">Chrysler (FCA US, LLC) is recalling certain 2025-2026 Chrysler Voyager, Chrysler Pacifica, and 2026 Chrysler Voyager Plu…</span></span>
+    <span class="c-grade"><span class="badge badge-band-high">High<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">ELECTRONIC STABILITY CONTROL (…</span><span class="extra-label">component</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Summary (NHTSA, verbatim)</span>Chrysler (FCA US, LLC) is recalling certain 2025-2026 Chrysler Voyager, Chrysler Pacifica, and 2026 Chrysler Voyager Plug-In Hybrid Electric (PHEV) vehicles. The brake pedal position sensor capacitor may be cracked, which can cause a loss of electronic stability control. As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard number 126, &quot;Electronic Stability Control Systems.&quot;</p>
+    <p class="desc"><span class="k">Consequence</span>A loss of electronic stability control increases the risk of a crash.</p>
+    <p class="desc"><span class="k">Remedy</span>Dealers will inspect and replace brake pedal position sensor, as necessary, free of charge. Owner notification letters were mailed September 17, 2026. Owners may contact FCA customer service at 1-800-853-1403. FCA&#x27;s number for this recall is 69D. Vehicle Identification Numbers (VINs) involved in this recall will become searchable on NHTSA.gov beginning September 9, 2026.</p>
+    <ul class="meta"><li>Campaign: 26V561000</li><li>Vehicle: 2025 CHRYSLER PACIFICA</li><li>Report received: 2026-09-01</li><li>Component: ELECTRONIC STABILITY CONTROL (ESC)</li><li>Manufacturer: Chrysler (FCA US, LLC)</li><li>NHTSA flags: none (parkIt=false, parkOutSide=false, OTA=false)</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>High †</b> — derived band; no official CPSC/NHTSA class exists. official text: “A loss of electronic stability control increases the risk of a crash.”</p>
+    <p class="src">Source: <b>NHTSA Recalls API — recallsByVehicle</b> · <a href="https://www.nhtsa.gov/recalls?nhtsaId=26V561000" rel="noopener">official record</a> · <a href="https://api.nhtsa.gov/recalls/recallsByVehicle?make=chrysler&amp;model=pacifica&amp;modelYear=2025" rel="noopener">API record query</a> · retrieved 2026-12-30T14:26:02+09:00</p>
+    <p class="src url-line"><code>https://api.nhtsa.gov/recalls/recallsByVehicle?make=chrysler&amp;model=pacifica&amp;modelYear=2025</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-23" data-id="RW-23" data-order="24" data-agency="NHTSA" data-band="High" data-category="vehicle" data-date="2026-08-06" data-number="26V514000" data-search="rw-23 nhtsa 26v514000 vehicle 2025 toyota tacoma toyota motor engineering &amp; manufacturing toyota motor engineering &amp; manufacturing (toyota) is recalling certain 2024 tacoma hybrid and 2024-2025 tacoma vehicles. the metal flange on the front and rear shock absorbers may corrode and fail, resulting in detachment of the external oil reservoir.  suspension:rear:shock absorber 2025 toyota tacoma  high    motor vehicle">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-nhtsa">NHTSA</span><span class="date">2026-08-06</span></span>
+    <span class="c-main"><span class="headline">2025 TOYOTA TACOMA</span><span class="sub">NHTSA · 26V514000 · SUSPENSION:REAR:SHOCK ABSORBER</span><span class="snippet">Toyota Motor Engineering &amp; Manufacturing (Toyota) is recalling certain 2024 Tacoma Hybrid and 2024-2025 Tacoma vehicles.…</span></span>
+    <span class="c-grade"><span class="badge badge-band-high">High<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">SUSPENSION:REAR:SHOCK ABSORBER</span><span class="extra-label">component</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Summary (NHTSA, verbatim)</span>Toyota Motor Engineering &amp; Manufacturing (Toyota) is recalling certain 2024 Tacoma Hybrid and 2024-2025 Tacoma vehicles. The metal flange on the front and rear shock absorbers may corrode and fail, resulting in detachment of the external oil reservoir.</p>
+    <p class="desc"><span class="k">Consequence</span>An oil reservoir that detaches can create a road hazard, increasing the risk of a crash.</p>
+    <p class="desc"><span class="k">Remedy</span>Dealers will inspect and replace the front and rear shock absorber assemblies, as necessary, free of charge.  Interim letters notifying owners of the safety risk were mailed September 30, 2026. Additional letters will be sent once the final remedy is available, anticipated in March 2027. This is a phased recall. Owners may contact Toyota&#x27;s customer service at 1-800-331-4331. Toyota&#x27;s numbers for this recall are 26TB14 and 26TA14.</p>
+    <ul class="meta"><li>Campaign: 26V514000</li><li>Vehicle: 2025 TOYOTA TACOMA</li><li>Report received: 2026-08-06</li><li>Component: SUSPENSION:REAR:SHOCK ABSORBER</li><li>Manufacturer: Toyota Motor Engineering &amp; Manufacturing</li><li>NHTSA flags: none (parkIt=false, parkOutSide=false, OTA=false)</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>High †</b> — derived band; no official CPSC/NHTSA class exists. official text: “An oil reservoir that detaches can create a road hazard, increasing the risk of a crash.”</p>
+    <p class="src">Source: <b>NHTSA Recalls API — recallsByVehicle</b> · <a href="https://www.nhtsa.gov/recalls?nhtsaId=26V514000" rel="noopener">official record</a> · <a href="https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&amp;model=tacoma&amp;modelYear=2025" rel="noopener">API record query</a> · retrieved 2026-12-30T14:26:02+09:00</p>
+    <p class="src url-line"><code>https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&amp;model=tacoma&amp;modelYear=2025</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-24" data-id="RW-24" data-order="25" data-agency="NHTSA" data-band="High" data-category="vehicle" data-date="2026-07-21" data-number="26V468000" data-search="rw-24 nhtsa 26v468000 vehicle 2025 ford bronco ford motor company ford motor company (ford) is recalling certain 2021-2026 bronco and bronco raptor vehicles. the engine compartment wiring harness may become damaged and short circuit.  engine 2025 ford bronco  high    motor vehicle">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-nhtsa">NHTSA</span><span class="date">2026-07-21</span></span>
+    <span class="c-main"><span class="headline">2025 FORD BRONCO</span><span class="sub">NHTSA · 26V468000 · ENGINE</span><span class="snippet">Ford Motor Company (Ford) is recalling certain 2021-2026 Bronco and Bronco Raptor vehicles. The engine compartment wirin…</span></span>
+    <span class="c-grade"><span class="badge badge-band-high">High<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">ENGINE</span><span class="extra-label">component</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Summary (NHTSA, verbatim)</span>Ford Motor Company (Ford) is recalling certain 2021-2026 Bronco and Bronco Raptor vehicles. The engine compartment wiring harness may become damaged and short circuit.</p>
+    <p class="desc"><span class="k">Consequence</span>A short circuit in the engine compartment can create heat or spark, increasing the risk of a fire.</p>
+    <p class="desc"><span class="k">Remedy</span>Dealers will install sheathing over the wiring, free of charge. This is a Phased campaign. Phase 1 will include 2026 Bronco Raptor notified owners on 7/31/2026. Phase 2 will include 2021-2025 Bronco Raptor vehicle will notify owners on or about 8/14/2026. Phase 3 will include 2021-2026 Bronco will notify owners on or about 9/1/2026. Owner notification letters were mailed August 5, 2026. Owners may contact Ford customer service at 1-866-436-7332. Ford&#x27;s number for this recall is 26S55. Vehicle Identification Numbers (VINs) involved in this recall became searchable on NHTSA.gov on July 23, 2026.</p>
+    <ul class="meta"><li>Campaign: 26V468000</li><li>Vehicle: 2025 FORD BRONCO</li><li>Report received: 2026-07-21</li><li>Component: ENGINE</li><li>Manufacturer: Ford Motor Company</li><li>NHTSA flags: none (parkIt=false, parkOutSide=false, OTA=false)</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>High †</b> — derived band; no official CPSC/NHTSA class exists. official text: “A short circuit in the engine compartment can create heat or spark, increasing the risk of a fire.”</p>
+    <p class="src">Source: <b>NHTSA Recalls API — recallsByVehicle</b> · <a href="https://www.nhtsa.gov/recalls?nhtsaId=26V468000" rel="noopener">official record</a> · <a href="https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&amp;model=bronco&amp;modelYear=2025" rel="noopener">API record query</a> · retrieved 2026-12-30T14:26:02+09:00</p>
+    <p class="src url-line"><code>https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&amp;model=bronco&amp;modelYear=2025</code></p>
+  </div>
+</details>
+<details class="rec" id="rec-RW-25" data-id="RW-25" data-order="26" data-agency="NHTSA" data-band="Critical" data-category="vehicle" data-date="2026-06-04" data-number="26V363000" data-search="rw-25 nhtsa 26v363000 vehicle 2025 jeep wrangler chrysler (fca us, llc) chrysler (fca us, llc) is recalling certain 2021-2025 jeep wrangler, wrangler 4xe, and jeep gladiator vehicles. the electric hydraulic power steering pump wiring may overheat and cause a vehicle fire, even when the vehicle is parked with the ignition in the &quot;off&quot; position.  steering:hydraulic power assist:pump 2025 jeep wrangler  critical   park outside motor vehicle">
+  <summary>
+    <span class="c-agency"><span class="badge badge-agency badge-nhtsa">NHTSA</span><span class="date">2026-06-04</span></span>
+    <span class="c-main"><span class="headline">2025 JEEP WRANGLER</span><span class="sub">NHTSA · 26V363000 · STEERING:HYDRAULIC POWER ASSIST:PUMP</span><span class="snippet">Chrysler (FCA US, LLC) is recalling certain 2021-2025 Jeep Wrangler, Wrangler 4XE, and Jeep Gladiator vehicles. The elec…</span></span>
+    <span class="c-grade"><span class="badge badge-band-critical">Critical<span class="dag">†</span></span><span class="grade-note">derived band</span></span>
+    <span class="c-extra"><span class="extra">PARK OUTSIDE</span><span class="extra-label">NHTSA flags</span></span>
+    <span class="c-more" aria-hidden="true"></span>
+  </summary>
+  <div class="rec-body">
+    <p class="desc"><span class="k">Summary (NHTSA, verbatim)</span>Chrysler (FCA US, LLC) is recalling certain 2021-2025 Jeep Wrangler, Wrangler 4XE, and Jeep Gladiator vehicles. The electric hydraulic power steering pump wiring may overheat and cause a vehicle fire, even when the vehicle is parked with the ignition in the &quot;Off&quot; position.</p>
+    <p class="desc"><span class="k">Consequence</span>A vehicle fire increases the risk of injury.</p>
+    <p class="desc"><span class="k">Remedy</span>Owners are advised to park outside and away from structures, until their vehicle is repaired. Dealers will inspect and replace the wiring and electric hydraulic power steering pump, as necessary, free of charge. Owner notification letters are expected to be mailed July 9, 2026. Owners may contact FCA US LLC customer service at 1-800-853-1403. FCA US LLC&#x27;s number for this recall is 21D. The Vehicle Identification Numbers (VINs) involved in this recall will become searchable on NHTSA.gov on June 11, 2026.</p>
+    <ul class="meta"><li>Campaign: 26V363000</li><li>Vehicle: 2025 JEEP WRANGLER</li><li>Report received: 2026-06-04</li><li>Component: STEERING:HYDRAULIC POWER ASSIST:PUMP</li><li>Manufacturer: Chrysler (FCA US, LLC)</li><li>NHTSA flags: PARK OUTSIDE</li></ul>
+    <p class="grade-line"><span class="k">Grade</span><b>Critical †</b> — derived band; no official CPSC/NHTSA class exists. NHTSA flag: park outside — official text: “A vehicle fire increases the risk of injury.”</p>
+    <p class="src">Source: <b>NHTSA Recalls API — recallsByVehicle</b> · <a href="https://www.nhtsa.gov/recalls?nhtsaId=26V363000" rel="noopener">official record</a> · <a href="https://api.nhtsa.gov/recalls/recallsByVehicle?make=jeep&amp;model=wrangler&amp;modelYear=2025" rel="noopener">API record query</a> · retrieved 2026-12-30T14:26:03+09:00</p>
+    <p class="src url-line"><code>https://api.nhtsa.gov/recalls/recallsByVehicle?make=jeep&amp;model=wrangler&amp;modelYear=2025</code></p>
+  </div>
+</details>
+    </div>
+    <div class="empty" id="empty">No records match these filters. Try a shorter keyword or press Reset.</div>
+  </div>
+  <p class="fn"><b>† Derived band</b> — CPSC and NHTSA publish no Class I–III grade. For those rows the band is a transparent rule applied to the agency's own hazard / consequence text (Critical: death, drowning, strangulation, entrapment or a park-outside flag; High: injury, fire, crash, burn, laceration, puncture or choking; Moderate: none of these words). FDA rows show the official classification field. See §05.</p>
+</section>
+
+<section aria-labelledby="how-it-works">
+  <h2 id="how-it-works"><span class="idx">03</span>How it works — from three federal APIs to one board</h2>
+  <p class="dek">No paid data, no scraping of pages the agencies block. Five steps, each one reproducible from the scripts on this site.</p>
+  <ol class="steps">
+    <li><strong>Query</strong>One dated request per record: CPSC <code>RecallNumber</code>, openFDA <code>?search=recall_number:"…"</code>, NHTSA <code>recallsByVehicle</code> by make / model / model year.</li>
+    <li><strong>Normalize</strong>One schema for all three: agency, recall number, date, product, firm, reason, grade, official URL, API query URL, retrieved_at.</li>
+    <li><strong>Grade</strong>FDA keeps its official Class I–III. CPSC and NHTSA rows get a derived band and quote the exact phrase it was taken from.</li>
+    <li><strong>Screen</strong>A watchlist by keyword, category or firm. A Class I report or a park-outside campaign rises to the top of the digest.</li>
+    <li><strong>Brief</strong>A weekly one-page digest: new records, changed statuses, and the API query for every line so counsel can verify.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="sources">
+  <h2 id="sources"><span class="idx">04</span>Sources &amp; verification</h2>
+  <p class="dek">The radar is built only on official public APIs. Every URL in the register below was measured with <code>curl -sS -L</code> on 2026-12-30 KST: <strong>60 of 70</strong> returned HTTP 200. The 10 non-200 URLs are kept separate and are never counted.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Dataset</th><th>Agency</th><th>Endpoint (verified 200)</th><th>Fields used</th><th>Volume (measured 2026-12-30 KST)</th><th>License</th><th class="num">URLs OK</th></tr></thead>
+    <tbody>
+<tr><td><b>CPSC Recalls API</b></td><td>CPSC</td><td><a href="https://www.saferproducts.gov/RestWebServices/Recall?format=json&amp;RecallDateStart=12/01/2026&amp;RecallDateEnd=12/30/2026" rel="noopener"><code>https://www.saferproducts.gov/RestWebServices/Recall?format=json</code></a></td><td class="fld">RecallNumber, RecallDate, Title, Products, Hazards, Injuries, Remedies, URL</td><td>576 recalls with a 2026 recall date (Jan 1–Dec 30) · 39 in the Dec window</td><td>U.S. Government work — public domain</td><td class="num">11 / 11</td></tr>
+<tr><td><b>openFDA Food Enforcement</b></td><td>FDA</td><td><a href="https://open.fda.gov/apis/food/enforcement/" rel="noopener"><code>https://api.fda.gov/food/enforcement.json</code></a></td><td class="fld">recall_number, report_date, classification, product_description, reason_for_recall, recalling_firm, distribution_pattern, status</td><td>1,261 reports in 2026 · 29,717 total · last_updated 2026-12-16</td><td>Public domain / CC0 (openFDA)</td><td class="num">6 / 6</td></tr>
+<tr><td><b>openFDA Drug Enforcement</b></td><td>FDA</td><td><a href="https://open.fda.gov/apis/drug/enforcement/" rel="noopener"><code>https://api.fda.gov/drug/enforcement.json</code></a></td><td class="fld">same fields + openfda identifiers (NDC, generic_name)</td><td>865 reports in 2026 · 18,237 total · last_updated 2026-12-16</td><td>Public domain / CC0 (openFDA)</td><td class="num">5 / 5</td></tr>
+<tr><td><b>openFDA Device Enforcement</b></td><td>FDA</td><td><a href="https://open.fda.gov/apis/device/enforcement/" rel="noopener"><code>https://api.fda.gov/device/enforcement.json</code></a></td><td class="fld">same fields as food/drug enforcement</td><td>2,960 reports in 2026 · 40,821 total · last_updated 2026-12-16</td><td>Public domain / CC0 (openFDA)</td><td class="num">5 / 5</td></tr>
+<tr><td><b>NHTSA Recalls API — recallsByVehicle</b></td><td>NHTSA</td><td><a href="https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&amp;model=1500&amp;modelYear=2025" rel="noopener"><code>https://api.nhtsa.gov/recalls/recallsByVehicle</code></a></td><td class="fld">NHTSACampaignNumber, ReportReceivedDate, Component, Summary, Consequence, Remedy, parkIt, parkOutSide, overTheAirUpdate</td><td>per make/model/modelYear — 12 configurations queried, 3–21 campaigns each</td><td>U.S. Government work — public domain</td><td class="num">13 / 13</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tbl-cap">Full measurement log: <code>research/sources_http_status.txt</code> (70 URLs: 60 × HTTP 200, 10 non-200) and <code>research/sources_http_status.json</code>. Per-record API queries: 26 sample records, 25 unique query URLs, 25 × HTTP 200.</p>
+
+  <h3 style="margin-top:26px">Litigation-side public sources (checked, context only — not joined to these 26 records)</h3>
+  <ul class="lit-list">
+<li><a href="https://www.consumerfinance.gov/enforcement/actions/" rel="noopener">CFPB Enforcement Actions</a> <span class="lit-url">https://www.consumerfinance.gov/enforcement/actions/</span></li>
+<li><a href="https://www.consumerfinance.gov/enforcement/" rel="noopener">CFPB Enforcement overview</a> <span class="lit-url">https://www.consumerfinance.gov/enforcement/</span></li>
+<li><a href="https://www.courtlistener.com/?q=class+action&amp;type=r" rel="noopener">CourtListener — public search for “class action”</a> <span class="lit-url">https://www.courtlistener.com/?q=class+action&amp;type=r</span></li>
+<li><a href="https://www.courtlistener.com/api/rest/v4/" rel="noopener">CourtListener — REST API root (v4)</a> <span class="lit-url">https://www.courtlistener.com/api/rest/v4/</span></li>
+<li><a href="https://pacer.uscourts.gov/" rel="noopener">PACER — federal court records portal</a> <span class="lit-url">https://pacer.uscourts.gov/</span></li>
+<li><a href="https://www.uscourts.gov/" rel="noopener">U.S. Courts</a> <span class="lit-url">https://www.uscourts.gov/</span></li>
+<li><a href="https://www.justice.gov/" rel="noopener">U.S. Department of Justice</a> <span class="lit-url">https://www.justice.gov/</span></li>
+<li><a href="https://www.classaction.org/news" rel="noopener">ClassAction.org — news</a> <span class="lit-url">https://www.classaction.org/news</span></li>
+<li><a href="https://www.accessdata.fda.gov/scripts/ires/" rel="noopener">FDA Recall Enforcement Reports search (iRES)</a> <span class="lit-url">https://www.accessdata.fda.gov/scripts/ires/</span></li>
+  </ul>
+  <p class="tbl-cap">All nine returned HTTP 200 on 2026-12-30 KST. The CourtListener full-text search API additionally needs a token (HTTP 401 when unauthenticated) and PACER charges per page — neither is used to produce any record on this site.</p>
+
+  <details class="more-block">
+    <summary>Show the 10 non-200 URLs (bot-blocked HTML front-ends / auth-required) — excluded from the 60 verified sources</summary>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th class="num">HTTP</th><th>Status</th><th>URL</th><th>Note</th></tr></thead>
+      <tbody>
+<tr><td class="num">403</td><td>blocked_bot</td><td><code>https://www.cpsc.gov/Recalls</code></td><td>HTTP 403 from bot protection (curl blocked)</td></tr>
+<tr><td class="num">403</td><td>blocked_bot</td><td><code>https://www.cpsc.gov/Recalls/CPSC-Recalls-API</code></td><td>HTTP 403 from bot protection (curl blocked)</td></tr>
+<tr><td class="num">403</td><td>blocked_bot</td><td><code>https://www.saferproducts.gov/</code></td><td>HTTP 403 from bot protection (curl blocked)</td></tr>
+<tr><td class="num">403</td><td>blocked_bot</td><td><code>https://www.nhtsa.gov/recalls</code></td><td>HTTP 403 from bot protection (curl blocked)</td></tr>
+<tr><td class="num">403</td><td>blocked_bot</td><td><code>https://www.nhtsa.gov/nhtsa-datasets-and-apis</code></td><td>HTTP 403 from bot protection (curl blocked)</td></tr>
+<tr><td class="num">403</td><td>blocked_bot</td><td><code>https://www.nhtsa.gov/recalls?nhtsaId=26V807000</code></td><td>HTTP 403 from bot protection (curl blocked)</td></tr>
+<tr><td class="num">404</td><td>blocked_bot</td><td><code>https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts</code></td><td>anti-bot apology page (HTTP 404)</td></tr>
+<tr><td class="num">401</td><td>auth_required</td><td><code>https://www.courtlistener.com/api/rest/v4/search/?q=class%20action%20recall&amp;type=r</code></td><td>API token required</td></tr>
+<tr><td class="num">403</td><td>blocked_bot</td><td><code>https://topclassactions.com/</code></td><td>HTTP 403 from bot protection (curl blocked)</td></tr>
+<tr><td class="num">403</td><td>blocked_bot</td><td><code>https://classactions.justia.com/</code></td><td>HTTP 403 from bot protection (curl blocked)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="tbl-cap">These are the human HTML pages of the same agencies whose JSON APIs return 200 above. They are recorded for transparency only. No guessed or dead URL is used anywhere on this site.</p>
+  </details>
+</section>
+
+<section aria-labelledby="limits">
+  <h2 id="limits"><span class="idx">05</span>Limits — what this sample does not claim</h2>
+  <ul class="plain">
+    <li><b>No official grade exists for CPSC or NHTSA.</b> Only FDA publishes Class I–III. The derived band on CPSC / NHTSA rows is our rule on the agency's own text, marked †, and is not an agency classification. The exact phrase used is quoted on the row.</li>
+    <li><b>NHTSA has no &ldquo;latest campaigns&rdquo; endpoint.</b> <code>recallsByVehicle</code> answers one make / model / model year at a time. We queried 12 configurations (3–21 campaigns each); no national total was computed, and a vehicle we did not query is not covered.</li>
+    <li><b>openFDA lags.</b> The enforcement files read <code>last_updated: 2026-12-16</code> on 2026-12-30 — a 14-day lag. <code>report_date</code> is the publication date of the enforcement report, not the date the recall started (<code>recall_initiation_date</code> is earlier).</li>
+    <li><b>CPSC publishing is weekly.</b> Every recall in the December window carried one of three dates: 2026-12-03, 12-10 or 12-17 (39 records). A quiet day is not a quiet product.</li>
+    <li><b>FDA rows have no per-record fda.gov URL.</b> The openFDA <code>openfda</code> object is empty for these enforcement records, so the official record link points to the FDA Recall Enforcement Reports search (iRES); the exact openFDA query URL is on the row.</li>
+    <li><b>Agency HTML pages block curl.</b> cpsc.gov and nhtsa.gov detail pages answer HTTP 403 to a command-line client; the links are kept as official detail URLs but the pipeline does not fetch them. fda.gov answers a bot-challenge page. Recorded in §04.</li>
+    <li><b>Source text is verbatim.</b> Where the agency data is truncated or carries an encoding artefact (for example &ldquo;TREOÂ¿&rdquo; in a device description) it is reproduced as published, not cleaned silently.</li>
+    <li><b>No litigation record is joined.</b> The 26 records are recalls and enforcement reports only. The class-action layer is a next-step design (CourtListener needs a token, PACER is paid), not a claim on this site.</li>
+    <li><b>Business data only.</b> No personal contact fields are stored or shown; openFDA firm addresses are dropped in normalization. PII: none.</li>
+    <li><b>Static snapshot.</b> No scheduler, no subscription, no scraper — a single static HTML page plus the data files beside it.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="pilot">
+  <h2 id="pilot"><span class="idx">06</span>Pilot — 3 weeks free, then $1,200 a month per firm</h2>
+  <p class="dek">The pilot is a plan for the first firm, not a checkout. No payment is taken on this page and no contract exists.</p>
+  <div class="pilot-box">
+    <div>
+      <ul class="plain">
+        <li><b>Weekly digest</b> — one page of new CPSC, FDA and NHTSA records matched to your watchlist.</li>
+        <li><b>Watchlist</b> — up to 25 keywords: product names, firms, components, hazard terms.</li>
+        <li><b>Every line traceable</b> — the official record link, the API query URL and the retrieval time on each row.</li>
+        <li><b>Board refresh</b> — the static board is rebuilt from the same official APIs on a weekly schedule.</li>
+        <li><b>Out of scope in the pilot</b> — no docket or complaint data, no client outreach, no legal advice.</li>
+      </ul>
+    </div>
+    <div class="pilot-price">
+      <span class="sm">PILOT</span>
+      <span class="big">3 weeks</span>
+      <span class="sm">free · one firm · 10 seats</span>
+      <hr style="border:0;border-top:1px solid #2a3546;margin:16px 0">
+      <span class="sm">THEN</span>
+      <span class="big">$1,200<small style="font-size:16px"> / mo</small></span>
+      <span class="sm">per firm · billed monthly · no annual lock-in · cancel any time</span>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq"><span class="idx">07</span>FAQ</h2>
+<div class="faq-item"><h3>Where do these records come from?</h3><p>Every record in the sample board is returned by an official U.S. federal API: the CPSC Recalls API (saferproducts.gov RestWebServices), the openFDA Food, Drug or Device Enforcement API, or the NHTSA Recalls API (recallsByVehicle). The exact API query URL and the retrieval time (2026-12-30 KST) are printed inside every row.</p></div>
+<div class="faq-item"><h3>Is the derived band an official grade?</h3><p>No. FDA rows show the official enforcement classification (Class I, Class II, Class III). CPSC and NHTSA publish no equivalent class, so those rows carry a derived band (Critical, High, Moderate) computed from the agency&#x27;s own hazard, summary and consequence text, and the exact phrase used is quoted in the row. The band is marked with a dagger (†).</p></div>
+<div class="faq-item"><h3>Does RecallWatch Legal include class-action dockets?</h3><p>Not in Pack 01. The 26 records are recalls and enforcement reports only. CourtListener and PACER are listed as checked public sources for the next layer; the CourtListener full-text search API requires a token (HTTP 401) and PACER is fee-based, so no litigation record is claimed here.</p></div>
+<div class="faq-item"><h3>How fresh is the data?</h3><p>Measured on 2026-12-30 KST: openFDA enforcement files were last updated 2026-12-16, and the CPSC recall dates in the December window were 2026-12-03, 12-10 and 12-17. NHTSA campaign report dates run to 2026-12-10 for the vehicles queried. Freshness follows each agency&#x27;s publishing schedule and is not an SLA.</p></div>
+<div class="faq-item"><h3>Is this legal advice or a solicitation of clients?</h3><p>No. It is a research aid built from public government records. It does not create an attorney-client relationship, does not evaluate or rank claims, and must not be relied on for a filing without checking the agency record linked on each row.</p></div>
+<div class="faq-item"><h3>What does the pilot cost?</h3><p>The 3-week pilot is free. After it, the planned price is $1,200 per month per firm, billed monthly, with no annual lock-in. No payment is taken on this page and nothing is charged during the pilot.</p></div>
+</section>
+
+<section aria-labelledby="provenance">
+  <h2 id="provenance"><span class="idx">08</span>Provenance</h2>
+  <p class="dek">Built 2026-12-30 KST from live API responses. The files below sit beside this page on the site.</p>
+  <ul class="plain">
+    <li><b>Records:</b> 26 — CPSC 7 · FDA 10 · NHTSA 9. Categories: Consumer product 7 · Food 4 · Drug 3 · Device 3 · Vehicle 9. Bands: Critical 7 · High 18 · Moderate 1.</li>
+    <li><b>Retrieved:</b> 2026-12-30T14:25:57+09:00 → 2026-12-30T14:26:03+09:00 (KST). Record dates span 2026-06-04 → 2026-12-17.</li>
+    <li><b>Sample data:</b> <code>data/sample-recalls.json</code> (26 records, every record carries <code>api_query_url</code> and <code>retrieved_at</code>) · <code>data/sample-recalls.csv</code>.</li>
+    <li><b>Research:</b> <code>research/sources_http_status.txt|json</code> · <code>research/api-metrics.json</code> · <code>research/dataset-metadata.json</code>.</li>
+    <li><b>Reproduce:</b> every record carries the exact API query URL that returned it (<code>api_query_url</code>) and its retrieval time — paste the query URL into a browser to re-run it.</li>
+    <li><b>Verification:</b> 60 of 70 source URLs returned HTTP 200 with <code>curl -sS -L</code> on 2026-12-30 KST; 26 of 26 sample records were returned by their own API query URL (25 unique URLs, all 200). Page built 2026-12-31 08:26 KST.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <div class="foot-rule">
+    <span>RecallWatch Legal — MVP Pack 01 · 26 records · CPSC · FDA · NHTSA · checked 2026-12-30 (KST)</span>
+    <span>Public federal data · $0 build · <a href="llms.txt">llms.txt</a> · <a href="robots.txt">robots.txt</a> · <a href="sitemap.xml">sitemap.xml</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var recs = Array.prototype.slice.call(document.querySelectorAll('#records details.rec'));
+  var q = document.getElementById('q');
+  var fAgency = document.getElementById('f-agency');
+  var fBand = document.getElementById('f-band');
+  var fCategory = document.getElementById('f-category');
+  var fSort = document.getElementById('f-sort');
+  var reset = document.getElementById('reset');
+  var countLine = document.getElementById('count-line');
+  var empty = document.getElementById('empty');
+  var container = document.getElementById('records');
+  var total = recs.length;
+  var rank = {Critical:3, High:2, Moderate:1};
+  function num(el){ return parseFloat(el.getAttribute('data-order')) || 0; }
+  function apply(){
+    var term = (q.value || '').trim().toLowerCase();
+    var ag = fAgency.value, band = fBand.value, cat = fCategory.value;
+    var shown = 0, crit = 0, high = 0;
+    var arr = recs.slice();
+    arr.forEach(function(el){
+      var ok = true;
+      if (ag && el.getAttribute('data-agency') !== ag) ok = false;
+      if (band && el.getAttribute('data-band') !== band) ok = false;
+      if (cat && el.getAttribute('data-category') !== cat) ok = false;
+      if (term && el.getAttribute('data-search').indexOf(term) === -1) ok = false;
+      el.style.display = ok ? '' : 'none';
+      if (ok) { shown++; if (el.getAttribute('data-band') === 'Critical') crit++; if (el.getAttribute('data-band') === 'High') high++; }
+    });
+    var mode = fSort.value;
+    arr.sort(function(a,b){
+      if (mode === 'oldest') return a.getAttribute('data-date').localeCompare(b.getAttribute('data-date')) || num(a) - num(b);
+      if (mode === 'agency') return a.getAttribute('data-agency').localeCompare(b.getAttribute('data-agency')) || a.getAttribute('data-date').localeCompare(b.getAttribute('data-date')) || num(a) - num(b);
+      if (mode === 'number') return a.getAttribute('data-number').localeCompare(b.getAttribute('data-number'));
+      if (mode === 'grade') {
+        var d = (rank[b.getAttribute('data-band')] || 0) - (rank[a.getAttribute('data-band')] || 0);
+        return d !== 0 ? d : (b.getAttribute('data-date').localeCompare(a.getAttribute('data-date')) || num(a) - num(b));
+      }
+      return b.getAttribute('data-date').localeCompare(a.getAttribute('data-date')) || num(a) - num(b);
+    });
+    arr.forEach(function(el){ container.appendChild(el); });
+    countLine.innerHTML = 'Showing <strong>' + shown + '</strong> of <strong>' + total + '</strong> records · critical band <strong>' + crit + '</strong> · high band <strong>' + high + '</strong>';
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  q.addEventListener('input', apply);
+  fAgency.addEventListener('change', apply);
+  fBand.addEventListener('change', apply);
+  fCategory.addEventListener('change', apply);
+  fSort.addEventListener('change', apply);
+  reset.addEventListener('click', function(){
+    q.value = ''; fAgency.value = ''; fBand.value = ''; fCategory.value = ''; fSort.value = 'newest'; apply();
+    var first = document.querySelector('#records details.rec');
+    if (first && first.scrollIntoView) first.scrollIntoView({block:'nearest'});
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

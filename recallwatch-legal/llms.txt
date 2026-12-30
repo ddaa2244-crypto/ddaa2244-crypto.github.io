@@ -1,0 +1,46 @@
+# RecallWatch Legal — CPSC / FDA / NHTSA recall radar
+
+> RecallWatch Legal is a weekly recall radar for product-liability and consumer class-action teams.
+> Sample board of 26 recall and enforcement records retrieved 2026-12-30 KST from official U.S. federal APIs
+> (7 CPSC, 10 FDA enforcement reports, 9 NHTSA safety campaigns).
+
+## What this is
+
+The sample board at `index.html` shows 26 real records with filters by agency, risk band, category and keyword. Every row prints its recall number, product, firm, official reason text, grade, official URL, the exact API query URL that returned it, and the retrieval time.
+
+## Data files
+
+- data/sample-recalls.json — 26 normalized records + meta (counts, date range, retrieval range)
+- data/sample-recalls.csv — same 26 records, spreadsheet form
+- data/fetch_manifest.json — per-record query manifest (id, query URL, HTTP status, retrieved_at)
+- research/sources_http_status.json — 70 source URLs measured with curl -sS -L (60 x HTTP 200, 10 non-200)
+- research/sources_http_status.txt — human-readable measurement log
+- research/api-metrics.json — 2026 count queries and their query URLs
+- research/dataset-metadata.json — dataset metadata snapshot (fields, totals, last_updated)
+
+## Official sources (all HTTP 200 on 2026-12-30 KST unless noted)
+
+- CPSC Recalls API: https://www.saferproducts.gov/RestWebServices/Recall?format=json
+- openFDA Food Enforcement: https://api.fda.gov/food/enforcement.json
+- openFDA Drug Enforcement: https://api.fda.gov/drug/enforcement.json
+- openFDA Device Enforcement: https://api.fda.gov/device/enforcement.json
+- NHTSA Recalls API: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&model=1500&modelYear=2025
+- openFDA docs: https://open.fda.gov/apis/  · license: https://open.fda.gov/license/
+- FDA Recall Enforcement Reports search (iRES): https://www.accessdata.fda.gov/scripts/ires/
+
+Non-200 (bot-blocked HTML, recorded for transparency only): cpsc.gov/Recalls (403), saferproducts.gov/ (403), nhtsa.gov/recalls (403), nhtsa.gov/nhtsa-datasets-and-apis (403), fda.gov/safety/recalls-market-withdrawals-safety-alerts (anti-bot 404 page). CourtListener full-text search API requires a token (401). See research/sources_http_status.txt.
+
+## How each record was retrieved
+
+Each record was fetched with `curl -sS -L` against the `api_query_url` printed on its row on 2026-12-30 KST. Raw responses are not shipped; the normalized record keeps the query URL and the retrieval timestamp so anyone can re-run the query.
+
+## Grades
+
+- FDA rows: official enforcement classification field (`classification`): Class I / II / III.
+- CPSC and NHTSA rows: no official class exists. A derived band (Critical / High / Moderate) is computed from the agency's own hazard / consequence text; the phrase used is quoted in the row and the rule is written in §05 of the page.
+
+## Do not
+
+- Do not treat the derived band as an agency grade, or this board as legal advice.
+- Do not treat the 26 records as a complete national recall list.
+- Snapshot only: re-check the official agency record linked on each row before relying on it.

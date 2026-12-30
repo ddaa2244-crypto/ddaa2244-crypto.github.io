@@ -1,0 +1,108 @@
+PermitBoard — Public source HTTP verification log
+Tool: curl -sS -L --max-time 35 -A "Mozilla/5.0 (compatible; PermitBoardResearch/1.0)" -o /dev/null -w "%{http_code} %{content_type} %{size_download} %{url_effective}"
+Run date (KST): 2026-12-30 · total 50 URLs · HTTP 200: 47
+Note: non-200 rows are agency web portals behind bot protection (403/401). They are recorded as observed, not treated as verified.
+
+#    KIND   HTTP   BYTES      CHECKED_UTC  URL
+1    api    200    1376       2026-12-30T03:00:50 https://data.cityofnewyork.us/resource/rbx6-tga4.json?$limit=1
+2    api    200    1820       2026-12-30T03:00:50 https://data.cityofchicago.org/resource/ydr8-5enu.json?$limit=1
+3    api    200    995        2026-12-30T03:00:52 https://data.austintexas.gov/resource/3syk-w9eu.json?$limit=1
+4    api    200    1606       2026-12-30T03:00:53 https://data.sfgov.org/resource/i98e-djp9.json?$limit=1
+5    api    200    1121       2026-12-30T03:00:54 https://data.seattle.gov/resource/76t5-zqzr.json?$limit=1
+6    api    200    1007       2026-12-30T03:00:55 https://data.lacity.org/resource/pi9x-tg5x.json?$limit=1
+7    api    200    386        2026-12-30T03:00:55 https://www.dallasopendata.com/resource/e7gq-4sah.json?$limit=1
+8    api    200    1230       2026-12-30T03:00:56 https://data.cityofnewyork.us/resource/ipu4-2q9a.json?$limit=1
+9    api    200    825        2026-12-30T03:00:56 https://data.cityofnewyork.us/resource/bs8b-p36w.json?$limit=1
+10   api    200    656        2026-12-30T03:00:57 https://data.cityofnewyork.us/resource/pkdm-hqz6.json?$limit=1
+11   api    200    1628       2026-12-30T03:00:57 https://data.lacity.org/resource/3f9m-afei.json?$limit=1
+12   api    200    631        2026-12-30T03:00:58 https://www.dallasopendata.com/resource/9qet-qt9e.json?$limit=1
+13   api    200    1768       2026-12-30T03:00:59 https://data.cityofchicago.org/resource/dj47-wfun.json?$limit=1
+14   api    200    201        2026-12-30T03:00:59 https://data.cityofnewyork.us/resource/fdkv-4t4z.json?$limit=1
+15   meta   200    79921      2026-12-30T03:01:00 https://data.cityofnewyork.us/api/views/rbx6-tga4.json
+16   meta   200    215809     2026-12-30T03:01:00 https://data.cityofchicago.org/api/views/ydr8-5enu.json
+17   meta   200    132660     2026-12-30T03:01:01 https://data.austintexas.gov/api/views/3syk-w9eu.json
+18   meta   200    95782      2026-12-30T03:01:02 https://data.sfgov.org/api/views/i98e-djp9.json
+19   meta   200    74654      2026-12-30T03:01:02 https://data.seattle.gov/api/views/76t5-zqzr.json
+20   meta   200    71835      2026-12-30T03:01:03 https://data.lacity.org/api/views/pi9x-tg5x.json
+21   meta   200    25506      2026-12-30T03:01:03 https://www.dallasopendata.com/api/views/e7gq-4sah.json
+22   meta   200    99726      2026-12-30T03:01:04 https://data.cityofnewyork.us/api/views/ipu4-2q9a.json
+23   meta   200    47031      2026-12-30T03:01:04 https://data.cityofnewyork.us/api/views/bs8b-p36w.json
+24   meta   200    43980      2026-12-30T03:01:05 https://data.cityofnewyork.us/api/views/pkdm-hqz6.json
+25   meta   200    109114     2026-12-30T03:01:05 https://data.lacity.org/api/views/3f9m-afei.json
+26   meta   200    27883      2026-12-30T03:01:06 https://www.dallasopendata.com/api/views/9qet-qt9e.json
+27   meta   200    33271      2026-12-30T03:01:06 https://data.cityofchicago.org/api/views/dj47-wfun.json
+28   meta   200    27865      2026-12-30T03:01:07 https://data.cityofnewyork.us/api/views/fdkv-4t4z.json
+29   page   200    635266     2026-12-30T03:01:08 https://data.cityofnewyork.us/d/rbx6-tga4
+30   page   200    803348     2026-12-30T03:01:09 https://data.cityofchicago.org/d/ydr8-5enu
+31   page   200    720525     2026-12-30T03:01:11 https://data.austintexas.gov/d/3syk-w9eu
+32   page   200    737537     2026-12-30T03:01:13 https://data.sfgov.org/d/i98e-djp9
+33   page   200    631819     2026-12-30T03:01:14 https://data.seattle.gov/d/76t5-zqzr
+34   page   200    629631     2026-12-30T03:01:15 https://data.lacity.org/d/pi9x-tg5x
+35   page   200    567531     2026-12-30T03:01:16 https://www.dallasopendata.com/d/e7gq-4sah
+36   page   200    594388     2026-12-30T03:01:17 https://data.cityofnewyork.us/d/bs8b-p36w
+37   page   200    591980     2026-12-30T03:01:18 https://data.cityofnewyork.us/d/pkdm-hqz6
+38   page   200    670000     2026-12-30T03:01:19 https://data.lacity.org/d/3f9m-afei
+39   portal 200    38296      2026-12-30T03:01:19 https://www.nyc.gov/site/buildings/index.page
+40   portal 403    403        2026-12-30T03:01:19 https://a810-dobnow.nyc.gov/Publish/Index.html
+41   portal 403    392        2026-12-30T03:01:19 https://webapps1.chicago.gov/buildingpermits/
+42   portal 200    310194     2026-12-30T03:01:20 https://www.sf.gov/departments--department-building-inspection
+43   portal 200    139882     2026-12-30T03:01:20 https://www.seattle.gov/construction-and-inspections/permits
+44   portal 200    196135     2026-12-30T03:01:20 https://dbs.lacity.gov/
+45   portal 401    16         2026-12-30T03:01:21 https://www.dallascityhall.com/departments/sustainabledevelopment/buildinginspection
+46   portal 200    956        2026-12-30T03:01:21 https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13823036
+47   portal 200    21706      2026-12-30T03:01:21 https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=7159303-CN
+48   docs   200    45134      2026-12-30T03:01:22 https://dev.socrata.com/docs/app-tokens.html
+49   docs   200    50942      2026-12-30T03:01:22 https://dev.socrata.com/docs/authentication.html
+50   docs   200    33995      2026-12-30T03:01:22 https://dev.socrata.com/foundry/data.cityofchicago.org/ydr8-5enu
+
+DETAIL (label | content-type | final URL after redirects)
+#01 [api] NYC DOB NOW: Build – Approved Permits (rbx6-tga4) -> HTTP 200 | application/json;charset=utf-8 | https://data.cityofnewyork.us/resource/rbx6-tga4.json?$limit=1 | 1376 bytes
+#02 [api] Chicago Building Permits (ydr8-5enu) -> HTTP 200 | application/json;charset=utf-8 | https://data.cityofchicago.org/resource/ydr8-5enu.json?$limit=1 | 1820 bytes
+#03 [api] Austin Building Permits (3syk-w9eu) -> HTTP 200 | application/json;charset=utf-8 | https://data.austintexas.gov/resource/3syk-w9eu.json?$limit=1 | 995 bytes
+#04 [api] SF Building Permits (i98e-djp9) -> HTTP 200 | application/json;charset=utf-8 | https://data.sf.gov/resource/i98e-djp9.json?%24limit=1 | 1606 bytes
+#05 [api] Seattle Building Permits (76t5-zqzr) -> HTTP 200 | application/json;charset=utf-8 | https://data.seattle.gov/resource/76t5-zqzr.json?$limit=1 | 1121 bytes
+#06 [api] LA Building & Safety – Permits Issued 2020–Present (pi9x-tg5x) -> HTTP 200 | application/json;charset=utf-8 | https://data.lacity.org/resource/pi9x-tg5x.json?$limit=1 | 1007 bytes
+#07 [api] Dallas Building Permits (e7gq-4sah) -> HTTP 200 | application/json;charset=utf-8 | https://www.dallasopendata.com/resource/e7gq-4sah.json?$limit=1 | 386 bytes
+#08 [api] NYC DOB Permit Issuance – legacy (ipu4-2q9a) -> HTTP 200 | application/json;charset=utf-8 | https://data.cityofnewyork.us/resource/ipu4-2q9a.json?$limit=1 | 1230 bytes
+#09 [api] NYC DOB Certificate Of Occupancy (bs8b-p36w) -> HTTP 200 | application/json;charset=utf-8 | https://data.cityofnewyork.us/resource/bs8b-p36w.json?$limit=1 | 825 bytes
+#10 [api] NYC DOB NOW: Certificate of Occupancy (pkdm-hqz6) -> HTTP 200 | application/json;charset=utf-8 | https://data.cityofnewyork.us/resource/pkdm-hqz6.json?$limit=1 | 656 bytes
+#11 [api] LA Building and Safety Certificate of Occupancy (3f9m-afei) -> HTTP 200 | application/json;charset=utf-8 | https://data.lacity.org/resource/3f9m-afei.json?$limit=1 | 1628 bytes
+#12 [api] Dallas Building Inspection Certificates Of Occupancy (9qet-qt9e) -> HTTP 200 | application/json;charset=utf-8 | https://www.dallasopendata.com/resource/9qet-qt9e.json?$limit=1 | 631 bytes
+#13 [api] Chicago Boundaries – Zoning Districts (current) (dj47-wfun) -> HTTP 200 | application/json;charset=utf-8 | https://data.cityofchicago.org/resource/dj47-wfun.json?$limit=1 | 1768 bytes
+#14 [api] NYC Zoning Tax Lot Database (fdkv-4t4z) -> HTTP 200 | application/json;charset=utf-8 | https://data.cityofnewyork.us/resource/fdkv-4t4z.json?$limit=1 | 201 bytes
+#15 [meta] metadata rbx6-tga4 -> HTTP 200 | application/json; charset=utf-8 | https://data.cityofnewyork.us/api/views/rbx6-tga4.json | 79921 bytes
+#16 [meta] metadata ydr8-5enu -> HTTP 200 | application/json; charset=utf-8 | https://data.cityofchicago.org/api/views/ydr8-5enu.json | 215809 bytes
+#17 [meta] metadata 3syk-w9eu -> HTTP 200 | application/json; charset=utf-8 | https://data.austintexas.gov/api/views/3syk-w9eu.json | 132660 bytes
+#18 [meta] metadata i98e-djp9 -> HTTP 200 | application/json; charset=utf-8 | https://data.sf.gov/api/views/i98e-djp9.json | 95782 bytes
+#19 [meta] metadata 76t5-zqzr -> HTTP 200 | application/json; charset=utf-8 | https://data.seattle.gov/api/views/76t5-zqzr.json | 74654 bytes
+#20 [meta] metadata pi9x-tg5x -> HTTP 200 | application/json; charset=utf-8 | https://data.lacity.org/api/views/pi9x-tg5x.json | 71835 bytes
+#21 [meta] metadata e7gq-4sah -> HTTP 200 | application/json; charset=utf-8 | https://www.dallasopendata.com/api/views/e7gq-4sah.json | 25506 bytes
+#22 [meta] metadata ipu4-2q9a -> HTTP 200 | application/json; charset=utf-8 | https://data.cityofnewyork.us/api/views/ipu4-2q9a.json | 99726 bytes
+#23 [meta] metadata bs8b-p36w -> HTTP 200 | application/json; charset=utf-8 | https://data.cityofnewyork.us/api/views/bs8b-p36w.json | 47031 bytes
+#24 [meta] metadata pkdm-hqz6 -> HTTP 200 | application/json; charset=utf-8 | https://data.cityofnewyork.us/api/views/pkdm-hqz6.json | 43980 bytes
+#25 [meta] metadata 3f9m-afei -> HTTP 200 | application/json; charset=utf-8 | https://data.lacity.org/api/views/3f9m-afei.json | 109114 bytes
+#26 [meta] metadata 9qet-qt9e -> HTTP 200 | application/json; charset=utf-8 | https://www.dallasopendata.com/api/views/9qet-qt9e.json | 27883 bytes
+#27 [meta] metadata dj47-wfun -> HTTP 200 | application/json; charset=utf-8 | https://data.cityofchicago.org/api/views/dj47-wfun.json | 33271 bytes
+#28 [meta] metadata fdkv-4t4z -> HTTP 200 | application/json; charset=utf-8 | https://data.cityofnewyork.us/api/views/fdkv-4t4z.json | 27865 bytes
+#29 [page] dataset page NYC rbx6-tga4 -> HTTP 200 | text/html; charset=utf-8 | https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Build-Approved-Permits/rbx6-tga4 | 635266 bytes
+#30 [page] dataset page Chicago ydr8-5enu -> HTTP 200 | text/html; charset=utf-8 | https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu | 803348 bytes
+#31 [page] dataset page Austin 3syk-w9eu -> HTTP 200 | text/html; charset=utf-8 | https://data.austintexas.gov/Building-and-Development/Issued-Construction-Permits/3syk-w9eu | 720525 bytes
+#32 [page] dataset page SF i98e-djp9 -> HTTP 200 | text/html; charset=utf-8 | https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9 | 737537 bytes
+#33 [page] dataset page Seattle 76t5-zqzr -> HTTP 200 | text/html; charset=utf-8 | https://data.seattle.gov/Built-Environment/Building-Permits/76t5-zqzr | 631819 bytes
+#34 [page] dataset page LA pi9x-tg5x -> HTTP 200 | text/html; charset=utf-8 | https://data.lacity.org/City-Infrastructure-Service-Requests/Building-and-Safety-Building-Permits-Issued-from-2/pi9x-tg5x | 629631 bytes
+#35 [page] dataset page Dallas e7gq-4sah -> HTTP 200 | text/html; charset=utf-8 | https://www.dallasopendata.com/Services/Building-Permits/e7gq-4sah | 567531 bytes
+#36 [page] dataset page NYC CO bs8b-p36w -> HTTP 200 | text/html; charset=utf-8 | https://data.cityofnewyork.us/Housing-Development/DOB-Certificate-Of-Occupancy/bs8b-p36w | 594388 bytes
+#37 [page] dataset page NYC NOW CO pkdm-hqz6 -> HTTP 200 | text/html; charset=utf-8 | https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Certificate-of-Occupancy/pkdm-hqz6 | 591980 bytes
+#38 [page] dataset page LA CO 3f9m-afei -> HTTP 200 | text/html; charset=utf-8 | https://data.lacity.org/City-Infrastructure-Service-Requests/Building-and-Safety-Certificate-of-Occupancy/3f9m-afei | 670000 bytes
+#39 [portal] NYC Buildings (agency) -> HTTP 200 | text/html;charset=UTF-8 | https://www.nyc.gov/site/buildings/index.page | 38296 bytes
+#40 [portal] NYC DOB NOW public portal -> HTTP 403 | text/html | https://a810-dobnow.nyc.gov/Publish/Index.html | 403 bytes
+#41 [portal] Chicago building permits portal -> HTTP 403 | text/html | https://webapps1.chicago.gov/buildingpermits/ | 392 bytes
+#42 [portal] SF Dept of Building Inspection -> HTTP 200 | text/html; charset=utf-8 | https://www.sf.gov/departments--department-building-inspection | 310194 bytes
+#43 [portal] Seattle Construction & Inspections permits -> HTTP 200 | text/html; charset=utf-8 | https://www.seattle.gov/construction-and-inspections/permits | 139882 bytes
+#44 [portal] LA Dept of Building and Safety -> HTTP 200 | text/html; charset=UTF-8 | https://dbs.lacity.gov/ | 196135 bytes
+#45 [portal] Dallas Building Inspection -> HTTP 401 | text/plain; charset=utf-8 | https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/Pages/index.aspx | 16 bytes
+#46 [portal] Austin permit detail (project 13823036) -> HTTP 200 | text/html | https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13823036 | 956 bytes
+#47 [portal] Seattle permit record link (7159303-CN) -> HTTP 200 | text/html; charset=utf-8 | https://services.seattle.gov/Portal/Customization/SEATTLE/welcome.aspx | 21706 bytes
+#48 [docs] Socrata app tokens & throttling -> HTTP 200 | text/html; charset=UTF-8 | https://dev.socrata.com/docs/app-tokens.html | 45134 bytes
+#49 [docs] Socrata authentication -> HTTP 200 | text/html; charset=UTF-8 | https://dev.socrata.com/docs/authentication.html | 50942 bytes
+#50 [docs] Socrata foundry Chicago ydr8-5enu -> HTTP 200 | text/html; charset=UTF-8 | https://dev.socrata.com/foundry/data.cityofchicago.org/ydr8-5enu | 33995 bytes

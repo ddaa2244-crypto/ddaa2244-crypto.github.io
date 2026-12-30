@@ -1,0 +1,7 @@
+# ClauseBench — robots.txt
+# Public site · $0 static build · generated 2026-12-31 (KST)
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ddaa2244-crypto.github.io/clausebench/sitemap.xml

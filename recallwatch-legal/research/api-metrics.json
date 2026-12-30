@@ -1,0 +1,193 @@
+{
+  "measured_at_kst": "2026-12-30T14:28:39+09:00",
+  "method": "curl -sS -L (live, no API key)",
+  "metrics": [
+    {
+      "agency": "CPSC",
+      "dataset": "CPSC Recalls API",
+      "metric": "recalls_with_RecallDate_in_2026 (2026-01-01..2026-12-30)",
+      "value": 576,
+      "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=01/01/2026&RecallDateEnd=12/30/2026",
+      "note": "counted from the JSON array length returned by the API"
+    },
+    {
+      "agency": "CPSC",
+      "dataset": "CPSC Recalls API",
+      "metric": "recalls_with_RecallDate_in_2026-12 (Dec window)",
+      "value": 39,
+      "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=12/01/2026&RecallDateEnd=12/30/2026",
+      "note": "counted from the JSON array length returned by the API"
+    },
+    {
+      "agency": "FDA",
+      "dataset": "openFDA food/enforcement",
+      "metric": "records_with_report_date_in_2026",
+      "value": 1261,
+      "query_url": "https://api.fda.gov/food/enforcement.json?search=report_date:%5B20260101+TO+20261231%5D&limit=1",
+      "note": "meta.results.total; data last_updated=2026-12-16"
+    },
+    {
+      "agency": "FDA",
+      "dataset": "openFDA food/enforcement",
+      "metric": "records_total_in_dataset",
+      "value": 29717,
+      "query_url": "https://api.fda.gov/food/enforcement.json?limit=1",
+      "note": "meta.results.total; data last_updated=2026-12-16"
+    },
+    {
+      "agency": "FDA",
+      "dataset": "openFDA drug/enforcement",
+      "metric": "records_with_report_date_in_2026",
+      "value": 865,
+      "query_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:%5B20260101+TO+20261231%5D&limit=1",
+      "note": "meta.results.total; data last_updated=2026-12-16"
+    },
+    {
+      "agency": "FDA",
+      "dataset": "openFDA drug/enforcement",
+      "metric": "records_total_in_dataset",
+      "value": 18237,
+      "query_url": "https://api.fda.gov/drug/enforcement.json?limit=1",
+      "note": "meta.results.total; data last_updated=2026-12-16"
+    },
+    {
+      "agency": "FDA",
+      "dataset": "openFDA device/enforcement",
+      "metric": "records_with_report_date_in_2026",
+      "value": 2960,
+      "query_url": "https://api.fda.gov/device/enforcement.json?search=report_date:%5B20260101+TO+20261231%5D&limit=1",
+      "note": "meta.results.total; data last_updated=2026-12-16"
+    },
+    {
+      "agency": "FDA",
+      "dataset": "openFDA device/enforcement",
+      "metric": "records_total_in_dataset",
+      "value": 40821,
+      "query_url": "https://api.fda.gov/device/enforcement.json?limit=1",
+      "note": "meta.results.total; data last_updated=2026-12-16"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2025 Ram 1500",
+      "value": 9,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&model=1500&modelYear=2025",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2025 Ford EXPLORER",
+      "value": 21,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=explorer&modelYear=2025",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2026 Ford F-150",
+      "value": 8,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=f-150&modelYear=2026",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2026 Ram 1500",
+      "value": 9,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&model=1500&modelYear=2026",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2025 Chrysler PACIFICA",
+      "value": 9,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=chrysler&model=pacifica&modelYear=2025",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2025 Toyota TACOMA",
+      "value": 5,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=tacoma&modelYear=2025",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2025 Ford BRONCO",
+      "value": 19,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=bronco&modelYear=2025",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2025 Jeep WRANGLER",
+      "value": 4,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=jeep&model=wrangler&modelYear=2025",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2024 Ford F-150",
+      "value": 11,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=f-150&modelYear=2024",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2024 Honda ACCORD",
+      "value": 3,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=honda&model=accord&modelYear=2024",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2025 Kia TELLURIDE",
+      "value": 3,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=kia&model=telluride&modelYear=2025",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "NHTSA",
+      "dataset": "NHTSA recallsByVehicle",
+      "metric": "campaigns_returned for 2025 Toyota RAV4",
+      "value": 3,
+      "query_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=rav4&modelYear=2025",
+      "note": "Count field returned by the API"
+    },
+    {
+      "agency": "FDA",
+      "dataset": "openFDA food/enforcement",
+      "metric": "Class I records with report_date 2026-12-16",
+      "value": 5,
+      "query_url": "https://api.fda.gov/food/enforcement.json?search=report_date:2026-12-16+AND+classification:%22Class%20I%22&limit=10",
+      "note": "meta.results.total = 5; H-0272-2027, H-0273-2027, H-0274-2027, H-0275-2027, H-0276-2027; re-checked 2026-12-31 KST (class_i_check)",
+      "checked_at_kst": "2026-12-31T08:26:34+09:00"
+    },
+    {
+      "agency": "FDA",
+      "dataset": "openFDA drug/enforcement",
+      "metric": "Class I records with report_date 2026-12-16",
+      "value": 0,
+      "query_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:2026-12-16+AND+classification:%22Class%20I%22&limit=10",
+      "note": "HTTP 404 from openFDA = no matching records (0); re-checked 2026-12-31 KST",
+      "checked_at_kst": "2026-12-31T08:26:34+09:00"
+    },
+    {
+      "agency": "FDA",
+      "dataset": "openFDA device/enforcement",
+      "metric": "Class I records with report_date 2026-12-16",
+      "value": 0,
+      "query_url": "https://api.fda.gov/device/enforcement.json?search=report_date:2026-12-16+AND+classification:%22Class%20I%22&limit=10",
+      "note": "HTTP 404 from openFDA = no matching records (0); re-checked 2026-12-31 KST",
+      "checked_at_kst": "2026-12-31T08:26:34+09:00"
+    }
+  ]
+}
