@@ -1,0 +1,39 @@
+# ResaleNet — net payout & max buy price for resellers
+
+> ResaleNet is a browser calculator (and a Chrome extension in development) that puts the real number on a resale listing: what lands in your balance after eBay, Poshmark, Mercari, Depop and Vinted seller fees, and the most you can pay for an item and still hit your target ROI, margin or dollar profit. Fee rules were read from each platform's own fee pages on 2026-12-22 and the checked date and source link are shown with every result. Free while in development. No account, no server, no tracking.
+
+Site: https://ddaa2244-crypto.github.io/resalenet/
+Last updated: 2026-12-30
+Language: en
+Price: Free while in development
+Fee rules checked: 2026-12-22
+
+## What the page offers
+
+- [Net payout calculator](https://ddaa2244-crypto.github.io/resalenet/#calculator): enter sale price, buyer-paid shipping, shipping you pay, supplies, item cost, buyer tax and eBay category; set a target ROI, margin or dollar profit; see the fee, net payout, max buy price, net profit, ROI on cost and margin on sale.
+- [The parts that trip people up](https://ddaa2244-crypto.github.io/resalenet/#rules): the fee rules that change the answer, with official wording — the Poshmark $15 step ($2.95 flat under $15, 20% from $15: $14.99 keeps $12.04, $15.00 keeps $12.00); eBay charging its fee on item price + buyer-paid shipping + sales tax; the eBay $10.00 vs $10.01 per-order fee step ($0.30 / $0.40); the eBay $150 athletic-shoes 8% step; category rates (books/movies/music 15.3%, women's bags 15% up to $2,000 then 9%, jewelry 15% up to $5,000 then 9%, watches 15% / 6.5% / 3%, guitars 6.7%); Mercari 10%, Depop 3.3% + $0.45 processing, Vinted no seller fee (buyer pays the fee).
+- [What the Chrome extension does](https://ddaa2244-crypto.github.io/resalenet/#how): a collapsible panel on the listing page showing net payout, fee breakdown and max buy price from the price it finds; five-platform comparison; max buy price from a target ROI / margin / dollar profit; offers and bundles simulation; warnings for the Poshmark $15 and eBay $10 / $150 steps. The extension is in development; the calculator on the page uses the same math.
+- [Fee rules, sources and the day they were checked](https://ddaa2244-crypto.github.io/resalenet/#fees): per-platform rule, what it is charged on, effective date, source page and check date (all 2026-12-22).
+- [What this is, and what it isn't](https://ddaa2244-crypto.github.io/resalenet/#how): independent calculator on published fee rules; deterministic arithmetic; works offline in the browser; not affiliated with any marketplace; not an automation or listing tool; no account or analytics; rounding may differ by a cent.
+- [Questions](https://ddaa2244-crypto.github.io/resalenet/#faq): fee sources, eBay category coverage (Store subscription rates, insertion fees, optional listing upgrades and seller-performance surcharges are not included), Best Offer handling, the Poshmark $15.06 warning.
+- [Privacy policy](https://ddaa2244-crypto.github.io/resalenet/privacy-policy.html) · [Limited Use](https://ddaa2244-crypto.github.io/resalenet/#limited-use) · [Terms of use and disclaimer](https://ddaa2244-crypto.github.io/resalenet/#legal)
+
+## Fee schedules used (U.S. sellers, checked 2026-12-22)
+
+- eBay — most categories 13.6% up to $7,500 per item, then 2.35%; per-order fee $0.30 for orders $10.00 or less, $0.40 over $10.00; base is total amount of the sale (item + shipping + sales tax); category rates: books/movies/music 15.3%, trading cards & collectibles 13.25%, women's bags 15% / 9% at $2,000, jewelry 15% / 9% at $5,000, watches 15% / 6.5% / 3%, guitars 6.7%, athletic shoes 8% at $150+ (no per-order fee); optional 1.65% international fee.
+- Poshmark — $2.95 flat on sales under $15; 20% on $15 and up (seller keeps 80%); buyer pays the shipping label and sales tax.
+- Mercari — 10% selling fee on item price + buyer-paid shipping; buyer pays a 3.6% Buyer Protection fee.
+- Depop — no Depop selling fee for U.S. sellers; Depop Payments processing 3.3% + $0.45; boosted listings 12%.
+- Vinted — no seller fee; buyers pay the Vinted fee (usually 5% + $0.70) and shipping; optional bumps are paid by the seller.
+
+## Editorial notes
+
+- Independent tool; not affiliated with, endorsed by or sponsored by eBay, Poshmark, Mercari, Depop or Vinted.
+- Every platform row carries its source link and the 2026-12-22 check date; the Settings tab lets you enter your own rate if a platform changes a fee.
+- No accounts, no analytics, nothing sent to a server; no user numbers or testimonials are published.
+
+## Files
+
+- [sitemap.xml](https://ddaa2244-crypto.github.io/resalenet/sitemap.xml)
+- [robots.txt](https://ddaa2244-crypto.github.io/resalenet/robots.txt)
+- [llms.txt](https://ddaa2244-crypto.github.io/resalenet/llms.txt)

@@ -1,0 +1,42 @@
+# StackCost — what 60 ecommerce apps actually cost at your order volume
+
+> StackCost is a free, static reference site that shows the real monthly list price of 60 Shopify and ecommerce apps at 100, 500, 1,000, 5,000 and 10,000 monthly orders, with hidden-fee flags (overage / tier jump, paid add-on, annual / contract, quote / custom price) and a 60 × 5 TCO matrix. Prices were read from each vendor's own pricing page on 2026-12-22, in USD, monthly billing unless noted. The site has 12 categories, 47 head-to-head comparisons and 3 stack comparisons, plus 31 cost guides. No account, no paywall, no tracking.
+
+Site: https://ddaa2244-crypto.github.io/stackcost/
+Last updated: 2026-12-30
+Language: en
+Price: Free to read · no account
+Prices checked: 2026-12-22
+
+## What the page offers
+
+- [Home — app cost by order volume](https://ddaa2244-crypto.github.io/stackcost/index.html): choose 100 / 500 / 1,000 / 5,000 / 10,000 monthly orders, search, and filter the 60 apps by category or hidden-fee flag; cards are sorted by estimated monthly cost at the selected volume.
+- [Browse by category](https://ddaa2244-crypto.github.io/stackcost/index.html#categories): 12 categories — Email & SMS; Reviews & loyalty; Helpdesk; Profit & analytics; Subscriptions & upsell; Shipping & returns; Storefront; Accounting & tax; Reseller & inventory; Automation & connectors; Payments; SEO & content.
+- [Head-to-head comparisons](https://ddaa2244-crypto.github.io/stackcost/index.html#comparisons): 47 app-vs-app pages (e.g. Klaviyo vs Mailchimp, Gorgias vs Zendesk vs Freshdesk vs Intercom, Judge.me vs Loox vs Okendo vs Yotpo, Aftersell vs Upsell.com vs Zipify OCU vs Rebuy).
+- [Tool stack comparisons](https://ddaa2244-crypto.github.io/stackcost/index.html#stacks): 3 stack-cost pages (e.g. cheapest Shopify app stack 2027, 5 vs 25 seat stack cost breakdown).
+- [How to read these numbers](https://ddaa2244-crypto.github.io/stackcost/index.html#notices-heading): each app card shows its monthly list price at each of the five order volumes and its hidden-fee flags; apps that only quote by sales are listed at the end without a rank.
+- [Methodology](https://ddaa2244-crypto.github.io/stackcost/methodology.html): how StackCost calculates ecommerce app TCO and the stated assumptions (e.g. 5 contacts per order, 4 marketing emails per contact, 15% of orders become support tickets, 25% of orders are subscription orders at $60 AOV, 1 task/credit per order for automation, 5% of GMV as upsell revenue, payment fees on $60 AOV).
+- [Cost guides](https://ddaa2244-crypto.github.io/stackcost/guides/index.html): 31 English guides (titled "StackCost Cost Guides — 30 Ecommerce SaaS Pricing Guides (2026–2027)"), e.g. Klaviyo vs Mailchimp pricing 2027, cheaper alternatives to Klaviyo, ecommerce SaaS hidden fees, Cin7 vs QuickBooks Online pricing 2027, Gorgias vs Zendesk vs Freshdesk vs Intercom pricing.
+- [Download the 60 × 5 TCO matrix (JSON)](https://ddaa2244-crypto.github.io/stackcost/index.html#app-list): the full matrix as a JSON file, linked from the home page.
+- [List your app](https://ddaa2244-crypto.github.io/stackcost/submit.html): verified listings and labelled sponsorships ($99–$299/month) for vendors.
+- [Privacy](https://ddaa2244-crypto.github.io/stackcost/privacy.html) · [Terms](https://ddaa2244-crypto.github.io/stackcost/terms.html)
+
+## Key facts (as of 2026-12-22 price check)
+
+- 60 apps checked, 12 categories, 47 head-to-head comparisons + 3 stack comparisons, 31 cost guides; USD list prices, monthly billing unless noted.
+- Order volumes: 100 / 500 / 1,000 / 5,000 / 10,000 monthly orders.
+- Hidden-fee flags: Overage / tier jump · Paid add-on · Annual / contract · Quote / custom price.
+- Coverage includes a mix of review, helpdesk, email/SMS, profit analytics, subscriptions & upsell, shipping, storefront, accounting/tax, reseller/inventory, automation, payments and SEO/content tools (e.g. Judge.me, Klaviyo, Mailchimp, Gorgias, Zendesk, Freshdesk, Klaviyo/Omnisend, Aftersell/Zipify OCU/Rebuy, A2X/Synder/TaxJar, Cin7, Lifetimely/TrueProfit/BeProfit).
+
+## Editorial notes
+
+- List prices are read from each vendor's own pricing page and dated (2026-12-22); prices and overage rules change, so verify at source before relying on a figure.
+- Assumptions behind the estimates are stated on the methodology page and in the home-page assumptions note.
+- Free to read; no account and no paywall.
+
+## Files
+
+- [sitemap.xml](https://ddaa2244-crypto.github.io/stackcost/sitemap.xml) (127 URLs)
+- [sitemap-guides.xml](https://ddaa2244-crypto.github.io/stackcost/sitemap-guides.xml) (31 URLs)
+- [robots.txt](https://ddaa2244-crypto.github.io/stackcost/robots.txt)
+- [llms.txt](https://ddaa2244-crypto.github.io/stackcost/llms.txt)

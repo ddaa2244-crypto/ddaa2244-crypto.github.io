@@ -1,0 +1,34 @@
+# HomeNICU — Baby Care Log (offline PWA)
+
+> HomeNICU is a free, offline PWA (v1.0.0 MVP) — a personal observation log for parents of babies who came home from the NICU. It records feeding, diaper changes, weight and temperature in three tabs and builds a 7-day Care Summary that can be printed or saved as an A4 single-page PDF to show a pediatrician. It is an observation log only — not a medical device, not a diagnosis, and not medical advice. Everything stays on the device (localStorage): no account, no cloud sync, no analytics, no ads.
+
+Site: https://ddaa2244-crypto.github.io/homenicu/
+Last updated: 2026-12-30
+Language: en (notice also in Korean)
+Price: Free ($0) · PWA v1.0.0
+Version: PWA MVP v1.0.0
+
+## What the app offers
+
+- Feeding tab: add a feed — time, type (Breast · Left / Right / Both, Pumped milk, Formula, Mixed), duration (min), amount (mL or oz), quick add, optional note; today's intake (mL) and feeds count, time since last feed, feeding timeline; edit and delete entries.
+- Diaper tab: add a diaper change — time, type (Wet / Dirty / Both), optional observation tags (color, texture) and note; today's changes and breakdown, diaper timeline; edit and delete entries.
+- Weight & Temp tab: add a measurement — time, weight (g or lb + oz), temperature (°C or °F), measurement site (axillary, rectal, forehead, ear) and note; latest weight and temperature, measurement timeline; edit and delete entries.
+- 7-Day Care Summary: by-day table and trends (daily feeding volume mL, daily diaper changes, weight trend g, temperature trend °C) for printing or saving as an A4 single-page PDF ("Save / Print" behaves like a normal browser print dialog).
+- Onboarding: optional baby nickname (device only), preferred units (feeding mL/oz, weight g/lb+oz, temperature °C/°F); "Start logging".
+- Settings & data: export a JSON backup, export CSV, delete everything, and reset; records live only in this browser's localStorage (key homenicu.v1).
+- Important notice & privacy: not a medical device; does not diagnose, treat, cure or prevent any disease; does not replace clinical monitoring or professional medical advice; if you have concerns about your baby's health, contact your pediatrician or local emergency services.
+- Offline-first: service worker precaches the app shell (8 URLs) so it opens without a network connection; no external requests.
+
+## Editorial notes
+
+- This is a personal observation log for general wellness and caregiving organization only. It is NOT a medical device and does NOT diagnose, treat, cure, or prevent any disease.
+- Privacy by design: no account, no cloud sync, no analytics, no ads; records stay on the caregiver's device.
+- No testimonials, user counts or review scores are published because there are none yet; the app is in an early MVP stage.
+- Interface labels are in English; the important notice is shown in English and Korean.
+
+## Files
+
+- [sitemap.xml](https://ddaa2244-crypto.github.io/homenicu/sitemap.xml)
+- [robots.txt](https://ddaa2244-crypto.github.io/homenicu/robots.txt)
+- [manifest.json](https://ddaa2244-crypto.github.io/homenicu/manifest.json)
+- [llms.txt](https://ddaa2244-crypto.github.io/homenicu/llms.txt)

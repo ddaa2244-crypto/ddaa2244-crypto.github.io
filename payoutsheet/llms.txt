@@ -1,0 +1,44 @@
+# PayoutSheet — payout reconciliation & 7-channel fee simulator
+
+> PayoutSheet is a free, offline, single-file browser tool for ecommerce sellers. It reads the CSV exports you already download from Shopify Payments, Amazon Seller Central (Settlement Flat File V2) and eBay Seller Hub, adds up gross sales, fees, refunds, chargebacks, ad fees and shipping labels, compares that with what the platform paid — down to the cent, naming the rows behind the difference — and shows net profit per SKU after COGS. A v2 Fee & Margin Simulator applies the published fee schedules of Shopify Payments, Etsy, Amazon, eBay, TikTok Shop US, Stripe and PayPal (rates checked 2026-12-22) to rank the net profit of one product across the seven channels. No account, no server, no uploads, no tracking. Free right now, no checkout; the paid tiers on the page are a plan, not an offer.
+
+Site: https://ddaa2244-crypto.github.io/payoutsheet/
+Last updated: 2026-12-30
+Language: en
+Price: Free (MVP) — no checkout
+Built: 2026-12-22 (v2: 7-channel Fee & Margin Simulator)
+
+## What the page offers
+
+- [Top — Why the payout never matches the sales total](https://ddaa2244-crypto.github.io/payoutsheet/#top): one HTML file that runs in your browser; no accounts, servers, uploads or tracking. The page states plainly that the tool is brand new — no customer logos, quotes or user-count badges.
+- [What it does](https://ddaa2244-crypto.github.io/payoutsheet/#what): three tables — (1) Payout reconciliation (expected net payout vs actual paid, with the difference and its cause on the same line); (2) Unit economics (net profit per SKU after COGS with Profit / Watch / Loss status); (3) Issue filter (missing COGS, negative margin, refund spikes, money not paid yet, rows with no order or SKU, reserves, settlement gaps). Account-level costs are never spread across SKUs by guesswork.
+- [Sample output](https://ddaa2244-crypto.github.io/payoutsheet/#sample): the real output of the app on the fictional DEMO- CSVs that ship with it — 20 Shopify transactions, 22 Amazon settlement rows (summary total-amount $343.33 vs $334.93 detail total), 11 eBay transactions. Not real seller data.
+- [v2 · Fee & Margin Simulator](https://ddaa2244-crypto.github.io/payoutsheet/#simulator): one product's price, COGS, shipping, sales tax, target margin, ad cost and return rate across 7 channels (Shopify Payments, Stripe, PayPal, TikTok Shop US, Etsy, eBay, Amazon); fees, net proceeds, net profit, net margin, break-even price, price for the target margin and max buy price.
+- [How it works](https://ddaa2244-crypto.github.io/payoutsheet/#how): download the export, open app/index.html in any browser, drop the files in, type unit costs, read the three tables and export a clean CSV.
+- [Why the payout never matches the sales total](https://ddaa2244-crypto.github.io/payoutsheet/#causes): the fee, refund, reserve, hold and settlement-timing causes behind a gap.
+- [CSV formats it reads](https://ddaa2244-crypto.github.io/payoutsheet/#formats): official column names checked on the public documentation pages on 2026-12-22; header matching ignores case, spaces, dashes and quotes and any column can be re-mapped by hand.
+- [Open the app](https://ddaa2244-crypto.github.io/payoutsheet/app/index.html): the offline tool itself — CSV drop, COGS table in this browser's localStorage only, issue filter, SKU P&L, reconciliation CSV export; the page makes no network requests.
+- [Guides hub](https://ddaa2244-crypto.github.io/payoutsheet/guides/index.html): 20 English guides and fee comparisons (e.g. Shopify payout reconciliation, Shopify Payments vs Stripe fees, eBay selling fees and payouts, Etsy vs Shopify Payments fees, TikTok Shop US seller fees, refund fees by platform, chargeback fees and reserve holds, payment settlement timing, fee-inclusive pricing formula).
+- [Pricing](https://ddaa2244-crypto.github.io/payoutsheet/#pricing): Free (MVP) $0 — everything in the app, unlimited files, runs on your computer. Starter $39/mo, Growth $99/mo, Scale $199/mo are marked "Planned — not on sale"; the numbers are a hypothesis based on public pricing of neighbouring tools (checked 2026-12-22), and no plan exists to buy.
+- [FAQ](https://ddaa2244-crypto.github.io/payoutsheet/#faq): are files uploaded (no), which exports are needed, COGS handling, accuracy and limits.
+- [Fit](https://ddaa2244-crypto.github.io/payoutsheet/#fit): who it is for and who it is not for (no live store or bank connection; reads exports only).
+- [Privacy notice, terms and disclaimer](https://ddaa2244-crypto.github.io/payoutsheet/#legal)
+
+## Key facts (as of 2026-12-22 data check)
+
+- Channels read: Shopify Payments transactions or payouts export, Amazon Settlement report Flat File V2, eBay Transaction report.
+- Simulator channels and default fee schedules: Shopify Payments Basic 2.9% + $0.30; Stripe domestic card 2.9% + $0.30; PayPal Checkout 3.49% + $0.49; TikTok Shop US 6% referral (official 2026-12-01 table); Etsy US 6.5% + 3% + $0.25 + $0.20 listing; eBay most categories 13.6% + $0.40; Amazon Individual $0.99 + Home & Kitchen 15%. Fee sources and exclusions are listed in the app and in docs/fee-sources-v2.md.
+- Default simulator inputs: price $49.99, COGS $18.50, shipping & packaging $6.50, customer shipping $4.95, sales tax 8.25%, target margin 25%, ad cost 10%, return rate 3% (modelled conservatively: refunded in full, fee and COGS kept).
+- Everything runs locally: the only stored data is the COGS table in this browser's localStorage (Clear workspace removes it).
+
+## Editorial notes
+
+- Independent tool; not affiliated with Shopify, Amazon, eBay or the other channels named.
+- Sample data is fictional (IDs start with DEMO-); no customer testimonials, logos or subscriber numbers are shown because there are none yet.
+- Prices and fee rates carry the date they were checked (2026-12-22); rates change and should be re-checked at source.
+
+## Files
+
+- [sitemap.xml](https://ddaa2244-crypto.github.io/payoutsheet/sitemap.xml) (23 URLs)
+- [robots.txt](https://ddaa2244-crypto.github.io/payoutsheet/robots.txt)
+- [llms.txt](https://ddaa2244-crypto.github.io/payoutsheet/llms.txt)

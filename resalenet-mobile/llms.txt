@@ -1,0 +1,45 @@
+# ResaleNet Mobile — 리셀 수수료·실수령액 오프라인 계산기
+
+> ResaleNet Mobile은 구제매장·차고세일 현장에서 한 손으로 쓰는 설치형 PWA(오프라인 웹 앱)입니다. 예상 판매가와 매입가를 넣으면 eBay·Poshmark·Mercari·Depop·Vinted 5개 마켓의 실수령액과 최대 매입가, BUY / CHECK / PASS 판정을 한 화면에 보여줍니다. 각 플랫폼의 공개 수수료표로 2026-12-22에 확인한 규칙(엔진 v1.0.0)을 씁니다. 계정·서버·추적 없음, 기록은 이 기기의 localStorage에만 저장됩니다. 무료($0).
+
+Site: https://ddaa2244-crypto.github.io/resalenet-mobile/
+Last updated: 2026-12-30
+Language: ko-KR
+Price: 무료 ($0) · 계정·서버 없음
+수수료 확인일: 2026-12-22 · 엔진 v1.0.0
+
+## 화면 구성
+
+- Check(계산): 예상 판매가·매입가·eBay 카테고리·포장·배송비를 입력하면 최대 매입가와 BUY / CHECK / PASS 배지를 표시. $5~$50 빠른 금액 버튼과 바코드/태그 스캔 메모($0 MVP에는 바코드→시세 조회는 없고, 읽은 코드는 태그 메모로만 저장).
+- Compare(5개 마켓 비교): 예상 판매가를 넣으면 5개 마켓 실수령액을 나란히 비교하고 최고 마켓을 표시. 수수료 규칙 확인일 2026-12-22 표기, 5개 플랫폼과 비제휴 고지.
+- History(기록): 판정·금액 기록 검색·필터, CSV 내보내기(UTF-8 BOM), 전체 삭제. 기록은 이 기기의 localStorage에만 저장(서버 전송 없음).
+- Settings(설정): 목표 수익 기준(ROI % · 마진 % · 목표 이익 $), 기본 비용(포장비·셀러 배송비·바이어 세율·eBay 기본 카테고리), 플랫폼별 수수료 오버라이드(요율이 바뀌었을 때 임시 조정용), 화면 테마, 홈 화면에 추가 안내.
+- 환경 상태: Service Worker(오프라인 캐시 v2.0.0) · BarcodeDetector · getUserMedia · HTTPS · standalone 모드를 실제 지원 여부로 표시.
+- 공식 수수료 출처·확인일 2026-12-22 · 계산값은 세율·카테고리·프로모션·스토어 요금제에 따라 실제와 다를 수 있음 · 실시간 마켓 시세 조회·사진 검색은 이 $0 오프라인 MVP에 미포함.
+
+## 수수료 규칙 (미국 셀러 기준 · 2026-12-22 확인, 엔진 v1.0.0)
+
+- eBay — 대부분 카테고리 13.6%(항목당 $7,500까지) 이후 2.35%, 주문당 수수료 $10 이하 $0.30 / $10 초과 $0.40, 카테고리별 요율·운동화 $150 이상 8% 등은 계산기에 반영.
+- Poshmark — $15 미만 $2.95 정액, $15 이상 20%(셀러가 80% 보유), 배송 라벨·세금은 구매자 부담.
+- Mercari — 판매 수수료 10%(아이템 가격 + 구매자 부담 배송비), 구매자 보호 수수료 3.6%는 구매자 부담.
+- Depop — 미국 셀러 판매 수수료 없음, Depop Payments 처리 수수료 3.3% + $0.45, 부스트 리스팅 12%.
+- Vinted — 셀러 수수료 없음(아이템 가격 100% 보유), 구매자가 Vinted 수수료(보통 5% + $0.70)와 배송비 부담, 부스트는 셀러 부담.
+
+## 설치·법적 고지
+
+- iPhone(Safari): 공유 → 홈 화면에 추가 (iOS는 HTTPS에서만 홈 화면 앱 저장). Android(Chrome): ⋮ 메뉴 → 앱 설치 또는 홈 화면에 추가. Service Worker 오프라인 캐시 v2.0.0.
+- 개인정보처리방침: https://ddaa2244-crypto.github.io/resalenet-mobile/privacy.html · 이용약관 및 면책: https://ddaa2244-crypto.github.io/resalenet-mobile/terms.html
+- 문의: ddaa2244@gmail.com · 각 마켓플레이스와 제휴·보증 관계 없음.
+
+## Editorial notes
+
+- 공개 수수료표 기반의 결정론적 계산기이며, 요율은 바뀔 수 있어 확인일(2026-12-22)을 함께 표기합니다.
+- 계정·서버·추적·광고 없음. 기록·설정 모두 기기(localStorage)에만 저장.
+- 가짜 후기·가입자 수·사용자 수 같은 수치는 게시하지 않습니다.
+
+## Files
+
+- [sitemap.xml](https://ddaa2244-crypto.github.io/resalenet-mobile/sitemap.xml)
+- [robots.txt](https://ddaa2244-crypto.github.io/resalenet-mobile/robots.txt)
+- [manifest.webmanifest](https://ddaa2244-crypto.github.io/resalenet-mobile/manifest.webmanifest)
+- [llms.txt](https://ddaa2244-crypto.github.io/resalenet-mobile/llms.txt)
