@@ -102,3 +102,16 @@
 ## QA (로컬)
 
 - `work/deskpicknote-hub/qa_v2.py` · `qa_v2_report.json` · 스크린샷 `work/deskpicknote-hub/shots/*-v2.png` (`pc-hero-v2.png`, `pc-ep08-v2.png`, `pc-ep09-v2.png`, `mobile-ep08-v2.png` 등)
+
+## 2026-12-31 `#ep08`·`#ep09` 발행 글 기준 재구축 (쿠팡 링크 8종 신규 연결 → 32종)
+
+- 발단: 2026-12-30 15:40 점검에서 기존 `#ep08`·`#ep09` 카드 4종이 **현재 라이브 네이버 글(12/24·12/25)의 비교 4종과 다름(구팩 상품)** 이 확인됨. 2026-12-30~31 쿠팡 파트너스 간편 링크 만들기로 실제 8종 링크를 발급(`work/coupang-links-issued-2026-12-30.json` 슬롯 5~12)한 뒤 이 페이지를 재구축했다.
+- **8호 (발행 글 2026-12-24 · logNo 224519957164)**: ① 필립스 6구 서지보호 맥스 CHP6760WA → `https://link.coupang.com/a/jT7fNZAVaf` (29,480원 · 12-30) ② 국산 일체형 6구 멀티탭 3m → `https://link.coupang.com/a/jUMHdTCSce` (17,020원 · 12-31 · 원 후보 현대일렉트릭 HMP-63은 판매자 요청 링크 생성 제한 → 대체 상품) ③ 에너자이저 6구 메인·개별스위치 4m → `https://link.coupang.com/a/jT7k7RbEUC` (36,050원 · 12-30 · 4m 블랙 옵션) ④ 아이정 8구 알루미늄 스퀘어 1.5m → `https://link.coupang.com/a/jT7KB6migm` (40,640원 · 다나와 12-29 · 배송비 3,000원 별도)
+- **9호 (발행 글 2026-12-25 · logNo 224519960657)**: ① 온휴 OHA-08STK → `https://link.coupang.com/a/jT7mXTiwtE` (18,920원) ② 쿠쿠 CK-D080SS → `https://link.coupang.com/a/jT7oDzIbeL` (25,000원) ③ 테팔 세이프티 KO2611KR → `https://link.coupang.com/a/jT7qkffrfE` (31,900원) ④ 보아르 모노 VHEP-003WH → `https://link.coupang.com/a/jT7r0HUT7I` (44,800원) — 가격 2026-12-30 확인.
+- 8종 모두 `HTTP 302` · `lptag=AF1108222` · `subid=dailyhub2040` · `pageType=PRODUCT` 확인. 기존 8호·9호 구 링크 6종(`jKc1…`~`jKqY…`)은 화면에서 제거.
+- **사진**: 8·9호 실제 제품 실사 사진은 아직 확보 전이라, 발행 네이버 글의 비교표 이미지 원본(966×543)을 섹션 배너로 넣고(`assets/ep/ep08-cardnews-966.png` · `ep09-cardnews-966.png`, 클릭 시 라이트박스 확대) 제품 카드는 사진 없는 `.pcard` + `.pcard-badges` 배지 행으로 구성했다. 구 제품 사진(`assets/products/ep08-*`·`ep09-*`)과 1~9호 스트립 중 `ep08-multitap`·`ep09-mini-kettle`은 화면에서 내리고 파일만 보관한다.
+- 함께 갱신: hero lede·hero-picks(8종) · 요약 인덱스 2장 · `.live-badge`/`#resultCount`/JS 기본 문구 `30종 → 32종` · FAQ 6문항(HTML+JSON-LD) · ItemList 8·9 · `dateModified 2026-12-31` · meta/OG/Twitter description · footer · `llms.txt` · `sitemap.xml` lastmod.
+- 9호 선택 가이드(`#ep09-tree`) 문항·추천 매핑·조건별 추천 8행도 새 4종 기준으로 교체(01 자리 → 02 보온 → 03 예산).
+- 쿠팡 미매칭 4종: 2호 COX CKM104W · 3호 카멜마운트 PMA2 · 6호 오아 라운드 OHT-018WH · 7호 켄싱턴 듀오 젤.
+- 백업: `work/deskpicknote-hub/backup/index.pre-20261231-ep0809.html` · `llms.pre-20261231.txt` · `README.pre-20261231.md` · `sitemap.pre-20261231.xml`
+- 미반영(대기): `#ep10`~`#ep15` 6편(24종) — 12/26~12/31 발행 글. 확보 링크는 10종뿐이고 16종은 미발급 + 제품 실사 사진 없음 → 링크 발급·사진 확보 후 재구축.
