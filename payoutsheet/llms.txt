@@ -3,7 +3,7 @@
 > PayoutSheet is a free, offline, single-file browser tool for ecommerce sellers. It reads the CSV exports you already download from Shopify Payments, Amazon Seller Central (Settlement Flat File V2) and eBay Seller Hub, adds up gross sales, fees, refunds, chargebacks, ad fees and shipping labels, compares that with what the platform paid — down to the cent, naming the rows behind the difference — and shows net profit per SKU after COGS. A v2 Fee & Margin Simulator applies the published fee schedules of Shopify Payments, Etsy, Amazon, eBay, TikTok Shop US, Stripe and PayPal (rates checked 2026-12-22) to rank the net profit of one product across the seven channels. No account, no server, no uploads, no tracking. Free right now, no checkout; the paid tiers on the page are a plan, not an offer.
 
 Site: https://ddaa2244-crypto.github.io/payoutsheet/
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 Language: en
 Price: Free (MVP) — no checkout
 Built: 2026-12-22 (v2: 7-channel Fee & Margin Simulator)
@@ -23,6 +23,13 @@ Built: 2026-12-22 (v2: 7-channel Fee & Margin Simulator)
 - [FAQ](https://ddaa2244-crypto.github.io/payoutsheet/#faq): are files uploaded (no), which exports are needed, COGS handling, accuracy and limits.
 - [Fit](https://ddaa2244-crypto.github.io/payoutsheet/#fit): who it is for and who it is not for (no live store or bank connection; reads exports only).
 - [Privacy notice, terms and disclaimer](https://ddaa2244-crypto.github.io/payoutsheet/#legal)
+
+## When to use PayoutSheet
+
+- Your Shopify Payments, Amazon settlement or eBay payout total does not match the sales total, and you want the rows behind the difference (pending, hold, refund, chargeback, fee, reserve, settlement timing).
+- You want net profit per SKU after COGS from the exports you already download, without connecting a store or bank account.
+- You are choosing which channel to sell one product on (the 7-channel Fee & Margin Simulator).
+- Not for: live store or bank connections, automatic SKU attribution from a Shopify Payments export alone (it has no SKU column), FX conversion, full bookkeeping, tax filing or inventory management.
 
 ## Key facts (as of 2026-12-22 data check)
 

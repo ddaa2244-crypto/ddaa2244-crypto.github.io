@@ -3,7 +3,7 @@
 > ResaleNet is a browser calculator (and a Chrome extension in development) that puts the real number on a resale listing: what lands in your balance after eBay, Poshmark, Mercari, Depop and Vinted seller fees, and the most you can pay for an item and still hit your target ROI, margin or dollar profit. Fee rules were read from each platform's own fee pages on 2026-12-22 and the checked date and source link are shown with every result. Free while in development. No account, no server, no tracking.
 
 Site: https://ddaa2244-crypto.github.io/resalenet/
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 Language: en
 Price: Free while in development
 Fee rules checked: 2026-12-22
@@ -17,6 +17,13 @@ Fee rules checked: 2026-12-22
 - [What this is, and what it isn't](https://ddaa2244-crypto.github.io/resalenet/#how): independent calculator on published fee rules; deterministic arithmetic; works offline in the browser; not affiliated with any marketplace; not an automation or listing tool; no account or analytics; rounding may differ by a cent.
 - [Questions](https://ddaa2244-crypto.github.io/resalenet/#faq): fee sources, eBay category coverage (Store subscription rates, insertion fees, optional listing upgrades and seller-performance surcharges are not included), Best Offer handling, the Poshmark $15.06 warning.
 - [Privacy policy](https://ddaa2244-crypto.github.io/resalenet/privacy-policy.html) · [Limited Use](https://ddaa2244-crypto.github.io/resalenet/#limited-use) · [Terms of use and disclaimer](https://ddaa2244-crypto.github.io/resalenet/#legal)
+
+## When to use ResaleNet
+
+- Before accepting an offer or buying an item to flip on eBay, Poshmark, Mercari, Depop or Vinted: what you actually keep after fees, and the most you can pay and still hit your target ROI, margin or dollar profit.
+- When comparing the same sale price across the five platforms.
+- When a listing sits near a fee step: the Poshmark $15 step, the eBay $10 per-order fee step or the $150 athletic-shoes step.
+- Not for: automated listing, tax filing, or eBay Store subscription rates, insertion fees, optional listing upgrades and seller-performance surcharges (not included in the fees).
 
 ## Fee schedules used (U.S. sellers, checked 2026-12-22)
 
