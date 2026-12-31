@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="CRAGate — EU CRA Self-Assessment Calculator">
 <meta name="twitter:description" content="Offline, zero-upload EU Cyber Resilience Act self-assessment with readiness score, deadline countdown and penalty cap calculator.">
 <meta name="theme-color" content="#17325f">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; font-src 'none'; form-action 'none'; base-uri 'none'">
 <script type="application/ld+json" id="ld-app">{"@context":"https://schema.org","@type":"WebApplication","name":"CRAGate \u2014 EU CRA Self-Assessment Calculator","url":"https://ddaa2244-crypto.github.io/cragate/app/","description":"Offline self-assessment calculator for the EU Cyber Resilience Act (Regulation (EU) 2024/2847): product classification, milestone countdown, Annex I readiness checklist, Article 64 penalty cap calculator and CSV or Markdown report export.","applicationCategory":"BusinessApplication","operatingSystem":"Any modern browser (single offline HTML file)","browserRequirements":"Requires JavaScript. No network, account, upload or install needed.","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":["Automatic product classification (Default, Important Class I, Important Class II, Critical, Potentially Out-of-Scope)","Article 71 milestone countdown from any assessment date","Weighted Annex I and Article 13 readiness checklist","Article 64 penalty cap calculator","CSV and Markdown report download","Local-only state with localStorage save and reset"],"publisher":{"@type":"Organization","name":"CRAGate","url":"https://ddaa2244-crypto.github.io/cragate/"}}</script>
 <style>
 :root{
@@ -186,6 +186,14 @@ h1,h2,h3,legend,label,li,p,code,.report-preview,.hint,.note,.ci-title,.ci-ref,.c
 input[type="date"],input[type="text"],textarea,select{border-color:#7a7160}
 .btn-ghost{border-color:#7a7160}
 </style>
+<!-- Google tag (gtag.js) - GA4 G-HRHTVW77CN -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -211,7 +219,7 @@ input[type="date"],input[type="text"],textarea,select{border-color:#7a7160}
     <h1>EU CRA self-assessment — offline, private, free</h1>
     <p class="lede">Classify your product, count down the 2026–2027 deadlines, score your Annex I readiness and size the Article 64 penalty caps. Everything runs in this single HTML file — nothing you type leaves your browser.</p>
     <div class="pill-row">
-      <span class="pill good">Zero-upload · no network calls</span>
+      <span class="pill good">Zero-upload · inputs never sent</span>
       <span class="pill">Single offline file</span>
       <span class="pill">Saves only in this browser</span>
       <span class="pill">Not legal advice</span>
@@ -362,7 +370,7 @@ input[type="date"],input[type="text"],textarea,select{border-color:#7a7160}
       <li><strong>Milestones</strong> follow Articles 69–71: entry into force 10 December 2024, Chapter IV from 11 June 2026, Article 14 from 11 September 2026, full application 11 December 2027.</li>
       <li><strong>Readiness</strong> is a weighted self-scoring aid, not an audit. Each check maps to Annex I or Article 13; weights are a design choice of CRAGate, not a legal ranking.</li>
       <li><strong>Penalty caps</strong> follow Article 64(2)–(4): max(€15M, 2.5%), max(€10M, 2%) and max(€5M, 1%) of total worldwide annual turnover for the preceding financial year.</li>
-      <li><strong>Privacy</strong> — no server, no analytics, no cookies; the only storage is this browser's <code>localStorage</code> under the key <code>cragate.v1.state</code>, cleared by the “Reset all data” button.</li>
+      <li><strong>Privacy</strong> — no server and no account cookies; page views are measured with Google Analytics (first-party <code>_ga</code> cookie), and your answers are stored only in this browser's <code>localStorage</code> under the key <code>cragate.v1.state</code>, cleared by the “Reset all data” button.</li>
     </ul>
     <p class="note">Read the full CRA 2026–2027 guide, timeline and primary source matrix in <a href="index.html">the CRAGate guide</a>.</p>
   </section>
@@ -370,7 +378,7 @@ input[type="date"],input[type="text"],textarea,select{border-color:#7a7160}
 
 <footer class="site-foot">
   <div class="shell">
-    <div><strong>CRAGate</strong> · EU Cyber Resilience Act (Regulation (EU) 2024/2847) self-assessment · Not legal advice.<br>Local-only: no uploads, no network calls, no tracking.</div>
+    <div><strong>CRAGate</strong> · EU Cyber Resilience Act (Regulation (EU) 2024/2847) self-assessment · Not legal advice.<br>Local-only: no uploads; anonymous page views via Google Analytics.</div>
     <div class="app-nav">
       <a href="#section-wizard">Scope</a><a href="#section-result">Result</a><a href="#section-milestones">Dates</a><a href="#section-checklist">Checklist</a><a href="#section-penalty">Penalties</a><a href="#section-report">Report</a><a href="index.html">Guide</a>
     </div>

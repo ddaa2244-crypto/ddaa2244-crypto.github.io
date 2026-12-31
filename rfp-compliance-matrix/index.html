@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src https://*.google-analytics.com https://*.googletagmanager.com; form-action 'none'; base-uri 'none'">
 <title>RFP Compliance Matrix Builder — Offline, Zero-Upload RFP Tool</title>
 <meta name="robots" content="index,follow">
 <meta name="description" content="Paste an RFP, auto-extract obligation clauses, fill an editable compliance matrix with owner and evidence, and export a safe CSV — one offline HTML file.">
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RFP Compliance Matrix Builder">
 <meta property="og:title" content="RFP Compliance Matrix Builder — Offline, Zero-Upload">
-<meta property="og:description" content="Turn RFP text into a reviewable compliance matrix without uploading it. Single HTML file, zero network requests, CSV and JSON export.">
+<meta property="og:description" content="Turn RFP text into a reviewable compliance matrix without uploading it. Single HTML file, nothing uploaded, CSV and JSON export.">
 <meta property="og:url" content="https://ddaa2244-crypto.github.io/rfp-compliance-matrix/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="RFP Compliance Matrix Builder — Offline, Zero-Upload">
@@ -59,7 +59,7 @@
       "name": "Does my RFP text ever leave my computer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The app is a single HTML file that runs entirely in your browser. It makes zero network requests, loads no external scripts or fonts, and stores your matrix only in the browser's localStorage. You can disconnect from the network and keep working."
+        "text": "No. The app is a single HTML file that runs entirely in your browser. It never uploads your text; the only external script is the Google Analytics page-view tag, and it stores your matrix only in the browser's localStorage. You can disconnect from the network and keep working."
       }
     },
     {
@@ -305,6 +305,14 @@
   .btn:not(.btn-primary):not(.btn-ghost) { border-color: #7d8796; }
   .header-cta { box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
 </style>
+<!-- Google tag (gtag.js) - GA4 G-HRHTVW77CN -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -322,13 +330,13 @@
     <div class="wrap">
       <p class="eyebrow">For bid managers, proposal leads, and capture teams</p>
       <h1>Turn a long RFP into a reviewable compliance matrix — without uploading a single word.</h1>
-      <p class="lede">Paste the solicitation text into one HTML file. The tool splits clauses, extracts every shall / must / required / mandatory / will / should obligation, tags priority and category, flags gaps in real time, and exports a spreadsheet-safe CSV. No server, no account, no network requests.</p>
+      <p class="lede">Paste the solicitation text into one HTML file. The tool splits clauses, extracts every shall / must / required / mandatory / will / should obligation, tags priority and category, flags gaps in real time, and exports a spreadsheet-safe CSV. No server, no account, no upload.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#get-started">Open the offline app</a>
         <a class="btn" href="#how-it-works">See the 3-step workflow</a>
       </div>
       <ul class="hero-facts">
-        <li><strong>0</strong> network requests — enforced by a strict Content-Security-Policy</li>
+        <li><strong>0</strong> uploads — enforced by a strict Content-Security-Policy</li>
         <li><strong>6</strong> obligation keywords mapped to 3 priority levels</li>
         <li><strong>1</strong> HTML file — runs from a local folder or USB stick, offline</li>
         <li><strong>$0</strong> — no subscription, no usage metering, no account</li>
@@ -430,7 +438,7 @@
         <p>Most RFP tools ask you to upload confidential solicitations to a server. This one has no server to upload to: the entire application is one HTML file that runs in your browser tab.</p>
       </div>
       <div class="card">
-        <div class="flow" role="img" aria-label="Data flow: paste text inside your browser tab, extract clauses locally, edit the matrix locally, export CSV or JSON via local download and localStorage. No server, no API, no telemetry.">
+        <div class="flow" role="img" aria-label="Data flow: paste text inside your browser tab, extract clauses locally, edit the matrix locally, export CSV or JSON via local download and localStorage. No server, no API; only the Google Analytics page-view tag.">
           <div class="flow-node local">Paste RFP text<span>inside your browser tab</span></div>
           <div class="flow-arrow" aria-hidden="true">&#8594;</div>
           <div class="flow-node local">Extract &amp; tag clauses<span>pure JavaScript, in-memory</span></div>
@@ -439,11 +447,11 @@
           <div class="flow-arrow" aria-hidden="true">&#8594;</div>
           <div class="flow-node local">Download CSV / JSON<span>local Blob file, print to PDF</span></div>
         </div>
-        <p class="flow-caption">Every step runs on your device. Nothing leaves the tab.</p>
+        <p class="flow-caption">Every step runs on your device. Your RFP text never leaves the tab.</p>
         <ul class="checklist">
-          <li>Single HTML file — no external scripts, stylesheets, fonts, or images.</li>
-          <li>Content-Security-Policy sets <code>default-src 'none'</code> and <code>connect-src 'none'</code>, so the browser itself blocks outbound requests.</li>
-          <li>No network-call APIs, analytics, or telemetry code exist in the file.</li>
+          <li>Single HTML file — no external stylesheets, fonts, or images; only the Google Analytics script loads.</li>
+          <li>Content-Security-Policy sets <code>default-src 'none'</code> and allows connections only to Google Analytics, so the browser blocks every other outbound request.</li>
+          <li>The tool code makes no network-call APIs; the only analytics is the Google Analytics page-view tag.</li>
           <li>Works from <code>file://</code>, a local folder, or an air-gapped machine.</li>
           <li>Your data is stored only in this browser's localStorage, plus files you download yourself.</li>
           <li>RFP text is rendered with text nodes — pasted content is never interpreted as HTML.</li>
@@ -503,7 +511,7 @@
             <tr>
               <td>Where data lives</td>
               <td>Local workbook, easily emailed onward by mistake</td>
-              <td>Browser tab only: zero upload, zero network requests</td>
+              <td>Browser tab only: zero upload; the only request is for Google Analytics page views</td>
             </tr>
             <tr>
               <td>Setup</td>
@@ -608,7 +616,7 @@
       <div class="faq-list">
         <article class="faq-item">
           <h3 class="faq-q">Does my RFP text ever leave my computer?</h3>
-          <p class="faq-a">No. The app is a single HTML file that runs entirely in your browser. It makes zero network requests, loads no external scripts or fonts, and stores your matrix only in the browser's localStorage. You can disconnect from the network and keep working.</p>
+          <p class="faq-a">No. The app is a single HTML file that runs entirely in your browser. It never uploads your text; the only external script is the Google Analytics page-view tag, and it stores your matrix only in the browser's localStorage. You can disconnect from the network and keep working.</p>
         </article>
         <article class="faq-item">
           <h3 class="faq-q">How are requirements extracted and prioritized?</h3>
@@ -668,7 +676,7 @@
       <div class="cta-panel" style="margin-top:18px">
         <div>
           <h3>Review an RFP without uploading it</h3>
-          <p>One HTML file. Zero network requests. Paste, extract, fill the gaps, export a safe CSV.</p>
+          <p>One HTML file. Zero uploads. Paste, extract, fill the gaps, export a safe CSV.</p>
         </div>
         <a class="btn btn-primary" href="app/index.html">Open the offline app</a>
       </div>
@@ -678,7 +686,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>RFP Compliance Matrix Builder</strong> — offline $0 MVP. No trackers, no analytics, no cookies, no accounts.</p>
+    <p><strong>RFP Compliance Matrix Builder</strong> — offline $0 MVP. No accounts; anonymous page views via Google Analytics.</p>
     <p>Bundled SAMPLE RFPs are fictitious demonstration documents. Extraction is a rule-based heuristic and not legal advice.</p>
   </div>
 </footer>

@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="PermitBoard">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ddaa2244-crypto.github.io/permitboard/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src https://*.google-analytics.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -296,6 +296,14 @@ footer .foot-rule { border-top:1px solid var(--line); padding-top:16px; display:
   .toolbar input[type=search] { width:100%; }
 }
 </style>
+<!-- Google tag (gtag.js) - GA4 G-HRHTVW77CN -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
 </head>
 <body>
 <header class="hero">
@@ -346,7 +354,7 @@ footer .foot-rule { border-top:1px solid var(--line); padding-top:16px; display:
 
 <section aria-labelledby="sample-board">
   <h2 id="sample-board"><span class="idx">02</span>Sample tracking board — 15 live records, 7 cities</h2>
-  <p class="dek">Filter by city, signal or sector, or search an address and a permit number. Click any row to see the full scope, the permit metadata and the exact API query that returned it. Works offline — no network calls after this page loads.</p>
+  <p class="dek">Filter by city, signal or sector, or search an address and a permit number. Click any row to see the full scope, the permit metadata and the exact API query that returned it. Works offline — the board itself makes no server calls; only the Google Analytics page-view tag loads.</p>
   <div class="board">
     <div class="toolbar" role="search" aria-label="Filter sample records">
       <label class="grow">Search address, permit #, scope
@@ -695,7 +703,7 @@ footer .foot-rule { border-top:1px solid var(--line); padding-top:16px; display:
         <li>One custom watch list (e.g. “retail → food &amp; beverage in Austin and Dallas”).</li>
       </ul>
       <div class="pill-row"><span class="pill">retail &amp; F&amp;B tenant-rep brokers</span><span class="pill">franchise development teams</span><span class="pill">commercial solar &amp; HVAC contractors</span></div>
-      <p class="board-note">How to start: reply to the pilot invitation you received. There is no form and no tracking pixel on this page.</p>
+      <p class="board-note">How to start: reply to the pilot invitation you received. There is no form and no advertising or tracking pixel on this page; page views are measured with Google Analytics.</p>
     </div>
     <div class="pilot-price">
       <span class="sm">Pilot · 3 weeks</span>
@@ -717,7 +725,7 @@ footer .foot-rule { border-top:1px solid var(--line); padding-top:16px; display:
 
 <section aria-labelledby="provenance">
   <h2 id="provenance"><span class="idx">08</span>Provenance, licenses &amp; disclaimer</h2>
-  <p class="dek">This page is a static snapshot (MVP Pack 01), retrieved 2026-12-30 KST, and makes no network requests after loading.</p>
+  <p class="dek">This page is a static snapshot (MVP Pack 01), retrieved 2026-12-30 KST, and runs locally after loading; only the Google Analytics page-view tag loads.</p>
   <ul class="plain">
     <li><strong>Retrieval:</strong> all 15 records were fetched 2026-12-30T11:56:11+09:00 → 2026-12-30T11:57:24+09:00 (KST), one API query per record, stored verbatim in <code>data/sample-permits.json</code> (plus <code>data/sample-permits.csv</code>).</li>
     <li><strong>Source licenses:</strong> see the “License in metadata” column above. Where the metadata states no license (NYC), the city's Open Data terms apply — check them before redistribution.</li>

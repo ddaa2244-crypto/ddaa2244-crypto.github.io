@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ddaa2244-crypto.github.io/clearlabel-radar/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src https://*.google-analytics.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>ClearLabel Radar — FDA, FTC &amp; Prop 65 label-compliance radar for US brands</title>
 <meta name="description" content="ClearLabel Radar: 21 real 2026 label-enforcement records from FDA warning letters, FDA import alerts, FTC actions and California Prop 65 notices, a free 14-rule client-side label scanner and 69 curl-verified official source URLs. Informational only — not legal advice.">
 <meta name="date" content="2026-12-30">
@@ -21,7 +21,7 @@
 {"@context": "https://schema.org", "@type": "Dataset", "name": "ClearLabel Radar Pack 01 \u2014 sample label-enforcement records (2026)", "description": "21 real 2026 label-enforcement records (FDA warning letters, FDA import alerts, FTC actions, California Prop 65 notices) with verbatim quotes, citations and official source URLs, plus a 69-URL curl verification log.", "datePublished": "2026-12-30", "inLanguage": "en", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "ClearLabel Radar"}, "keywords": ["label compliance", "FDA warning letters", "import alerts", "FTC health claims", "Prop 65"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "data/sample-records.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "data/sample-records.csv"}], "url": "https://ddaa2244-crypto.github.io/clearlabel-radar/"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ClearLabel Radar?", "acceptedAnswer": {"@type": "Answer", "text": "ClearLabel Radar is a free, browser-based label-compliance radar for US food, dietary supplement, cosmetic and OTC drug brands. It holds 21 real 2026 enforcement records \u2014 FDA warning letters, FDA import alerts, FTC actions and California Prop 65 notices \u2014 a 14-rule client-side label scanner, and the curl verification log for 69 official source URLs."}}, {"@type": "Question", "name": "Is this legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. ClearLabel Radar is an informational tool. Each record quotes a public enforcement document checked on 2026-12-30 (KST) and links the official page; it is not a legal opinion and does not replace reading the current regulation or asking counsel."}}, {"@type": "Question", "name": "How were the sources verified?", "acceptedAnswer": {"@type": "Answer", "text": "Every URL in data/sources-http-status.json was requested with curl -sS -L on 2026-12-30 (KST) with a 45-second timeout. 64 of 69 returned HTTP 200 with the expected document. 5 OEHHA Proposition 65 URLs returned HTTP 200 but an Incapsula bot-protection stub (about 840 bytes (834\u2013843 B)); they are flagged as blocked, not counted as verified, and not replaced with a guessed address."}}, {"@type": "Question", "name": "Are the 21 records real?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each record is a public 2026 FDA warning letter (MARCS-CMS number), FDA import alert number, FTC press release/matter, or California Attorney General Prop 65 60-day notice number, with the issue date, the citation from the document and a verbatim quote. A Prop 65 60-day notice is an allegation, not a finding; every record says so where that applies."}}, {"@type": "Question", "name": "What does the label scan demo do?", "acceptedAnswer": {"@type": "Answer", "text": "You paste label text, choose a category (Food, Supplement, Cosmetic or OTC) and optionally tick the California box. 14 rules run entirely in your browser \u2014 no network call \u2014 and flag the patterns seen in the 2026 records: disease claims, missing Supplement Facts / Drug Facts / Nutrition Facts panels, undeclared allergens, structure/function wording without the DSHEA disclaimer, delisted color additives, new dietary ingredients, missing net quantity and a missing Prop 65 warning. It is a triage demo, not a clearance."}}, {"@type": "Question", "name": "How can I reuse the data?", "acceptedAnswer": {"@type": "Answer", "text": "The records and rules are plain JSON and CSV: data/sample-records.json, data/sample-records.csv, data/scan-rules.json and data/sources-http-status.json. Re-check every source URL against the official page before relying on it; this snapshot was verified on 2026-12-30 (KST)."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ClearLabel Radar?", "acceptedAnswer": {"@type": "Answer", "text": "ClearLabel Radar is a free, browser-based label-compliance radar for US food, dietary supplement, cosmetic and OTC drug brands. It holds 21 real 2026 enforcement records \u2014 FDA warning letters, FDA import alerts, FTC actions and California Prop 65 notices \u2014 a 14-rule client-side label scanner, and the curl verification log for 69 official source URLs."}}, {"@type": "Question", "name": "Is this legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. ClearLabel Radar is an informational tool. Each record quotes a public enforcement document checked on 2026-12-30 (KST) and links the official page; it is not a legal opinion and does not replace reading the current regulation or asking counsel."}}, {"@type": "Question", "name": "How were the sources verified?", "acceptedAnswer": {"@type": "Answer", "text": "Every URL in data/sources-http-status.json was requested with curl -sS -L on 2026-12-30 (KST) with a 45-second timeout. 64 of 69 returned HTTP 200 with the expected document. 5 OEHHA Proposition 65 URLs returned HTTP 200 but an Incapsula bot-protection stub (about 840 bytes (834\u2013843 B)); they are flagged as blocked, not counted as verified, and not replaced with a guessed address."}}, {"@type": "Question", "name": "Are the 21 records real?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each record is a public 2026 FDA warning letter (MARCS-CMS number), FDA import alert number, FTC press release/matter, or California Attorney General Prop 65 60-day notice number, with the issue date, the citation from the document and a verbatim quote. A Prop 65 60-day notice is an allegation, not a finding; every record says so where that applies."}}, {"@type": "Question", "name": "What does the label scan demo do?", "acceptedAnswer": {"@type": "Answer", "text": "You paste label text, choose a category (Food, Supplement, Cosmetic or OTC) and optionally tick the California box. 14 rules run entirely in your browser \u2014 nothing you paste is sent \u2014 and flag the patterns seen in the 2026 records: disease claims, missing Supplement Facts / Drug Facts / Nutrition Facts panels, undeclared allergens, structure/function wording without the DSHEA disclaimer, delisted color additives, new dietary ingredients, missing net quantity and a missing Prop 65 warning. It is a triage demo, not a clearance."}}, {"@type": "Question", "name": "How can I reuse the data?", "acceptedAnswer": {"@type": "Answer", "text": "The records and rules are plain JSON and CSV: data/sample-records.json, data/sample-records.csv, data/scan-rules.json and data/sources-http-status.json. Re-check every source URL against the official page before relying on it; this snapshot was verified on 2026-12-30 (KST)."}}]}
 </script>
 <style>
 :root {
@@ -256,6 +256,14 @@ footer strong { color: var(--ink); }
   .quote-col { padding: 20px; }
 }
 </style>
+<!-- Google tag (gtag.js) - GA4 G-HRHTVW77CN -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
 </head>
 <body>
 <header class="topbar" id="top">
@@ -274,7 +282,7 @@ footer strong { color: var(--ink); }
       <div class="hero-actions">
         <a class="btn btn-primary" href="#scanner">Try the label scanner</a>
         <a class="btn" href="#radar">Browse 21 records</a>
-        <span class="hero-note">No signup · no tracking · works 100% in your browser</span>
+        <span class="hero-note">No signup · anonymous page views via Google Analytics · tool runs 100% in your browser</span>
       </div>
       <div class="stats">
         <div class="stat"><div class="stat-num">21</div><div class="stat-label">real 2026 label-enforcement records (FDA · FTC · Prop 65)</div></div>
@@ -349,7 +357,7 @@ footer strong { color: var(--ink); }
   <section id="scanner" aria-labelledby="h-scanner">
     <div class="wrap">
       <div class="section-head"><span class="section-num">§ 02</span><h2 id="h-scanner">Label scan demo — paste a label, see the flags</h2></div>
-      <p class="section-intro">Runs 100% in this page — no network request. The rules are written from the 21 2026 records below and are a triage aid, not a clearance: always confirm against the cited regulation and the official document.</p>
+      <p class="section-intro">The scanner runs 100% in this page — nothing you paste is sent. The rules are written from the 21 2026 records below and are a triage aid, not a clearance: always confirm against the cited regulation and the official document.</p>
 
       <div class="scanner-grid">
         <div class="scan-input-box">
@@ -390,7 +398,7 @@ footer strong { color: var(--ink); }
           <div class="meter"><div class="meter-fill" id="scan-meter"></div></div>
           <div id="scan-flags"></div>
           <div id="scan-passes"></div>
-          <p class="scan-foot">Demo rules only · not legal advice · nothing is sent anywhere.</p>
+          <p class="scan-foot">Demo rules only · not legal advice · nothing you paste is sent anywhere.</p>
         </div>
       </div>
 
@@ -424,7 +432,7 @@ footer strong { color: var(--ink); }
   <section id="radar" aria-labelledby="h-radar">
     <div class="wrap">
       <div class="section-head"><span class="section-num">§ 03</span><h2 id="h-radar">Radar board — 21 real 2026 label-enforcement records</h2></div>
-      <p class="section-intro">Every card below is a public 2026 enforcement record: 6 Food, 9 Supplement, 3 Cosmetic and 3 OTC, from FDA Warning Letters (9), FDA Import Alerts (4), FTC (2) and California Prop 65 (6). Search and filters run locally — no network calls.</p>
+      <p class="section-intro">Every card below is a public 2026 enforcement record: 6 Food, 9 Supplement, 3 Cosmetic and 3 OTC, from FDA Warning Letters (9), FDA Import Alerts (4), FTC (2) and California Prop 65 (6). Search and filters run locally — no server calls.</p>
 
       <div class="controls">
         <div class="search-box">
@@ -1016,7 +1024,7 @@ footer strong { color: var(--ink); }
       </details>
       <details class="faq-item">
         <summary><span class="faq-q">What does the label scan demo do?</span></summary>
-        <p>You paste label text, choose a category (Food, Supplement, Cosmetic or OTC) and optionally tick the California box. 14 rules run entirely in your browser — no network call — and flag the patterns seen in the 2026 records: disease claims, missing Supplement Facts / Drug Facts / Nutrition Facts panels, undeclared allergens, structure/function wording without the DSHEA disclaimer, delisted color additives, new dietary ingredients, missing net quantity and a missing Prop 65 warning. It is a triage demo, not a clearance.</p>
+        <p>You paste label text, choose a category (Food, Supplement, Cosmetic or OTC) and optionally tick the California box. 14 rules run entirely in your browser — nothing you paste is sent — and flag the patterns seen in the 2026 records: disease claims, missing Supplement Facts / Drug Facts / Nutrition Facts panels, undeclared allergens, structure/function wording without the DSHEA disclaimer, delisted color additives, new dietary ingredients, missing net quantity and a missing Prop 65 warning. It is a triage demo, not a clearance.</p>
       </details>
       <details class="faq-item">
         <summary><span class="faq-q">How can I reuse the data?</span></summary>

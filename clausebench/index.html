@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ddaa2244-crypto.github.io/clausebench/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src https://*.google-analytics.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>ClauseBench — Pack 01: 50 vendors, 250 verified policy URLs, 3 clause cards</title>
 <meta name="description" content="ClauseBench Pack 01 is a free, quote-backed benchmark of ToS, DPA, subprocessor and AI data-training clauses for 50 B2B SaaS, AI and cloud vendors — 250 URLs verified with curl -L on 2026-12-30, plus 3 sample clause cards with practical checkpoints.">
 <meta name="date" content="2026-12-30">
@@ -243,6 +243,14 @@ footer strong { color: var(--ink); }
   .topbar-meta { display: none; }
 }
 </style>
+<!-- Google tag (gtag.js) - GA4 G-HRHTVW77CN -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
 </head>
 <body>
 
@@ -262,7 +270,7 @@ footer strong { color: var(--ink); }
       <div class="hero-actions">
         <a class="btn btn-primary" href="#clause-cards">Read the 3 clause cards</a>
         <a class="btn" href="#vendor-index">Browse 50 vendors</a>
-        <span class="hero-note">No signup · no tracking · works 100% in your browser</span>
+        <span class="hero-note">No signup · anonymous page views via Google Analytics · tool runs 100% in your browser</span>
       </div>
       <div class="stats">
 
@@ -317,7 +325,7 @@ footer strong { color: var(--ink); }
         <div class="inside-item">
           <span class="idx">C · HUB</span>
           <h3>Landing hub, llms.txt, JSON-LD</h3>
-          <p>This page: a searchable, filterable vendor table that runs entirely in your browser with no network, plus <code>llms.txt</code> and Schema.org blocks (SoftwareApplication, WebSite, FAQPage).</p>
+          <p>This page: a searchable, filterable vendor table that runs entirely in your browser with no server calls, plus <code>llms.txt</code> and Schema.org blocks (SoftwareApplication, WebSite, FAQPage).</p>
           <ul class="file-list">
             <li>index.html</li>
             <li>llms.txt</li>
@@ -518,7 +526,7 @@ footer strong { color: var(--ink); }
   <section id="vendor-index" aria-labelledby="h-vendor-index">
     <div class="wrap">
       <div class="section-head"><span class="section-num">§ 03</span><h2 id="h-vendor-index">Vendor index — 50 vendors</h2></div>
-      <p class="section-intro">Every link below was requested with <code>curl -L</code> on 2026-12-30 (KST). 248 of 250 returned HTTP 200; 2 returned HTTP 403 from bot protection and are flagged, not hidden. Search and filter run locally — no network calls.</p>
+      <p class="section-intro">Every link below was requested with <code>curl -L</code> on 2026-12-30 (KST). 248 of 250 returned HTTP 200; 2 returned HTTP 403 from bot protection and are flagged, not hidden. Search and filter run locally — no server calls.</p>
 
       <div class="controls">
         <div class="search-box">

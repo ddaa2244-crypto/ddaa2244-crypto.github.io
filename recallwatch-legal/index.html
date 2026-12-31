@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="RecallWatch Legal">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ddaa2244-crypto.github.io/recallwatch-legal/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src https://*.google-analytics.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -293,6 +293,14 @@ footer .foot-rule { border-top:1px solid var(--line); padding-top:16px; display:
   h2 { font-size:27px; }
 }
 </style>
+<!-- Google tag (gtag.js) - GA4 G-HRHTVW77CN -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
 </head>
 <body>
 
@@ -345,7 +353,7 @@ footer .foot-rule { border-top:1px solid var(--line); padding-top:16px; display:
 
 <section aria-labelledby="radar-board">
   <h2 id="radar-board"><span class="idx">02</span>Sample radar board — 26 live records, 3 agencies</h2>
-  <p class="dek">Filter by agency, risk band or category, or search a product, firm, recall number or hazard. Click any row to read the official reason, remedy and metadata, and the exact API query that returned it. Works offline — no network calls after this page loads.</p>
+  <p class="dek">Filter by agency, risk band or category, or search a product, firm, recall number or hazard. Click any row to read the official reason, remedy and metadata, and the exact API query that returned it. Works offline — the board itself makes no server calls; only the Google Analytics page-view tag loads.</p>
   <div class="board">
     <div class="toolbar" role="search" aria-label="Filter sample records">
       <label class="grow">Search product, firm, recall #, hazard

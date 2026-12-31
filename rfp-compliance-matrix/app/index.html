@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'none'; base-uri 'none'">
 <title>RFP Compliance Matrix Builder — Offline, Zero-Upload MVP</title>
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ddaa2244-crypto.github.io/rfp-compliance-matrix/app/">
@@ -11,12 +11,12 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="RFP Compliance Matrix Builder">
 <meta property="og:title" content="RFP Compliance Matrix Builder — Offline, Zero-Upload MVP">
-<meta property="og:description" content="Offline RFP compliance matrix builder: paste an RFP, auto-extract obligation clauses, track status and evidence, export CSV or JSON — zero uploads, zero network requests.">
+<meta property="og:description" content="Offline RFP compliance matrix builder: paste an RFP, auto-extract obligation clauses, track status and evidence, export CSV or JSON — zero uploads, nothing you paste leaves the browser.">
 <meta property="og:url" content="https://ddaa2244-crypto.github.io/rfp-compliance-matrix/app/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="RFP Compliance Matrix Builder — Offline, Zero-Upload MVP">
-<meta name="twitter:description" content="Offline RFP compliance matrix builder: paste an RFP, auto-extract obligation clauses, track status and evidence, export CSV or JSON — zero uploads, zero network requests.">
-<meta name="description" content="Offline RFP compliance matrix builder: paste an RFP, auto-extract obligation clauses, track status and evidence, export CSV or JSON — zero uploads, zero network requests.">
+<meta name="twitter:description" content="Offline RFP compliance matrix builder: paste an RFP, auto-extract obligation clauses, track status and evidence, export CSV or JSON — zero uploads, nothing you paste leaves the browser.">
+<meta name="description" content="Offline RFP compliance matrix builder: paste an RFP, auto-extract obligation clauses, track status and evidence, export CSV or JSON — zero uploads, nothing you paste leaves the browser.">
 <style>
   :root {
     --ink: #101828;
@@ -269,6 +269,14 @@
   .btn:not(.btn-primary):not(.btn-ghost):not(.btn-danger) { border-color: #7d8796; }
   .btn-danger { border-color: #d92d20; }
 </style>
+<!-- Google tag (gtag.js) - GA4 G-HRHTVW77CN -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -282,7 +290,7 @@
     <div class="trust-badges" aria-label="Privacy properties">
       <span class="badge badge-green">Zero-Upload</span>
       <span class="badge">Local-only</span>
-      <span class="badge">0 network requests</span>
+      <span class="badge">0 uploads</span>
       <span class="badge">No account</span>
     </div>
   </div>
@@ -292,7 +300,7 @@
   <section class="panel" aria-labelledby="input-heading">
     <div class="panel-head">
       <h2 id="input-heading">1 &middot; RFP text</h2>
-      <p class="hint">Nothing is sent anywhere: extraction, filtering, saving and CSV export all run inside this browser tab.</p>
+      <p class="hint">Your RFP text is never sent anywhere: extraction, filtering, saving and CSV export all run inside this browser tab.</p>
     </div>
     <label for="rfp-input" class="sr-only">Paste RFP text</label>
     <textarea id="rfp-input" spellcheck="false" placeholder="Paste RFP or solicitation text here — for example clauses containing shall, must, required, mandatory, will, or should…"></textarea>
@@ -395,7 +403,7 @@
 
 <footer class="app-footer">
   <div class="wrap">
-    <p><strong>Zero-Upload by design.</strong> This file makes no network requests, loads no external scripts, fonts, or images, and stores your work only in this browser's localStorage. Disconnect from the network and it still works.</p>
+    <p><strong>Zero-Upload by design.</strong> This file never uploads your text, loads no external scripts, fonts or images apart from the Google Analytics page-view tag, and stores your work only in this browser's localStorage. Disconnect from the network and it still works.</p>
     <p>Bundled RFPs are fictitious <em>SAMPLE</em> documents for demonstration only. Extraction is a rule-based heuristic — always review each row before submission. Not legal advice.</p>
     <p><span id="autosave-note">Local autosave: idle</span></p>
   </div>
@@ -992,7 +1000,7 @@ var RFP_CORE = (function () {
 
 </script>
 <script id="app-ui">
-/* RFP Compliance Matrix Builder — UI wiring (DOM only; no network calls). */
+/* RFP Compliance Matrix Builder — UI wiring (DOM only; no network calls from the tool). */
 (function () {
   "use strict";
 
