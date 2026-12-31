@@ -1,6 +1,6 @@
 # NOTICE
 
-**Pack:** Tariff & HS-Code Watch — EU CBAM (EU) 2026/2865 change tracker, v3 patch (public static prototype, [샘플] data)
+**Product:** Tariff & HS-Code Watch — EU CBAM (EU) 2026/2865 change tracker, v3 public release ([SAMPLE] data)
 **Last updated:** 2026-12-31 (KST)
 
 ## 1. IEA data — CC BY-NC-SA 4.0 (non-commercial use)
@@ -12,12 +12,12 @@ The Annex II indirect emission default values shown in `app/index.html` and desc
 - **Permitted:** non-commercial review, research and internal evaluation with attribution to the IEA and the regulation above, share-alike for adaptations.
 - **Not permitted without a separate licence:** commercial use. Commercial use of IEA data requires a separate licence from the IEA.
 - **Changes indicated (CC BY-NC-SA 4.0, indicate-changes term):** the Annex II values in this pack are a machine-extracted and processed representation — extracted from (EU) 2026/2865 Annex II and compared row-by-row against the prior Implementing Regulation (EU) 2025/2621 Annex II (2025/2621 → 2026/2865 side-by-side comparison), then reformatted into JSON records (CN code / country mapping, change type, delta). This is an adapted extraction, not a verbatim copy of the OJ table; changes are indicated here and in `docs/sources-matrix.md`.
-- **No endorsement:** the IEA has not endorsed this prototype. This public static prototype uses [샘플] data and is not legal advice.
+- **No endorsement:** the IEA has not endorsed this product. This public web tool uses [SAMPLE] data and is not legal advice.
 
 ## 2. Other source data
 
 - USITC HTS REST snapshots and UK Trade Tariff / GOV.UK snapshots are public official tariff references; see `docs/sources-matrix.md` for URLs, status codes and timestamps.
-- Regulation texts are official EU legal acts (EUR-Lex). Only the regulation text itself has legal force; the numbers in this pack are machine-extracted [샘플] data and must be checked against the official EUR-Lex text before any legal or customs use.
+- Regulation texts are official EU legal acts (EUR-Lex). Only the regulation text itself has legal force; the numbers in this pack are machine-extracted [SAMPLE] data and must be checked against the official EUR-Lex text before any legal or customs use.
 
 ## 3. This pack's own files
 

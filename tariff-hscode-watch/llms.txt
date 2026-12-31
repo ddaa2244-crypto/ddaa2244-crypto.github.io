@@ -1,6 +1,6 @@
-# Tariff & HS-Code Watch — EU CBAM (EU) 2026/2865 변경 추적 MVP
+# Tariff & HS-Code Watch — EU CBAM (EU) 2026/2865 default value change tracker
 
-> B2B $0 정적 프로토타입. Commission Implementing Regulation (EU) 2026/2865 of 21 December 2026(개정 대상: Implementing Regulation (EU) 2025/2621)의 CBAM 기본값 변경을 CN 코드·국가별로 추적한다. 2026-12-29 OJ L 2026/2865 게재, 2027-01-01 적용. 모든 화면 데이터는 [샘플]이며 법적 조언이 아니다.
+> Free B2B static web app. Tracks how Commission Implementing Regulation (EU) 2026/2865 of 21 December 2026 (amending Implementing Regulation (EU) 2025/2621) changes CBAM default values by CN code and country. Published in OJ L 2026/2865 on 2026-12-29; applies from 2027-01-01. All screen data is [SAMPLE] and is not legal advice.
 
 ## Canonical facts
 
@@ -15,7 +15,7 @@
 
 ## Files
 
-- `app/index.html`: offline static app. CSP default-src 'none'; connect-src 'none'; external requests 0; [샘플] label; search/filter/diff/checklist/CSV/JSON/localStorage.
+- `app/index.html`: offline static app. CSP default-src 'none'; connect-src 'none'; external requests 0; [SAMPLE] label; search/filter/diff/checklist/CSV/JSON/localStorage.
 - `index.html`: public landing page; nav ↔ h2 anchors 1:1; SVG 0; JSON-LD with \uXXXX escapes; FAQ.
 - `docs/sources-matrix.md`: 37 verified source rows, HTTP status/times, non-200 attempts, regulation facts.
 - `docs/sources-verification.json`: machine-readable verification log.
@@ -32,10 +32,10 @@
 
 ## Caveats
 
-- [샘플] 프로토타입이며 법적 효력·법적 조언 없음. 실제 신고 전 EUR-Lex 원문 대조 필수.
+- [SAMPLE] data in a free public web tool; no legal effect and not legal advice. Always check the official EUR-Lex text before any filing.
 
 ## Licensing notice — IEA data (CC BY-NC-SA 4.0)
 
 - The Annex II indirect emission default values reproduced in this pack include data from the International Energy Agency (IEA).
 - As stated in the notice attached to the Annex II source text, that IEA data is provided under **CC BY-NC-SA 4.0** (Attribution-NonCommercial-ShareAlike 4.0 International, non-commercial use only). Attribution: IEA — International Energy Agency, via European Commission, Commission Implementing Regulation (EU) 2026/2865, Annex II (OJ L 2026/2865, 2026-12-29).
-- Commercial use requires a separate licence from the IEA. This public static prototype uses [샘플] data and is not legal advice. See `NOTICE` for the full notice.
+- Commercial use requires a separate licence from the IEA. This public web tool uses [SAMPLE] data and is not legal advice. See `NOTICE` for the full notice.
