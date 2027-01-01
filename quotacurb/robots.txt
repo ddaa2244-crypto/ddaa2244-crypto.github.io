@@ -1,0 +1,5 @@
+# QuotaCurb - robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://ddaa2244-crypto.github.io/quotacurb/sitemap.xml

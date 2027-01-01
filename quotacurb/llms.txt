@@ -1,0 +1,62 @@
+# QuotaCurb
+
+> QuotaCurb is an independent, read-only index of AI API, cloud and SaaS pricing, quota and rate-limit changes, read from vendor documentation on 2026-12-30, with a browser-based token cost calculator.
+> Static snapshot, not a live feed: every figure carries the source id, HTTP status, response size and SHA-256 recorded on 2026-12-30.
+
+## Status
+
+- Live public site (product v1.0.0), data basis 2026-12-30.
+- Free to read: no accounts, no payment, no sign-up.
+- Indexing: index,follow with canonical URLs; robots.txt allows all; sitemap.xml lists both pages.
+- Analytics: anonymous page views via Google Analytics (G-HRHTVW77CN, _ga cookie). Calculator inputs stay in the browser and are never sent.
+- Not affiliated with, endorsed by or sponsored by any vendor named here.
+
+## URLs
+
+- Landing page (hub: change timeline, pricing snapshot, quota register): https://ddaa2244-crypto.github.io/quotacurb/
+- Token cost calculator: https://ddaa2244-crypto.github.io/quotacurb/calculator/
+- Auxiliary files: https://ddaa2244-crypto.github.io/quotacurb/llms.txt, https://ddaa2244-crypto.github.io/quotacurb/robots.txt, https://ddaa2244-crypto.github.io/quotacurb/sitemap.xml
+
+## Snapshot facts (2026-12-30)
+
+- 29 sources checked, 28 returned HTTP 200, 1 returned HTTP 404 (openrouter.ai/docs/pricing/overview) and is listed but not counted.
+- 24 model price lists (Standard, short-context, USD per 1M tokens) used by the calculator.
+- 215 quota and rate-limit records.
+- 21 dated change entries (10 in effect + 1 baseline snapshot entry on the snapshot date, 10 scheduled after it).
+- 16 vendors across AI API, Cloud infrastructure and Payments / SaaS; 13 of them publish quota or rate-limit records (the index covers 16 vendors, and its own row is listed once as an index entry).
+
+## Pages
+
+- [Hub: change timeline, pricing snapshot, quota register](https://ddaa2244-crypto.github.io/quotacurb/): timeline filters, measured pricing table (sortable, filterable), CSS price bars, quota register (paged 40 rows at a time, 10 on phones, expandable), categories, method, source register, FAQ.
+- [Token cost calculator](https://ddaa2244-crypto.github.io/quotacurb/calculator/): requests per month, input and output tokens per request, cache hit rate; ranks all 24 models, shows a cost breakdown, rate-limit screen, CSV/JSON export, localStorage save/reset and an A4 one-page print summary.
+
+## Data files on this site
+
+- data/quotacurb-data.json: full dataset (meta, providers, models, quotas, timeline, sources).
+- data/quotacurb-models.js: the model list as a browser global (window.QUOTACURB_MODELS) used by the calculator.
+- calculator/quota-engine.js: pure cost engine (UMD); no DOM, no network.
+- research/sources-verified-2026-12-30.md (also .json / .csv): source register with HTTP status, bytes, SHA-256, extraction copy and key figures.
+
+## Key figures in the snapshot (examples)
+
+- OpenAI GPT-6.3 Astra: $8.00 input / $40.00 output / $0.40 cached input per 1M tokens (Standard, short context).
+- Anthropic Claude Fable 5.2: $8 / $40 per 1M tokens, 5-minute cache write $10, cache hit $0.20.
+- Google Gemini 4 Carbon: $4.00 / $20.00, context caching $0.20 per 1M tokens.
+- xAI Grok 4.7: $2.00 input / $6.00 output per 1M tokens.
+- DeepSeek Flash (peak): $0.30 input / $1.20 output / $0.006 cached input; off-peak is half.
+- Cloudflare Workers Free: 100,000 requests/day, 10 ms CPU per invocation; Paid: $5/month, 10 million requests included.
+- Cloudflare R2: 10 GB-month free; Standard storage $0.0185/GB-month from 2027-01-01 for new pay-as-you-go subscriptions.
+- AWS Lambda: 1,000,000 requests + 400,000 GB-seconds free per month; $0.20 per 1M requests.
+- Stripe: live API 100 requests/second global; 2.9% + $0.30 per domestic card transaction.
+
+## How to read the numbers
+
+- "Not publicly disclosed" means the vendor page did not print the figure. No estimates are stored.
+- The calculator uses Standard, short-context list prices; Batch, Fast, Ultrafast, Flex, Priority and regional premiums are not applied.
+- When a model has no published cached-input price, cached tokens are billed at the base input rate and the row is flagged.
+
+## Caveats
+
+- Prices are a dated snapshot (2026-12-30), not a live feed. Status labels are shown relative to that snapshot date. Check the linked vendor page before relying on a figure.
+- No vendor is affiliated with this site and nothing here is an endorsement.
+- The calculator stores its scenario only in localStorage under quotacurb.calc.v1. Anonymous page views are counted with Google Analytics (G-HRHTVW77CN); what you enter is never sent.

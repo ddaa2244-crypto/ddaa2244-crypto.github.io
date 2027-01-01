@@ -1,0 +1,759 @@
+{
+  "snapshot_date": "2026-12-30",
+  "method": "Direct HTTPS GET on 2026-12-30 from the build environment. HTTP status, response bytes and SHA-256 are recorded for the main HTML document; for pages whose content is rendered client-side or offers a markdown endpoint, the extraction copy (markdown endpoint / headless Chromium rendered DOM) is recorded separately under 'extraction'.",
+  "counts": {
+    "checked": 29,
+    "http_200": 28,
+    "blocked": 1
+  },
+  "sources": [
+    {
+      "id": "openai_pricing",
+      "provider": "OpenAI",
+      "category": "AI API",
+      "title": "OpenAI API Pricing",
+      "url": "https://platform.openai.com/docs/pricing",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 647565,
+      "sha256": "ce6278726d854853842af94b5b6716eecc4ec69454031377862e429699b408fb",
+      "final_url": "https://developers.openai.com/api/docs/pricing",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "markdown",
+        "url": "https://platform.openai.com/docs/pricing.md",
+        "file": "openai_pricing.md",
+        "http_status": 200,
+        "bytes": 28807,
+        "sha256": "6afeb283f6b6c552a91a5157be8b1c81dc9090d0f189e1f7ad8988fbf4917030"
+      },
+      "key_figures": [
+        "Prices per 1M tokens (Standard, short context): gpt-6.3-astra $8.00 in / $40.00 out / $0.40 cached input / $10.00 30m write; gpt-6.2-sol $2.00 / $10.00 / $0.10; gpt-6.1-terra $1.00 / $5.00 / $0.05; gpt-6-luna $0.10 / $0.50 / $0.01",
+        "Long context (>272,000 input tokens) applies to all input and output tokens in the request: gpt-6.3-astra $16.00 / $60.00",
+        "\"Priority processing was renamed Fast mode on July 30, 2026.\"",
+        "\"Promotional Ultrafast pricing for GPT-6.2 Astra and Sol ends February 28, 2027 (Pacific time). Starting March 1, Ultrafast costs 6x the Standard rate for these models.\"",
+        "\"Starting December 15, 2026, you can't submit new self-serve fine-tuning jobs.\""
+      ]
+    },
+    {
+      "id": "openai_rate_limits",
+      "provider": "OpenAI",
+      "category": "AI API",
+      "title": "OpenAI API Rate limits",
+      "url": "https://platform.openai.com/docs/guides/rate-limits",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 520626,
+      "sha256": "48ee735de3212708ea67465a462f50a63f32ba1728fefddd964d75fce7f4390a",
+      "final_url": "https://developers.openai.com/api/docs/guides/rate-limits",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "markdown",
+        "url": "https://platform.openai.com/docs/guides/rate-limits.md",
+        "file": "openai_rate_limits.md",
+        "http_status": 200,
+        "bytes": 34861,
+        "sha256": "19f83dfc9e5e937b01bf2b917377f1f12e3a99cd9e17f3ee5eed1a2909c332ae"
+      },
+      "key_figures": [
+        "Usage tiers (monthly usage limit): Free $100, Build $500, Launch $5,000, Grow $200,000",
+        "Standard rate limits, Build: Astra/Sol/Terra 5,000 RPM & 1,000,000 TPM; Luna 5,000 RPM & 2,000,000 TPM",
+        "Standard rate limits, Grow: Astra/Sol/Terra 15,000 RPM & 40,000,000 TPM; Luna 30,000 RPM & 180,000,000 TPM"
+      ]
+    },
+    {
+      "id": "openai_prompt_caching",
+      "provider": "OpenAI",
+      "category": "AI API",
+      "title": "OpenAI Prompt caching",
+      "url": "https://platform.openai.com/docs/guides/prompt-caching",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 865546,
+      "sha256": "2b4d12ddb9f53d801368463e55773f06f843f11954ca68098dce07ef4a9150bb",
+      "final_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "markdown",
+        "url": "https://platform.openai.com/docs/guides/prompt-caching.md",
+        "file": "openai_prompt_caching.md",
+        "http_status": 200,
+        "bytes": 61531,
+        "sha256": "68fb0a314e92aa6deabcb9411963cc3fb126b4c252dadaf9e9c911ced46b9c14"
+      },
+      "key_figures": [
+        "Prompt caching reference: cached input rates are listed per model in the pricing tables (e.g. gpt-6.3-astra $0.40 / 1M cached input tokens)"
+      ]
+    },
+    {
+      "id": "anthropic_pricing",
+      "provider": "Anthropic",
+      "category": "AI API",
+      "title": "Claude Platform Pricing",
+      "url": "https://docs.claude.com/en/docs/about-claude/pricing",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 952047,
+      "sha256": "4e5835cf0cd19fb359630a90a59940e70ec254c45b17b333da2fbb3c4b0b65c1",
+      "final_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "markdown",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+        "file": "anthropic_pricing.md",
+        "http_status": 200,
+        "bytes": 40962,
+        "sha256": "04f664dbf11c8bcafb8317f951666f3b4d736c542b754cb82b47c92933d7d5c2"
+      },
+      "key_figures": [
+        "Model pricing (USD / MTok, base input | 5m cache write | cache hit | output): Claude Fable 5.2 8 | 10 | 0.20 | 40; Claude Opus 5.6 4 | 5 | 0.20 | 20; Claude Sonnet 5.6 2 | 2.50 | 0.10 | 10; Claude Haiku 5.5 (<=100K prompt) 0.10 | 0.125 | 0.01 | 0.50",
+        "Batch API: 50 percent discount on both input and output tokens",
+        "Cache hit multipliers: 5-minute write 1.25x base input, 1-hour write 2x, cache read 0.025x to 0.1x",
+        "\"The $2/$10 per million input/output token pricing for Claude Sonnet 5 ... is now the standard price. The previously scheduled increase to $3/$15 ... on September 1, 2026 will not occur.\""
+      ]
+    },
+    {
+      "id": "anthropic_rate_limits",
+      "provider": "Anthropic",
+      "category": "AI API",
+      "title": "Claude API Rate limits",
+      "url": "https://docs.claude.com/en/api/rate-limits",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 947728,
+      "sha256": "69181b4395a503335e9fb6f44cbc36ee5da7a2d27c569036767c1a79e74cf5aa",
+      "final_url": "https://platform.claude.com/docs/en/api/rate-limits",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "markdown",
+        "url": "https://docs.claude.com/en/api/rate-limits.md",
+        "file": "anthropic_rate_limits.md",
+        "http_status": 200,
+        "bytes": 27468,
+        "sha256": "2eeb5a48f9bed83683f2c46f1bc2e62610f3945bc47e40cba1c97fc5e458783c"
+      },
+      "key_figures": [
+        "Monthly spend caps: Start $500, Build $1,000, Scale $200,000 (Custom: none)",
+        "Start tier: Claude Sonnet 5.6 & 5.5 4,000 RPM / 2,000,000 ITPM / 400,000 OTPM; Claude Fable 5.2 4,000 RPM / 500,000 ITPM / 100,000 OTPM",
+        "Scale tier: Claude Opus 5.6 & 5.5 13,000 RPM / 10,000,000 ITPM / 2,000,000 OTPM"
+      ]
+    },
+    {
+      "id": "anthropic_prompt_caching",
+      "provider": "Anthropic",
+      "category": "AI API",
+      "title": "Claude Prompt caching",
+      "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 2248701,
+      "sha256": "9e231ec1fcba586ab15b1eca6aa10bc3294655306122e2ffaa1a1e4b9b5eb7f7",
+      "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "markdown",
+        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching.md",
+        "file": "anthropic_prompt_caching.md",
+        "http_status": 200,
+        "bytes": 168226,
+        "sha256": "3d37402606dc50dc995cde61b4a6c6385dcfae3650ba4f89de20ee4827cc8b1a"
+      },
+      "key_figures": [
+        "Prompt caching documentation: cache read tokens do not count toward ITPM rate limits"
+      ]
+    },
+    {
+      "id": "gemini_pricing",
+      "provider": "Google Gemini",
+      "category": "AI API",
+      "title": "Gemini Developer API pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 227739,
+      "sha256": "bcfc0a211feea292c1d9796dd6badf054686e04874b1703d1840e759ded76b27",
+      "final_url": "https://aistudio.google.com/docs/pricing",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "rendered",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "file": "gemini_pricing_rendered.html",
+        "http_status": 200,
+        "bytes": 2630449,
+        "sha256": "b449449442c34d2e0bcfb9249162e669b4c62c793cb9ffe1eed04208442bb9ae"
+      },
+      "key_figures": [
+        "Gemini 4 Carbon: $4.00 in / $20.00 out / $0.20 context caching per 1M tokens (Paid tier)",
+        "Gemini 4 Neon: $3.00 / $15.00 / $0.15; Gemini 4 Hydrogen $1.50 / $7.50 / $0.075; Gemini Helium $1.50 / $7.50 / $0.075",
+        "Gemini 3.8 Flash: $0.75 in / $3.75 out / $0.075 caching through December 31, 2026; $1.50 / $7.50 / $0.15 starting January 1, 2027",
+        "\"Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate.\""
+      ]
+    },
+    {
+      "id": "gemini_rate_limits",
+      "provider": "Google Gemini",
+      "category": "AI API",
+      "title": "Gemini API rate limits",
+      "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 104777,
+      "sha256": "e3e052e99af846437536c52f6ea17a6017199e971fb72076702ea06dab9a30c1",
+      "final_url": "https://aistudio.google.com/docs/rate-limits",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "rendered",
+        "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+        "file": "gemini_rate_limits_rendered.html",
+        "http_status": 200,
+        "bytes": 992643,
+        "sha256": "1ac75bce43b1a6bfbc5ca708e51ba2b13fcf8a22e31a8b7587e01840364b922d"
+      },
+      "key_figures": [
+        "Spend-based rate limits per 10 minutes: Tier 1 $10, Tier 2 $200, Tier 3 $200",
+        "Billing tier caps: Tier 1 $250, Tier 2 $2,000, Tier 3 $20,000 - $100,000+",
+        "Gemini Live 1: Free 5 RPM / 65,000 TPM / 20 RPD; Tier 1 150 / 250,000 / 5,000; Tier 3 1,000 / 5,000,000 / 50,000",
+        "Gemini Transcribe 1: Free 30 RPM / 100,000 TPM / 300 RPD"
+      ]
+    },
+    {
+      "id": "vertex_pricing",
+      "provider": "Google Cloud",
+      "category": "AI API",
+      "title": "Gemini platform (Vertex AI) pricing",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 1710109,
+      "sha256": "6f9752daedc8ab9b737e455ce9634e15238ab969c3e9c7c134abcd4480f36cb3",
+      "final_url": "https://cloud.google.com/model-garden/pricing",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        "file": "vertex_pricing.html",
+        "http_status": 200,
+        "bytes": 1710109,
+        "sha256": "6f9752daedc8ab9b737e455ce9634e15238ab969c3e9c7c134abcd4480f36cb3"
+      },
+      "key_figures": [
+        "Gemini 3.8 Flash, 3.7 Flash introductory pricing of $0.75 / $3.75 per 1M tokens input / output through December 31, 2026; standard $1.5 / $7.5 from January 1, 2027",
+        "Gemini 4 Carbon (from December 1, 2026, Cyber Permissive): $4.00 input Global / $20.00 text output Global (was $2.00 / $10.00 through November 30, 2026)",
+        "Non-global endpoints: pricing effective for GA Gemini 3 and later families starting July 1, 2026"
+      ]
+    },
+    {
+      "id": "vertex_quotas",
+      "provider": "Google Cloud",
+      "category": "AI API",
+      "title": "Generative AI on the Gemini platform quotas and system limits",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/quotas",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 431182,
+      "sha256": "2f78aa5846a0f1ec24009e87692046299d195fec81d65811c6f4a6302861ffe7",
+      "final_url": "https://docs.cloud.google.com/gemini/platform/models/quotas",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/quotas",
+        "file": "vertex_quotas.html",
+        "http_status": 200,
+        "bytes": 431182,
+        "sha256": "2f78aa5846a0f1ec24009e87692046299d195fec81d65811c6f4a6302861ffe7"
+      },
+      "key_figures": [
+        "gemini-embedding: 100,000 requests/min and 100,000,000 input tokens/min (global)",
+        "gemini-embedding-2: 60,000 requests/min and 200,000,000 input tokens/min (global)",
+        "Deferred tier: model request rate 3,000 RPM; stateful creation 240 GiB/day; stateful retrieval 480 GiB/day; state retention 7 days"
+      ]
+    },
+    {
+      "id": "bedrock_pricing",
+      "provider": "AWS",
+      "category": "AI API",
+      "title": "Amazon Bedrock pricing",
+      "url": "https://aws.amazon.com/bedrock/pricing/",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 791143,
+      "sha256": "2cc6372388fa2861481761d81a5b34ef8dc2974fda167de958d414380f6d911e",
+      "final_url": "https://aws.amazon.com/bedrock/pricing/",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://aws.amazon.com/bedrock/pricing/",
+        "file": "bedrock_pricing.html",
+        "http_status": 200,
+        "bytes": 791143,
+        "sha256": "2cc6372388fa2861481761d81a5b34ef8dc2974fda167de958d414380f6d911e"
+      },
+      "key_figures": [
+        "DeepSeek v3.2 (US East N. Virginia, Ohio, Oregon): $0.62 per 1M input tokens, $1.85 per 1M output tokens",
+        "\"Starting October 7, 2026, cache read pricing for Claude Sonnet 5.5 is reduced by 50% from the prior rate.\"",
+        "\"GPT-5.6 Sol is available at promotional pricing through November 30, 2026. Starting December 1, 2026, pricing for GPT-5.6 Sol returns to non-promotional rates.\"",
+        "\"GPT-6.2 Astra in Ultrafast mode is available at promotional pricing of 3x the Standard rate through February 28, 2027. Starting March 1, 2027, Ultrafast pricing moves to 6x the Standard rate.\""
+      ]
+    },
+    {
+      "id": "bedrock_quotas",
+      "provider": "AWS",
+      "category": "AI API",
+      "title": "Quotas for Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 14545,
+      "sha256": "a05dadd456d632004716bdd80d0f33ff2a99c6f233b7e93a8dba676a70bb29f5",
+      "final_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html",
+        "file": "bedrock_quotas.html",
+        "http_status": 200,
+        "bytes": 14545,
+        "sha256": "a05dadd456d632004716bdd80d0f33ff2a99c6f233b7e93a8dba676a70bb29f5"
+      },
+      "key_figures": [
+        "\"Model inference in Amazon Bedrock is controlled by quotas on token usage.\" Embedding models are throttled by requests per minute (RPM).",
+        "Two inference endpoints (bedrock-runtime and bedrock-mantle) each have separate per-model quota allocations",
+        "Per-account default quota values are not published on this page: view them in the AWS Service Quotas console (recorded as \"Not publicly disclosed\" in the dataset)"
+      ]
+    },
+    {
+      "id": "lambda_pricing",
+      "provider": "AWS",
+      "category": "Cloud infrastructure",
+      "title": "AWS Lambda pricing",
+      "url": "https://aws.amazon.com/lambda/pricing/",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 504266,
+      "sha256": "01b489a3c3eb8fb613eb948ef618e8c5e86d46f44b4f035c8535e2bd3518ce52",
+      "final_url": "https://aws.amazon.com/lambda/pricing/",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://aws.amazon.com/lambda/pricing/",
+        "file": "lambda_pricing.html",
+        "http_status": 200,
+        "bytes": 504266,
+        "sha256": "01b489a3c3eb8fb613eb948ef618e8c5e86d46f44b4f035c8535e2bd3518ce52"
+      },
+      "key_figures": [
+        "Lambda Event Functions free tier: 1,000,000 requests and 400,000 GB-seconds per month",
+        "Requests $0.20 per 1 million requests; duration $0.0000166667 per GB-s (x86) and $0.0000133334 per GB-s (Arm)",
+        "Ephemeral storage $0.0000000309 per GB-s, 512 MB included at no extra cost"
+      ]
+    },
+    {
+      "id": "s3_pricing",
+      "provider": "AWS",
+      "category": "Cloud infrastructure",
+      "title": "Amazon S3 pricing",
+      "url": "https://aws.amazon.com/s3/pricing/",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 535915,
+      "sha256": "1af314da195440f9c110a7008d85176113ae05ec5c7344c7a0df5fead2a6e8fb",
+      "final_url": "https://aws.amazon.com/s3/pricing/",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://aws.amazon.com/s3/pricing/",
+        "file": "s3_pricing.html",
+        "http_status": 200,
+        "bytes": 535915,
+        "sha256": "1af314da195440f9c110a7008d85176113ae05ec5c7344c7a0df5fead2a6e8fb"
+      },
+      "key_figures": [
+        "S3 Tables standard storage $0.0265 per GB for the first 50 TB per month; PUT $0.005 per 1,000 requests; GET $0.0004 per 1,000 requests",
+        "S3 Tables object monitoring $0.025 per 1,000 objects; compaction $0.002 per 1,000 objects and $0.005 per GB processed",
+        "\"As of July 15, 2025, new AWS customers will receive up to $200 in AWS Free Tier credits\" (includes Amazon S3)"
+      ]
+    },
+    {
+      "id": "cf_workers_pricing",
+      "provider": "Cloudflare",
+      "category": "Cloud infrastructure",
+      "title": "Cloudflare Workers pricing",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 294280,
+      "sha256": "4de50912533aad60d034137ac0652f24989eef84c9228320ce8fb7d75fed7b21",
+      "final_url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "file": "cf_workers_pricing.html",
+        "http_status": 200,
+        "bytes": 294280,
+        "sha256": "4de50912533aad60d034137ac0652f24989eef84c9228320ce8fb7d75fed7b21"
+      },
+      "key_figures": [
+        "Workers Free: 100,000 requests per day, 10 milliseconds of CPU time per invocation",
+        "Workers Paid: minimum $5 USD per month; 10 million requests included + $0.30 per additional million; 30 million CPU milliseconds included + $0.02 per additional million CPU ms",
+        "Static asset requests are free and unlimited; Workers Paid CPU time max 5 minutes per invocation"
+      ]
+    },
+    {
+      "id": "cf_workers_limits",
+      "provider": "Cloudflare",
+      "category": "Cloud infrastructure",
+      "title": "Cloudflare Workers limits",
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 266093,
+      "sha256": "39ddfe02f93d70e280fc73f61ae115afb9cc1635f537dcca96da365e483a2d16",
+      "final_url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://developers.cloudflare.com/workers/platform/limits/",
+        "file": "cf_workers_limits.html",
+        "http_status": 200,
+        "bytes": 266093,
+        "sha256": "39ddfe02f93d70e280fc73f61ae115afb9cc1635f537dcca96da365e483a2d16"
+      },
+      "key_figures": [
+        "Workers Free: 100,000 requests/day, 10 ms CPU time, 128 MB memory, 50 subrequests/request, 5 Cron Triggers, 100 Workers",
+        "Workers Paid: CPU time 5 min per HTTP request (default 30 s), 10,000 subrequests/request, 1,000 Cron Triggers, 500 Workers"
+      ]
+    },
+    {
+      "id": "cf_r2_pricing",
+      "provider": "Cloudflare",
+      "category": "Cloud infrastructure",
+      "title": "Cloudflare R2 pricing",
+      "url": "https://developers.cloudflare.com/r2/pricing/",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 147227,
+      "sha256": "94da6042b2682a9031dee387a2f4c43dcea553836d73d4bf988e2f0827923cac",
+      "final_url": "https://developers.cloudflare.com/r2/pricing/",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://developers.cloudflare.com/r2/pricing/",
+        "file": "cf_r2_pricing.html",
+        "http_status": 200,
+        "bytes": 147227,
+        "sha256": "94da6042b2682a9031dee387a2f4c43dcea553836d73d4bf988e2f0827923cac"
+      },
+      "key_figures": [
+        "R2 Standard storage: $0.015/GB-month -> $0.0185/GB-month (new pay-as-you-go subscriptions on or after January 1, 2027; existing subscriptions move on March 15, 2027)",
+        "R2 free tier: 10 GB-month storage, 1 million Class A operations, 10 million Class B operations per month; egress free",
+        "Class A operations $4.50 per million requests; Class B operations $0.36 per million requests; first 100,000 buckets included"
+      ]
+    },
+    {
+      "id": "cf_r2_limits",
+      "provider": "Cloudflare",
+      "category": "Cloud infrastructure",
+      "title": "Cloudflare R2 limits",
+      "url": "https://developers.cloudflare.com/r2/platform/limits/",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 122599,
+      "sha256": "257bd427ad21dd6d2bbeeacc01ab95fa17841f01f23021b3c5da35c1340b78bf",
+      "final_url": "https://developers.cloudflare.com/r2/platform/limits/",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://developers.cloudflare.com/r2/platform/limits/",
+        "file": "cf_r2_limits.html",
+        "http_status": 200,
+        "bytes": 122599,
+        "sha256": "257bd427ad21dd6d2bbeeacc01ab95fa17841f01f23021b3c5da35c1340b78bf"
+      },
+      "key_figures": [
+        "Bucket management operations: 50 per second per bucket; 100 custom domains per bucket",
+        "Object size up to 5 TiB per object; upload 5 GiB single-part / 4.995 TiB multi-part; 10,000 parts",
+        "Maximum concurrent writes to the same object key: 1 per second; up to 1,000,000 buckets per account"
+      ]
+    },
+    {
+      "id": "stripe_pricing",
+      "provider": "Stripe",
+      "category": "Payments / SaaS",
+      "title": "Stripe Pricing & Fees",
+      "url": "https://stripe.com/pricing",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 426998,
+      "sha256": "58a331dfc2ec5c27ba97013b3f9fa9625a455aaf1cd719cf4c87e5ed9928e859",
+      "final_url": "https://stripe.com/pricing",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://stripe.com/pricing",
+        "file": "stripe_pricing.html",
+        "http_status": 200,
+        "bytes": 426998,
+        "sha256": "58a331dfc2ec5c27ba97013b3f9fa9625a455aaf1cd719cf4c87e5ed9928e859"
+      },
+      "key_figures": [
+        "Payments: 2.9% + $0.30 per successful transaction for domestic cards",
+        "Subscriptions 0.7% of subscription volume; Invoicing 0.4% per one-time paid invoice",
+        "Connect: $2.00 per monthly active account + 0.25% of payout volume + $0.25 per payout sent"
+      ]
+    },
+    {
+      "id": "stripe_rate_limits",
+      "provider": "Stripe",
+      "category": "Payments / SaaS",
+      "title": "Stripe API Rate limits",
+      "url": "https://docs.stripe.com/rate-limits",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 890980,
+      "sha256": "cf7b26e24f5e1aec6f21ae5ee8010c34554e2037d0ab69990f4fe6dc19892438",
+      "final_url": "https://docs.stripe.com/rate-limits",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://docs.stripe.com/rate-limits",
+        "file": "stripe_rate_limits.html",
+        "http_status": 200,
+        "bytes": 890980,
+        "sha256": "cf7b26e24f5e1aec6f21ae5ee8010c34554e2037d0ab69990f4fe6dc19892438"
+      },
+      "key_figures": [
+        "Global API rate limit: Live mode 100 requests per second; Sandbox 25 requests per second",
+        "Individual API endpoints (unless otherwise noted): 25 requests per second",
+        "Payment Intents API: 1,000 update requests per PaymentIntent object per hour; Search API: 120 read requests per second"
+      ]
+    },
+    {
+      "id": "deepseek_pricing",
+      "provider": "DeepSeek",
+      "category": "AI API",
+      "title": "DeepSeek Models & Pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 29632,
+      "sha256": "20c38197a8c024bffbe2a4cfde7c6b1109b996226ae3a2c0044debba3aa11d8a",
+      "final_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing",
+        "file": "deepseek_pricing.html",
+        "http_status": 200,
+        "bytes": 29632,
+        "sha256": "20c38197a8c024bffbe2a4cfde7c6b1109b996226ae3a2c0044debba3aa11d8a"
+      },
+      "key_figures": [
+        "deepseek-flash peak rates (per 1M tokens): cache hit input $0.006, cache miss input $0.30, output $1.20; off-peak $0.003 / $0.15 / $0.60",
+        "deepseek-v4-pro peak rates: cache hit input $0.044, cache miss input $1.32, output $3.96; off-peak $0.022 / $0.66 / $1.98",
+        "Concurrency limit: 2,500 (deepseek-flash), 500 (deepseek-v4-pro); off-peak rates are half of peak",
+        "\"Starting 12:00 on November 18, 2026 (Beijing Time, UTC+8), the server-side search and web fetch tool calls triggered when calling the model are no longer billed\""
+      ]
+    },
+    {
+      "id": "xai_models",
+      "provider": "xAI",
+      "category": "AI API",
+      "title": "Grok models & pricing",
+      "url": "https://docs.x.ai/docs/models",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 231287,
+      "sha256": "c854fadcba65d77857c7f5cb6400700be4262d2758975e2757ee83d6134ddbbe",
+      "final_url": "https://docs.grok.com/developers/models",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://docs.x.ai/docs/models",
+        "file": "xai_models.html",
+        "http_status": 200,
+        "bytes": 231287,
+        "sha256": "c854fadcba65d77857c7f5cb6400700be4262d2758975e2757ee83d6134ddbbe"
+      },
+      "key_figures": [
+        "Grok 4.7: 500k token context, $2.00 / 1M input tokens, $6.00 / 1M output tokens",
+        "Voice API: STS $0.08 / min, TTS $15.00 / 1M chars, STT (Batch) $0.10 / hour, STT (Streaming) $0.20 / hour",
+        "Image starting at $0.02 / image; video starting at $0.02 / sec; knowledge cutoff May 2026"
+      ]
+    },
+    {
+      "id": "mistral_pricing",
+      "provider": "Mistral AI",
+      "category": "AI API",
+      "title": "Mistral Pricing",
+      "url": "https://mistral.ai/pricing",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 610570,
+      "sha256": "e046e7d3cb57a3da32172f0a744f19f099439cea562d42aad2d3c392f448a662",
+      "final_url": "https://mistral.ai/pricing/",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://mistral.ai/pricing",
+        "file": "mistral_pricing.html",
+        "http_status": 200,
+        "bytes": 610570,
+        "sha256": "e046e7d3cb57a3da32172f0a744f19f099439cea562d42aad2d3c392f448a662"
+      },
+      "key_figures": [
+        "Vibe Pro $14.99/mo, Max $74.99/mo, Team $24.99/user/mo (API pricing shown on a separate page)",
+        "Plan limits: Max gives 5x Pro's usage in Vibe; Team includes up to 30GB of storage per user"
+      ]
+    },
+    {
+      "id": "together_pricing",
+      "provider": "Together AI",
+      "category": "AI API",
+      "title": "Together AI Pricing",
+      "url": "https://www.together.ai/pricing",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 1133677,
+      "sha256": "b1c7e905f2600780cd59950c713ed11405baca57b2c3c5cff19d11bed98fe2e3",
+      "final_url": "https://www.together.ai/pricing",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://www.together.ai/pricing",
+        "file": "together_pricing.html",
+        "http_status": 200,
+        "bytes": 1133677,
+        "sha256": "b1c7e905f2600780cd59950c713ed11405baca57b2c3c5cff19d11bed98fe2e3"
+      },
+      "key_figures": [
+        "Kimi K3.1 Pro: $2.00 input / $0.20 cached input / $10.00 output per 1M tokens",
+        "DeepSeek V4.1 Flash 1214: $0.24 input / $0.0048 cached / $0.96 output per 1M tokens"
+      ]
+    },
+    {
+      "id": "fireworks_pricing",
+      "provider": "Fireworks AI",
+      "category": "AI API",
+      "title": "Fireworks AI Pricing",
+      "url": "https://fireworks.ai/pricing",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 745319,
+      "sha256": "70c485689c9a2880364386f2093658743122eaa823d8f02c9baff472a430717a",
+      "final_url": "https://fireworks.ai/pricing",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://fireworks.ai/pricing",
+        "file": "fireworks_pricing.html",
+        "http_status": 200,
+        "bytes": 745319,
+        "sha256": "70c485689c9a2880364386f2093658743122eaa823d8f02c9baff472a430717a"
+      },
+      "key_figures": [
+        "Serverless: pay per token, from $0.05 / 1M input tokens",
+        "Kimi K3.1 Pro Standard: $2.00 input / $0.20 cached / $10.00 output per 1M tokens; Ember-1 Standard $3.00 / $0.30 / $15.00",
+        "DeepSeek V4.1 Flash Standard: $0.30 input / $0.006 cached / $1.20 output per 1M tokens"
+      ]
+    },
+    {
+      "id": "azure_openai_pricing",
+      "provider": "Microsoft Azure",
+      "category": "AI API",
+      "title": "Azure OpenAI Service pricing",
+      "url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 1321052,
+      "sha256": "1bbce970b79a2635975e9ccae33177c8f6891a98126d1e0d927b93f0b608ccdd",
+      "final_url": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/",
+        "file": "azure_openai_pricing.html",
+        "http_status": 200,
+        "bytes": 1321052,
+        "sha256": "1bbce970b79a2635975e9ccae33177c8f6891a98126d1e0d927b93f0b608ccdd"
+      },
+      "key_figures": [
+        "Pay-as-you-go Standard (On-Demand) for input and output tokens; Provisioned (PTUs); Batch API 50% discount on Global Standard pricing",
+        "Per-token amounts are rendered client-side by the Azure pricing calculator: the static HTML shows \"Input: $-\" (Not publicly disclosed in the fetched HTML)"
+      ]
+    },
+    {
+      "id": "cohere_pricing",
+      "provider": "Cohere",
+      "category": "AI API",
+      "title": "Cohere Pricing",
+      "url": "https://cohere.com/pricing",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 521018,
+      "sha256": "fbf26e9112cd1e05a7ea00d02bceb94cf895c801415ec9abbe088ec9f4ec2ea4",
+      "final_url": "https://cohere.com/pricing",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://cohere.com/pricing",
+        "file": "cohere_pricing.html",
+        "http_status": 200,
+        "bytes": 521018,
+        "sha256": "fbf26e9112cd1e05a7ea00d02bceb94cf895c801415ec9abbe088ec9f4ec2ea4"
+      },
+      "key_figures": [
+        "Pricing page is enterprise-oriented: per-token API prices were not present in the fetched HTML; GPU infrastructure rates and legacy Command pricing are shown",
+        "Recorded as \"Not publicly disclosed in the fetched HTML\" in the dataset"
+      ]
+    },
+    {
+      "id": "groq_pricing",
+      "provider": "Groq",
+      "category": "AI API",
+      "title": "Groq Pricing",
+      "url": "https://groq.com/pricing",
+      "verified_at": "2026-12-30",
+      "http_status": 200,
+      "bytes": 66371,
+      "sha256": "182ccfbb32f663c0857cfe986f1fafb23cfe440aed48fb7018b55bbac371018e",
+      "final_url": "https://groq.com/",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://groq.com/pricing",
+        "file": "groq_pricing.html",
+        "http_status": 200,
+        "bytes": 66371,
+        "sha256": "182ccfbb32f663c0857cfe986f1fafb23cfe440aed48fb7018b55bbac371018e"
+      },
+      "key_figures": [
+        "Marketing pricing page returned HTTP 200 but contained no per-token price table in the fetched HTML (Not publicly disclosed in the fetched HTML)"
+      ]
+    },
+    {
+      "id": "openrouter_pricing",
+      "provider": "OpenRouter",
+      "category": "AI API",
+      "title": "OpenRouter Pricing overview",
+      "url": "https://openrouter.ai/docs/pricing/overview",
+      "verified_at": "2026-12-30",
+      "http_status": 404,
+      "bytes": 331961,
+      "sha256": "7bf52df2e9d867affe6ab2a96cb2e0085a22d07f1eef7019554c3959498dd292",
+      "final_url": "https://openrouter.ai/docs/pricing/overview",
+      "content_type": "text/html",
+      "extraction": {
+        "kind": "html-text",
+        "url": "https://openrouter.ai/docs/pricing/overview",
+        "file": "openrouter_pricing.html",
+        "http_status": 404,
+        "bytes": 331961,
+        "sha256": "7bf52df2e9d867affe6ab2a96cb2e0085a22d07f1eef7019554c3959498dd292"
+      },
+      "key_figures": [
+        "HTTP 404 on 2026-12-30: page not found. Recorded honestly as blocked; not counted toward the 20+ HTTP 200 sources"
+      ]
+    }
+  ]
+}

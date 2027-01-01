@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="index,follow">
+<title>Token &amp; API Cost Calculator — QuotaCurb</title>
+<meta name="description" content="Compare monthly token costs across 24 AI API model price lists from the QuotaCurb 2026-12-30 snapshot: input and output tokens, cache hit rate, requests per month.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/quotacurb/calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuotaCurb">
+<meta property="og:title" content="Token &amp; API Cost Calculator — QuotaCurb">
+<meta property="og:description" content="Rank 24 AI API model price lists by monthly token cost for your own scenario: input, output, cache hit rate and requests per month.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/quotacurb/calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Token &amp; API Cost Calculator — QuotaCurb">
+<meta name="twitter:description" content="Monthly token cost comparison across 24 model price lists, computed locally in your browser.">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA/ElEQVR42u1XIRICMQxMopnBIXgBSCyKR/AIHG85xyN4BAqL5F6AOMfMeVA1mfQuLUlqiLmZTie7adK9LoIQi9XmAw4xDj3yNYwAniJC0eAci6LBOQmCxoGl1R+uT3H9dtz6EsgB/0qELMFL96pOQErIq9TsqSLAE88lLd1fdAs0yWoGkax6WZuDrCfb5RZ4xp+AmRDt7ueq4SWLYUrg6euiA7nKOOh7fYmXYk4CAOCx7+z+hpq+SpVrSJgJ0fJ1mm1PyIOktB3o8R4sIeEiRBJYrh1uSqgl4SrFnIREiiS75EFCAh+HHrGVMUkEKGcao/whTTnXCHOKre35F3cmgVHwFwchAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://ddaa2244-crypto.github.io/quotacurb/calculator/#app","name":"QuotaCurb Token Cost Calculator","description":"Compare monthly token costs across 24 AI API model price lists from the QuotaCurb 2026-12-30 snapshot using input and output tokens, cache hit rate and requests per month.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser (static HTML)","url":"https://ddaa2244-crypto.github.io/quotacurb/calculator/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","@id":"https://ddaa2244-crypto.github.io/quotacurb/calculator/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"QuotaCurb","item":"https://ddaa2244-crypto.github.io/quotacurb/"},{"@type":"ListItem","position":2,"name":"Token cost calculator","item":"https://ddaa2244-crypto.github.io/quotacurb/calculator/"}]},{"@type":"FAQPage","@id":"https://ddaa2244-crypto.github.io/quotacurb/calculator/#faq","mainEntity":[{"@type":"Question","name":"What does the calculator compute?","acceptedAnswer":{"@type":"Answer","text":"It estimates the monthly token cost for 24 model price lists from the 2026-12-30 snapshot, given requests per month, input and output tokens per request and a cache hit rate."}},{"@type":"Question","name":"How is the cache hit rate applied?","acceptedAnswer":{"@type":"Answer","text":"The cache hit rate is the share of input tokens served from the prompt cache. Cached tokens are billed at the cached input rate and the rest at the base input rate. If a model has no published cached rate, cached tokens are billed at the base input rate and the row is flagged."}},{"@type":"Question","name":"Which price tier is used?","acceptedAnswer":{"@type":"Answer","text":"Standard, short-context list prices in USD per 1M tokens. Batch, Fast, Ultrafast, Flex, Priority and regional premiums are not applied; each model note lists the multiplier where the vendor publishes one."}},{"@type":"Question","name":"What is the blended rate?","acceptedAnswer":{"@type":"Answer","text":"It is the monthly cost divided by all tokens processed, shown per 1M tokens so models with different input and output mixes can be compared on one line."}},{"@type":"Question","name":"Where is my scenario stored?","acceptedAnswer":{"@type":"Answer","text":"Only in this browser, in localStorage under the key quotacurb.calc.v1. What you enter is never sent anywhere; the page loads Google Analytics for anonymous page counts (which sets a _ga cookie)."}},{"@type":"Question","name":"What does the rate-limit screen show?","acceptedAnswer":{"@type":"Answer","text":"Average requests per minute across a 30-day month and a peak estimate using the peak multiplier. It is an awareness check; per-tier RPM limits are listed on the index page."}},{"@type":"Question","name":"Can I export or print the comparison?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export CSV or JSON, and print an A4 one-page summary with the current scenario and the top models."}},{"@type":"Question","name":"Is the result a quote?","acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate from the 2026-12-30 snapshot. Verify the linked vendor price before committing."}}]}]}</script>
+<!-- Google tag (gtag.js) - GA4 G-HRHTVW77CN -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">QC</span> QuotaCurb</a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.html">Index</a>
+    <a href="../index.html#pricing-snapshot">Pricing snapshot</a>
+    <a href="../index.html#quota-limits">Quotas</a>
+    <a class="btn btn-primary btn-sm" href="index.html">Cost calculator</a>
+  </nav>
+</header>
+<main>
+  <div class="wrap hero">
+    <div class="hero-calc">
+    <div class="hero-main">
+    <p class="eyebrow">Token &amp; API cost calculator — 24 models · 2026-12-30 snapshot</p>
+    <h1>What would your <span class="accent">token bill</span> be, model by model?</h1>
+    <p class="lede">Enter requests per month, input and output tokens per request and a cache hit rate. The calculator ranks every model price list in the QuotaCurb snapshot and shows where the money goes. Every calculation runs in your browser.</p>
+    </div>
+    <aside class="hero-aside" aria-label="Snapshot at a glance">
+      <p class="aside-title">Snapshot at a glance</p>
+      <ul class="aside-list">
+        <li><span>Basis date</span><strong>2026-12-30</strong></li>
+        <li><span>Model price lists</span><strong>24</strong></li>
+        <li><span>Sources checked</span><strong>29 · 28 HTTP 200</strong></li>
+        <li><span>Cheapest at default</span><strong>Claude Haiku 5.5 · $230.40 / mo</strong></li>
+        <li><span>Priciest at default</span><strong>GPT-6.3 Astra · $17,856.00 / mo</strong></li>
+      </ul>
+      <p class="small muted mt-14">Default scenario: 300,000 requests/month · 8,000 input · 800 output tokens · 60% cache hit. <a href="../index.html#pricing-snapshot">See the pricing snapshot</a>.</p>
+    </aside>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="toc" aria-label="Contents">
+  <a href="#scenario">1. Scenario</a>
+  <a href="#comparison">2. Comparison</a>
+  <a href="#breakdown">3. Breakdown</a>
+  <a href="#rate-check">4. Rate check</a>
+  <a href="#saved">5. Save &amp; export</a>
+  <a href="#faq">6. FAQ</a>
+    </nav>
+  </div>
+  <div class="wrap">
+  <section aria-labelledby="scenario" class="no-print">
+    <h2 id="scenario"><span class="h-num">01</span> Scenario inputs</h2>
+    <p class="section-sub">All amounts are USD. Cache hit rate is the share of input tokens served from the prompt cache. Peak multiplier only feeds the rate-limit screen.</p>
+    <form id="scenarioForm" novalidate>
+      <div class="calc-grid">
+        <div class="scenario-card">
+          <label for="requestsPerMonth">Requests per month</label>
+          <input type="number" id="requestsPerMonth" name="requestsPerMonth" min="0" max="1000000000" step="1" value="300000" inputmode="numeric">
+          <p class="hint">30-day month assumed for RPM.</p>
+        </div>
+        <div class="scenario-card">
+          <label for="inputTokens">Input tokens per request</label>
+          <input type="number" id="inputTokens" name="inputTokens" min="0" max="2000000" step="1" value="8000" inputmode="numeric">
+          <p class="hint">Prompt + context + cached prefix.</p>
+        </div>
+        <div class="scenario-card">
+          <label for="outputTokens">Output tokens per request</label>
+          <input type="number" id="outputTokens" name="outputTokens" min="0" max="1000000" step="1" value="800" inputmode="numeric">
+          <p class="hint">Completion tokens, including reasoning where billed.</p>
+        </div>
+        <div class="scenario-card">
+          <label for="cacheHitRate">Cache hit rate (%)</label>
+          <input type="number" id="cacheHitRate" name="cacheHitRate" min="0" max="100" step="1" value="60" inputmode="numeric">
+          <p class="hint">0 = no caching, 100 = all input cached.</p>
+        </div>
+        <div class="scenario-card">
+          <label for="peakMultiplier">Peak multiplier (x average RPM)</label>
+          <input type="number" id="peakMultiplier" name="peakMultiplier" min="1" max="100" step="0.5" value="5" inputmode="decimal">
+          <p class="hint">Used only for the rate-limit screen.</p>
+        </div>
+      </div>
+      <div class="preset-row">
+        <button class="btn btn-sm btn-ghost preset" type="button" data-preset="chatbot">Support chatbot</button>
+        <button class="btn btn-sm btn-ghost preset" type="button" data-preset="rag">RAG assistant</button>
+        <button class="btn btn-sm btn-ghost preset" type="button" data-preset="batch">Batch enrichment</button>
+        <button class="btn btn-sm btn-ghost preset" type="button" data-preset="agent">Coding agent</button>
+      </div>
+      <div id="formErrors" class="form-errors" role="alert" hidden></div>
+    </form>
+  </section>
+
+  <section aria-labelledby="comparison" class="no-print">
+    <h2 id="comparison"><span class="h-num">02</span> Monthly cost comparison</h2>
+    <p class="section-sub">Ranked from cheapest to most expensive for your scenario. “vs cheapest” is the extra cost above the lowest model. Select a model name to open its breakdown.</p>
+    <ul class="result-summary" id="resultSummary">
+      <li class="stat pick-best"><span class="stat-num" id="sumCheapest">—</span><span class="stat-label">Cheapest model</span></li>
+      <li class="stat"><span class="stat-num" id="sumCheapestCost">—</span><span class="stat-label">Its monthly cost</span></li>
+      <li class="stat stat-wide"><span class="stat-num" id="sumRange">—</span><span class="stat-label">Monthly range (cheapest → priciest)</span></li>
+      <li class="stat stat-wide"><span class="stat-num" id="sumTokens">—</span><span class="stat-label">Tokens per month (input + output)</span></li>
+    </ul>
+    <div class="table-wrap card-table">
+    <table id="resultsTable">
+      <caption>Monthly cost by model — Standard, short-context list price, 2026-12-30 snapshot.</caption>
+      <thead><tr>
+        <th scope="col">#</th><th scope="col">Model</th><th scope="col">Provider</th>
+        <th class="num" scope="col">Monthly cost</th><th class="num" scope="col">Per request</th>
+        <th class="num" scope="col">Blended $/1M</th><th class="num" scope="col">vs cheapest</th><th scope="col">Share of priciest</th>
+      </tr></thead>
+      <tbody id="resultsBody"></tbody>
+    </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="breakdown" class="no-print">
+    <h2 id="breakdown"><span class="h-num">03</span> Selected model breakdown</h2>
+    <p class="section-sub">Where the monthly cost goes for the selected model, and what the prompt cache saves against a no-cache run.</p>
+    <div class="panel" id="breakdownPanel" aria-live="polite">
+      <p class="muted">Select a model in the comparison table.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="rate-check" class="no-print">
+    <h2 id="rate-check"><span class="h-num">04</span> Rate-limit screen</h2>
+    <p class="section-sub">Requests per minute implied by your scenario, compared with a few published per-tier RPM limits from the quota register. It is an awareness check, not a guarantee: real limits vary by model class, organisation and usage tier.</p>
+    <div class="breakdown-grid">
+      <div class="kv"><span class="k">Requests per day</span><span class="v" id="rcPerDay">—</span></div>
+      <div class="kv"><span class="k">Average RPM (30-day month)</span><span class="v" id="rcAvgRpm">—</span></div>
+      <div class="kv"><span class="k">Peak RPM (x multiplier)</span><span class="v" id="rcPeakRpm">—</span></div>
+      <div class="kv"><span class="k">Tokens per minute (average)</span><span class="v" id="rcTpm">—</span></div>
+    </div>
+    <div class="table-wrap card-table">
+    <table class="breakdown-table rate-table">
+      <caption>A few published RPM limits (from the QuotaCurb quota register, 2026-12-30 snapshot).</caption>
+      <thead><tr><th scope="col">Provider · tier · model class</th><th scope="col">Published RPM limit</th></tr></thead>
+      <tbody>
+<tr><td class="cell-title">OpenAI · Build · Astra/Sol/Terra</td><td class="mono" data-label="Published RPM limit">5,000 RPM</td></tr>
+<tr><td class="cell-title">OpenAI · Grow · Astra/Sol/Terra</td><td class="mono" data-label="Published RPM limit">15,000 RPM</td></tr>
+<tr><td class="cell-title">Anthropic · Start · Sonnet 5.6 &amp; 5.5</td><td class="mono" data-label="Published RPM limit">4,000 RPM</td></tr>
+<tr><td class="cell-title">Anthropic · Build · Sonnet 5.6 &amp; 5.5</td><td class="mono" data-label="Published RPM limit">10,000 RPM</td></tr>
+<tr><td class="cell-title">Anthropic · Scale · Sonnet 5.6 &amp; 5.5</td><td class="mono" data-label="Published RPM limit">13,000 RPM</td></tr>
+<tr><td class="cell-title">Gemini · Live 1 · Free tier</td><td class="mono" data-label="Published RPM limit">5 RPM / 65,000 TPM / 20 RPD</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="saved" class="no-print">
+    <h2 id="saved"><span class="h-num">05</span> Save, export &amp; print</h2>
+    <p class="section-sub">The scenario is stored only in this browser (localStorage key <span class="mono">quotacurb.calc.v1</span>). Export the comparison as CSV or JSON, or print an A4 one-page summary.</p>
+    <div class="panel">
+      <div class="actions-row">
+        <button class="btn btn-primary" type="button" id="btnSave">Save scenario</button>
+        <button class="btn btn-ghost" type="button" id="btnReset">Reset to defaults</button>
+        <button class="btn" type="button" id="btnCsv">Export CSV</button>
+        <button class="btn" type="button" id="btnJson">Export JSON</button>
+        <button class="btn" type="button" id="btnPrint">Print A4 summary</button>
+      </div>
+      <p class="status-text" id="saveStatus" role="status">Not saved yet.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq" class="no-print">
+    <h2 id="faq"><span class="h-num">06</span> FAQ</h2>
+    <p class="section-sub">Eight questions about what the calculator does and does not do.</p>
+    <div class="panel">
+<div class="faq-item"><h3 class="faq-q">What does the calculator compute?</h3>
+<p class="faq-a">It estimates the monthly token cost for 24 model price lists from the 2026-12-30 snapshot, given requests per month, input and output tokens per request and a cache hit rate.</p></div>
+<div class="faq-item"><h3 class="faq-q">How is the cache hit rate applied?</h3>
+<p class="faq-a">The cache hit rate is the share of input tokens served from the prompt cache. Cached tokens are billed at the cached input rate and the rest at the base input rate. If a model has no published cached rate, cached tokens are billed at the base input rate and the row is flagged.</p></div>
+<div class="faq-item"><h3 class="faq-q">Which price tier is used?</h3>
+<p class="faq-a">Standard, short-context list prices in USD per 1M tokens. Batch, Fast, Ultrafast, Flex, Priority and regional premiums are not applied; each model note lists the multiplier where the vendor publishes one.</p></div>
+<div class="faq-item"><h3 class="faq-q">What is the blended rate?</h3>
+<p class="faq-a">It is the monthly cost divided by all tokens processed, shown per 1M tokens so models with different input and output mixes can be compared on one line.</p></div>
+<div class="faq-item"><h3 class="faq-q">Where is my scenario stored?</h3>
+<p class="faq-a">Only in this browser, in localStorage under the key quotacurb.calc.v1. What you enter is never sent anywhere; the page loads Google Analytics for anonymous page counts (which sets a _ga cookie).</p></div>
+<div class="faq-item"><h3 class="faq-q">What does the rate-limit screen show?</h3>
+<p class="faq-a">Average requests per minute across a 30-day month and a peak estimate using the peak multiplier. It is an awareness check; per-tier RPM limits are listed on the index page.</p></div>
+<div class="faq-item"><h3 class="faq-q">Can I export or print the comparison?</h3>
+<p class="faq-a">Yes. Export CSV or JSON, and print an A4 one-page summary with the current scenario and the top models.</p></div>
+<div class="faq-item"><h3 class="faq-q">Is the result a quote?</h3>
+<p class="faq-a">No. It is an estimate from the 2026-12-30 snapshot. Verify the linked vendor price before committing.</p></div>
+    </div>
+  </section>
+
+  <div id="printAnchor">
+    <div id="printSummary" aria-hidden="true">
+      <p class="print-title">QuotaCurb — Token cost summary</p>
+      <p class="print-meta">Snapshot 2026-12-30 · Standard short-context list prices, USD per 1M tokens · 24 models</p>
+      <div class="print-kpis" id="printKpis"></div>
+      <h2>Scenario</h2>
+      <p class="print-meta" id="printScenario"></p>
+      <h2>Top models for this scenario</h2>
+      <table id="printTable">
+        <thead><tr><th>#</th><th>Model</th><th>Provider</th><th class="num">Monthly USD</th><th class="num">Per request USD</th><th class="num">Blended $/1M</th></tr></thead>
+        <tbody id="printRows"></tbody>
+      </table>
+      <p class="print-note" id="printNote"></p>
+    </div>
+  </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>QuotaCurb v1.0.0</strong> — token &amp; API cost calculator. Snapshot 2026-12-30.</p>
+    <p>Estimates only. Prices come from vendor pages read on 2026-12-30; verify the linked source before committing. Not affiliated with any vendor.</p>
+  </div>
+</footer>
+<script src="../data/quotacurb-models.js"></script>
+<script src="quota-engine.js"></script>
+<script src="calculator.js"></script>
+</body>
+</html>
