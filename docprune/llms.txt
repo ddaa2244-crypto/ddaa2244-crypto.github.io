@@ -1,0 +1,43 @@
+# DocPrune
+
+> DocPrune is a free, client-side wiki health analyzer: paste or upload a Markdown or CSV export and get a 0-100 health score for every document, with broken internal links, stale reviews, deprecated terms, missing owners, duplicate titles and policy drift flagged.
+> SIMULATED / CLIENT-SIDE ONLY: nothing is crawled or fetched, and your documents stay in the browser tab.
+
+## Status
+
+- Live public tool (product v1.0.0), data basis 2026-12-30.
+- Mode: SIMULATED / CLIENT-SIDE ONLY. No crawling, no fetching, no backend, no accounts, no payment.
+- Indexing: index,follow with canonical URLs; robots.txt allows all; sitemap.xml lists both pages.
+- Analytics: anonymous page views via Google Analytics (G-HRHTVW77CN, _ga cookie). Document content and inputs are never sent.
+- Sample data: fictional company on example.internal with reserved .example names. No real organization is depicted.
+
+## URLs
+
+- Landing page: https://ddaa2244-crypto.github.io/docprune/
+- Prototype app: https://ddaa2244-crypto.github.io/docprune/app/
+- Auxiliary files: https://ddaa2244-crypto.github.io/docprune/llms.txt, https://ddaa2244-crypto.github.io/docprune/robots.txt, https://ddaa2244-crypto.github.io/docprune/sitemap.xml
+
+## What it does
+
+- Loads a Markdown bundle (front matter: path, title, team, owner, last_reviewed) or CSV (path,title,team,owner,last_reviewed,content).
+- Ships with a 20-document sample wiki: 3 HEALTHY, 4 WATCH, 12 AT RISK, 1 CRITICAL; average health 71.2; 49 findings; 6 conflicting policy keys.
+- Detects six drift signals: broken internal links, stale reviews (>90/180/365 days), deprecated terms (12-term dictionary), missing owners, duplicate titles, and conflicting policy claims (6 policy keys).
+- Health = 100 minus documented deductions, capped at 100. Fix snippets are copy-ready; CSV and JSON exports; A4 one-page print report; localStorage save and reset.
+
+## Key files on this site
+
+- app/index.html - dashboard UI
+- app/docprune-engine.js - pure-function scoring engine
+- app/app.js - UI controller
+- app/styles.css, app/data/sample-wiki.js - styles and embedded sample wiki
+- index.html, styles.css - landing page
+- docs/sources-verified-2026-12-30.md, docs/sources-verified-2026-12-30.json (29 primary sources, all HTTP 200 on 2026-12-30)
+- docs/ci-and-integration-blueprint.md (GitHub Actions + lychee + Vale free-tier design)
+
+## Honest limits
+
+- External links (https://) are counted but never fetched or checked.
+- Internal links are checked only against the documents loaded in the browser, not against a live wiki.
+- No connectors to Notion, Confluence or GitHub Docs; no server; no scheduled scans; no LLM.
+- Policy conflicts are surfaced, not adjudicated: the prototype does not decide which value is correct.
+- The CI blueprint notes where free tiers end (GitHub Free includes $12 USD/month compute; private usage beyond it is billed).

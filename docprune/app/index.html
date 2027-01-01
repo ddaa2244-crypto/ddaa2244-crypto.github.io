@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="index,follow">
+<meta name="description" content="DocPrune dashboard - a free client-side tool that parses internal wiki Markdown or CSV and scores document rot: broken links, stale reviews, deprecated terms, missing owners, duplicate titles and policy drift. Runs in your browser; documents are never uploaded.">
+<title>DocPrune - Prototype dashboard (SIMULATED / CLIENT-SIDE ONLY)</title>
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/docprune/app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DocPrune">
+<meta property="og:title" content="DocPrune - prototype dashboard">
+<meta property="og:description" content="Client-side dashboard that scores internal wiki health 0-100 and lists every finding with a copy-ready fix.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/docprune/app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DocPrune - prototype dashboard">
+<meta name="twitter:description" content="Simulated / client-side only: paste a Markdown or CSV wiki export and get a 0-100 health score with documented deductions.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA+UlEQVR42tWXwQ3CMAxFYy/AAOyAYBIOcGQ8jnBgEip26ACdAE6RUEjS7x/FEblUrdS8ZydNbQmZsdnu36HDWOZJ0mfiAa6JqDc8Zak3PJXQ1omOz2vT+8JGnwM/Dpe+ApZoURlIoCXNayJFgda1RWU0DB5dBO678ziBCEcltGfkiIT2TPvpdfMRYOFmAXRdUbhJoLS50nsLHBYoQS2fG3UUf5+GCKwWfelIVvToXEstA4eWAJFg4fAeyEmkV/aXPLwe+K+/IRqVpTQzZ2BtcmtdSC1BCcIUpZprlxgJBr7MkzRtwghl4D+9oXd3FDOvtc7VozmV0e35B369d3wGx57TAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="styles.css">
+<!-- Google tag (gtag.js) - GA4 G-HRHTVW77CN -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="sim-banner" id="simBanner" role="note">
+  <span class="sim-dot" aria-hidden="true"></span>
+  <strong>SIMULATED / CLIENT-SIDE ONLY</strong>
+  <span class="sim-text">No crawling or fetching happens here. Your Markdown or CSV is parsed and scored locally in this browser tab; external links are listed but never checked.</span>
+</div>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">DP</span>
+    <h1 class="brand-name">DocPrune</h1>
+    <span class="brand-tag">prototype v1.0.0</span>
+  </div>
+  <div class="header-controls">
+    <div class="asof-field">
+      <label for="asOfDate">Evaluate as of</label>
+      <input type="date" id="asOfDate" value="2026-12-30">
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost" id="btnExportCsv">Export CSV</button>
+      <button type="button" class="btn btn-ghost" id="btnExportJson">Export JSON</button>
+      <button type="button" class="btn btn-primary" id="btnPrint">Print A4 report</button>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <span class="toc-label">On this page</span>
+  <a href="#overview">1. Documentation overview</a>
+  <a href="#inventory">2. Document health inventory</a>
+  <a href="#detail">3. Document detail &amp; fixes</a>
+  <a href="#data">4. Data import &amp; local storage</a>
+  <a href="#report">5. Printable summary report</a>
+  <a href="#methodology">6. Scoring methodology</a>
+</nav>
+
+<main id="main">
+
+  <section class="panel" aria-labelledby="overview">
+    <div class="panel-head">
+      <h2 id="overview">1. Documentation overview</h2>
+      <p class="panel-lead">Snapshot of the loaded wiki scored as of <span id="asOfLabel">-</span>. The sample uses a fictional company (<code>example.internal</code>) and reserved <code>.example</code> names only.</p>
+    </div>
+
+    <div class="tiles" id="summaryTiles">
+      <div class="tile">
+        <span class="tile-label">Documents</span>
+        <span class="tile-value" id="statTotal">0</span>
+        <span class="tile-sub" id="statSource">sample wiki</span>
+      </div>
+      <div class="tile">
+        <span class="tile-label">Avg health</span>
+        <span class="tile-value" id="statAvg">0</span>
+        <span class="tile-sub">out of 100</span>
+      </div>
+      <div class="tile tile-healthy">
+        <span class="tile-label">HEALTHY</span>
+        <span class="tile-value" id="statHealthy">0</span>
+        <span class="tile-sub">90-100</span>
+      </div>
+      <div class="tile tile-watch">
+        <span class="tile-label">WATCH</span>
+        <span class="tile-value" id="statWatch">0</span>
+        <span class="tile-sub">75-89</span>
+      </div>
+      <div class="tile tile-atrisk">
+        <span class="tile-label">AT RISK</span>
+        <span class="tile-value" id="statAtRisk">0</span>
+        <span class="tile-sub">50-74</span>
+      </div>
+      <div class="tile tile-critical">
+        <span class="tile-label">CRITICAL</span>
+        <span class="tile-value" id="statCritical">0</span>
+        <span class="tile-sub">0-49</span>
+      </div>
+      <div class="tile">
+        <span class="tile-label">Findings</span>
+        <span class="tile-value" id="statFindings">0</span>
+        <span class="tile-sub" id="statFindingsSub">0 critical / 0 high</span>
+      </div>
+    </div>
+
+    <div class="overview-grid">
+      <div class="card">
+        <h3>Health band distribution</h3>
+        <div class="band-bar" id="bandBar" role="img" aria-label="Health band distribution"></div>
+        <ul class="band-legend" id="bandLegend"></ul>
+      </div>
+      <div class="card">
+        <h3>Findings by issue type</h3>
+        <ul class="issue-list" id="issueList"></ul>
+      </div>
+      <div class="card">
+        <h3>Needs attention first</h3>
+        <ol class="top-issues" id="topIssues"></ol>
+      </div>
+    </div>
+
+    <p class="scope-note" id="scopeNote"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="inventory">
+    <div class="panel-head">
+      <h2 id="inventory">2. Document health inventory</h2>
+      <p class="panel-lead">Filter by top severity, team, issue type or free text. Sort with the column headers or the sort menu. Click any row (or press Enter) to open its deduction breakdown and copy-ready fixes.</p>
+    </div>
+
+    <div class="filters" role="search" aria-label="Inventory filters">
+      <div class="field">
+        <label for="filterSeverity">Severity (has finding)</label>
+        <select id="filterSeverity">
+          <option value="all">All severities</option>
+          <option value="critical">critical</option>
+          <option value="high">high</option>
+          <option value="medium">medium</option>
+          <option value="low">low</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filterTeam">Team</label>
+        <select id="filterTeam">
+          <option value="all">All teams</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filterIssueType">Issue type</label>
+        <select id="filterIssueType">
+          <option value="all">All issue types</option>
+          <option value="BROKEN_LINK">Broken internal link</option>
+          <option value="STALE_DOC">Stale review</option>
+          <option value="DEPRECATED_TERM">Deprecated term</option>
+          <option value="NO_OWNER">No owner</option>
+          <option value="DUPLICATE_TITLE">Duplicate title</option>
+          <option value="POLICY_CONFLICT">Policy conflict</option>
+        </select>
+      </div>
+      <div class="field field-search">
+        <label for="filterSearch">Search</label>
+        <input type="search" id="filterSearch" placeholder="title, path, owner, finding text">
+      </div>
+      <div class="field field-actions">
+        <button type="button" class="btn btn-ghost" id="btnResetFilters">Reset filters</button>
+      </div>
+      <div class="field field-sort">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="health_asc">Lowest health first</option>
+          <option value="health_desc">Highest health first</option>
+          <option value="title_asc">Title A-Z</option>
+          <option value="title_desc">Title Z-A</option>
+          <option value="reviewed_asc">Oldest review first</option>
+          <option value="reviewed_desc">Newest review first</option>
+          <option value="team_asc">Team A-Z</option>
+          <option value="team_desc">Team Z-A</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="result-count" id="resultCount" aria-live="polite">0 documents</p>
+
+    <div class="table-wrap">
+      <table class="doc-table" id="docTable">
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="none" data-col="title"><button type="button" class="sort-btn" data-sort="title">Document</button></th>
+            <th scope="col" aria-sort="none" data-col="team"><button type="button" class="sort-btn" data-sort="team">Team</button></th>
+            <th scope="col">Owner</th>
+            <th scope="col" aria-sort="none" data-col="reviewed"><button type="button" class="sort-btn" data-sort="reviewed">Last reviewed</button></th>
+            <th scope="col" aria-sort="ascending" data-col="health"><button type="button" class="sort-btn" data-sort="health">Health</button></th>
+            <th scope="col">Top issue</th>
+          </tr>
+        </thead>
+        <tbody id="docRows"></tbody>
+      </table>
+      <p class="empty-state" id="emptyState" hidden>No documents match these filters. Reset the filters to see the full wiki.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="detail">
+    <div class="panel-head">
+      <h2 id="detail">3. Document detail &amp; fixes</h2>
+      <p class="panel-lead">Why this document lost points, and a copy-ready snippet for each fix. Fixes are suggestions written for a human editor; nothing is changed in your wiki.</p>
+    </div>
+
+    <div class="detail-head">
+      <div class="detail-title-block">
+        <h3 id="detailTitle">-</h3>
+        <p class="detail-path" id="detailPath">-</p>
+      </div>
+      <div class="detail-score">
+        <span class="detail-score-value" id="detailHealth">0</span>
+        <span class="band-badge" id="detailBand">-</span>
+        <div class="health-bar" role="img" aria-label="Health bar"><span id="detailHealthBar"></span></div>
+      </div>
+    </div>
+
+    <dl class="meta-grid">
+      <div><dt>Team</dt><dd id="detailTeam">-</dd></div>
+      <div><dt>Owner</dt><dd id="detailOwner">-</dd></div>
+      <div><dt>Last reviewed</dt><dd id="detailReviewed">-</dd></div>
+      <div><dt>Age at as-of date</dt><dd id="detailAge">-</dd></div>
+      <div><dt>Links</dt><dd id="detailLinks">-</dd></div>
+      <div><dt>Issue types</dt><dd id="detailIssueTypes">-</dd></div>
+    </dl>
+
+    <div class="detail-grid">
+      <div class="card">
+        <h3>Deduction breakdown</h3>
+        <ul class="breakdown" id="detailBreakdown"></ul>
+        <p class="breakdown-total" id="detailTotal">-</p>
+      </div>
+      <div class="card">
+        <h3>Findings &amp; suggested fixes</h3>
+        <ul class="findings" id="detailFindings"></ul>
+      </div>
+    </div>
+
+    <details class="source-box" id="detailSource">
+      <summary>Document source (Markdown body)</summary>
+      <pre id="detailContent"></pre>
+    </details>
+  </section>
+
+  <section class="panel" aria-labelledby="data">
+    <div class="panel-head">
+      <h2 id="data">4. Data import &amp; local storage</h2>
+      <p class="panel-lead">Start from the 20-document sample wiki, or load your own Markdown bundle / CSV. Everything stays in this browser tab; the last import and the as-of date are saved to <code>localStorage</code>.</p>
+    </div>
+
+    <div class="data-grid">
+      <div class="card">
+        <h3>Markdown bundle or CSV</h3>
+        <p class="data-note" id="sampleInfo">-</p>
+        <div class="data-actions">
+          <label class="btn btn-ghost file-label" for="fileInput">Choose file (.md / .csv)</label>
+          <input type="file" id="fileInput" accept=".md,.markdown,.txt,.csv,text/markdown,text/csv">
+          <button type="button" class="btn btn-ghost" id="btnLoadSample">Load sample wiki</button>
+        </div>
+        <label class="textarea-label" for="pasteArea">Paste Markdown front matter or CSV rows</label>
+        <textarea id="pasteArea" rows="8" spellcheck="false" placeholder="---&#10;path: /team/my-page&#10;title: My Page&#10;team: Platform&#10;owner: platform-team&#10;last_reviewed: 2026-11-01&#10;---&#10;# My Page&#10;&#10;See the [Runbook](/eng/runbooks/db-failover)."></textarea>
+        <div class="data-actions">
+          <button type="button" class="btn btn-primary" id="btnApplyPaste">Apply pasted documents</button>
+          <span class="paste-status" id="pasteStatus" aria-live="polite"></span>
+        </div>
+        <ul class="error-list" id="dataErrors" aria-live="polite"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Accepted formats</h3>
+        <p class="data-note">Markdown: each document starts with a <code>---</code> front-matter block whose first key is a known field (<code>path</code>, <code>title</code>, <code>team</code>, <code>owner</code>, <code>last_reviewed</code>). The next <code>---</code> closes the block; the body runs until the next front matter block. Only <code>title</code> is required (<code>path</code> is derived from the title if omitted).</p>
+        <pre class="format-sample">---
+path: /team/my-page
+title: My Page
+team: Platform
+owner: platform-team
+last_reviewed: 2026-11-01
+---
+# My Page
+
+See the [Runbook](/eng/runbooks/db-failover).</pre>
+        <p class="data-note">CSV: header row with <code>path,title,team,owner,last_reviewed,content</code>. Quote fields that contain commas or newlines (RFC 4180 style). Rows without a title, with a duplicate path or with an invalid date are rejected and listed below the paste box.</p>
+        <pre class="format-sample">path,title,team,owner,last_reviewed,content
+/team/my-page,My Page,Platform,platform-team,2026-11-01,"# My Page"
+
+See the [Runbook](/eng/runbooks/db-failover)."</pre>
+      </div>
+
+      <div class="card">
+        <h3>Local storage</h3>
+        <p class="data-note" id="storageState">-</p>
+        <div class="data-actions">
+          <button type="button" class="btn btn-danger" id="btnResetWorkspace">Reset workspace</button>
+        </div>
+        <p class="data-note">Storage key: <code>docprune.v1</code>. The as-of date is saved; custom documents are saved as their raw text and re-parsed on reload. Reset clears the key and reloads the sample wiki (the confirmation dialog prevents accidental loss).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="reportSection" aria-labelledby="report">
+    <div class="panel-head">
+      <h2 id="report">5. Printable summary report</h2>
+      <p class="panel-lead">One A4 page: portfolio summary, issue mix and a row per document. Use <strong>Print A4 report</strong> in the header and choose "Save as PDF" to keep a copy. On screen this is a live preview of the printed page.</p>
+    </div>
+
+    <div class="report-sheet" id="reportSheet">
+      <div class="report-head">
+        <div>
+          <p class="report-kicker">DocPrune prototype v1.0.0 - SIMULATED / CLIENT-SIDE ONLY</p>
+          <h3 class="report-title">Documentation Health Report</h3>
+          <p class="report-meta" id="reportMeta">-</p>
+        </div>
+        <div class="report-stamp">A4 / 1 page</div>
+      </div>
+      <p class="report-summary" id="reportSummary">-</p>
+      <p class="report-issues" id="reportIssues">-</p>
+      <div class="report-table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Document</th>
+              <th scope="col">Path</th>
+              <th scope="col">Team</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Reviewed</th>
+              <th scope="col">Age</th>
+              <th scope="col">Health</th>
+              <th scope="col">Band</th>
+              <th scope="col">Top issue</th>
+            </tr>
+          </thead>
+          <tbody id="reportRows"></tbody>
+        </table>
+      </div>
+      <p class="report-foot">Scored locally from Markdown/CSV in the browser; no links were crawled or fetched. Sample company: example.internal (fictional). Health = 100 minus documented deductions; see section 6.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="methodology">
+    <div class="panel-head">
+      <h2 id="methodology">6. Scoring methodology</h2>
+      <p class="panel-lead">Every point is a documented rule. A document starts at 100 and loses points for each confirmed drift signal; the total deduction is capped at 100.</p>
+    </div>
+
+    <div class="method-grid">
+      <div class="card">
+        <h3>Deduction weights (out of 100)</h3>
+        <table class="method-table">
+          <thead><tr><th scope="col">Signal</th><th scope="col">Rule</th><th scope="col">Cap</th></tr></thead>
+          <tbody>
+            <tr><td>Broken internal link</td><td>-12 per unique broken link target (fragment and <code>.md</code> suffix ignored)</td><td>36</td></tr>
+            <tr><td>Stale review</td><td>-8 if &gt;90 days, -16 if &gt;180 days, -25 if &gt;365 days or review date missing</td><td>25</td></tr>
+            <tr><td>Deprecated term</td><td>-6 per occurrence from the dictionary below</td><td>18</td></tr>
+            <tr><td>No owner</td><td>-10 when the <code>owner</code> field is empty or TBD</td><td>10</td></tr>
+            <tr><td>Duplicate title</td><td>-10 when the normalized title matches another document</td><td>10</td></tr>
+            <tr><td>Policy conflict</td><td>-15 per policy key claimed with a different value elsewhere</td><td>30</td></tr>
+          </tbody>
+        </table>
+        <p class="data-note">A finding's severity is fixed per rule: broken links and policy conflicts are <strong>high</strong>; stale reviews are <strong>medium</strong> (&gt;90d), <strong>high</strong> (&gt;180d) or <strong>critical</strong> (&gt;365d or missing); deprecated terms, missing owner and duplicate title are <strong>medium</strong>. There are no low-severity rules in v1.</p>
+      </div>
+
+      <div class="card">
+        <h3>Health bands</h3>
+        <table class="method-table">
+          <thead><tr><th scope="col">Band</th><th scope="col">Health score</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><span class="band-badge band-healthy">HEALTHY</span></td><td>90-100</td><td>Safe to trust; review on schedule</td></tr>
+            <tr><td><span class="band-badge band-watch">WATCH</span></td><td>75-89</td><td>Minor drift; fix in the next docs sprint</td></tr>
+            <tr><td><span class="band-badge band-at_risk">AT RISK</span></td><td>50-74</td><td>Likely to mislead readers; schedule a review</td></tr>
+            <tr><td><span class="band-badge band-critical">CRITICAL</span></td><td>0-49</td><td>Fix now or archive and redirect</td></tr>
+          </tbody>
+        </table>
+        <h3>Link resolution rules</h3>
+        <ul class="method-list">
+          <li>Internal links start with <code>/</code> (site-absolute) or are relative to the document's directory (including <code>../</code>).</li>
+          <li>Fragments (<code>#section</code>), queries and a <code>.md</code> / <code>.html</code> suffix are ignored before matching.</li>
+          <li>Paths are lowercased and dot segments are resolved. A link is broken when no loaded document has the resolved path.</li>
+          <li><code>http(s):</code>, <code>mailto:</code>, <code>tel:</code> and <code>//host</code> links are counted as external and never fetched or checked.</li>
+          <li>Fenced code blocks and inline code spans are skipped when looking for Markdown links.</li>
+          <li>A broken link gets a closest-match suggestion when path-token overlap (Jaccard) is 50% or more.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Deprecated terms dictionary (12)</h3>
+        <table class="method-table">
+          <thead><tr><th scope="col">Term</th><th scope="col">Use instead</th></tr></thead>
+          <tbody id="deprecatedTable">
+            <tr><td>master branch</td><td>main branch</td></tr>
+            <tr><td>TLS 1.0</td><td>TLS 1.2 or later</td></tr>
+            <tr><td>TLS 1.1</td><td>TLS 1.2 or later</td></tr>
+            <tr><td>Basic auth</td><td>SSO + MFA</td></tr>
+            <tr><td>VPN required</td><td>Zero Trust access (ZTNA)</td></tr>
+            <tr><td>tape backup</td><td>encrypted object-storage snapshots</td></tr>
+            <tr><td>shared mailbox password</td><td>delegated mailbox access (no shared credentials)</td></tr>
+            <tr><td>90-day password rotation</td><td>rotate only on compromise (NIST SP 800-63B-4)</td></tr>
+            <tr><td>v1 API</td><td>v2 API</td></tr>
+            <tr><td>billing portal v1</td><td>billing portal v2</td></tr>
+            <tr><td>Price List v1</td><td>Price List v2</td></tr>
+            <tr><td>legacy API token</td><td>scoped service token</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Policy claims checked for drift (6)</h3>
+        <table class="method-table">
+          <thead><tr><th scope="col">Policy key</th><th scope="col">Example phrase it reads</th><th scope="col">Values seen in sample</th></tr></thead>
+          <tbody>
+            <tr><td>PASSWORD_ROTATION</td><td>"Password rotation every 90 days" / "Password rotation is only on compromise"</td><td>every 90 days vs only on compromise</td></tr>
+            <tr><td>MFA_SCOPE</td><td>"MFA is required for all accounts" / "MFA is required for employees only"</td><td>all accounts vs employees only</td></tr>
+            <tr><td>DATA_RETENTION_DEFAULT</td><td>"Default data retention is 90 days"</td><td>90 days vs 30 days</td></tr>
+            <tr><td>P1_RESPONSE</td><td>"P1 incidents: respond within 15 minutes"</td><td>15 minutes vs 30 minutes</td></tr>
+            <tr><td>ACCESS_REVIEW</td><td>"Access reviews are performed quarterly"</td><td>quarterly vs annually</td></tr>
+            <tr><td>BACKUP_FREQUENCY</td><td>"Backups run daily" / "Backups run hourly"</td><td>hourly vs daily</td></tr>
+          </tbody>
+        </table>
+        <p class="data-note">One claim per document per policy (the first match). A conflict exists when two loaded documents claim different normalized values for the same policy key; every involved document is flagged and loses points. The engine does not decide which value is correct: the fix text asks the owner to pick one canonical value and link the authoritative policy.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/sample-wiki.js"></script>
+<script src="docprune-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

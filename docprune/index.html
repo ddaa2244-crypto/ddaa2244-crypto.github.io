@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'unsafe-inline' https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="index,follow">
+<meta name="description" content="DocPrune scores internal wiki health 0-100 in your browser: broken links, stale reviews, deprecated terms, missing owners, duplicate titles and policy drift.">
+<title>DocPrune - Wiki health &amp; policy drift analyzer</title>
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/docprune/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DocPrune">
+<meta property="og:title" content="DocPrune - wiki health &amp; policy drift analyzer">
+<meta property="og:description" content="A free client-side analyzer that scores internal wiki health and flags policy drift: broken links, stale reviews, deprecated terms, missing owners, duplicate titles and conflicting policies.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/docprune/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DocPrune - wiki health &amp; policy drift analyzer">
+<meta name="twitter:description" content="Score internal wiki health 0-100 and flag policy drift in one browser tab: no crawling, no server, no accounts.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA+UlEQVR42tWXwQ3CMAxFYy/AAOyAYBIOcGQ8jnBgEip26ACdAE6RUEjS7x/FEblUrdS8ZydNbQmZsdnu36HDWOZJ0mfiAa6JqDc8Zak3PJXQ1omOz2vT+8JGnwM/Dpe+ApZoURlIoCXNayJFgda1RWU0DB5dBO678ziBCEcltGfkiIT2TPvpdfMRYOFmAXRdUbhJoLS50nsLHBYoQS2fG3UUf5+GCKwWfelIVvToXEstA4eWAJFg4fAeyEmkV/aXPLwe+K+/IRqVpTQzZ2BtcmtdSC1BCcIUpZprlxgJBr7MkzRtwghl4D+9oXd3FDOvtc7VozmV0e35B369d3wGx57TAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="styles.css">
+<!-- Google tag (gtag.js) - GA4 G-HRHTVW77CN -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="#main">
+    <span class="brand-mark" aria-hidden="true">DP</span>
+    <span class="brand-name">DocPrune</span>
+    <span class="brand-sub">$0 client-side tool</span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#problem">Problem</a>
+    <a href="#detectors">Detectors</a>
+    <a href="#scoring">Scoring</a>
+    <a href="#limits">Limits</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="app/index.html">Open the prototype</a>
+  </nav>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <span class="toc-label">On this page</span>
+  <a href="#problem">1. Problem</a>
+  <a href="#how-it-works">2. How it works</a>
+  <a href="#detectors">3. Detectors</a>
+  <a href="#scoring">4. Scoring</a>
+  <a href="#policy-drift">5. Policy drift</a>
+  <a href="#prototype">6. Prototype</a>
+  <a href="#ci-blueprint">7. CI blueprint</a>
+  <a href="#limits">8. Limits</a>
+  <a href="#roadmap">9. Roadmap</a>
+  <a href="#faq">10. FAQ</a>
+</nav>
+
+<main id="main">
+
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Wiki health · policy drift · $0 client-side</span>
+      <h1>Catch <span class="hl">wiki rot</span> before your team trusts the wrong page.</h1>
+      <p class="hero-lead">Internal wikis decay quietly: a runbook links to a page that moved, a policy still says 90-day password rotation, an owner leaves, two pages disagree on the P1 response time. DocPrune turns a Markdown or CSV export into a 0-100 health score with copy-ready fixes - in one browser tab, with no server and no crawling.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="app/index.html">Open the prototype</a>
+        <a class="btn btn-ghost" href="#scoring">See the scoring model</a>
+      </div>
+      <div class="hero-trust">
+        <span>SIMULATED / CLIENT-SIDE ONLY</span>
+        <span>29 primary sources verified 2026-12-30</span>
+        <span>20-document fictional sample wiki</span>
+      </div>
+    </div>
+
+    <div class="mock-card" aria-label="Example DocPrune output">
+      <div class="mock-head">
+        <span class="mock-title">Document health - sample output</span>
+        <span class="mock-pill">CLIENT-SIDE ONLY</span>
+      </div>
+      <div class="mock-row">
+        <span class="mock-name">Backup &amp; Restore Procedure</span>
+        <span class="mock-score"><span class="mock-num">42</span><span class="badge b-critical">CRITICAL</span></span>
+        <span class="mock-path">/data/backup-restore</span>
+        <span class="mock-bar mb-critical"><span class="w-42"></span></span>
+        <span class="mock-finding">Stale review: 451 days - 1 broken link - "tape backup" - backup frequency conflict</span>
+      </div>
+      <div class="mock-row">
+        <span class="mock-name">Acceptable Use Policy</span>
+        <span class="mock-score"><span class="mock-num">67</span><span class="badge b-atrisk">AT RISK</span></span>
+        <span class="mock-path">/security/acceptable-use-policy</span>
+        <span class="mock-bar mb-atrisk"><span class="w-67"></span></span>
+        <span class="mock-finding">Policy conflict: password rotation "every 90 days" vs "only on compromise"</span>
+      </div>
+      <div class="mock-row">
+        <span class="mock-name">New Hire Guide</span>
+        <span class="mock-score"><span class="mock-num">88</span><span class="badge b-watch">WATCH</span></span>
+        <span class="mock-path">/start/new-hire-guide</span>
+        <span class="mock-bar mb-watch"><span class="w-88"></span></span>
+        <span class="mock-finding">Broken link /start/accounts-access - closest match /start/accounts-and-access</span>
+      </div>
+      <div class="mock-row">
+        <span class="mock-name">Release Process</span>
+        <span class="mock-score"><span class="mock-num">100</span><span class="badge b-healthy">HEALTHY</span></span>
+        <span class="mock-path">/product/release-process</span>
+        <span class="mock-bar mb-healthy"><span class="w-100"></span></span>
+        <span class="mock-finding">No findings as of 2026-12-30</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-card">
+      <span class="stat-num">38%</span>
+      <span class="stat-text">of webpages that existed in 2013 were no longer accessible a decade later.</span>
+      <span class="stat-src">Pew Research Center, When Online Content Disappears (2024-05-17)</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">23%</span>
+      <span class="stat-text">of news webpages contain at least one broken link; 21% of government webpages do too.</span>
+      <span class="stat-src">Pew Research Center, link rot analysis (2024-05-17)</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">54%</span>
+      <span class="stat-text">of Wikipedia pages contain at least one dead link in their References section.</span>
+      <span class="stat-src">Pew Research Center, link rot analysis (2024-05-17)</span>
+    </div>
+  </div>
+  <p class="strip-note">Public web decay is measurable. Internal wikis decay the same way, behind the firewall, where nobody measures it. All external facts above were re-fetched on 2026-12-30; see docs/sources-verified-2026-12-30.md.</p>
+
+  <section>
+    <div class="section-head">
+      <p class="section-kicker">01 · Problem</p>
+      <h2 id="problem">1. Wiki rot is silent until it costs someone an incident</h2>
+      <p class="section-lead">A wiki does not fail loudly. It fails one moved page, one expired review and one copied policy at a time - and the reader who trusts it pays the price.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card card-accent">
+        <p class="tagline">Links rot</p>
+        <h3>Pages move, links stay</h3>
+        <p>A rename, an archive, a reorganisation - and every Runbook link from last quarter now leads to a 404. Confluence archives old pages and keeps links alive with an "Archived" badge; raw Markdown wikis have no such safety net. The prototype resolves internal and relative links against the loaded document set and names the closest existing match.</p>
+      </div>
+      <div class="card card-accent">
+        <p class="tagline">Reviews expire</p>
+        <h3>Stale pages look authoritative</h3>
+        <p>A runbook that says "last reviewed" two years ago still renders identically to one reviewed last week. Age is the cheapest evidence of drift: the prototype buckets every document at 90, 180 and 365 days and treats a missing review date as older than a year.</p>
+      </div>
+      <div class="card card-accent">
+        <p class="tagline">Policies drift</p>
+        <h3>Two pages, two answers</h3>
+        <p>When one policy says password rotation every 90 days and another says rotate only on compromise, readers pick whichever page they found first. The prototype reads six policy keys across all documents and flags every page that disagrees with another.</p>
+      </div>
+    </div>
+    <div class="callout mt-14">
+      <strong>Everything in the demo is fictional.</strong> The sample wiki describes Example Corp on <code>example.internal</code> - a namespace reserved for private use (ICANN Board resolution 2024.07.29.06) and <code>.example</code> names reserved for documentation (IANA, RFC 2606). No real company, person or internal host appears in the sample data.
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="section-kicker">02 · How it works</p>
+      <h2 id="how-it-works">2. From Markdown to a 0-100 health score in one tab</h2>
+      <p class="section-lead">No account, no server, no crawling. The whole pipeline runs in the browser and keeps its state in localStorage.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <span class="step-num">1</span>
+        <h3>Load</h3>
+        <p>Start with the 20-document sample wiki, paste a Markdown bundle or CSV, or choose a file. The format is detected automatically.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">2</span>
+        <h3>Parse</h3>
+        <p>Front matter is read (path, title, team, owner, last_reviewed); Markdown links, deprecated terms and policy claims are extracted from the body. Fenced code and inline code are skipped for link scanning.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">3</span>
+        <h3>Score</h3>
+        <p>Every document starts at 100 and loses documented points for six drift signals. The result is a health score with an auditable breakdown.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">4</span>
+        <h3>Fix</h3>
+        <p>Open any document for findings and copy-ready fix snippets. Export CSV or JSON, print an A4 one-page report, or reset the workspace.</p>
+      </div>
+    </div>
+    <div class="callout warn-callout mt-14">
+      <strong>Honest by construction.</strong> The app carries a permanent <code>SIMULATED / CLIENT-SIDE ONLY</code> badge. Nothing is crawled or fetched: external links are counted and listed, but never checked. Internal links are checked against the documents you loaded, not against a live wiki.
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="section-kicker">03 · Detectors</p>
+      <h2 id="detectors">3. Six drift signals, each with a documented rule</h2>
+      <p class="section-lead">The engine is a pure function: same documents and same as-of date always produce the same findings and the same score.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th scope="col">Signal</th><th scope="col">What it looks for</th><th scope="col">Severity</th><th scope="col">Deduction</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Broken internal link</td><td>Site-absolute (<code>/team/page</code>) or relative (<code>../security/policy.md</code>) link whose resolved path matches no loaded document. Fragments, queries and a <code>.md</code> suffix are ignored. Closest match suggested at 50%+ path-token overlap.</td><td>high</td><td>-12 each, cap 36</td></tr>
+          <tr><td>Stale review</td><td><code>last_reviewed</code> older than 90 / 180 / 365 days relative to the as-of date; a missing date counts as over 365 days.</td><td>medium / high / critical</td><td>-8 / -16 / -25, cap 25</td></tr>
+          <tr><td>Deprecated term</td><td>12-term dictionary: master branch, TLS 1.0, TLS 1.1, Basic auth, VPN required, tape backup, shared mailbox password, 90-day password rotation, v1 API, billing portal v1, Price List v1, legacy API token.</td><td>medium</td><td>-6 per occurrence, cap 18</td></tr>
+          <tr><td>No owner</td><td><code>owner</code> field empty or TBD. Nobody is accountable for keeping the page current.</td><td>medium</td><td>-10</td></tr>
+          <tr><td>Duplicate title</td><td>Two or more documents share the same normalized title (case, punctuation and ampersands ignored), usually a copy that should have been merged or archived.</td><td>medium</td><td>-10</td></tr>
+          <tr><td>Policy conflict</td><td>Two documents claim different values for the same policy key: password rotation, MFA scope, default data retention, P1 response time, access review cadence, backup frequency.</td><td>high</td><td>-15 per conflicting key, cap 30</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="section-kicker">04 · Scoring</p>
+      <h2 id="scoring">4. Health is 100 minus audited deductions</h2>
+      <p class="section-lead">No hidden model, no LLM judgement. Each rule has a fixed weight, an explicit cap and a sentence that explains the deduction.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Health bands</h3>
+        <div class="table-wrap table-wrap-plain">
+          <table class="data">
+            <thead><tr><th scope="col">Band</th><th scope="col">Score</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge b-healthy">HEALTHY</span></td><td>90-100</td><td>Safe to trust; review on schedule</td></tr>
+              <tr><td><span class="badge b-watch">WATCH</span></td><td>75-89</td><td>Minor drift; fix in the next docs sprint</td></tr>
+              <tr><td><span class="badge b-atrisk">AT RISK</span></td><td>50-74</td><td>Likely to mislead readers; schedule a review</td></tr>
+              <tr><td><span class="badge b-critical">CRITICAL</span></td><td>0-49</td><td>Fix now or archive and redirect</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-10">The total deduction is capped at 100, so the floor is 0. The sum of all caps is 129, which means only a document with several problems at once can reach 0.</p>
+      </div>
+      <div class="card">
+        <h3>Worked example from the sample wiki</h3>
+        <p><strong>Backup &amp; Restore Procedure</strong> at <code>/data/backup-restore</code> - as of 2026-12-30:</p>
+        <ul class="check-list check-list-tight">
+          <li>100 start</li>
+          <li>-12 one broken link (<code>/eng/runbooks/restore-drill</code>)</li>
+          <li>-25 last reviewed 2025-10-05 (451 days, over 365)</li>
+          <li>-6 deprecated term "tape backup"</li>
+          <li>-15 backup frequency conflict ("daily" vs "hourly")</li>
+          <li><strong>= 42 / 100, CRITICAL</strong></li>
+        </ul>
+        <p>The whole sample corpus of 20 documents averages <strong>71.2 / 100</strong>: 3 HEALTHY, 4 WATCH, 12 AT RISK and 1 CRITICAL, with 49 findings (2 critical, 24 high, 23 medium) and 6 conflicting policy keys.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="section-kicker">05 · Policy drift</p>
+      <h2 id="policy-drift">5. Policy drift: one company, two answers</h2>
+      <p class="section-lead">The most expensive wiki rot is not a dead link - it is two live pages that give a reader different rules. These six pairs come from the sample wiki and are flagged automatically.</p>
+    </div>
+    <div class="grid-2">
+      <div class="drift-card">
+        <p class="drift-policy">Password rotation</p>
+        <div class="drift-vs">
+          <div class="drift-side"><span class="drift-val">every 90 days</span><span class="drift-doc">/security/acceptable-use-policy</span></div>
+          <span class="vs">VS</span>
+          <div class="drift-side"><span class="drift-val">only on compromise</span><span class="drift-doc">/security/password-policy</span></div>
+        </div>
+        <p class="quote">"Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically. However, verifiers SHALL force a change if there is evidence that the authenticator has been compromised."<cite>NIST SP 800-63B-4 (fetched 2026-12-30)</cite></p>
+      </div>
+      <div class="drift-card">
+        <p class="drift-policy">P1 response time</p>
+        <div class="drift-vs">
+          <div class="drift-side"><span class="drift-val">15 minutes</span><span class="drift-doc">/eng/runbooks/incident-response</span></div>
+          <span class="vs">VS</span>
+          <div class="drift-side"><span class="drift-val">30 minutes</span><span class="drift-doc">/security/incident-response-plan</span></div>
+        </div>
+      </div>
+      <div class="drift-card">
+        <p class="drift-policy">Default data retention</p>
+        <div class="drift-vs">
+          <div class="drift-side"><span class="drift-val">90 days</span><span class="drift-doc">/data/data-retention-policy</span></div>
+          <span class="vs">VS</span>
+          <div class="drift-side"><span class="drift-val">30 days</span><span class="drift-doc">/support/customer-data-handling</span></div>
+        </div>
+      </div>
+      <div class="drift-card">
+        <p class="drift-policy">MFA scope</p>
+        <div class="drift-vs">
+          <div class="drift-side"><span class="drift-val">all accounts</span><span class="drift-doc">/security/password-policy</span></div>
+          <span class="vs">VS</span>
+          <div class="drift-side"><span class="drift-val">employees only</span><span class="drift-doc">/support/customer-data-handling</span></div>
+        </div>
+      </div>
+      <div class="drift-card">
+        <p class="drift-policy">Access review cadence</p>
+        <div class="drift-vs">
+          <div class="drift-side"><span class="drift-val">quarterly</span><span class="drift-doc">/data/data-retention-policy</span></div>
+          <span class="vs">VS</span>
+          <div class="drift-side"><span class="drift-val">annually</span><span class="drift-doc">/security/access-review-standard</span></div>
+        </div>
+      </div>
+      <div class="drift-card">
+        <p class="drift-policy">Backup frequency</p>
+        <div class="drift-vs">
+          <div class="drift-side"><span class="drift-val">hourly</span><span class="drift-doc">/eng/runbooks/db-failover</span></div>
+          <span class="vs">VS</span>
+          <div class="drift-side"><span class="drift-val">daily</span><span class="drift-doc">/data/backup-restore</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="strip-note mt-10">DocPrune does not decide which value is correct. It flags both pages, shows the conflicting sentence from each, and the fix text asks the owner to pick one canonical value and link the authoritative policy.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="section-kicker">06 · Prototype</p>
+      <h2 id="prototype">6. What is inside the $0 prototype</h2>
+      <p class="section-lead">A single static app: index.html, styles.css, app.js, docprune-engine.js and the sample data. It opens from disk (file://) or any static host.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card"><p class="tagline">Sample</p><h3>20-document sample wiki</h3><p>Fictional Example Corp on <code>example.internal</code>: onboarding, runbooks, security policies, data, product and support pages with deliberate broken links, stale reviews, deprecated terms, missing owners and six policy conflicts.</p></div>
+      <div class="card"><p class="tagline">Import</p><h3>Markdown or CSV</h3><p>Paste or upload your own docs. Front-matter fields: path, title, team, owner, last_reviewed. Invalid rows (no title, duplicate path, bad date) are rejected and listed; if nothing valid arrives, existing data is kept.</p></div>
+      <div class="card"><p class="tagline">Inventory</p><h3>Filter, search, sort</h3><p>Filter by severity, team, issue type and free text; sort by health, title, review date or team from the headers or the sort menu. Rows work with mouse and keyboard.</p></div>
+      <div class="card"><p class="tagline">Detail</p><h3>Breakdown and copy-ready fixes</h3><p>Every document shows its six-row deduction breakdown, each finding with evidence, and a fix snippet with a Copy button (Clipboard API with an execCommand fallback).</p></div>
+      <div class="card"><p class="tagline">Export</p><h3>CSV and JSON</h3><p>17-column CSV for spreadsheets and a JSON report with summary, policy conflicts and per-document breakdowns. Both are generated locally as downloads.</p></div>
+      <div class="card"><p class="tagline">Report</p><h3>A4 one-page summary</h3><p>A print stylesheet isolates a single A4 page: summary line, issue mix and one row per document. Use the browser print dialog and Save as PDF.</p></div>
+      <div class="card"><p class="tagline">Storage</p><h3>localStorage and reset</h3><p>The as-of date and custom documents are saved under <code>docprune.v1</code> and restored on reload. Reset asks for confirmation, clears the key and reloads the sample.</p></div>
+      <div class="card"><p class="tagline">Honesty</p><h3>SIMULATED badge everywhere</h3><p>The banner is always on screen, the report footer repeats it, and the FAQ says it plainly: no crawling, no fetching, no backend, no document uploads.</p></div>
+    </div>
+    <div class="cta-band">
+      <div>
+        <h3>Try the prototype with the sample wiki</h3>
+        <p>app/index.html - opens in any modern browser; no install, no sign-up.</p>
+      </div>
+      <a class="btn btn-primary" href="app/index.html">Open the prototype</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="section-kicker">07 · CI blueprint</p>
+      <h2 id="ci-blueprint">7. Outgrowing the browser tab: the $0 CI blueprint</h2>
+      <p class="section-lead">A browser prototype proves the rules. A repository turns them into a guardrail. The blueprint uses only free tiers and states exactly where they end.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>What runs on every pull request</h3>
+        <ul class="check-list">
+          <li><strong>lychee</strong> - broken link check over Markdown and HTML; <code>--offline</code> for local-only link maps behind SSO, cache on disk between runs.</li>
+          <li><strong>Vale</strong> - prose linting with a small style package (deprecated terms dictionary as a <code>substitution</code> rule, banned phrases, passive voice).</li>
+          <li><strong>markdownlint</strong> - structural Markdown consistency (headings, lists, links).</li>
+          <li><strong>DocPrune policy rules</strong> - a small JSON rule set that reads <code>last_reviewed</code>, <code>owner</code>, duplicate titles and the six policy keys on changed files.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What GitHub's free tier actually includes</h3>
+        <ul class="check-list">
+          <li>GitHub Free: <strong>$12 USD/month</strong> of included compute (about 2,000 Linux minutes at $0.006/min), 500 MB artifact storage, 10 GB cache per repository.</li>
+          <li>Standard GitHub-hosted runners are free in <strong>public</strong> repositories.</li>
+          <li>A job can run up to <strong>6 hours</strong>; a workflow run is cancelled at <strong>35 days</strong>; Free plan allows <strong>20</strong> concurrent jobs (5 macOS).</li>
+          <li>A weekly cron link check of a few hundred Markdown files fits comfortably inside $12 of compute - but private repositories over the monthly allowance are billed.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout warn-callout mt-14">
+      <strong>Where $0 ends:</strong> CI cannot authenticate into a private Confluence or Notion behind SSO; a repository export is the input. A hosted dashboard with scheduled scans, owner notifications and API connectors needs hosting and credentials - that is Phase 2, not this prototype. Full design: <a href="docs/ci-and-integration-blueprint.md">docs/ci-and-integration-blueprint.md</a>.
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="section-kicker">08 · Limits</p>
+      <h2 id="limits">8. What this prototype does not do</h2>
+      <p class="section-lead">The honest list, repeated in the app, the README and the report footer. If a claim is not here, it is not made.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Not in this build</h3>
+        <ul class="x-list">
+          <li>No web crawling, no external link checks, no document uploads - everything you paste or load stays in the browser tab.</li>
+          <li>No connectors to Notion, Confluence, GitHub Docs or SharePoint; input is pasted or uploaded Markdown/CSV.</li>
+          <li>No server, accounts, login, multi-user sync or scheduled scans.</li>
+          <li>No LLM: every finding comes from a documented deterministic rule.</li>
+          <li>No real company data: the sample is fictional <code>example.internal</code> and reserved <code>.example</code> names.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What is verified</h3>
+        <ul class="check-list">
+          <li>Engine unit tests in Node and Chromium, plus an independent Python mirror cross-validated field by field.</li>
+          <li>Full UI flow in Chromium at 390, 1280 and 1440 px: filters, sort, detail, copy, exports, localStorage, reset, print PDF at one A4 page.</li>
+          <li>Static checks: no images, no inline vector elements, no iframes, no console errors, contrast 4.5:1 or better.</li>
+          <li>29 primary sources re-fetched on 2026-12-30, all HTTP 200, recorded with byte size and SHA-256.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="section-kicker">09 · Roadmap</p>
+      <h2 id="roadmap">9. Roadmap and a $0 pricing posture</h2>
+      <p class="section-lead">What exists now, what comes next, and what would have to change before anyone pays for anything. Right now: the tool is free to use and nothing is paid.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card card-accent">
+        <p class="tagline">Phase 0 · now</p>
+        <h3>Browser prototype</h3>
+        <p>Live now on this site: static app, sample wiki, A4 report, CSV/JSON export. Free, no sign-up.</p>
+      </div>
+      <div class="card">
+        <p class="tagline">Phase 1</p>
+        <h3>CI pack</h3>
+        <p>GitHub Actions workflow with lychee, Vale and markdownlint plus a policy-rule checker, run on pull requests and a weekly cron.</p>
+      </div>
+      <div class="card">
+        <p class="tagline">Phase 2</p>
+        <h3>Read-only connectors</h3>
+        <p>Export adapters for Notion and Confluence APIs. Needs OAuth credentials and a backend; outside the $0 prototype.</p>
+      </div>
+      <div class="card">
+        <p class="tagline">Phase 3</p>
+        <h3>Hosted dashboard</h3>
+        <p>Scheduled scans, owner notifications and history. Requires hosting decisions and a pricing decision - neither is made in this package.</p>
+      </div>
+    </div>
+    <div class="callout mt-14">
+      <strong>Pricing posture:</strong> the prototype is free, collects no payment and creates no accounts. Any paid tier is a future decision, not a claim on this page.
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="section-kicker">10 · FAQ</p>
+      <h2 id="faq">10. Frequently asked questions</h2>
+      <p class="section-lead">Ten questions, answered in the same words as the FAQ structured data on this page.</p>
+    </div>
+    <div class="grid-2">
+      <div class="faq-item">
+        <h3 class="faq-q">What is DocPrune?</h3>
+        <p class="faq-a">DocPrune is a zero-cost, client-side prototype that scores the health of an internal wiki or documentation set. It reads Markdown or CSV in your browser and flags broken internal links, stale reviews, deprecated terms, missing owners, duplicate titles and conflicting policy claims.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Is my documentation uploaded anywhere?</h3>
+        <p class="faq-a">No. Everything is parsed and scored inside your browser tab. The tool has no backend and never sends your documents to a server. The page loads Google Analytics for anonymous page counts (which sets a _ga cookie); your inputs and documents are never sent. The only stored copy is in your browser's localStorage, which you can clear with Reset workspace.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Does DocPrune check external links?</h3>
+        <p class="faq-a">No. External links such as https:// URLs are counted and shown, but they are never fetched or checked, because a browser-only prototype cannot crawl the web reliably. The app carries a permanent SIMULATED / CLIENT-SIDE ONLY banner that says so.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">How is the 0-100 health score calculated?</h3>
+        <p class="faq-a">Each document starts at 100. The engine subtracts 12 per broken internal link (cap 36), 8, 16 or 25 for a review older than 90, 180 or 365 days or a missing review date (cap 25), 6 per deprecated term occurrence (cap 18), 10 for a missing owner, 10 for a duplicate title, and 15 per conflicting policy claim (cap 30). The total deduction is capped at 100.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">What counts as a broken link?</h3>
+        <p class="faq-a">A link is broken when its resolved path does not match any loaded document. The engine handles site-absolute paths like /team/page, relative paths like ../security/policy.md, dot segments, fragments and a .md suffix. When a broken link is close to an existing path, the fix suggestion names the closest match.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">What is a policy conflict?</h3>
+        <p class="faq-a">A policy conflict is reported when two loaded documents claim different values for the same policy key. The prototype reads six keys: password rotation, MFA scope, default data retention, P1 response time, access review cadence and backup frequency. It flags both documents and asks the owner to pick one canonical value; it does not decide which one is correct.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Can I use my own documents?</h3>
+        <p class="faq-a">Yes. Paste or upload a Markdown bundle with front matter (path, title, team, owner, last_reviewed) or a CSV with columns path, title, team, owner, last_reviewed and content. Rows without a title, with a duplicate path or with an invalid date are rejected and listed. This build ships with a 20-document sample wiki for the fictional company example.internal.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Why is the sample company called example.internal?</h3>
+        <p class="faq-a">The sample avoids real organizations on purpose. example.internal and .example names are reserved for documentation and private use (RFC 2606 and the ICANN reservation of .internal), so nothing in the demo points at a real company or host.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">What is the difference between this prototype and the CI blueprint?</h3>
+        <p class="faq-a">The browser prototype demonstrates the scoring model and the review workflow with no setup cost. The CI blueprint in docs/ci-and-integration-blueprint.md shows how to run link checks and prose linting on every pull request with GitHub Actions, lychee and Vale within free tiers, and states where those free limits end.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Is DocPrune a product I can buy?</h3>
+        <p class="faq-a">No. DocPrune is free to use in the browser: there are no accounts and no payment is collected. The roadmap lists what a hosted version would need beyond the zero-cost scope.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>DocPrune v1.0.0 - simulated / client-side only. Sample data is fictional (example.internal, reserved .example names). Documents stay in your browser; page views are counted with Google Analytics (G-HRHTVW77CN, anonymized).</p>
+    <p>Sources verified 2026-12-30: docs/sources-verified-2026-12-30.md · Architecture: docs/ci-and-integration-blueprint.md · App: app/index.html</p>
+  </footer>
+
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "DocPrune",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any modern web browser",
+      "description": "Zero-cost client-side prototype that scores internal wiki health: broken internal links, stale reviews, deprecated terms, missing owners, duplicate titles and policy conflicts. Simulated / client-side only; no crawling.",
+      "url": "https://ddaa2244-crypto.github.io/docprune/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isAccessibleForFree": true,
+      "featureList": [
+        "0-100 document health score with auditable deductions",
+        "Markdown front-matter and CSV import in the browser",
+        "Broken internal link detection with closest-match suggestions",
+        "Stale review buckets at 90, 180 and 365 days",
+        "Deprecated term dictionary and policy conflict detection",
+        "CSV and JSON export, A4 one-page print report, localStorage"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DocPrune prototype",
+          "item": "https://ddaa2244-crypto.github.io/docprune/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Frequently asked questions",
+          "item": "https://ddaa2244-crypto.github.io/docprune/#faq"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is DocPrune?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DocPrune is a zero-cost, client-side prototype that scores the health of an internal wiki or documentation set. It reads Markdown or CSV in your browser and flags broken internal links, stale reviews, deprecated terms, missing owners, duplicate titles and conflicting policy claims."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my documentation uploaded anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything is parsed and scored inside your browser tab. The tool has no backend and never sends your documents to a server. The page loads Google Analytics for anonymous page counts (which sets a _ga cookie); your inputs and documents are never sent. The only stored copy is in your browser's localStorage, which you can clear with Reset workspace."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does DocPrune check external links?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. External links such as https:// URLs are counted and shown, but they are never fetched or checked, because a browser-only prototype cannot crawl the web reliably. The app carries a permanent SIMULATED / CLIENT-SIDE ONLY banner that says so."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the 0-100 health score calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each document starts at 100. The engine subtracts 12 per broken internal link (cap 36), 8, 16 or 25 for a review older than 90, 180 or 365 days or a missing review date (cap 25), 6 per deprecated term occurrence (cap 18), 10 for a missing owner, 10 for a duplicate title, and 15 per conflicting policy claim (cap 30). The total deduction is capped at 100."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What counts as a broken link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A link is broken when its resolved path does not match any loaded document. The engine handles site-absolute paths like /team/page, relative paths like ../security/policy.md, dot segments, fragments and a .md suffix. When a broken link is close to an existing path, the fix suggestion names the closest match."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a policy conflict?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A policy conflict is reported when two loaded documents claim different values for the same policy key. The prototype reads six keys: password rotation, MFA scope, default data retention, P1 response time, access review cadence and backup frequency. It flags both documents and asks the owner to pick one canonical value; it does not decide which one is correct."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use my own documents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paste or upload a Markdown bundle with front matter (path, title, team, owner, last_reviewed) or a CSV with columns path, title, team, owner, last_reviewed and content. Rows without a title, with a duplicate path or with an invalid date are rejected and listed. This build ships with a 20-document sample wiki for the fictional company example.internal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the sample company called example.internal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The sample avoids real organizations on purpose. example.internal and .example names are reserved for documentation and private use (RFC 2606 and the ICANN reservation of .internal), so nothing in the demo points at a real company or host."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between this prototype and the CI blueprint?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The browser prototype demonstrates the scoring model and the review workflow with no setup cost. The CI blueprint in docs/ci-and-integration-blueprint.md shows how to run link checks and prose linting on every pull request with GitHub Actions, lychee and Vale within free tiers, and states where those free limits end."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DocPrune a product I can buy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. DocPrune is free to use in the browser: there are no accounts and no payment is collected. The roadmap lists what a hosted version would need beyond the zero-cost scope."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
