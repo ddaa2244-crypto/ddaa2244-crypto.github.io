@@ -3,14 +3,14 @@
 > Poyonelle Studio는 파스텔 유럽 동화 속 일곱 꼬마 친구 — 누벨(Nuvel) · 블리노(Blino) · 투비리(Tubiri) · 베도니(Bedoni) · 티코리(Tikori) · 포비리(Pobiri) · 로조니(Rozoni) — 를 만드는 오리지널 캐릭터 스튜디오입니다. 이 페이지는 캐릭터 소개, 공식 스토어 5곳, YouTube · Instagram · TikTok 공식 채널을 모은 공식 허브입니다.
 
 Site: https://ddaa2244-crypto.github.io/poyonelle-hub/
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 Language: ko-KR
 
 ## Sections
 - [일곱 친구](https://ddaa2244-crypto.github.io/poyonelle-hub/#friends): 7종 캐릭터 도감 — 한국어·English·日本語 이름, 종족, 대표색, 시그니처 컷과 캐릭터 시트.
 - [스토어](https://ddaa2244-crypto.github.io/poyonelle-hub/#stores): Payhip · Gumroad · BOOTH · Threadless · Redbubble 5개 스토어와 현재 판매 구성·가격.
 - [신규 굿즈 아트워크 52종](https://ddaa2244-crypto.github.io/poyonelle-hub/#goods): v3 굿즈 아트워크 — 1차 16종(슬로건 7 · 상황 컷 6 · 스티커·패턴 3) + Wave 2 12종(시즌 2 · 페어 2 · 직군·취향 4 · 미니·머그 4) + Wave 3 12종(반려동물·집사 2 · 헬스·러닝·다이어트 2 · 카페·디저트·야식 3 · 시험·공부·카공 2 · 여행·캠핑·휴가 3) + Wave 4 12종(조용한 위로: 감정·위로 2 · 책·독서 2 · 직군 2 · 관계·애정 3 · 생각·계절·회복 3) (카테고리 필터, 작품별 영문 타이틀·캐릭터명·라이트박스). A01~A03 · B01~B03 6종 카드에는 Threadless · Redbubble · Payhip · Gumroad · BOOTH 다섯 스토어의 실제 상품 링크 30개가 붙어 있습니다(스토어 URL은 아래 v3 store links 참고).
-- [YouTube](https://ddaa2244-crypto.github.io/poyonelle-hub/#youtube): @poyonellestudio — 말 없는 4컷 만화 & 짧은 스토리 애니메이션 채널. Tiny Moments EP.01 「밤 11시, 포비리의 다이어트 1일차... (11 PM Snack Trap)」 공개(2026-12-27) — https://www.youtube.com/shorts/DHYezo5epps · EP.02 「알람 7시, 베도니의 '딱 5분만' (5 More Minutes)」 공개(2026-12-28) — https://www.youtube.com/shorts/L3UGjxiCNlE · EP.03 「택배 기다리는 티코리 (Out for Delivery)」 공개(2026-12-29) — https://www.youtube.com/shorts/FsOGWhIaaGY · EP.04 「목욕 싫어하는 투비리 (No Bath for Tubiri)」 공개(2026-12-30) — https://www.youtube.com/shorts/3bQCGT07rzU
+- [YouTube](https://ddaa2244-crypto.github.io/poyonelle-hub/#youtube): @poyonellestudio — 말 없는 4컷 만화 & 짧은 스토리 애니메이션 채널. Tiny Moments EP.01 「밤 11시, 포비리의 다이어트 1일차... (11 PM Snack Trap)」 공개(2026-12-27) — https://www.youtube.com/shorts/DHYezo5epps · EP.02 「알람 7시, 베도니의 '딱 5분만' (5 More Minutes)」 공개(2026-12-28) — https://www.youtube.com/shorts/L3UGjxiCNlE · EP.03 「택배 기다리는 티코리 (Out for Delivery)」 공개(2026-12-29) — https://www.youtube.com/shorts/FsOGWhIaaGY · EP.04 「목욕 싫어하는 투비리 (No Bath for Tubiri)」 공개(2026-12-30) — https://www.youtube.com/shorts/3bQCGT07rzU · EP.05 「한 입만, 누벨 (Just One Bite, Nuvel)」 공개(2026-12-31) — https://www.youtube.com/shorts/Xc6cQcwzG24
 - [공식 SNS](https://ddaa2244-crypto.github.io/poyonelle-hub/#sns): Instagram · TikTok @poyonellestudio — 2026-12-25 개설, 첫 게시물 준비 중.
 - [자주 묻는 질문](https://ddaa2244-crypto.github.io/poyonelle-hub/#about): 7문항.
 
@@ -46,7 +46,7 @@ Language: ko-KR
 - 허브에 공개한 v3 굿즈 아트워크는 52종(1차 16종: 슬로건 7 · 상황 컷 6 · 스티커·패턴 3 + Wave 2 12종: 시즌 2 · 페어 2 · 직군·취향 4 · 미니·머그 4 + Wave 3 12종: 반려동물·집사 2 · 헬스·러닝·다이어트 2 · 카페·디저트·야식 3 · 시험·공부·카공 2 · 여행·캠핑·휴가 3 + Wave 4 12종: 조용한 위로 — 감정·위로 2 · 책·독서 2 · 직군 2 · 관계·애정 3 · 생각·계절·회복 3)이며, 각각 800×800 WebP 미리보기 이미지입니다. 스토어 등록 현황은 위 Stores 목록 기준입니다.
 - 스토어 가격과 구성은 2026-12-27 확인 기준이며 스토어에서 달라질 수 있습니다.
 - v3 아트워크 6종(A01~A03 · B01~B03)이 2026-12-27 다섯 스토어에 공개됐습니다 — Threadless $22.95~ · Redbubble · Payhip US$4.99 · Gumroad $4.50 · BOOTH ¥480. 실제 URL은 아래 v3 store links 참고.
-- YouTube 채널은 열려 있고, 2026-12-27 Tiny Moments EP.01 「밤 11시, 포비리의 다이어트 1일차... (11 PM Snack Trap)」 13초 4컷 쇼츠가 첫 공개 영상이고, 2026-12-28 EP.02 「알람 7시, 베도니의 '딱 5분만' (5 More Minutes)」이 이어서 공개됐습니다 — https://www.youtube.com/shorts/DHYezo5epps · https://www.youtube.com/shorts/L3UGjxiCNlE · 2026-12-29 EP.03 「택배 기다리는 티코리 (Out for Delivery)」도 공개됐습니다 — https://www.youtube.com/shorts/FsOGWhIaaGY · 2026-12-30 EP.04 「목욕 싫어하는 투비리 (No Bath for Tubiri)」도 공개됐습니다 — https://www.youtube.com/shorts/3bQCGT07rzU
+- YouTube 채널은 열려 있고, 2026-12-27 Tiny Moments EP.01 「밤 11시, 포비리의 다이어트 1일차... (11 PM Snack Trap)」 13초 4컷 쇼츠가 첫 공개 영상이고, 2026-12-28 EP.02 「알람 7시, 베도니의 '딱 5분만' (5 More Minutes)」이 이어서 공개됐습니다 — https://www.youtube.com/shorts/DHYezo5epps · https://www.youtube.com/shorts/L3UGjxiCNlE · 2026-12-29 EP.03 「택배 기다리는 티코리 (Out for Delivery)」도 공개됐습니다 — https://www.youtube.com/shorts/FsOGWhIaaGY · 2026-12-30 EP.04 「목욕 싫어하는 투비리 (No Bath for Tubiri)」도 공개됐습니다 — https://www.youtube.com/shorts/3bQCGT07rzU · 2026-12-31 EP.05 「한 입만, 누벨 (Just One Bite, Nuvel)」도 공개됐습니다 — https://www.youtube.com/shorts/Xc6cQcwzG24
 - 공식 Instagram · TikTok 계정은 @poyonellestudio로 2026-12-25에 개설했으며, 아직 게시물은 없습니다. (팔로워·게시물 수는 아직 공개하지 않습니다.)
 - 공식 스토어 계정 표시 이름은 Blue Ocean Tools(blueoceantools)입니다.
 
