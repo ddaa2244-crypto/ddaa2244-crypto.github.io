@@ -18,6 +18,7 @@
 <meta name="twitter:description" content="DomainFleet prototype - a $0 client-side dashboard that turns a domain CSV into a 0-100 expiry, TLS, SPF, DMARC, DKIM and MX risk score. Simulated / client-side only.">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABCUlEQVR42sXXzU7CUBAF4LN0eRY8gK/Ka4CIIqioiPzIz9PBSbpoetOZ3jQ3nSZfcjptZiZd9QLGxev4VhJyLl708gDah5/1cEDN4ScVA9QL/KsQoF7gqEKAavhBN4HAvUIgcKdgeBg9FuHNAP8UDMUWcGaAWwVDsQWcGeCvgqHYAs4McKMQCPxRCAR+Kxh6f3KnZwr8UjD0XsDpmQLXCobeCzg9U+CngqH3Ak7PFPihEAh8VwgErhQM2Z/c6dEFXCoYshdwenQB3xQM2Qs4PbqACwVD9gJOjy7gq0Ig8EUhUPVfONdNgPqv+FmFAPUCMxUCNE9HTyoOqP18ONXDAeSdlCd6uSBrzh3NFMIS4L8CeQAAAABJRU5ErkJggg==">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json" id="ld-app">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://ddaa2244-crypto.github.io/domainfleet/app/#software","name":"DomainFleet - Domain Risk Dashboard","description":"DomainFleet is a $0 client-side dashboard that turns a domain CSV into a 0-100 risk score across domain expiry, TLS, SPF, DMARC, DKIM and MX. It is a simulated prototype: no WHOIS, DNS or TLS lookups run, and records stay in the browser's localStorage.","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser (client-side only)","browserRequirements":"Requires JavaScript","url":"https://ddaa2244-crypto.github.io/domainfleet/app/","isPartOf":{"@type":"WebSite","@id":"https://ddaa2244-crypto.github.io/domainfleet/#website","name":"DomainFleet","url":"https://ddaa2244-crypto.github.io/domainfleet/"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Domain expiry D-day grading and scoring","TLS certificate expiry scoring with auto-renew discount","SPF record parsing and lookup limit check","DMARC policy, pct and rua scoring","DKIM and MX status scoring","CSV and JSON export with one-page A4 report"]},{"@type":"BreadcrumbList","@id":"https://ddaa2244-crypto.github.io/domainfleet/app/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"DomainFleet","item":"https://ddaa2244-crypto.github.io/domainfleet/"},{"@type":"ListItem","position":2,"name":"Domain risk dashboard","item":"https://ddaa2244-crypto.github.io/domainfleet/app/"}]}]}</script>
 <!-- Google tag (gtag.js) - GA4 G-HRHTVW77CN -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
 <script>
@@ -39,7 +40,7 @@
 <header class="app-header">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">DF</span>
-    <span class="brand-name">DomainFleet</span>
+    <h1 class="brand-name">DomainFleet<span class="sr-only"> - domain expiry, TLS and email DNS risk dashboard</span></h1>
     <span class="brand-tag">prototype v1.0.0</span>
   </div>
   <div class="header-controls">
